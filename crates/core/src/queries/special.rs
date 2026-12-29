@@ -6,7 +6,8 @@
 use super::costs::{Attempt, first_payment};
 use super::describe::short;
 use super::mana::{AUTO_PAY_BUDGET, find_payment};
-use crate::action::{AlternativeCost, GameAction, Payment};
+use crate::ability::Cost;
+use crate::action::{AdditionalCost, AlternativeCost, GameAction, Payment};
 use crate::card::SplitHalf;
 use crate::i18n::{Arg, tr};
 use crate::ids::{ObjectId, PlayerId};
@@ -31,6 +32,9 @@ pub struct SpecialActionInfo {
     /// The action in words, for a button: "Source: pay {1}".
     #[serde(default)]
     pub label: String,
+    /// Whether it can be paid: there's mana for it, and enough for `costs`.
+    #[serde(default)]
+    pub payable: bool,
 }
 
 /// The special actions effects let `player` take (rule 116.2c) or static
@@ -42,7 +46,21 @@ pub fn special_actions(state: &GameState, player: PlayerId) -> Vec<SpecialAction
         .iter()
         .enumerate()
         .filter(|(_, g)| g.controller == player && g.live(state))
-        .map(|(index, g)| SpecialActionInfo {
+        .map(|(index, g)| {
+            let costs = super::costs::cost_choices(state, player, g.source, &g.costs);
+            let payable = can_pay(state, player, &costs, |additional| {
+                GameAction::TakeSpecialAction {
+                    player,
+                    index,
+                    payment: Payment {
+                        additional,
+                        ..Payment::default()
+                    },
+                }
+            });
+            (index, g, costs, payable)
+        })
+        .map(|(index, g, costs, payable)| SpecialActionInfo {
             index,
             source: g.source,
             source_name: g.source_name.clone(),
@@ -59,7 +77,8 @@ pub fn special_actions(state: &GameState, player: PlayerId) -> Vec<SpecialAction
             } else {
                 short(&g.effect)
             },
-            costs: super::costs::cost_choices(state, player, g.source, &g.costs),
+            costs,
+            payable,
             label: if g.costs.is_empty() {
                 tr!(
                     "special-action",
@@ -286,15 +305,31 @@ pub struct FaceUpOption {
     #[serde(default)]
     pub label: String,
     /// "Morph—Reveal a [quality] card in your hand" (rule 701.20a): the
-    /// cards in hand that may be revealed; the client names one as
-    /// `TurnFaceUp.payment.additional`'s `Reveal`. Empty for a cost with
-    /// no reveal.
+    /// cards in hand that may be revealed, which `costs` asks for too. Empty
+    /// for a cost with no reveal.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub reveal_candidates: Vec<ObjectId>,
     /// "Morph—[non-mana costs]" (rule 702.37a): the choices they ask for,
     /// answered with entries in `TurnFaceUp.payment.additional`.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub costs: Vec<super::costs::CostChoice>,
+}
+
+/// Whether a special action whose costs besides mana ask for `costs` can be
+/// paid for (rule 118.3), `action` being it with those paid.
+fn can_pay(
+    state: &GameState,
+    player: PlayerId,
+    costs: &[super::costs::CostChoice],
+    action: impl Fn(Vec<AdditionalCost>) -> GameAction,
+) -> bool {
+    crate::i18n::without_words(|| {
+        Attempt::each(|attempt| {
+            let additional = first_payment(state, player, costs.to_vec(), 0, attempt)?;
+            find_payment(state, &action(additional), AUTO_PAY_BUDGET).ok()
+        })
+    })
+    .is_some()
 }
 
 /// The ways `player` may turn each face-down permanent they control face up
@@ -317,34 +352,18 @@ pub fn face_up_options(state: &GameState, player: PlayerId) -> Vec<FaceUpOption>
             // reveal (with none, it can't be paid).
             let reveal_candidates =
                 crate::mechanics::face_down::reveal_candidates(state, player, id, &way);
-            let action = GameAction::turn_face_up(player, id)
-                .payment(Payment {
-                    alternative: way.alternative,
-                    additional: reveal_candidates
-                        .first()
-                        .map(|c| vec![crate::action::AdditionalCost::Reveal(*c)])
-                        .unwrap_or_default(),
-                    ..Payment::default()
-                })
-                .build();
-            let costs = super::costs::cost_choices(state, player, id, &way.costs);
-            let payable = (way.reveal.is_none() || !reveal_candidates.is_empty())
-                && match way.costs.is_empty() {
-                    true => find_payment(state, &action, AUTO_PAY_BUDGET).is_ok(),
-                    // Rule 118.3: what else it costs can be paid too.
-                    false => Attempt::each(|attempt| {
-                        let choices = costs.clone();
-                        let additional = first_payment(state, player, choices, 0, attempt)?;
-                        let payment = Payment {
-                            alternative: way.alternative,
-                            additional,
-                            ..Payment::default()
-                        };
-                        let action = GameAction::turn_face_up(player, id).payment(payment);
-                        find_payment(state, &action.build(), AUTO_PAY_BUDGET).ok()
+            let mut other = way.costs.clone();
+            other.extend(way.reveal.clone().map(Cost::RevealFromHand));
+            let costs = super::costs::cost_choices(state, player, id, &other);
+            let payable = can_pay(state, player, &costs, |additional| {
+                GameAction::turn_face_up(player, id)
+                    .payment(Payment {
+                        alternative: way.alternative,
+                        additional,
+                        ..Payment::default()
                     })
-                    .is_some(),
-                };
+                    .build()
+            });
             list.push(FaceUpOption {
                 permanent: id,
                 kind,

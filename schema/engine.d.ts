@@ -594,6 +594,8 @@ type SpecialActionInfo = {
   costs?: CostChoice[];
   /** The action in words, for a button: "Source: pay {1}". */
   label?: string;
+  /** Whether it can be paid: there's mana for it, and enough for `costs`. */
+  payable?: boolean;
 };
 
 /** A locked door of a Room `player` controls that they may unlock now (rules 709.5e / 116.2m: the `Unlock` special action). */
@@ -625,7 +627,7 @@ type FaceUpOption = {
   payable: boolean;
   /** The action in words, for a button: "Turn face up: morph {3}{G}", "Turn face up for its mana cost {2}{G}". */
   label?: string;
-  /** "Morph—Reveal a [quality] card in your hand" (rule 701.20a): the cards in hand that may be revealed; the client names one as `TurnFaceUp.payment.additional`'s `Reveal`. */
+  /** "Morph—Reveal a [quality] card in your hand" (rule 701.20a): the cards in hand that may be revealed, which `costs` asks for too. */
   reveal_candidates?: ObjectId[];
   /** "Morph—[non-mana costs]" (rule 702.37a): the choices they ask for, answered with entries in `TurnFaceUp.payment.additional`. */
   costs?: CostChoice[];

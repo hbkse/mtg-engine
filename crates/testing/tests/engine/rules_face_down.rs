@@ -1993,6 +1993,7 @@ fn rule_702_37e_a_morph_cost_that_reveals_a_card() {
     let ways = queries::face_up_options(&s, P0);
     assert_eq!(ways.len(), 1);
     assert_eq!(ways[0].reveal_candidates, vec![growth]);
+    assert_eq!(ways[0].costs[0].candidates, vec![growth]);
     assert!(ways[0].payable);
     let reveal = |card| Payment {
         alternative: Some(AlternativeCost::Morph),

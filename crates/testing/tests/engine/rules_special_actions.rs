@@ -168,6 +168,7 @@ fn rule_116_2d_ignoring_an_effect_for_a_sacrifice() {
     // What it may sacrifice, for a client.
     assert_eq!(offers[0].costs.len(), 1);
     assert_eq!(offers[0].costs[0].candidates.len(), 2);
+    assert!(offers[0].payable);
     let take = |payment| GameAction::TakeSpecialAction {
         player: P1,
         index: offers[0].index,

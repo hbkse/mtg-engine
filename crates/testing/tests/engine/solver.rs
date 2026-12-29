@@ -1083,3 +1083,21 @@ fn a_caller_can_go_through_the_positions_itself() {
     assert!(widened > before);
     assert!(counted > plain);
 }
+
+/// Rules 702.37e / 118.3: a permanent is turned face up by giving up what
+/// its morph cost names, whichever way that can be done.
+#[test]
+fn rule_702_37e_a_morph_cost_that_isnt_mana_is_tried_every_way() {
+    let raider = body("raider", 3, 1).with_ability(Ability::morph_with(vec![Cost::DiscardCard]));
+    let s = Scenario::new()
+        .mana(P0, ManaType::Colorless, 3)
+        .card_in_hand(P0, raider)
+        .hand(P0, &[GIANT_GROWTH, LIGHTNING_BOLT])
+        .build();
+    let (s, _) = play_face_down(&s, P0, &OracleId::new("test-raider"));
+    let mut gaps = Gaps::default();
+    let tried = moves::moves(&s, &moves::Context::of(&s), &mut gaps);
+    assert!(gaps.is_empty(), "{gaps:?}");
+    let turned = |m: &&moves::Move| matches!(m.action, GameAction::TurnFaceUp { .. });
+    assert_eq!(tried.iter().filter(turned).count(), 2, "either card");
+}

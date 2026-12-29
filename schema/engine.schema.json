@@ -28711,7 +28711,7 @@
           "items": {
             "$ref": "#/$defs/ObjectId"
           },
-          "description": "\"Morph—Reveal a [quality] card in your hand\" (rule 701.20a): the\ncards in hand that may be revealed; the client names one as\n`TurnFaceUp.payment.additional`'s `Reveal`. Empty for a cost with\nno reveal."
+          "description": "\"Morph—Reveal a [quality] card in your hand\" (rule 701.20a): the\ncards in hand that may be revealed, which `costs` asks for too. Empty\nfor a cost with no reveal."
         },
         "costs": {
           "type": "array",
@@ -48618,6 +48618,11 @@
           "type": "string",
           "description": "The action in words, for a button: \"Source: pay {1}\".",
           "default": ""
+        },
+        "payable": {
+          "type": "boolean",
+          "description": "Whether it can be paid: there's mana for it, and enough for `costs`.",
+          "default": false
         }
       },
       "required": [

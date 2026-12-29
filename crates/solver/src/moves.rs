@@ -1478,28 +1478,33 @@ impl<'a> Gen<'a> {
             if o.has_x {
                 self.gaps.add("turning face up for a cost with X");
             }
-            if !o.reveal_candidates.is_empty() {
-                self.gaps.add("turning face up by revealing a card");
+            for additional in costs_answers(Some(&o.costs), 0, self.gaps) {
+                let a = GameAction::turn_face_up(YOU, o.permanent)
+                    .payment(Payment {
+                        alternative: o.alternative,
+                        additional,
+                        ..Payment::default()
+                    })
+                    .build();
+                self.paid(a);
             }
-            let a = GameAction::turn_face_up(YOU, o.permanent)
-                .payment(Payment {
-                    alternative: o.alternative,
-                    ..Payment::default()
-                })
-                .build();
-            self.paid(a);
         }
         for o in queries::unlock_options(s, YOU) {
             let a = GameAction::unlock(YOU, o.permanent, o.door, Payment::default());
             self.paid(a);
         }
         for o in queries::special_actions(s, YOU) {
-            let a = GameAction::TakeSpecialAction {
-                player: YOU,
-                index: o.index,
-                payment: Payment::default(),
-            };
-            self.paid(a);
+            for additional in costs_answers(Some(&o.costs), 0, self.gaps) {
+                let a = GameAction::TakeSpecialAction {
+                    player: YOU,
+                    index: o.index,
+                    payment: Payment {
+                        additional,
+                        ..Payment::default()
+                    },
+                };
+                self.paid(a);
+            }
         }
         if queries::companion_option(s, YOU).is_some() {
             let a = GameAction::PutCompanionIntoHand {
