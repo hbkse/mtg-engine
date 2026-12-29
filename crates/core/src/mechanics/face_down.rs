@@ -408,13 +408,17 @@ pub(crate) fn pending_face_down_cast(s: &GameState, card: ObjectId) -> bool {
 /// dealt damage or become tapped: one cast face down until it does
 /// (`FaceDown::UntilItActs`) is turned face up, and then does.
 pub(crate) fn turn_up_first(s: &mut GameState, id: ObjectId) {
-    let of = s
-        .object(id)
-        .filter(|o| o.is_on_battlefield() && o.face_down_as == Some(FaceDown::UntilItActs))
-        .map(|o| o.controller);
-    if let Some(controller) = of {
+    if turns_up_first(s, id)
+        && let Some(controller) = s.object(id).map(|o| o.controller)
+    {
         turn_up(s, controller, id, false);
     }
+}
+
+/// Whether `turn_up_first` would turn `id` face up.
+pub(crate) fn turns_up_first(s: &GameState, id: ObjectId) -> bool {
+    s.object(id)
+        .is_some_and(|o| o.is_on_battlefield() && o.face_down_as == Some(FaceDown::UntilItActs))
 }
 
 /// Rules 702.37a / 702.168a: casting face down costs {3} rather than the

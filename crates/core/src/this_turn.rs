@@ -178,6 +178,18 @@ impl ThisTurn {
         Shared::into_inner(std::mem::replace(self, next).events)
     }
 
+    /// The kinds of the events after the ones both records begin with.
+    /// (Comparing notes nothing.)
+    pub(crate) fn kinds_apart(&self, other: &ThisTurn) -> Kinds {
+        if Shared::ptr_eq(&self.events, &other.events) {
+            return Kinds::NONE;
+        }
+        let both = self.events.iter().zip(other.events.iter());
+        let alike = both.take_while(|(a, b)| a == b).count();
+        let apart = self.events[alike..].iter().chain(&other.events[alike..]);
+        apart.fold(Kinds::NONE, |kinds, e| kinds.with(Kinds::of(e.kind())))
+    }
+
     /// The events, nothing noted: for a caller that takes what it reads
     /// into account itself, or whose result doesn't depend on it.
     pub fn unnoted(&self) -> &[GameEvent] {

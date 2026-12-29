@@ -1707,6 +1707,57 @@ fn a_spell_that_changes_no_characteristics_recomputes_next_to_nothing() {
     assert!(work <= 2, "{work} objects worked out again");
 }
 
+/// Rules 611.3a / 700.1: a creature that counts what entered this turn is
+/// worked out again as something enters, and not for everything else that
+/// happens; as many as it counts by then are what it has.
+#[test]
+fn counting_what_entered_this_turn_waits_for_something_to_enter() {
+    let guest =
+        CardDefinition::creature(OracleId::new("test-guest"), "Test Guest", "{1}", &[], 1, 1)
+            .with_ability(Ability::as_long_as(
+                Condition::AmountAtLeast {
+                    amount: Amount::CountEvents {
+                        event: EventFilter::new(EventKind::Entered)
+                            .with(EventPredicate::Player(Who::You))
+                            .with(EventPredicate::Object(ObjectFilter::permanent())),
+                        window: Window::ThisTurn,
+                    },
+                    n: 2,
+                },
+                StaticAbility::ModifyPowerToughness {
+                    filter: ObjectFilter::attached_self(),
+                    power: Amount::Fixed(1),
+                    toughness: Amount::Fixed(1),
+                },
+            ));
+    let s = Scenario::new()
+        .permanent(P0, guest)
+        .battlefield(P0, &[LLANOWAR_ELVES, SERRA_ANGEL])
+        .battlefield(P1, &[SAVANNAH_LIONS, SERRA_ANGEL, GRIZZLY_BEARS])
+        .hand(P0, &[GRIZZLY_BEARS, GRIZZLY_BEARS])
+        .battlefield(P0, &[FOREST; 4])
+        .step(Step::DeclareAttackers)
+        .build();
+    let guest = s.find_on_battlefield_named(P0, "Test Guest").unwrap();
+    let angel = s.find_on_battlefield(P0, &SERRA_ANGEL).unwrap();
+    assert_eq!(s.power(guest), Some(1));
+    let work = GameState::layer_computations();
+    let s = attack(&s, P0, &[angel], P1);
+    let mut s = advance_until(&s, |s| {
+        s.turn.step == Step::PostcombatMain && s.priority == Some(P0)
+    });
+    assert_eq!((s.player(P1).life, s.power(guest)), (16, Some(1)));
+    let work = GameState::layer_computations() - work;
+    assert!(work <= 2, "{work} objects worked out again");
+    for power in [1, 2] {
+        let forests = s.find_all_on_battlefield(P0, &FOREST);
+        let untapped = |id: &ObjectId| !s.object(*id).unwrap().tapped;
+        let lands: Vec<ObjectId> = forests.into_iter().filter(untapped).take(2).collect();
+        s = resolve_top(&cast(&s, P0, &GRIZZLY_BEARS, vec![], Payment::tap(&lands)));
+        assert_eq!(s.power(guest), Some(power));
+    }
+}
+
 /// "This has the power, toughness and creature types of the last creature
 /// card exiled with it, and it's still a Shapeshifter" (rules 607.2,
 /// 613.1d, 613.4b): the types as they are now, and nothing once the card is

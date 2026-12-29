@@ -16,6 +16,8 @@ use crate::ability::{Ability, StaticAbility};
 use crate::effect::{
     Aggregate, Amount, CharacteristicChanges, Condition, Objects, PlayerRef, Quantity,
 };
+use crate::event::{EventFilter, EventKind, EventPredicate, History, Window};
+use crate::lookups::Kinds;
 use crate::object::GameObject;
 use crate::player::Player;
 use crate::state::{ContinuousEffectKind, GameState};
@@ -25,53 +27,77 @@ use std::ops::{BitOr, BitOrAssign};
 
 /// A set of parts of the state.
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
-pub(crate) struct Parts(u32);
+pub(crate) struct Parts {
+    parts: u32,
+    /// The kinds of event of which it's each one there was this turn, last
+    /// turn or before.
+    events: Kinds,
+}
 
 impl Parts {
-    pub(crate) const NONE: Parts = Parts(0);
+    pub(crate) const NONE: Parts = Parts::numbered(0);
     /// The objects in a zone: which they are, and everything about them but
     /// `STATUS` and `RECORDS`.
-    const BATTLEFIELD: Parts = Parts(1);
-    const GRAVEYARD: Parts = Parts(1 << 1);
-    const HAND: Parts = Parts(1 << 2);
-    const LIBRARY: Parts = Parts(1 << 3);
-    const EXILE: Parts = Parts(1 << 4);
+    const BATTLEFIELD: Parts = Parts::numbered(1);
+    const GRAVEYARD: Parts = Parts::numbered(1 << 1);
+    const HAND: Parts = Parts::numbered(1 << 2);
+    const LIBRARY: Parts = Parts::numbered(1 << 3);
+    const EXILE: Parts = Parts::numbered(1 << 4);
     /// The spells and abilities on the stack, too.
-    const STACK: Parts = Parts(1 << 5);
-    const COMMAND: Parts = Parts(1 << 6);
+    const STACK: Parts = Parts::numbered(1 << 5);
+    const COMMAND: Parts = Parts::numbered(1 << 6);
     /// Cards outside the game being cast from there (400.11).
-    const OUTSIDE: Parts = Parts(1 << 15);
+    const OUTSIDE: Parts = Parts::numbered(1 << 15);
     /// Objects' tapped status, damage, and part in combat.
-    pub(crate) const STATUS: Parts = Parts(1 << 7);
+    pub(crate) const STATUS: Parts = Parts::numbered(1 << 7);
     /// What objects keep count of for their own abilities, and who has seen
     /// them.
-    pub(crate) const RECORDS: Parts = Parts(1 << 8);
+    pub(crate) const RECORDS: Parts = Parts::numbered(1 << 8);
     /// Life, counters and designations of players.
-    const PLAYERS: Parts = Parts(1 << 9);
-    const MANA: Parts = Parts(1 << 10);
+    const PLAYERS: Parts = Parts::numbered(1 << 9);
+    const MANA: Parts = Parts::numbered(1 << 10);
     /// Whose turn it is and the step, with day and night (732).
-    const TURN: Parts = Parts(1 << 11);
-    const HISTORY: Parts = Parts(1 << 12);
+    const TURN: Parts = Parts::numbered(1 << 11);
+    /// Every event, and which of them happened at once.
+    const HISTORY: Parts = Parts {
+        parts: 1 << 12,
+        events: Kinds::ALL,
+    };
     /// How objects last existed (608.2h).
-    const LAST_KNOWN: Parts = Parts(1 << 13);
+    const LAST_KNOWN: Parts = Parts::numbered(1 << 13);
     /// Everything else.
-    const OTHER: Parts = Parts(1 << 14);
+    const OTHER: Parts = Parts::numbered(1 << 14);
     /// Not parts of the state, but of what the layers make of an object
     /// (613.1d-g): its types, subtypes, supertypes and name.
-    pub(crate) const TYPES: Parts = Parts(1 << 16);
-    pub(crate) const COLORS: Parts = Parts(1 << 17);
+    pub(crate) const TYPES: Parts = Parts::numbered(1 << 16);
+    pub(crate) const COLORS: Parts = Parts::numbered(1 << 17);
     /// The abilities it gains, and those it loses.
-    pub(crate) const GAINS: Parts = Parts(1 << 18);
-    pub(crate) const LOSSES: Parts = Parts(1 << 19);
-    const ABILITIES: Parts = Parts(1 << 18 | 1 << 19);
+    pub(crate) const GAINS: Parts = Parts::numbered(1 << 18);
+    pub(crate) const LOSSES: Parts = Parts::numbered(1 << 19);
+    const ABILITIES: Parts = Parts::numbered(1 << 18 | 1 << 19);
     /// Its power and toughness, which only a creature has.
-    pub(crate) const POWER: Parts = Parts(1 << 20);
+    pub(crate) const POWER: Parts = Parts::numbered(1 << 20);
     /// All of it.
-    pub(crate) const ANY: Parts = Parts((1 << 21) - 1);
-    pub(crate) const ALL_ZONES: Parts = Parts(((1 << 7) - 1) | (1 << 15));
+    pub(crate) const ANY: Parts = Parts {
+        parts: (1 << 21) - 1,
+        events: Kinds::ALL,
+    };
+    pub(crate) const ALL_ZONES: Parts = Parts::numbered(((1 << 7) - 1) | (1 << 15));
+
+    const fn numbered(parts: u32) -> Parts {
+        Parts {
+            parts,
+            events: Kinds::NONE,
+        }
+    }
+
+    /// The events of these kinds.
+    fn events(events: Kinds) -> Parts {
+        Parts { parts: 0, events }
+    }
 
     pub(crate) fn meets(self, other: Parts) -> bool {
-        self.0 & other.0 != 0
+        self.parts & other.parts != 0 || self.events.meets(other.events)
     }
 
     pub(crate) fn of_zone(zone: Zone) -> Parts {
@@ -106,13 +132,16 @@ impl Parts {
 impl BitOr for Parts {
     type Output = Parts;
     fn bitor(self, other: Parts) -> Parts {
-        Parts(self.0 | other.0)
+        Parts {
+            parts: self.parts | other.parts,
+            events: self.events.with(other.events),
+        }
     }
 }
 
 impl BitOrAssign for Parts {
     fn bitor_assign(&mut self, other: Parts) {
-        self.0 |= other.0;
+        *self = *self | other;
     }
 }
 
@@ -943,6 +972,145 @@ fn aggregate_reads(what: &Aggregate) -> Parts {
     }
 }
 
+/// What looking back at the window's events that match `filter` reads
+/// (`engine::history`): those of its kind, and what it judges them by.
+fn events_reads(filter: &EventFilter, window: Window) -> Parts {
+    match window {
+        // Rule 500.1: those of the turns before change only as a turn
+        // begins, when every kind does (`event_changes`).
+        Window::ThisTurn
+        | Window::LastTurn
+        | Window::YourLastTurn
+        | Window::SinceYourLastTurn
+        | Window::ThisGame => {
+            Parts::events(Kinds::of(filter.kind))
+                | union(
+                    filter
+                        .when
+                        .iter()
+                        .map(|p| event_predicate_reads(filter.kind, p)),
+                )
+        }
+        // Where they begin or end is told by other events, or by what asks.
+        Window::ThisStep
+        | Window::ThisResolution
+        | Window::ThisProcess
+        | Window::ItsControllersLastTurn
+        | Window::ThatPlayersLastTurn
+        | Window::ThisCombat
+        | Window::YourLastCombat
+        | Window::SinceYourLastUpkeep => Parts::ANY,
+    }
+}
+
+/// What judging an event of this kind that happened by `p` reads, beyond the
+/// event.
+fn event_predicate_reads(kind: EventKind, p: &EventPredicate) -> Parts {
+    use EventPredicate as P;
+    // Its object as it recorded it, as it is now or as it last existed. One
+    // that entered the battlefield is nowhere else (rule 400.7).
+    let object = Parts::LAST_KNOWN
+        | match kind {
+            EventKind::Entered => Parts::BATTLEFIELD,
+            // Or as the zone change that made it recorded it.
+            _ => Parts::ALL_ZONES | Parts::events(Kinds::of(EventKind::ZoneChange)),
+        };
+    let judged = |filter: &ObjectFilter| object | filter_reads(filter);
+    match p {
+        P::Not(inner) => event_predicate_reads(kind, inner),
+        P::Object(filter)
+        | P::Source(filter)
+        | P::ObjectsAtLeast { filter, .. }
+        | P::ExploitedCreature(filter)
+        | P::BlockedCreature(filter) => judged(filter),
+        P::PlayerIs(who) => player_reads(*who),
+        // (A game saved before the event said it: as it is now or last was.)
+        P::ControlledThen(_) | P::SourceControlledThen(_) => object,
+        // Recorded in the event.
+        P::Player(_)
+        | P::From(_)
+        | P::To(_)
+        | P::Combat(_)
+        | P::AmountAtLeast(_)
+        | P::AmountAtMost(_)
+        | P::AmountEven
+        | P::Counter(_)
+        | P::NthCounter(_)
+        | P::LastCounter
+        | P::NaturalResult(_)
+        | P::HighestNaturalResult
+        | P::FlipWon(_)
+        | P::Room(_)
+        | P::Step(_)
+        | P::LoyaltyAbility
+        | P::TapInCost(_)
+        | P::XInCost
+        | P::ManaSpentAtLeast(_)
+        | P::SacrificedToActivate
+        | P::LifePaidToActivate
+        | P::FinalChapter
+        | P::KeywordAbility(_)
+        | P::ExhaustAbility
+        | P::IncludingManaAbilities
+        | P::ManaAbility
+        | P::Excess
+        | P::DealtExactly { .. }
+        | P::OwnLibrary
+        | P::TargetedByAbility(_)
+        | P::TargetedByActivatedAbility
+        | P::BackupAbility
+        | P::TargetIsPlayer
+        | P::TargetPlayer(_)
+        | P::CountersOnPlayer(_)
+        | P::CauseControlledBy(_)
+        | P::Bending(_)
+        | P::TappedToPay(_)
+        | P::TappedAttacking
+        | P::ExertedAsItAttacks
+        | P::LifePaid
+        | P::WhileCrafting(_)
+        | P::PreviousController(_)
+        | P::CausedBy { .. }
+        | P::AlternativeCostPaid(_)
+        | P::EnteredFaceDown
+        | P::PutBy(_)
+        | P::Door(_)
+        | P::ExploredLand(_)
+        | P::ExtraTurn
+        | P::Resolved
+        | P::BySacrifice
+        | P::BySurveil => Parts::NONE,
+        // By the other events, or by more than the object.
+        P::TargetsChangedBy(_)
+        | P::ManaSpentFrom(_)
+        | P::ThisAbility
+        | P::TargetedCreatureOf(_)
+        | P::AbilitySource(_)
+        | P::TargetsOnlyIt
+        | P::TappedForCostOf(_)
+        | P::AttackedPlayerOrTheirPlaneswalker(_)
+        | P::AttackedObject(_)
+        | P::BecameBlocked(_)
+        | P::BecameBlockedByAtLeast(..)
+        | P::ObjectAttackedPlayer(_)
+        | P::HadToAttack
+        | P::PlayedExiledWithSource
+        | P::PlayedBySourcesPermission
+        | P::Nth(_)
+        | P::FirstGroupThisTurn
+        | P::NthAboutObject(_)
+        | P::Latest
+        | P::Expend(_)
+        | P::FirstInDrawStep
+        | P::ThisDoor
+        | P::Targets { .. }
+        | P::AmountEqualsToughness
+        | P::ManaValueAtMostSources
+        | P::ObjectIsSourceTarget
+        | P::CastBefore(_) => Parts::ANY,
+    }
+}
+
 pub(crate) fn amount_reads(a: &Amount) -> Parts {
     use Amount as A;
     match a {
@@ -985,20 +1153,20 @@ pub(crate) fn amount_reads(a: &Amount) -> Parts {
         A::GreatestForPlayers { players, amount } => {
             Parts::PLAYERS | player_reads(*players) | amount_reads(amount)
         }
+        A::CountEvents { event, window }
+        | A::SumEvents { event, window }
+        | A::SumExcessDamage { event, window }
+        | A::AttackersTotalPower { event, window }
+        | A::CountDistinct { event, window, .. }
+        | A::DifferentAmounts { event, window }
+        | A::GreatestSumOfOne { event, window, .. } => events_reads(event, *window),
         A::EventAmount
         | A::LifePaidAsEntered
         | A::ChosenNumber
         | A::GuessedNumber
         | A::GreatestNotedThisTurn
-        | A::CountEvents { .. }
-        | A::SumEvents { .. }
-        | A::SumExcessDamage { .. }
-        | A::AttackersTotalPower { .. }
         | A::CardTypesAmongEvents { .. }
-        | A::CountDistinct { .. }
-        | A::DifferentAmounts { .. }
         | A::GreatestDamageBySourceToRecipient { .. }
-        | A::GreatestSumOfOne { .. }
         | A::ThisAbilityResolutionsThisTurn
         | A::ManaSpentToActivate(_)
         | A::LifePaidToActivate
@@ -1067,8 +1235,8 @@ pub(crate) fn condition_reads(c: &Condition) -> Parts {
         C::ForAnyPlayer { players, condition } => {
             player_reads(*players) | condition_reads(condition)
         }
-        C::Happened { .. }
-        | C::WouldResolvingCause { .. }
+        C::Happened { event, window } => events_reads(event, *window),
+        C::WouldResolvingCause { .. }
         | C::ResolvingCyclingAbilityOf(_)
         | C::ResolvingTriggeredAbilityOf(_)
         | C::ResolvingTargets(_)
@@ -1494,6 +1662,37 @@ fn player_changes(a: &Player, b: &Player) -> Parts {
     out
 }
 
+/// The kinds of the events that are in only one of the records of events.
+fn event_changes(a: &History, b: &History) -> Parts {
+    let History {
+        this_turn,
+        last_turn,
+        last_turn_of,
+        since_turn_of,
+        group,
+        group_start,
+        earlier_turns,
+        last_combat_of,
+    } = a;
+    // As a turn begins, the last one's events are looked for elsewhere.
+    if *last_turn != b.last_turn
+        || *last_turn_of != b.last_turn_of
+        || *since_turn_of != b.since_turn_of
+        || *earlier_turns != b.earlier_turns
+        || *last_combat_of != b.last_combat_of
+    {
+        return Parts::HISTORY;
+    }
+    let events = this_turn.kinds_apart(&b.this_turn);
+    if events == Kinds::NONE && *group == b.group && *group_start == b.group_start {
+        return Parts::NONE;
+    }
+    Parts {
+        events,
+        ..Parts::HISTORY
+    }
+}
+
 /// Which of the parts in `wanted` differ between `a` and `b`, the objects
 /// themselves (`object_changes`) and the resolved effects that apply in the
 /// layers aside. Lists every field, so a new one has to be put somewhere.
@@ -1617,17 +1816,15 @@ pub(crate) fn state_changes(a: &GameState, b: &GameState, wanted: Parts) -> Part
             && *arrivals == b.arrivals
             && *static_preventions == b.static_preventions
     });
-    differ(Parts::HISTORY, &|| {
-        history.this_turn.len() == b.history.this_turn.len()
-            && history.group == b.history.group
-            && *history == b.history
-    });
     differ(Parts::LAST_KNOWN, &|| {
         *left_stack == b.left_stack
             && *resolving_ability == b.resolving_ability
             && *last_known == b.last_known
             && *last_known_off_battlefield == b.last_known_off_battlefield
     });
+    if wanted.meets(Parts::HISTORY) {
+        out |= event_changes(history, &b.history);
+    }
     let of_players = Parts::PLAYERS | Parts::MANA | Parts::HAND | Parts::LIBRARY | Parts::GRAVEYARD;
     if wanted.meets(of_players) {
         out |= union(

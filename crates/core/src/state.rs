@@ -4172,7 +4172,7 @@ pub struct PreventedAtOnce {
 /// The static abilities of an object that apply now
 /// (`GameState::active_statics`), read where its characteristics hold them:
 /// `iter` copies none, `into_iter` each one asked for.
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub(crate) struct ActiveStatics {
     card: Option<Arc<CardDefinition>>,
     /// Which of its abilities they are.
@@ -6400,6 +6400,23 @@ impl GameState {
         let Some(card) = self.characteristics_arc(src.id) else {
             return ActiveStatics::default();
         };
+        // An "as long as" may look through the whole board: once is enough
+        // while the state can't change.
+        let conditional =
+            |a: &Ability| matches!(a, Ability::Static(StaticAbility::Conditional { .. }));
+        if card.abilities.iter().any(conditional)
+            && self.object(src.id).is_some_and(|o| std::ptr::eq(o, src))
+        {
+            return crate::layers::active_statics_once(self, src.id, || {
+                self.active_statics_among(src, card)
+            });
+        }
+        self.active_statics_among(src, card)
+    }
+
+    /// Those of `card`'s static abilities that apply now, `card` being what
+    /// the permanent `src` is.
+    fn active_statics_among(&self, src: &GameObject, card: Arc<CardDefinition>) -> ActiveStatics {
         let active = |a: &Ability| {
             let Ability::Static(st) = a else { return false };
             src.static_functions_here(a)

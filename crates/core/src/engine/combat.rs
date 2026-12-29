@@ -1491,6 +1491,36 @@ pub(crate) fn declare_blockers(
             });
         }
     }
+    check_blocks(s, player, &blockers)?;
+
+    // Rule 509.1d: the total cost to block, locked in now, once per
+    // blocking creature; 509.1e: mana abilities named in the payment are
+    // activated; 509.1f: it's paid in full or the declaration is illegal.
+    let costs = block_costs(s, &blockers);
+    // Rules 509.1d-f: the cost is the defending player's to pay or refuse,
+    // so blocks another player chose that have one wait for their answer.
+    if declarer != player && !costs.is_empty() {
+        s.pending = Some(Decision::DeclareBlockers {
+            player,
+            defending: None,
+            proposed: blockers,
+        });
+        return Ok(());
+    }
+    let declared: Vec<ObjectId> = blockers.iter().map(|d| d.blocker).collect();
+    pay_combat_cost(s, player, costs, &declared, payment, "block")?;
+    start_blocking(s, player, blockers);
+    Ok(())
+}
+
+/// Rules 509.1a-c: whether `player`'s creatures may block as `blockers` says,
+/// whatever it costs.
+fn check_blocks(
+    s: &GameState,
+    player: PlayerId,
+    blockers: &[BlockDeclaration],
+) -> Result<(), InvalidAction> {
+    let _layers = s.layer_session();
     for (i, decl) in blockers.iter().enumerate() {
         let id = decl.blocker;
         let illegal =
@@ -1530,24 +1560,6 @@ pub(crate) fn declare_blockers(
             reason: crate::i18n::msg!("errors-block-requirements", obeyed = obeyed, best = best),
         });
     }
-
-    // Rule 509.1d: the total cost to block, locked in now, once per
-    // blocking creature; 509.1e: mana abilities named in the payment are
-    // activated; 509.1f: it's paid in full or the declaration is illegal.
-    let costs = block_costs(s, &blockers);
-    // Rules 509.1d-f: the cost is the defending player's to pay or refuse,
-    // so blocks another player chose that have one wait for their answer.
-    if declarer != player && !costs.is_empty() {
-        s.pending = Some(Decision::DeclareBlockers {
-            player,
-            defending: None,
-            proposed: blockers,
-        });
-        return Ok(());
-    }
-    let declared: Vec<ObjectId> = blockers.iter().map(|d| d.blocker).collect();
-    pay_combat_cost(s, player, costs, &declared, payment, "block")?;
-    start_blocking(s, player, blockers);
     Ok(())
 }
 
@@ -1898,17 +1910,19 @@ fn stop_being_attacked(s: &mut GameState, id: ObjectId) {
 /// being attacked, `AttackerDamage::of`; if it's still a blocking creature
 /// it goes on blocking.)
 pub(crate) fn remove_noncreatures_from_combat(s: &mut GameState) {
-    let gone: Vec<ObjectId> = s
-        .permanents()
-        // Rule 506.4: or becomes a battle.
-        .filter(|o| {
-            o.in_combat()
-                && (!s.is_creature(o.id)
-                    || s.characteristics_arc(o.id)
-                        .is_some_and(|c| c.has_type(CardType::Battle)))
-        })
-        .map(|o| o.id)
-        .collect();
+    let gone: Vec<ObjectId> = {
+        let _layers = s.layer_session();
+        s.permanents()
+            // Rule 506.4: or becomes a battle.
+            .filter(|o| {
+                o.in_combat()
+                    && (!s.is_creature(o.id)
+                        || s.characteristics_arc(o.id)
+                            .is_some_and(|c| c.has_type(CardType::Battle)))
+            })
+            .map(|o| o.id)
+            .collect()
+    };
     for id in gone {
         let attacked = s
             .permanents()
@@ -2331,6 +2345,7 @@ impl AttackerDamage {
     /// creatures assign to the same blockers in this step (rule 702.19b),
     /// known once chosen or when there is only one way to assign it.
     fn of_counting(s: &GameState, attacker: ObjectId, others: bool) -> Option<Self> {
+        let _layers = s.layer_session();
         let power = combat_damage_amount(s, attacker);
         if power <= 0 || assigns_no_combat_damage(s, attacker) {
             return None;
@@ -2380,9 +2395,11 @@ impl AttackerDamage {
             (over && was_planeswalker).then_some(Target::Player(player))
         });
         let deathtouch = s.has_keyword(attacker, Keyword::Deathtouch);
-        let assigned_by_others = |to: ObjectId| -> i32 {
+        // Worked out for the first that asks.
+        let by_others = std::cell::OnceCell::new();
+        let assign_others = || -> Vec<DamageAssignment> {
             if !others {
-                return 0;
+                return vec![];
             }
             attackers(s)
                 .into_iter()
@@ -2403,6 +2420,11 @@ impl AttackerDamage {
                     })
                 })
                 .flatten()
+                .collect()
+        };
+        let assigned_by_others = |to: ObjectId| -> i32 {
+            let assigned = by_others.get_or_init(assign_others).iter();
+            assigned
                 .filter(|d| d.target == Target::Object(to))
                 .map(|d| d.amount as i32)
                 .sum()
@@ -2749,21 +2771,26 @@ fn attackers(s: &GameState) -> Vec<ObjectId> {
         .collect()
 }
 
+/// Rule 510.4: the attacking and blocking creatures with first strike or
+/// double strike.
+fn first_strikers(s: &GameState) -> Vec<ObjectId> {
+    let _layers = s.layer_session();
+    s.permanents()
+        .filter(|o| o.in_combat())
+        .filter(|o| {
+            s.has_keyword(o.id, Keyword::FirstStrike) || s.has_keyword(o.id, Keyword::DoubleStrike)
+        })
+        .map(|o| o.id)
+        .collect()
+}
+
 /// Rules 510.1 / 703.4k: the combat damage step begins with the active
 /// player assigning each attacking creature's combat damage. Those with more
 /// than one legal assignment are asked about one at a time.
 pub(crate) fn begin_combat_damage(s: &mut GameState) -> turn::Flow {
     s.turn.damage_assigned.clear();
     if s.turn.step == Step::FirstStrikeCombatDamage {
-        s.turn.first_strikers = s
-            .permanents()
-            .filter(|o| o.in_combat())
-            .filter(|o| {
-                s.has_keyword(o.id, Keyword::FirstStrike)
-                    || s.has_keyword(o.id, Keyword::DoubleStrike)
-            })
-            .map(|o| o.id)
-            .collect();
+        s.turn.first_strikers = first_strikers(s);
     }
     // Rule 510.1: the attacking player assigns first, then the defending
     // player, for blockers dividing damage among several attackers (510.1d).
@@ -2774,27 +2801,37 @@ pub(crate) fn begin_combat_damage(s: &mut GameState) -> turn::Flow {
         .collect();
     // Rule 510.1a: those that would assign damage, some of them only once
     // turned face up (`face_down::turn_up_first`).
-    let assigning: Vec<ObjectId> = attackers(s).into_iter().chain(blockers.clone()).collect();
-    for id in assigning {
+    let turned_up_first: Vec<ObjectId> = attackers(s)
+        .into_iter()
+        .chain(blockers.clone())
+        .filter(|id| crate::mechanics::face_down::turns_up_first(s, *id))
+        .collect();
+    for id in turned_up_first {
         if deals_damage_now(s, id) && AttackerDamage::of(s, id).is_some_and(|d| d.amount > 0) {
             crate::mechanics::face_down::turn_up_first(s, id);
         }
     }
-    s.turn.damage_assignment_pending = attackers(s)
-        .into_iter()
-        .chain(blockers)
-        .filter(|id| deals_damage_now(s, *id))
-        .filter(|id| AttackerDamage::of(s, *id).is_some_and(|d| d.has_choice()))
-        .collect();
+    s.turn.damage_assignment_pending = {
+        let _layers = s.layer_session();
+        attackers(s)
+            .into_iter()
+            .chain(blockers)
+            .filter(|id| deals_damage_now(s, *id))
+            .filter(|id| AttackerDamage::of(s, *id).is_some_and(|d| d.has_choice()))
+            .collect()
+    };
     loop {
         // Rules 702.19b-c: what others assigned meanwhile counts, so one that
         // had a single way to assign its damage may have a choice now.
         if s.turn.damage_assignment_pending.is_empty() {
-            let next = attackers(s)
-                .into_iter()
-                .filter(|id| deals_damage_now(s, *id))
-                .filter(|id| !s.turn.damage_assigned.iter().any(|(a, _)| a == id))
-                .find(|id| AttackerDamage::of(s, *id).is_some_and(|d| d.has_choice()));
+            let next = {
+                let _layers = s.layer_session();
+                attackers(s)
+                    .into_iter()
+                    .filter(|id| deals_damage_now(s, *id))
+                    .filter(|id| !s.turn.damage_assigned.iter().any(|(a, _)| a == id))
+                    .find(|id| AttackerDamage::of(s, *id).is_some_and(|d| d.has_choice()))
+            };
             s.turn.damage_assignment_pending.extend(next);
         }
         if s.turn.damage_assignment_pending.is_empty() {
@@ -2898,6 +2935,7 @@ fn damage_assigned(s: &mut GameState, attacker: ObjectId, assignment: Vec<Damage
 /// assignments come first (chosen, or the only legal one), then blockers'
 /// (510.1); 506.4b: tapped status doesn't matter.
 fn combat_damage_events(s: &GameState) -> Vec<damage::DamageEvent> {
+    let _layers = s.layer_session();
     let mut assignments: Vec<(ObjectId, DamageTarget, i32)> = vec![];
     let to_damage_target = |t: Target| match t {
         Target::Object(id) => DamageTarget::Object(id),
@@ -2987,8 +3025,9 @@ fn deal_combat_damage(s: &mut GameState, events: Vec<damage::DamageEvent>) {
     }
 }
 
-/// Rules 509.1a-b: may `id` (controlled by `player`) block `attacker_id`?
-fn check_block(
+/// Rules 509.1a-b: may `id` (controlled by `player`) block `attacker_id`,
+/// whatever else blocks?
+pub(crate) fn check_block(
     s: &GameState,
     player: PlayerId,
     id: ObjectId,

@@ -77,7 +77,7 @@ use crate::mana::{Color, ManaType};
 use crate::object::{AbilityIdentity, CounterKind, GameObject};
 use crate::reads::{self, Parts};
 use crate::shared::Shared;
-use crate::state::{ContinuousEffectKind, GameState};
+use crate::state::{ActiveStatics, ContinuousEffectKind, GameState};
 use crate::target::{FilterZone, ObjectFilter, Predicate, SharedQuality, SourceRelation};
 use crate::zone::Zone;
 use std::borrow::Cow;
@@ -297,6 +297,9 @@ struct Session {
     /// Whether some effect could give an object a static ability
     /// (`statics_may_be_granted`), once asked.
     statics_may_be_granted: Option<bool>,
+    /// The static abilities that apply now (rules 604.2, 611.3a) of the
+    /// objects asked about so far (`active_statics_once`).
+    active_statics: BTreeMap<ObjectId, ActiveStatics>,
     /// The memo holds something worked out for another state or apart from
     /// the board, not yet compared with fresh results (`check_memo`).
     #[cfg(debug_assertions)]
@@ -320,6 +323,7 @@ impl Session {
             plain,
             now: None,
             statics_may_be_granted: None,
+            active_statics: BTreeMap::new(),
             #[cfg(debug_assertions)]
             unchecked,
         }
@@ -574,11 +578,14 @@ pub(crate) fn computations() -> u64 {
     COMPUTED.with(|c| c.get())
 }
 
-/// `f()`, which neither uses nor leaves results kept from the last session.
+/// `f()`, which neither uses nor leaves results kept from the last session,
+/// and whose work isn't counted (`computations`).
 #[cfg(debug_assertions)]
 pub(crate) fn with_carried_aside<R>(f: impl FnOnce() -> R) -> R {
     let kept = CARRIED.with(|c| c.borrow_mut().take());
+    let computed = computations();
     let result = f();
+    COMPUTED.with(|c| c.set(computed));
     CARRIED.with(|c| *c.borrow_mut() = kept);
     result
 }
@@ -643,6 +650,25 @@ pub(crate) fn statics_may_be_granted(s: &GameState, work_out: fn(&GameState) -> 
     }
     let found = work_out(s);
     with_top(|t| t.statics_may_be_granted = Some(found));
+    found
+}
+
+/// `work_out()`, the static abilities of `id` that apply in `s`, worked out
+/// once for as long as a session for `s` is open. Not while the layers are
+/// being applied: which conditions hold may change from one to the next.
+pub(crate) fn active_statics_once(
+    s: &GameState,
+    id: ObjectId,
+    work_out: impl FnOnce() -> ActiveStatics,
+) -> ActiveStatics {
+    if !in_session(s) || with_top(|t| t.now.is_some()) {
+        return work_out();
+    }
+    if let Some(known) = with_top(|t| t.active_statics.get(&id).cloned()) {
+        return known;
+    }
+    let found = work_out();
+    with_top(|t| t.active_statics.insert(id, found.clone()));
     found
 }
 

@@ -36,7 +36,11 @@ impl Kinds {
     pub fn has(self, kind: EventKind) -> bool {
         self.0 & Kinds::of(kind).0 != 0
     }
-    pub fn with(self, other: Kinds) -> Kinds {
+    /// Whether some kind is in both.
+    pub fn meets(self, other: Kinds) -> bool {
+        self.0 & other.0 != 0
+    }
+    pub const fn with(self, other: Kinds) -> Kinds {
         Kinds(self.0 | other.0)
     }
     /// Whether every kind of `other` is in it.
