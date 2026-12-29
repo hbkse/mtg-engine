@@ -3975,7 +3975,18 @@ fn put_pending_on_stack(s: &mut GameState) {
         let mut ctx = ResolutionContext::new(controller, trigger.source);
         ctx.x = trigger.x;
         ctx.event_amount = trigger.event_amount;
-        if !targets::enough_legal_targets(s, &specs, &ctx, TargetedBy::TriggeredAbility) {
+        // How much, unless it's told by the targets.
+        let none = |n: &crate::effect::Amount| {
+            !targets::refers_to_targets(n) && crate::engine::resolve::amount(s, &ctx, n) <= 0
+        };
+        // Rule 601.2d: each target gets at least one of what's divided, so
+        // nothing divided has no target.
+        let divides_none = |spec: &TargetSpec| spec.divided_total().is_some_and(|n| none(&n));
+        if !targets::enough_legal_targets(s, &specs, &ctx, TargetedBy::TriggeredAbility)
+            || specs
+                .iter()
+                .any(|spec| !spec.optional && divides_none(spec))
+        {
             // Rule 603.3d: a required target has no legal choice, so the
             // ability is removed from the stack.
             let trigger = s.pending_triggers.remove(0);
@@ -3986,11 +3997,8 @@ fn put_pending_on_stack(s: &mut GameState) {
             continue;
         }
         // "Up to X target creatures" with X 0 (rule 601.2c).
-        let takes_none = |spec: &TargetSpec| {
-            spec.max_count.as_ref().is_some_and(|n| {
-                !targets::refers_to_targets(n) && crate::engine::resolve::amount(s, &ctx, n) <= 0
-            })
-        };
+        let takes_none =
+            |spec: &TargetSpec| spec.max_count.as_ref().is_some_and(none) || divides_none(spec);
         if !specs.iter().any(|spec| !takes_none(spec) && legal(spec)) {
             // "Up to N targets" with nothing to choose: it goes on the stack
             // targeting nothing (rule 115.6).

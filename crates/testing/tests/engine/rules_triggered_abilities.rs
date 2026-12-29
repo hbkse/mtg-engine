@@ -4062,3 +4062,51 @@ fn up_to_zero_targets_asks_nothing() {
         assert_eq!(s.stack.len(), 1 - library);
     }
 }
+
+/// Rules 601.2d / 603.3d: each target of a divided effect gets at least one,
+/// so with nothing to divide there is no target to choose and nobody is
+/// asked. "Any number of targets" goes on the stack without one; "one or two
+/// targets", which needs one, is removed.
+#[test]
+fn nothing_divided_among_targets_asks_nothing() {
+    let core = |spec: fn(TargetSpec) -> TargetSpec| {
+        CardDefinition::enchantment(OracleId::new("test-core"), "Core", "{0}").with_ability(
+            Ability::triggered(
+                Trigger::gains_life(Who::You, false),
+                vec![spec(TargetSpec::creature())],
+                Effect::DealDamage {
+                    from: Objects::This,
+                    to: DamageTo::EachTarget,
+                    amount: Amount::Listings,
+                },
+            ),
+        )
+    };
+    let gain = CardDefinition::instant(OracleId::new("test-gain"), "Gain", "{0}")
+        .spell(vec![], Effect::gain_life(1));
+    let ways: [fn(TargetSpec) -> TargetSpec; 2] = [
+        |spec| spec.divided_amount(Amount::age_counters()),
+        |spec| spec.divided_among_at_most(Amount::age_counters(), 2),
+    ];
+    for (needs_one, way) in ways.into_iter().enumerate() {
+        for counters in [0, 1] {
+            let s = Scenario::new()
+                .permanent(P0, core(way))
+                .counters(
+                    P0,
+                    &OracleId::new("test-core"),
+                    CounterKind::age(),
+                    counters,
+                )
+                .battlefield(P1, &[BEAR_CUB])
+                .card_in_hand(P0, gain.clone())
+                .build();
+            let id = s.find_in_hand_named(P0, "Gain").unwrap();
+            let s = resolve_top(&cast_from(&s, P0, id, vec![], Payment::default()).unwrap());
+            let asked = matches!(s.pending, Some(Decision::TriggerTargets { .. }));
+            assert_eq!(asked, counters == 1);
+            let on_stack = usize::from(!asked && needs_one == 0);
+            assert_eq!(s.stack.len(), on_stack, "{counters} counters");
+        }
+    }
+}
