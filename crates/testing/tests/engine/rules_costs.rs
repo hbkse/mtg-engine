@@ -5590,6 +5590,61 @@ fn rule_118_3_discard_two_cards_with_the_same_name() {
     assert_eq!(s.player(P0).hand.len(), 3 + 4);
 }
 
+/// Rules 118.3 / 602.2b: a cost says which of its candidates can't be named
+/// together, and leaves out those nothing goes with: beside a card, those
+/// with another name; beside a Swamp, the other Swamps, when the cost is "a
+/// Swamp and a Forest", which is how it reads.
+#[test]
+fn rule_118_3_what_cant_be_named_together_for_a_cost() {
+    let s = Scenario::new()
+        .hand(
+            P0,
+            &[
+                GRIZZLY_BEARS,
+                GRIZZLY_BEARS,
+                LLANOWAR_ELVES,
+                SAVANNAH_LIONS,
+                SAVANNAH_LIONS,
+            ],
+        )
+        .permanent(P0, test_chimes())
+        .battlefield(P0, &[SWAMP, SWAMP, FOREST])
+        .build();
+    let chimes = s.find_on_battlefield_named(P0, "Test Chimes").unwrap();
+    let hand = s.player(P0).hand.clone();
+    let of = |ids: &[ObjectId], c: &OracleId| -> Vec<ObjectId> {
+        let named = |id: &ObjectId| s.object(*id).unwrap().card.oracle_id.as_ref() == Some(c);
+        ids.iter().copied().filter(named).collect()
+    };
+    let (bears, lions) = (of(&hand, &GRIZZLY_BEARS), of(&hand, &SAVANNAH_LIONS));
+    let same_name = queries::abilities(&s, chimes, None)[0].costs[0].clone();
+    assert_eq!(
+        same_name.candidates,
+        [bears.clone(), lions.clone()].concat(),
+        "there's no other Llanowar Elves"
+    );
+    assert_eq!(same_name.not_beside[&bears[0]], lions);
+    assert_eq!(same_name.not_beside[&lions[1]], bears);
+
+    let land = |t: &str| ObjectFilter::permanent().subtype(t).you_control();
+    let cost = Cost::sacrifice_permanents(
+        ObjectFilter::permanent()
+            .you_control()
+            .any_of(vec![land("Swamp"), land("Forest")]),
+        2,
+        vec![Together::EachMatchesADifferent(vec![
+            land("Swamp"),
+            land("Forest"),
+        ])],
+    );
+    let choice = queries::cost_choices(&s, P0, chimes, &[cost]).remove(0);
+    let swamps = s.find_all_on_battlefield(P0, &SWAMP);
+    assert_eq!(choice.prompt, "Sacrifice a Swamp and a Forest");
+    assert_eq!(choice.candidates.len(), 3);
+    assert_eq!(choice.not_beside[&swamps[0]], [swamps[1]]);
+    assert_eq!(choice.not_beside.len(), 2, "the Forest goes with either");
+}
+
 /// "Test Brink" enchantment: "Exile a creature card from your graveyard and
 /// pay its mana cost: Create a token that's a copy of that card."
 fn brink() -> CardDefinition {
@@ -5797,7 +5852,7 @@ fn rule_701_20a_revealing_cards_that_share_a_color_as_a_cost() {
     };
     let choice = &queries::abilities(&s, folio, None)[0].costs[0];
     assert_eq!(choice.count, 2);
-    assert_eq!(choice.candidates.len(), 5);
+    assert_eq!(choice.candidates, hand[..2], "nothing goes with the others");
     // Red and green; two colorless lands; one card twice; one card.
     for ids in [
         vec![hand[0], hand[2]],

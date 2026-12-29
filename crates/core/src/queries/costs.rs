@@ -312,6 +312,11 @@ pub struct CostChoice {
     /// from Name").
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub counter_labels: Vec<String>,
+    /// Rules 118.3 / 602.2b: the candidates that can't be named beside this
+    /// one, whatever else is ("two cards with the same name": those with
+    /// another name), for each candidate that rules some out.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub not_beside: BTreeMap<ObjectId, Vec<ObjectId>>,
     /// Rules 118.3 / 602.2b: what the candidates named must meet together,
     /// and the object whose cost asks it (`first_payment`; the description
     /// says it to a client).
@@ -358,6 +363,7 @@ impl CostChoice {
             done_label: None,
             skip_label: None,
             counter_labels: vec![],
+            not_beside: BTreeMap::new(),
             together: None,
         }
     }
@@ -510,6 +516,52 @@ impl CostChoice {
         self
     }
 
+    /// Fills `not_beside`, and leaves out the candidates too few others go
+    /// beside.
+    fn apart(mut self, state: &GameState, player: PlayerId) -> CostChoice {
+        let Some((source, together)) = &self.together else {
+            return self;
+        };
+        let asked: Vec<&Together> = together.iter().filter(|t| t.broken_for_good()).collect();
+        if asked.is_empty() {
+            return self;
+        }
+        let _layers = state.layer_session();
+        let ctx = crate::state::ResolutionContext::new(player, *source);
+        let fit = |set: &[ObjectId]| {
+            let holds = |t: &&Together| crate::engine::targets::together_holds(state, t, set, &ctx);
+            asked.iter().all(holds)
+        };
+        let there: Vec<ObjectId> = self
+            .candidates
+            .iter()
+            .copied()
+            .filter(|c| fit(&[*c]))
+            .collect();
+        let mut not_beside = BTreeMap::new();
+        for a in &there {
+            let others = there.iter().copied().filter(|b| b != a);
+            let apart: Vec<ObjectId> = others.filter(|b| !fit(&[*a, *b])).collect();
+            if !apart.is_empty() {
+                not_beside.insert(*a, apart);
+            }
+        }
+        let beside = |c: ObjectId| there.len() - not_beside.get(&c).map_or(0, Vec::len);
+        let enough = self.count;
+        let kept: Vec<ObjectId> = there
+            .iter()
+            .copied()
+            .filter(|c| beside(*c) >= enough)
+            .collect();
+        self.keep(|c| kept.contains(&c));
+        not_beside.retain(|c, apart| {
+            apart.retain(|o| kept.contains(o));
+            kept.contains(c) && !apart.is_empty()
+        });
+        self.not_beside = not_beside;
+        self
+    }
+
     pub(crate) fn mana(mut self, mana: impl ToString) -> CostChoice {
         self.mana = Some(mana.to_string());
         self
@@ -639,6 +691,21 @@ fn is_exactly_x(together: &[Together]) -> bool {
         && together.contains(&Together::AtMost(Amount::X))
 }
 
+/// "A Swamp and a Forest" (rule 118.3): what a cost takes when it's one of
+/// each of these descriptions, no fewer and no more.
+fn one_of_each(t: &Together, min: usize, max: Option<usize>) -> Option<String> {
+    let Together::EachMatchesADifferent(filters) = t else {
+        return None;
+    };
+    // Only what's yours can be sacrificed (701.21a).
+    let yours = Predicate::Controller(crate::target::ControllerFilter::You);
+    let words = filters
+        .iter()
+        .map(|f| describe_filter_a(&f.clone().without(&yours)));
+    (min == filters.len() && max == Some(min))
+        .then(|| super::describe::and_list(&words.collect::<Vec<_>>()))
+}
+
 /// A cost in words with a requirement of what it names together.
 fn with_condition(cost: String, condition: String) -> String {
     tr!(
@@ -691,7 +758,7 @@ pub fn cost_choices_with_x(
             .into_iter()
             // Rule 107.3a: with X 0, "reveal X cards" reveals none.
             .filter(|(c, _)| c.count > 0 || c.kind != CostChoiceKind::Reveal)
-            .map(|(c, _)| c.labelled(state))
+            .map(|(c, _)| c.apart(state, player).labelled(state))
             .collect();
     }
     let mut out = listed_cost_choices(state, player, source, costs);
@@ -717,7 +784,9 @@ pub fn cost_choices_with_x(
             }
         }
     }
-    out.into_iter().map(|(c, _)| c.labelled(state)).collect()
+    out.into_iter()
+        .map(|(c, _)| c.apart(state, player).labelled(state))
+        .collect()
 }
 
 /// Rule 205.3m: the creature types `player` may choose from, those of what
@@ -874,7 +943,10 @@ fn listed_cost_choices(
                         _ => None,
                     })
                     .min();
-                let mut description = if max == Some(min) {
+                let each = together.iter().find_map(|t| one_of_each(t, min, max));
+                let mut description = if let Some(what) = &each {
+                    tr!("cost-choice-sacrifice", what = what.clone())
+                } else if max == Some(min) {
                     tr!(
                         "cost-choice-sacrifice-exactly",
                         count = min,
@@ -891,7 +963,12 @@ fn listed_cost_choices(
                         what = describe_filter_plural(filter)
                     )
                 };
-                for t in together.iter().filter(|t| !matches!(t, Together::AtMost(_))) {
+                let told = |t: &&Together| match t {
+                    Together::AtMost(_) => true,
+                    Together::EachMatchesADifferent(_) => each.is_some(),
+                    _ => false,
+                };
+                for t in together.iter().filter(|t| !told(t)) {
                     description = with_condition(description, describe_together(t));
                 }
                 let mut choice = CostChoice::new(K::SacrificeAny, description)

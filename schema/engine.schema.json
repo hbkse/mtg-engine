@@ -11049,6 +11049,19 @@
             "type": "string"
           },
           "description": "For `RemoveCounters`: each of `counters` in words (\"+1/+1 counter\nfrom Name\")."
+        },
+        "not_beside": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^\\d+$": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ObjectId"
+              }
+            }
+          },
+          "description": "Rules 118.3 / 602.2b: the candidates that can't be named beside this\none, whatever else is (\"two cards with the same name\": those with\nanother name), for each candidate that rules some out."
         }
       },
       "required": [

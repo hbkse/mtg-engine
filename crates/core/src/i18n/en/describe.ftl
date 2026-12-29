@@ -520,7 +520,8 @@ together-share-no-name = with different names
 together-different-names = with different names
 together-mana-symbols = with { $count } or more { $color } mana symbols
 together-card-types = with { $count } or more card types among them
-together-one-per-description = at most one for each of { $count } descriptions
+# $what: the descriptions ("a white card and a green card").
+together-one-per-description = at most one of each: { $what }
 # $what: what the chosen object is, with its article ("a Plains").
 together-that-is = that's { $what }
 together-at-most = at most { $count }

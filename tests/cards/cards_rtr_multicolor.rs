@@ -2286,6 +2286,9 @@ fn jarad_returns_from_the_graveyard() {
     let swamp = s.find_on_battlefield(P0, &SWAMP).unwrap();
     let forests = s.find_all_on_battlefield(P0, &FOREST);
     let i = ability_index(&s, jarad, "Return this card");
+    let asked = &queries::abilities(&s, jarad, None)[i].costs[0];
+    assert_eq!(asked.prompt, "Sacrifice a Swamp and a Forest");
+    assert_eq!(asked.not_beside[&forests[0]], [forests[1]]);
     let sac = |ids: Vec<ObjectId>| Payment {
         additional: ids.into_iter().map(AdditionalCost::Sacrifice).collect(),
         ..Payment::from_pool()

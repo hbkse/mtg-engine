@@ -1892,7 +1892,8 @@ pub fn describe_together(t: &Together) -> String {
             tr!("together-that-is", what = describe_filter_a(&filters[0]))
         }
         Together::EachMatchesADifferent(filters) => {
-            tr!("together-one-per-description", count = filters.len())
+            let each: Vec<String> = filters.iter().map(describe_filter_a).collect();
+            tr!("together-one-per-description", what = and_list(&each))
         }
         Together::AtMost(Amount::Fixed(n)) => tr!("together-at-most", count = *n),
         Together::AtMost(_) => tr!("together-at-most-stated"),

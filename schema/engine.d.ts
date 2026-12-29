@@ -542,6 +542,8 @@ type CostChoice = {
   skip_label?: string | null;
   /** For `RemoveCounters`: each of `counters` in words ("+1/+1 counter from Name"). */
   counter_labels?: string[];
+  /** Rules 118.3 / 602.2b: the candidates that can't be named beside this one, whatever else is ("two cards with the same name": those with another name), for each candidate that rules some out. */
+  not_beside?: { [key: `${number}`]: ObjectId[] };
 };
 
 /** A mana ability the client can list in a `Payment`. */
