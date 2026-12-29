@@ -1069,21 +1069,11 @@ fn rule_118_6_cast_info_offers_foretelling_a_card_with_no_mana_cost() {
     );
 }
 
-/// Rules 601.3 / 118.9 / 702.176a: a card an effect lets its owner cast
-/// from exile (Norin's "you may play that card from exile this turn") may
-/// be cast there for its impending cost, and `cast_info` lists it among
-/// `keyword_costs` (not only from the hand); `can_cast` finds it.
-#[test]
-fn rule_118_9_keyword_alternative_costs_are_offered_from_exile_with_a_permission() {
-    use crate::cards::ids::*;
-    let mut s = Scenario::new()
-        .battlefield(P0, &[MOUNTAIN, MOUNTAIN, MOUNTAIN, MOUNTAIN])
-        .exile(P0, &[OVERLORD_OF_THE_BOILERBILGES])
-        .build();
-    let overlord = exiled(&s, &OVERLORD_OF_THE_BOILERBILGES);
+/// "`player` may play that card this turn."
+fn may_play(s: &mut GameState, player: PlayerId, card: ObjectId) {
     s.play_permissions.push(mtg_engine::state::PlayPermission {
-        player: P0,
-        card: overlord,
+        player,
+        card,
         until: mtg_engine::effect::PlayUntil::EndOfTurn,
         granted_on_turn: s.turn.number,
         granted_by: None,
@@ -1111,6 +1101,21 @@ fn rule_118_9_keyword_alternative_costs_are_offered_from_exile_with_a_permission
         one_of_each_type: vec![],
         while_resolving: false,
     });
+}
+
+/// Rules 601.3 / 118.9 / 702.176a: a card an effect lets its owner cast
+/// from exile (Norin's "you may play that card from exile this turn") may
+/// be cast there for its impending cost, and `cast_info` lists it among
+/// `keyword_costs` (not only from the hand); `can_cast` finds it.
+#[test]
+fn rule_118_9_keyword_alternative_costs_are_offered_from_exile_with_a_permission() {
+    use crate::cards::ids::*;
+    let mut s = Scenario::new()
+        .battlefield(P0, &[MOUNTAIN, MOUNTAIN, MOUNTAIN, MOUNTAIN])
+        .exile(P0, &[OVERLORD_OF_THE_BOILERBILGES])
+        .build();
+    let overlord = exiled(&s, &OVERLORD_OF_THE_BOILERBILGES);
+    may_play(&mut s, P0, overlord);
     let impending = GameAction::cast(P0, overlord)
         .payment(Payment {
             alternative: Some(AlternativeCost::Impending),
@@ -2308,4 +2313,51 @@ fn a_payment_gives_up_nothing_for_the_other_cards() {
         let maker = s.find_on_battlefield_named(P0, "Maker");
         assert!(!s.object(maker.expect("still there")).unwrap().tapped);
     }
+}
+
+/// Rules 601.3 / 601.2b / 118.9: another player's card you may cast is
+/// described for you, who'd pay for it: a cost your permanent allows, and
+/// your creatures to sacrifice.
+#[test]
+fn rule_601_3_what_casting_another_players_card_asks_is_asked_of_the_caster() {
+    use crate::cards::ids::*;
+    let costly = CardDefinition::sorcery(OracleId::new("test-costly"), "Costly", "{7}")
+        .with_ability(Ability::AdditionalCost(Cost::SacrificeMatching(
+            ObjectFilter::creature(),
+        )));
+    let smile = CardDefinition::enchantment(OracleId::new("test-smile"), "Smile", "{0}")
+        .with_ability(Ability::Static(StaticAbility::SpellAlternativeCost {
+            spells: ObjectFilter::card_in_exile(),
+            cost: ManaCost::parse("{0}").unwrap(),
+            once_each_turn: true,
+            casters: mtg_engine::ability::Who::You,
+            x_is: None,
+            other: vec![],
+            as_though_flash: false,
+        }));
+    let mut s = Scenario::new()
+        .permanent(P0, smile)
+        .battlefield(P0, &[GRIZZLY_BEARS])
+        .battlefield(P1, &[HILL_GIANT])
+        .card_in_exile(P1, costly)
+        .build();
+    let card = exiled_owned_by(&s, P1)[0];
+    may_play(&mut s, P0, card);
+    let info = queries::cast_info(&s, card, false).unwrap();
+    let free = info
+        .keyword_costs
+        .iter()
+        .find(|k| k.alternative == AlternativeCost::Allowed)
+        .expect("{0} rather than its mana cost");
+    let bears = s.find_on_battlefield(P0, &GRIZZLY_BEARS).unwrap();
+    assert_eq!(info.costs[0].candidates, [bears]);
+    let cast = GameAction::cast(P0, card)
+        .payment(Payment {
+            alternative: Some(free.alternative),
+            alternative_instance: free.instance,
+            additional: vec![AdditionalCost::Sacrifice(bears)],
+            ..Payment::default()
+        })
+        .build();
+    assert!(apply(&s, cast, &ApplyFlags::NONE).is_ok());
 }

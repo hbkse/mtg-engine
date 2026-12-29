@@ -685,7 +685,7 @@ pub fn target_options(
                         .filter(|spec| !spec.awaken || query.awaken)
                         // Rule 601.2c: targets chosen only if it's cast
                         // under a condition.
-                        .filter(|spec| spec.chosen_as_cast(state, obj.controller, id))
+                        .filter(|spec| spec.chosen_as_cast(state, player, id))
                         // Rule 601.2c: an opponent chooses that target.
                         .filter(|spec| !spec.chosen_by_opponent)
                         .collect();

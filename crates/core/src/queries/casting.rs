@@ -540,15 +540,18 @@ pub fn pending_cast(state: &GameState) -> Option<PendingCast> {
     })
 }
 
-/// Who would cast `id`: the player a play permission names (rule 601.3:
+/// Who would cast `id`: the player a resolving effect lets cast it (608.2g),
+/// the player a play permission names (rule 601.3:
 /// "you may play that card", even one another player owns), the player with
 /// priority for a card in a graveyard they may play from as though it were
 /// theirs, else its owner.
 fn caster(state: &GameState, id: ObjectId) -> PlayerId {
-    state
-        .playing_by
-        .filter(|by| by.card == id)
-        .map(|by| by.player)
+    resolving_cast(state, id)
+        .map(|r| r.player)
+        .or_else(|| {
+            let by = state.playing_by.filter(|by| by.card == id);
+            by.map(|by| by.player)
+        })
         .or_else(|| {
             let mut permissions = state.play_permissions.iter();
             permissions.find(|p| p.card == id).map(|p| p.player)
@@ -918,9 +921,7 @@ fn castable_as_is(
     // resolves (no timing permission needed).
     let resolving = resolving_cast(state, id);
     // Its owner, or the player an effect lets cast it (rule 601.3).
-    let player = resolving
-        .as_ref()
-        .map_or_else(|| caster(state, id), |r| r.player);
+    let player = caster(state, id);
     let timing = resolving.is_some() || (state.pending.is_none() && state.priority == Some(player));
     // Rule 300.2a: a land card isn't cast. Rule 716.3d: an Adventure on a
     // land card is cast like any spell; rules 708.4 / 702.37c / 702.168b: a
@@ -2671,8 +2672,9 @@ fn beyond_mana(costs: &[Cost]) -> Vec<Cost> {
 
 fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
     let obj = state.object(id)?;
+    let player = caster(state, id);
     let card = &obj.card;
-    let as_cast = state.abilities_as_cast(id, obj.controller);
+    let as_cast = state.abilities_as_cast(id, player);
     // Rule 702.153b: each instance of casualty is paid on its own.
     let casualties = as_cast
         .iter()
@@ -2721,7 +2723,7 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
             .iter()
             .map(|c| c.words(card))
             .collect(),
-        replicate_costs: replicate_choices(state, obj.controller, id, &as_cast),
+        replicate_costs: replicate_choices(state, player, id, &as_cast),
         repeatable: vec![],
         repeatable_costs: vec![],
         buyback: None,
@@ -2731,12 +2733,9 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
         alternative_mana_from: None,
         mana_from: None,
         flash_surcharge: None,
-        own_flash: crate::engine::casting::may_choose_own_flash(state, obj.controller, id, card),
+        own_flash: crate::engine::casting::may_choose_own_flash(state, player, id, card),
         life_for_reduction: crate::engine::casting::life_for_reduction_offers(
-            state,
-            card,
-            id,
-            obj.controller,
+            state, card, id, player,
         )
         .into_iter()
         .map(|(source, life, mana)| LifeForReduction {
@@ -2752,10 +2751,7 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
         })
         .collect(),
         mana_for_counters: crate::engine::casting::mana_for_counters_offers(
-            state,
-            card,
-            id,
-            obj.controller,
+            state, card, id, player,
         )
         .into_iter()
         .map(|(source, counter)| ManaForCounters {
@@ -2767,7 +2763,7 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
             ),
         })
         .collect(),
-        phyrexian: life_symbols(state, obj.controller, card).len() as u32,
+        phyrexian: life_symbols(state, player, card).len() as u32,
         plot: None,
         plots: vec![],
         plotted: obj.zone == Zone::Exile && obj.plotted_turn.is_some(),
@@ -2831,7 +2827,7 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
                 .collect();
             let cost = costs_list(costs);
             EscalateInfo {
-                costs: cost_choices(state, obj.controller, id, &rest),
+                costs: cost_choices(state, player, id, &rest),
                 label: tr!("cast-escalate", costs = cost.clone()),
                 cost,
             }
@@ -2848,18 +2844,18 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
         entwine: crate::mechanics::entwine::entwine_costs(&card.abilities).map(|costs| {
             let cost = super::describe::costs_list(costs);
             EntwineInfo {
-                costs: cost_choices(state, obj.controller, id, &beyond_mana(costs)),
+                costs: cost_choices(state, player, id, &beyond_mana(costs)),
                 label: tr!("cast-entwine", costs = cost.clone()),
                 cost,
             }
         }),
-        splice: crate::mechanics::splice::candidates(state, caster(state, id), id)
+        splice: crate::mechanics::splice::candidates(state, player, id)
             .into_iter()
             .map(|(spliced, costs)| {
                 let cost = super::describe::costs_list(&costs);
                 SpliceOption {
                     card: spliced,
-                    costs: cost_choices(state, caster(state, id), id, &beyond_mana(&costs)),
+                    costs: cost_choices(state, player, id, &beyond_mana(&costs)),
                     label: tr!(
                         "cast-splice",
                         card = super::object_name(state, spliced),
@@ -2890,7 +2886,6 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
     // it's cast, granted ones too ("Dinosaur spells you cast have prowl
     // {2}{R}"). With parts that aren't mana, it's one of the
     // `keyword_costs`, which ask for them (`keyword_cost_options`).
-    let by = caster(state, id);
     if let Some((cost, mana_from)) = as_cast.iter().find_map(|a| match a {
         Ability::AlternativeCost {
             cost,
@@ -2899,7 +2894,7 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
             condition,
         } if additional.is_empty()
             && condition.as_ref().is_none_or(|c| {
-                crate::engine::resolve::condition_holds(state, c, by, Some(id), false)
+                crate::engine::resolve::condition_holds(state, c, player, Some(id), false)
             }) =>
         {
             Some((cost, spend_only_mana_from))
@@ -2931,7 +2926,7 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
             }
             // Rule 702.33a: "Kicker—[costs]", and choices for what isn't mana.
             Ability::KickerCost(costs) => {
-                let choices = cost_choices(state, obj.controller, id, costs);
+                let choices = cost_choices(state, player, id, costs);
                 let text = costs_list(costs);
                 if info.kicker.is_none() {
                     info.kicker = Some(text.clone());
@@ -2945,7 +2940,7 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
             Ability::RepeatableAdditionalCost(c) => info.repeatable.push(c.to_string()),
             // Rule 702.157a: another one.
             Ability::Squad(costs) => {
-                let choices = cost_choices(state, obj.controller, id, costs);
+                let choices = cost_choices(state, player, id, costs);
                 if !choices.is_empty() {
                     info.repeatable_costs
                         .resize(info.repeatable.len() + 1, vec![]);
@@ -2957,7 +2952,7 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
             Ability::Buyback(costs) => {
                 let costs = crate::mechanics::buyback::reduced(state, costs);
                 info.buyback = Some(costs_list(&costs));
-                info.buyback_costs = cost_choices(state, obj.controller, id, &costs);
+                info.buyback_costs = cost_choices(state, player, id, &costs);
             }
             // Listed above, from the abilities it has as it's cast (granted
             // ones too).
@@ -3139,7 +3134,6 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
             crate::mechanics::waterbend::mana_value_cost(card),
         ));
     }
-    let player = obj.controller;
     additional.extend(crate::engine::casting::costs_added_to_casting(
         state, card, player, id,
     ));
@@ -3262,7 +3256,7 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
     // Their parts that aren't mana ("collect evidence 10", rule 118.9) are
     // asked for with them.
     for (i, allowed) in state
-        .spell_alternative_costs(obj.controller, id)
+        .spell_alternative_costs(player, id)
         .into_iter()
         .enumerate()
     {
@@ -3272,7 +3266,7 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
             other,
             ..
         } = allowed;
-        let costs = cost_choices(state, obj.controller, id, &other);
+        let costs = cost_choices(state, player, id, &other);
         let mana = (other.is_empty() || cost.mana_value() > 0).then(|| cost.to_string());
         let cost = comma_list(mana.into_iter().chain(describe_costs(&other)).collect());
         let mut option = KeywordCostOption::new(
@@ -3453,11 +3447,10 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
     // Rules 601.3 / 118.9: only the alternative costs it may be cast for
     // from where it is now (not emerge or dash from a graveyard nothing
     // lets it be cast from), as casting it judges the zone.
-    let by = caster(state, id);
     info.keyword_costs.retain(|o| {
-        crate::engine::casting::may_cast_from_its_zone(state, by, id, Some(o.alternative))
+        crate::engine::casting::may_cast_from_its_zone(state, player, id, Some(o.alternative))
     });
-    label_cast_options(&mut info, card, &life_symbols(state, obj.controller, card));
+    label_cast_options(&mut info, card, &life_symbols(state, player, card));
     // Every cost choice in words (those built here too).
     let label = |cs: &mut Vec<CostChoice>| {
         for c in cs.iter_mut() {
@@ -3876,7 +3869,7 @@ fn keyword_cost_options(state: &GameState, id: ObjectId) -> Vec<KeywordCostOptio
     let Some(obj) = state.object(id) else {
         return vec![];
     };
-    let owner = obj.owner;
+    let (owner, player) = (obj.owner, caster(state, id));
     let abilities = state.ability_list(id);
     let mut out = vec![];
     let mut push = |alternative, keyword: String, words: KeywordCostWords, required| {
@@ -3966,7 +3959,7 @@ fn keyword_cost_options(state: &GameState, id: ObjectId) -> Vec<KeywordCostOptio
                 costs_text(mana, additional),
                 only,
             );
-            option.costs = cost_choices(state, owner, id, additional);
+            option.costs = cost_choices(state, player, id, additional);
             option.instance = Some(i);
             escape_options.push(option);
         }
@@ -3987,7 +3980,7 @@ fn keyword_cost_options(state: &GameState, id: ObjectId) -> Vec<KeywordCostOptio
                 costs_text(&mana, other),
                 only_way_from_here(state, id, AlternativeCost::Flashback),
             );
-            option.costs = cost_choices(state, owner, id, other);
+            option.costs = cost_choices(state, player, id, other);
             option.instance = Some(i);
             flashback_options.push(option);
         }
@@ -3995,7 +3988,7 @@ fn keyword_cost_options(state: &GameState, id: ObjectId) -> Vec<KeywordCostOptio
     // Rule 118.9: an effect lets it be cast without paying its mana cost
     // (a static ability, "the next [...] spell you cast this turn").
     // The only way when nothing else lets it be cast from here (601.3).
-    if state.may_cast_without_paying_mana_cost(caster(state, id), id) {
+    if state.may_cast_without_paying_mana_cost(player, id) {
         push(
             AlternativeCost::WithoutPayingManaCost,
             tr!("cast-keyword-free"),
@@ -4044,16 +4037,16 @@ fn keyword_cost_options(state: &GameState, id: ObjectId) -> Vec<KeywordCostOptio
     }
     // Rule 118.9b: a permission requiring life equal to its mana value (a
     // one-shot one, or a static one when no other lets it be cast from here).
-    let mut permissions = state.permissions_to_play(caster(state, id), id);
+    let mut permissions = state.permissions_to_play(player, id);
     let by_permission = permissions.next().is_some();
     if obj.zone != Zone::Hand(owner)
         && (state
-            .permissions_to_play(caster(state, id), id)
+            .permissions_to_play(player, id)
             .any(|p| p.life_for_mana_value)
             || (!by_permission && {
                 // Required when every static permission letting it be cast
                 // from here requires it.
-                let statics = state.static_play_permissions(owner, id);
+                let statics = state.static_play_permissions(player, id);
                 !statics.is_empty() && statics.iter().all(|p| p.life_for_mana_value)
             }))
     {
@@ -4081,14 +4074,14 @@ fn keyword_cost_options(state: &GameState, id: ObjectId) -> Vec<KeywordCostOptio
             CostChoice::new(CostChoiceKind::Harmonize, tr!("cast-harmonize"))
                 .count(1)
                 .optional(true)
-                .candidates(harmonize_candidates(state, owner)),
+                .candidates(harmonize_candidates(state, player)),
         ];
         out.push(option);
     }
     // Rule 702.119a: emerge, sacrificing a creature to reduce its generic
     // mana by the creature's mana value; its own and those granted to the
     // spell as it's cast (610.5), each named by its instance (118.9a).
-    let as_cast = state.abilities_as_cast(id, owner);
+    let as_cast = state.abilities_as_cast(id, player);
     for (i, (cost, _)) in crate::mechanics::emerge::instances(&as_cast)
         .into_iter()
         .enumerate()
@@ -4107,7 +4100,7 @@ fn keyword_cost_options(state: &GameState, id: ObjectId) -> Vec<KeywordCostOptio
             CostChoice::new(CostChoiceKind::Emerge, tr!("cast-emerge"))
                 .count(1)
                 .candidates(crate::mechanics::emerge::sacrifice_candidates(
-                    state, owner, &as_cast, i,
+                    state, player, &as_cast, i,
                 )),
         ];
         option.instance = Some(i);
@@ -4123,7 +4116,7 @@ fn keyword_cost_options(state: &GameState, id: ObjectId) -> Vec<KeywordCostOptio
             costs_text(&mana, &other),
             only_way_from_here(state, id, AlternativeCost::Bestow),
         );
-        option.costs = cost_choices(state, caster(state, id), id, &other);
+        option.costs = cost_choices(state, player, id, &other);
         out.push(option);
     }
     // Rule 702.140a: mutate, its target from `target_options` with
@@ -4180,7 +4173,7 @@ fn keyword_cost_options(state: &GameState, id: ObjectId) -> Vec<KeywordCostOptio
     let spell_card = obj.card.has_type(crate::card::CardType::Instant)
         || obj.card.has_type(crate::card::CardType::Sorcery);
     if in_graveyard && spell_card {
-        let as_cast = state.abilities_as_cast(id, owner);
+        let as_cast = state.abilities_as_cast(id, player);
         let beams = crate::mechanics::beam_me_up::instances(&as_cast);
         let only = beams.len() == 1;
         for (i, (cost, _)) in beams.iter().enumerate() {
@@ -4188,7 +4181,7 @@ fn keyword_cost_options(state: &GameState, id: ObjectId) -> Vec<KeywordCostOptio
                 continue;
             };
             let candidates =
-                crate::mechanics::beam_me_up::return_candidates(state, owner, id, Some(i));
+                crate::mechanics::beam_me_up::return_candidates(state, player, id, Some(i));
             let description = tr!(
                 "cast-return-to-hand",
                 what = tr!("cast-returned-beam-me-up")
@@ -4214,8 +4207,7 @@ fn keyword_cost_options(state: &GameState, id: ObjectId) -> Vec<KeywordCostOptio
     // Rule 118.9: a printed alternative cost with parts that aren't mana
     // ("you may pay 1 life and exile a blue card from your hand rather than
     // pay this spell's mana cost"), while its condition holds.
-    let by = caster(state, id);
-    for a in &state.abilities_as_cast(id, by) {
+    for a in &state.abilities_as_cast(id, player) {
         let Ability::AlternativeCost {
             cost,
             condition,
@@ -4227,7 +4219,7 @@ fn keyword_cost_options(state: &GameState, id: ObjectId) -> Vec<KeywordCostOptio
         };
         if additional.is_empty()
             || condition.as_ref().is_some_and(|c| {
-                !crate::engine::resolve::condition_holds(state, c, by, Some(id), false)
+                !crate::engine::resolve::condition_holds(state, c, player, Some(id), false)
             })
         {
             continue;
@@ -4238,14 +4230,14 @@ fn keyword_cost_options(state: &GameState, id: ObjectId) -> Vec<KeywordCostOptio
             KeywordCostWords::cost(mana_and_other(cost, additional)),
             only_way_from_here(state, id, AlternativeCost::Printed),
         );
-        option.costs = cost_choices(state, by, id, additional);
+        option.costs = cost_choices(state, player, id, additional);
         out.push(option);
     }
     // Rule 702.152a: blitz, printed or granted to the spell as it's cast
     // (610.5), wherever it may be cast (`cast_info_of` leaves out where it may
     // not be), required from the graveyard "using its blitz ability" (601.3);
     // each named by its instance if there are several (118.9a).
-    let as_cast = state.abilities_as_cast(id, by);
+    let as_cast = state.abilities_as_cast(id, player);
     let blitz = crate::mechanics::blitz::instances(&as_cast);
     for (i, (cost, other)) in blitz.iter().enumerate() {
         // Rule 118.6: "equal to its mana cost" with no mana cost.
@@ -4264,7 +4256,7 @@ fn keyword_cost_options(state: &GameState, id: ObjectId) -> Vec<KeywordCostOptio
     // Rule 702.173a: freerunning, printed or granted to the spell as it's
     // cast (610.5), each named by its instance (118.9a), once an Assassin
     // its caster controlled has dealt combat damage to a player.
-    if crate::mechanics::freerunning::available(state, by, id, &as_cast) {
+    if crate::mechanics::freerunning::available(state, player, id, &as_cast) {
         for (i, (mana, other)) in crate::mechanics::freerunning::instances(&as_cast)
             .into_iter()
             .enumerate()
@@ -4282,7 +4274,7 @@ fn keyword_cost_options(state: &GameState, id: ObjectId) -> Vec<KeywordCostOptio
                 KeywordCostWords::cost(words),
                 false,
             );
-            option.costs = cost_choices(state, by, id, other);
+            option.costs = cost_choices(state, player, id, other);
             option.instance = Some(i);
             out.push(option);
         }
