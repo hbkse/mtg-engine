@@ -621,7 +621,7 @@ type FaceUpOption = {
   cost: string;
   /** The cost has an X (rule 702.168e): the client asks for its value and sends it as `TurnFaceUp.x`. */
   has_x?: boolean;
-  /** Whether the mana available pays it (`auto_payment` finds the sources). */
+  /** Whether it can be paid: the mana available pays it (`auto_payment` finds the sources), and there's enough for `costs`. */
   payable: boolean;
   /** The action in words, for a button: "Turn face up: morph {3}{G}", "Turn face up for its mana cost {2}{G}". */
   label?: string;
@@ -646,6 +646,9 @@ type AttackOption = {
   /** The words for exerting it as it attacks (rule 701.43d), with `can_exert`: a short button label ("Exert") and what exerting does. */
   exert_labels?: ExertLabels | null;
 };
+
+/** One creature that may block, with the attackers it could (rules 509.1a-b). */
+type BlockOption = { blocker: ObjectId, attackers: ObjectId[], most: usize };
 
 /** A band being put together from the attackers a declaration names (rules 508.1e, 702.22c), and the words for doing it (`band_options`). */
 type BandOptions = {

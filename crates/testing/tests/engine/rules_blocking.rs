@@ -59,6 +59,15 @@ fn block_options_are_the_blocks_each_creature_could_make() {
         .permanent(P0, creature("Stays Home", &[]))
         .permanent(P1, creature("Walker", &[]))
         .permanent(P1, creature("Archer", &[Keyword::Reach]))
+        .permanent(
+            P1,
+            creature("Hydra", &[Keyword::Reach]).with_ability(Ability::Static(
+                StaticAbility::Restriction {
+                    filter: ObjectFilter::creature().this(),
+                    restriction: Restriction::BlockAdditional(Amount::Fixed(1)),
+                },
+            )),
+        )
         .battlefield_tapped(P1, &[BEAR_CUB])
         .build();
     let named = |player, name| s.find_on_battlefield_named(player, name).unwrap();
@@ -66,15 +75,17 @@ fn block_options_are_the_blocks_each_creature_could_make() {
     let before = queries::block_options(&s, P1);
     assert_eq!(before, vec![], "nothing attacks yet");
     let s = to_blockers(&s, &[flyer, menacer]);
-    let option = |blocker, attackers: &[ObjectId]| queries::BlockOption {
+    let option = |blocker, attackers: &[ObjectId], most| queries::BlockOption {
         blocker,
         attackers: attackers.to_vec(),
+        most,
     };
     assert_eq!(
         queries::block_options(&s, P1),
         vec![
-            option(named(P1, "Walker"), &[menacer]),
-            option(named(P1, "Archer"), &[flyer, menacer]),
+            option(named(P1, "Walker"), &[menacer], 1),
+            option(named(P1, "Archer"), &[flyer, menacer], 1),
+            option(named(P1, "Hydra"), &[flyer, menacer], 2),
         ]
     );
     assert_eq!(queries::block_options(&s, P0), vec![]);

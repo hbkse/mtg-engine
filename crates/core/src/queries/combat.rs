@@ -51,6 +51,9 @@ pub struct AttackOption {
 pub struct BlockOption {
     pub blocker: ObjectId,
     pub attackers: Vec<ObjectId>,
+    /// How many of them it can block at once: one, unless an effect lets it
+    /// block more.
+    pub most: usize,
 }
 
 /// An attacker's "you may exert this creature as it attacks" in words (rule
@@ -179,9 +182,13 @@ pub fn block_options(state: &GameState, player: PlayerId) -> Vec<BlockOption> {
     state
         .creatures_controlled_by(player)
         .into_iter()
-        .map(|blocker| BlockOption {
-            blocker,
-            attackers: could_be_blocked(blocker),
+        .map(|blocker| {
+            let attackers = could_be_blocked(blocker);
+            BlockOption {
+                blocker,
+                most: state.max_blocks(blocker).min(attackers.len()),
+                attackers,
+            }
         })
         .filter(|option| !option.attackers.is_empty())
         .collect()

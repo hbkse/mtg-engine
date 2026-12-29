@@ -111,7 +111,10 @@ fn options(could: &[BlockOption]) -> Vec<Vec<BlockDeclaration>> {
     for n in 0..total {
         let mut blocks = vec![];
         let mut rest = n;
-        for BlockOption { blocker, attackers } in could {
+        for BlockOption {
+            blocker, attackers, ..
+        } in could
+        {
             let pick = rest % (attackers.len() + 1);
             rest /= attackers.len() + 1;
             if pick > 0 {

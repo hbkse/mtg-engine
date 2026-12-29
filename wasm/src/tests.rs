@@ -126,6 +126,10 @@ fn opponent_blocks_lists_the_blocks_to_declare() {
             serde_json::json!({ "PassPriority": { "player": player } }),
         );
     }
+    assert_eq!(
+        value(&block_options(&state, 1)),
+        serde_json::json!([{ "blocker": giant, "attackers": [bears], "most": 1 }])
+    );
     let blocks = value(&opponent_blocks(&state));
     assert_eq!(
         blocks,

@@ -704,6 +704,15 @@ pub fn attack_options(state: &str, player: u8) -> String {
     })
 }
 
+/// `queries::block_options`: the creatures `player` controls that could
+/// block now, whoever declares the blocks, each with the attackers it could.
+#[wasm_bindgen]
+pub fn block_options(state: &str, player: u8) -> String {
+    on_state(state, |state| {
+        Ok(queries::block_options(state, PlayerId(player)))
+    })
+}
+
 /// `mtg_engine_solver::blocking::opponent_blocks`: how the opponent of a
 /// puzzle (player 1) blocks by a fixed policy, when `state` asks them to
 /// declare blockers: a list of `BlockDeclaration`, to declare in a

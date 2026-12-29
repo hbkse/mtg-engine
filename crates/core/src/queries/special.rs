@@ -3,6 +3,7 @@
 //! permanent face up (116.2b), each with whether the mana available pays
 //! for it (found by [`auto_payment`](super::auto_payment)'s search).
 
+use super::costs::{Attempt, first_payment};
 use super::describe::short;
 use super::mana::{AUTO_PAY_BUDGET, find_payment};
 use crate::action::{AlternativeCost, GameAction, Payment};
@@ -277,8 +278,8 @@ pub struct FaceUpOption {
     /// and sends it as `TurnFaceUp.x`.
     #[serde(default)]
     pub has_x: bool,
-    /// Whether the mana available pays it (`auto_payment` finds the
-    /// sources).
+    /// Whether it can be paid: the mana available pays it (`auto_payment`
+    /// finds the sources), and there's enough for `costs`.
     pub payable: bool,
     /// The action in words, for a button: "Turn face up: morph {3}{G}",
     /// "Turn face up for its mana cost {2}{G}".
@@ -326,6 +327,24 @@ pub fn face_up_options(state: &GameState, player: PlayerId) -> Vec<FaceUpOption>
                     ..Payment::default()
                 })
                 .build();
+            let costs = super::costs::cost_choices(state, player, id, &way.costs);
+            let payable = (way.reveal.is_none() || !reveal_candidates.is_empty())
+                && match way.costs.is_empty() {
+                    true => find_payment(state, &action, AUTO_PAY_BUDGET).is_ok(),
+                    // Rule 118.3: what else it costs can be paid too.
+                    false => Attempt::each(|attempt| {
+                        let choices = costs.clone();
+                        let additional = first_payment(state, player, choices, 0, attempt)?;
+                        let payment = Payment {
+                            alternative: way.alternative,
+                            additional,
+                            ..Payment::default()
+                        };
+                        let action = GameAction::turn_face_up(player, id).payment(payment);
+                        find_payment(state, &action.build(), AUTO_PAY_BUDGET).ok()
+                    })
+                    .is_some(),
+                };
             list.push(FaceUpOption {
                 permanent: id,
                 kind,
@@ -360,11 +379,9 @@ pub fn face_up_options(state: &GameState, player: PlayerId) -> Vec<FaceUpOption>
                 },
                 cost: way.cost.to_string(),
                 has_x: way.has_x(),
-                payable: (way.reveal.is_none() || !reveal_candidates.is_empty())
-                    && (!way.costs.is_empty()
-                        || find_payment(state, &action, AUTO_PAY_BUDGET).is_ok()),
+                payable,
                 reveal_candidates,
-                costs: super::costs::cost_choices(state, player, id, &way.costs),
+                costs,
             });
         }
     }

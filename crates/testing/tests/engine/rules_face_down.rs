@@ -2058,6 +2058,38 @@ fn rule_702_37e_a_morph_cost_that_isnt_mana() {
     assert!(s.find_in_graveyard(P0, &GIANT_GROWTH).is_some());
 }
 
+/// Rules 702.37e / 118.3: "Morph—Sacrifice two [permanents]" says how many,
+/// and is payable only with that many to sacrifice.
+#[test]
+fn rule_118_3_a_morph_cost_there_isnt_enough_for() {
+    let volcanist = || {
+        CardDefinition::creature(
+            OracleId::new("test-volcanist"),
+            "Test Volcanist",
+            "{3}{R}",
+            &["Goblin"],
+            3,
+            1,
+        )
+        .with_ability(Ability::morph_with(vec![Cost::sacrifice_permanents(
+            ObjectFilter::permanent().subtype("Mountain"),
+            2,
+            vec![],
+        )]))
+    };
+    for (mountains, payable) in [(1, false), (2, true)] {
+        let s = Scenario::new()
+            .battlefield(P0, &[FOREST; 3])
+            .battlefield(P0, &vec![MOUNTAIN; mountains])
+            .card_in_hand(P0, volcanist())
+            .build();
+        let (s, _) = cast_face_down(&s, "Test Volcanist", AlternativeCost::Morph);
+        let way = queries::face_up_options(&s, P0).remove(0);
+        assert_eq!(way.payable, payable, "{mountains} Mountains");
+        assert_eq!(way.label, "Turn face up: morph—Sacrifice 2 Mountains");
+    }
+}
+
 /// A */* with "As this creature enters or is turned face up, it becomes
 /// your choice of 5/1 or 1/5", morph {0}, and "When this creature is
 /// turned face up, you gain 1 life."

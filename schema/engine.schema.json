@@ -128,6 +128,12 @@
             "$ref": "#/$defs/AttackOption"
           }
         },
+        "block_options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BlockOption"
+          }
+        },
         "band_options": {
           "anyOf": [
             {
@@ -5989,6 +5995,32 @@
         "blocker",
         "attacker"
       ]
+    },
+    "BlockOption": {
+      "type": "object",
+      "properties": {
+        "blocker": {
+          "$ref": "#/$defs/ObjectId"
+        },
+        "attackers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ObjectId"
+          }
+        },
+        "most": {
+          "type": "integer",
+          "format": "uint",
+          "minimum": 0,
+          "description": "How many of them it can block at once: one, unless an effect lets it\nblock more."
+        }
+      },
+      "required": [
+        "blocker",
+        "attackers",
+        "most"
+      ],
+      "description": "One creature that may block, with the attackers it could (rules 509.1a-b)."
     },
     "CantPhaseIn": {
       "oneOf": [
@@ -28667,7 +28699,7 @@
         },
         "payable": {
           "type": "boolean",
-          "description": "Whether the mana available pays it (`auto_payment` finds the\nsources)."
+          "description": "Whether it can be paid: the mana available pays it (`auto_payment`\nfinds the sources), and there's enough for `costs`."
         },
         "label": {
           "type": "string",

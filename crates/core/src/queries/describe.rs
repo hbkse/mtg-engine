@@ -2475,6 +2475,16 @@ pub fn describe_cost(c: &Cost) -> String {
             }
             _ => tr!("cost-exile-any-number"),
         },
+        // "Sacrifice N [permanents]" (`Cost::sacrifice_permanents`).
+        Cost::SacrificeAnyNumber {
+            filter,
+            min: Amount::Fixed(n),
+            together,
+        } if *n > 1 && *together == [crate::target::Together::AtMost(Amount::Fixed(*n))] => tr!(
+            "cost-sacrifice-count",
+            count = *n,
+            what = describe_filter_plural(filter)
+        ),
         Cost::SacrificeAnyNumber { .. } => tr!("cost-sacrifice-any-number"),
         Cost::ChooseObject(_) => tr!("cost-choose-object"),
         Cost::ChooseCreatureType => tr!("cost-choose-creature-type"),
