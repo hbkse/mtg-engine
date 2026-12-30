@@ -29,8 +29,8 @@
 //! writes for clients) is taken for the printed card when it can be one: a
 //! non-token with the oracle id of a registered card, with that card's name
 //! on the face that's up, that hasn't had an "as this enters, it becomes"
-//! choice applied (its registered face has `StaticAbility::AsEntersBecomes`
-//! and it doesn't). It loads as the registry's card, keeping its face and
+//! choice applied (its registered face has `StaticAbility::AsEntersBecomes`,
+//! and its values aren't that face's, or it no longer has the ability). It loads as the registry's card, keeping its face and
 //! printing, and prototyped if it was (719.3b). Anything else loads as written. (An old save's last known
 //! characteristics of a printed card, judged by this rule, load as the
 //! printed card: they matter only until the end of the turn they were
@@ -174,19 +174,13 @@ fn printed(card: &CardDefinition) -> Option<CardDefinition> {
     };
     // Rule 614.12: "as this enters, it becomes ..." was applied to it.
     let becomes = |c: &CardDefinition| {
-        c.abilities
-            .iter()
-            .any(|a| matches!(a, Ability::Static(StaticAbility::AsEntersBecomes { .. })))
-    };
-    // Rule 708.11: "as this enters or is turned face up, it becomes ..."
-    // stays on the card; a choice applied shows in its values.
-    let face_up_becomes = |c: &CardDefinition| {
         c.abilities.iter().any(|a| {
-            matches!(a, Ability::Static(StaticAbility::AlsoAsTurnedFaceUp(inner))
-                if matches!(**inner, StaticAbility::AsEntersBecomes { .. }))
+            matches!(a, Ability::Static(st)
+                if matches!(st.as_enters(), StaticAbility::AsEntersBecomes { .. }))
         })
     };
-    let face_up_applied = face_up_becomes(card)
+    // The ability stays on the card; a choice applied shows in its values.
+    let applied = becomes(card)
         && (
             card.power,
             card.toughness,
@@ -200,8 +194,7 @@ fn printed(card: &CardDefinition) -> Option<CardDefinition> {
             &form.subtypes,
             form.abilities.len(),
         );
-    (form.name == card.name && !face_up_applied && (becomes(card) || !becomes(&form)))
-        .then_some(form)
+    (form.name == card.name && !applied && (becomes(card) || !becomes(&form))).then_some(form)
 }
 
 /// Whether `card` has the oracle id of a registered card (not a token's).

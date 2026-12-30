@@ -2304,6 +2304,28 @@ fn blade_of_shared_souls_copies_another_creature_while_attached() {
     assert_eq!(s.characteristics(bears).unwrap().name, "Hill Giant");
 }
 
+/// Blade of Shared Souls: copying a land that's a creature for the turn, the
+/// equipped creature stops being one, so the Blade comes off (704.5n) and
+/// the copying ends (its ruling).
+#[test]
+fn blade_of_shared_souls_comes_off_a_copy_that_isnt_a_creature() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[GRIZZLY_BEARS, TREETOP_VILLAGE, BLADE_OF_SHARED_SOULS])
+        .build();
+    let bears = bf(&s, P0, &GRIZZLY_BEARS);
+    let village = bf(&s, P0, &TREETOP_VILLAGE);
+    let blade = bf(&s, P0, &BLADE_OF_SHARED_SOULS);
+    let s = use_ability(&s, P0, &TREETOP_VILLAGE, "becomes", vec![]).unwrap();
+    let s = resolve_top(&s);
+    let target = vec![Target::Object(bears)];
+    let s = use_ability(&s, P0, &BLADE_OF_SHARED_SOULS, "Equip", target).unwrap();
+    let s = resolve_top(&s);
+    let s = resolve_top(&choose_targets(&s, P0, vec![Target::Object(village)]));
+    let s = option(&s, P0, 1);
+    assert_eq!(s.object(blade).unwrap().attached_to, None);
+    assert_eq!(s.characteristics(bears).unwrap().name, "Grizzly Bears");
+}
+
 /// Blade of Shared Souls: the copy lasts as long as the Blade stays
 /// attached (rule 611.2b), past the end of the turn.
 #[test]

@@ -2815,6 +2815,9 @@ fn token_batches(
             tapped,
             attached_to,
         } => {
+            let mut except = except.clone();
+            except.add_subtypes.extend(extra_subtypes.iter().cloned());
+            let except = &except;
             // Rule 303.4f: the objects the effect names for the copies to
             // enter attached to.
             let hosts: Vec<Option<ObjectId>> = match attached_to {
@@ -2881,7 +2884,6 @@ fn token_batches(
                     continue;
                 };
                 token.abilities.extend(extra.iter().cloned());
-                token.subtypes.extend(extra_subtypes.iter().cloned());
                 let own = token.clone();
                 // Rule 707.9b: the exceptions modify the copied values;
                 // 707.9e-f: the token enters with the additional counters
@@ -5890,12 +5892,22 @@ pub(super) fn step(
                     .as_ref()
                     .filter(|_| among.is_none())
                     .and_then(|o| object_ids(s, ctx, o).first().copied());
+                // Rules 303.4f / 707.6: nor is it chosen for a card that
+                // becomes a copy of an Aura as it enters.
+                let enchanting = match attached_to {
+                    Some(Objects::Matching(f)) => Some(ctx.capture(s, f)),
+                    Some(_) if !is_aura => {
+                        let there = crate::target::Predicate::ObjectIn(host.into_iter().collect());
+                        Some(ObjectFilter::in_zone(crate::target::FilterZone::Any).with(there))
+                    }
+                    _ => None,
+                };
                 // Rule 110.5b: it enters tapped (as replacement effects
                 // allow); 122.6a: with the counters it's given.
                 if let Some(o) = s.object_mut(id) {
                     o.put_onto_battlefield_tapped = *tapped;
                     o.put_onto_battlefield_with = n.clone();
-                    o.put_onto_battlefield_enchanting = among.clone();
+                    o.put_onto_battlefield_enchanting = enchanting;
                     // Rule 608.2c.
                     o.put_by = Some(put_by(ctx, controller));
                 }

@@ -44,7 +44,7 @@ pub fn card() -> CardDefinition {
                     Effect::ForAsLongAs {
                         condition: ForAsLongAs::Matches {
                             what: Objects::Triggering,
-                            filter: ObjectFilter::creature()
+                            filter: ObjectFilter::permanent()
                                 .has_attached(ObjectFilter::attached_self()),
                         },
                         effect: Box::new(Effect::BecomeCopy {

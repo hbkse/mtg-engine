@@ -1,0 +1,128 @@
+{
+  "oracle_id": "c178953c-3888-4edd-9d0c-265bd82b1d24",
+  "name": "Glasspool Mimic",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Shapeshifter",
+    "Rogue"
+  ],
+  "power": 0,
+  "toughness": 0,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "EntersAsCopy": {
+          "of": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              },
+              {
+                "Controller": "You"
+              }
+            ]
+          },
+          "except": {
+            "name": null,
+            "power_toughness": null,
+            "add_types": [],
+            "add_subtypes": [
+              "Shapeshifter",
+              "Rogue"
+            ],
+            "not_legendary": false,
+            "counters_if": [],
+            "keep_color": false,
+            "add_abilities": []
+          },
+          "then": null
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "double_faced": {
+    "kind": "Modal",
+    "back": false,
+    "other_face": {
+      "oracle_id": "c178953c-3888-4edd-9d0c-265bd82b1d24",
+      "name": "Glasspool Shore",
+      "mana_cost": null,
+      "colors": [],
+      "supertypes": [],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [],
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "abilities": [
+        {
+          "Static": {
+            "EntersTapped": {
+              "filter": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Source": "Itself"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "Activated": {
+            "costs": [
+              "Tap"
+            ],
+            "targets": [],
+            "effect": {
+              "ProduceMana": {
+                "mana": {
+                  "Fixed": [
+                    "Blue"
+                  ]
+                },
+                "restriction": null,
+                "rider": null,
+                "persistent": false
+              }
+            },
+            "mana_ability": true,
+            "sorcery_speed": false,
+            "once_per_turn": false,
+            "from_graveyard": false,
+            "condition": null,
+            "text": null,
+            "once_ever": false
+          }
+        }
+      ],
+      "is_token": false,
+      "unknown": false
+    }
+  }
+}

@@ -387,6 +387,88 @@ fn entering_tapped_as_a_copy_is_lost_to_the_next_copy() {
     assert!(tapped(&choose(&s, P0, vec![bear])));
 }
 
+/// Rules 205.3d / 208.3: a copy effect's creature types, power and
+/// toughness are nothing to a copy that isn't a creature, even once another
+/// effect makes it one.
+#[test]
+fn a_copy_that_isnt_a_creature_gains_no_creature_type_or_size() {
+    for card in [GLASSPOOL_MIMIC_GLASSPOOL_SHORE, QUICKSILVER_GARGANTUAN] {
+        let s = plenty(Scenario::new(), P0)
+            .battlefield(P0, &[TREETOP_VILLAGE])
+            .hand(P0, std::slice::from_ref(&card))
+            .build();
+        let village = s.find_on_battlefield(P0, &TREETOP_VILLAGE).unwrap();
+        let animate = ability_index(&s, village, "becomes");
+        let animated = |s: &GameState, id| {
+            resolve_top(&activate(s, P0, id, animate, vec![], Payment::from_pool()).unwrap())
+        };
+        let s = animated(&s, village);
+        let s = resolve_top(&cast(&s, P0, &card, vec![], Payment::from_pool()));
+        let s = choose(&s, P0, vec![village]);
+        let copy = *s.battlefield.last().unwrap();
+        let c = s.characteristics(copy).unwrap();
+        assert_eq!((c.power, c.toughness), (None, None));
+        let s = animated(&s, copy);
+        assert!(s.is_creature(copy));
+        assert!(!s.characteristics(copy).unwrap().has_subtype("Rogue"));
+        assert_eq!((s.power(copy), s.toughness(copy)), (Some(3), Some(3)));
+    }
+}
+
+/// Rules 303.4f / 303.4g: a card put onto the battlefield "attached to that
+/// creature" that enters as a copy of an Aura enchants that creature, with
+/// nothing to choose, and stays where it was if it can't.
+#[test]
+fn a_copy_of_an_aura_put_onto_the_battlefield_attached_enchants_that_creature() {
+    for protected in [false, true] {
+        let mut host =
+            CardDefinition::creature(OracleId::new("host"), "Host", "{0}", &["Bear"], 2, 2);
+        if protected {
+            let white = ObjectFilter::in_zone(FilterZone::Any).color(Color::White);
+            host = host.with_ability(Ability::ProtectionFrom(white));
+        }
+        let raise = CardDefinition::sorcery(OracleId::new("raise"), "Raise", "{0}").spell(
+            vec![
+                TargetSpec::object(ObjectFilter::card_in_graveyard()),
+                TargetSpec::creature(),
+            ],
+            Effect::PutOntoBattlefield {
+                what: Objects::Target(0),
+                owner_controls: true,
+                under: None,
+                attached_to: Some(Objects::Target(1)),
+                tapped: false,
+                counters: vec![],
+            },
+        );
+        let s = plenty(Scenario::new(), P0)
+            .permanent(P0, host)
+            .battlefield(P0, &[RUNECLAW_BEAR])
+            .graveyard(P0, &[COPY_ENCHANTMENT])
+            .hand(P0, &[PACIFISM])
+            .card_in_hand(P0, raise)
+            .build();
+        let host = s.find_on_battlefield_named(P0, "Host").unwrap();
+        let bear = s.find_on_battlefield(P0, &RUNECLAW_BEAR).unwrap();
+        let copier = s.find_in_graveyard(P0, &COPY_ENCHANTMENT).unwrap();
+        let target = vec![Target::Object(bear)];
+        let s = resolve_top(&cast(&s, P0, &PACIFISM, target, Payment::from_pool()));
+        let pacifism = *s.battlefield.last().unwrap();
+        let raise = s.find_in_hand_named(P0, "Raise").unwrap();
+        let targets = vec![Target::Object(copier), Target::Object(host)];
+        let s = resolve_top(&cast_from(&s, P0, raise, targets, Payment::default()).unwrap());
+        let s = choose(&s, P0, vec![pacifism]);
+        assert!(s.pending.is_none(), "{:?}", s.pending);
+        if protected {
+            assert!(s.find_in_graveyard(P0, &COPY_ENCHANTMENT).is_some());
+        } else {
+            let copy = *s.battlefield.last().unwrap();
+            assert_eq!(s.object(copy).unwrap().card.name, "Pacifism");
+            assert_eq!(s.object(copy).unwrap().attached_to, Some(host));
+        }
+    }
+}
+
 /// Rule 614.11b-style "draw a card and reveal it": the drawn card is
 /// discarded if it isn't a land.
 #[test]

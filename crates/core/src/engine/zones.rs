@@ -2109,6 +2109,7 @@ fn apply_enters_replacements(
     if let Some(o) = s.object_mut(id) {
         o.tapped = entering.tapped;
         o.put_onto_battlefield_tapped = false;
+        o.put_onto_battlefield_enchanting = None;
     }
     // Rules 508.4 / 508.4e: entering attacking by a replacement effect: what
     // it attacks is what another effect putting it there attacking
@@ -3141,15 +3142,19 @@ fn ask_enter_choice(s: &mut GameState) -> bool {
                 false,
             ))
         }
-        Ability::Static(StaticAbility::AsEntersBecomes { options, .. }) => Some((
-            EnterChoiceKind::Becomes {
-                options: options.len() as u32,
-            },
-            false,
-            vec![],
-            false,
-            false,
-        )),
+        Ability::Static(StaticAbility::AsEntersBecomes { options, .. })
+            if !entering.becomes_chosen =>
+        {
+            Some((
+                EnterChoiceKind::Becomes {
+                    options: options.len() as u32,
+                },
+                false,
+                vec![],
+                false,
+                false,
+            ))
+        }
         _ => None,
     });
     let Some((kind, look, mut options, among_revealed, by_opponent)) = choose else {
@@ -4468,7 +4473,9 @@ fn record_enter_choice(
         return Ok(());
     }
     // Rule 208.2b: the chosen characteristics become the permanent's own
-    // (its copiable values, 707.2); the "as this enters" ability is spent.
+    // (its copiable values, 707.2). The ability stays: a copy that enters
+    // makes the choice anew, and one that applies as it's turned face up
+    // too (708.11) applies then; this pass has made its choice.
     if let EnterChoiceKind::Becomes { options } = kind {
         let obj = s
             .object_mut(object)
@@ -4492,11 +4499,6 @@ fn record_enter_choice(
         if obj.original_card.is_none() {
             obj.original_card = Some(obj.card.clone());
         }
-        let card = std::sync::Arc::make_mut(&mut obj.card);
-        // Rule 708.11: one that also applies as it's turned face up stays,
-        // to apply then; this pass has made its choice.
-        card.abilities
-            .retain(|a| !matches!(a, Ability::Static(StaticAbility::AsEntersBecomes { .. })));
         if let Some(e) = s.entering.iter_mut().find(|e| e.object == object) {
             e.becomes_chosen = true;
         }
@@ -5657,21 +5659,6 @@ fn half_with_exceptions(
     if let Some(name) = &except.name {
         card.name = name.clone();
     }
-    let own_power_toughness = except
-        .own_power_toughness
-        .then(|| own.power.zip(own.toughness))
-        .flatten();
-    if let Some((p, t)) = except.power_toughness.or(own_power_toughness) {
-        card.power = Some(p);
-        card.toughness = Some(t);
-        // Rule 707.9d: a P/T-defining ability isn't copied.
-        card.abilities.retain(|a| {
-            !matches!(
-                a,
-                Ability::Static(StaticAbility::CharacteristicPowerToughness { .. })
-            )
-        });
-    }
     card.abilities.retain(|a| {
         !matches!(a, Ability::Keyword(k) if except.without_keywords.contains(k))
             && !except.without_keyword_abilities.iter().any(|k| k.is(a))
@@ -5712,10 +5699,31 @@ fn half_with_exceptions(
     if let Some(subtypes) = &except.set_subtypes {
         crate::subtypes::set_subtypes(&mut card.subtypes, subtypes);
     }
+    // Rule 208.3: only a creature, or a card with them printed (a Vehicle),
+    // has a power and toughness: "except it's 4/3" gives them to no other
+    // (rulings).
+    let had_power_toughness = card.power.is_some() || card.toughness.is_some();
     for t in &except.add_types {
         if !card.types.contains(t) {
             card.types.push(*t);
         }
+    }
+    let own_power_toughness = except
+        .own_power_toughness
+        .then(|| own.power.zip(own.toughness))
+        .flatten();
+    if let Some((p, t)) = except.power_toughness.or(own_power_toughness)
+        && (had_power_toughness || card.types.contains(&crate::card::CardType::Creature))
+    {
+        card.power = Some(p);
+        card.toughness = Some(t);
+        // Rule 707.9d: a P/T-defining ability isn't copied.
+        card.abilities.retain(|a| {
+            !matches!(
+                a,
+                Ability::Static(StaticAbility::CharacteristicPowerToughness { .. })
+            )
+        });
     }
     // Rule 205.1a: with a card type go its subtypes, unless a type the
     // copy still has shares them.
@@ -5729,8 +5737,13 @@ fn half_with_exceptions(
             card.supertypes.push(*t);
         }
     }
+    // Rule 205.3d: it can't gain a subtype no card type of its goes with,
+    // even if it has such a type later.
     for sub in &except.add_subtypes {
-        if !card.subtypes.contains(sub) {
+        if !card.subtypes.contains(sub)
+            && (crate::subtypes::corresponds_to(sub, &card.types)
+                || crate::subtypes::corresponds_to(sub, &types(card)))
+        {
             card.subtypes.push(sub.clone());
         }
     }

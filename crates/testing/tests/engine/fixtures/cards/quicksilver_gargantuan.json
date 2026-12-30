@@ -1,0 +1,64 @@
+{
+  "oracle_id": "c30ffe3f-ec1b-4af5-b817-7ef9a1c5d2f3",
+  "name": "Quicksilver Gargantuan",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 5
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Shapeshifter"
+  ],
+  "power": 7,
+  "toughness": 7,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "EntersAsCopy": {
+          "of": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              }
+            ]
+          },
+          "except": {
+            "name": null,
+            "power_toughness": [
+              7,
+              7
+            ],
+            "add_types": [],
+            "add_subtypes": [],
+            "not_legendary": false,
+            "counters_if": [],
+            "keep_color": false,
+            "add_abilities": []
+          },
+          "then": null
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -1,0 +1,56 @@
+{
+  "oracle_id": "87bc0b1f-49ef-4c06-9049-2c148b467882",
+  "name": "Copy Enchantment",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "EntersAsCopy": {
+          "of": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Enchantment"
+                ]
+              }
+            ]
+          },
+          "except": {
+            "name": null,
+            "power_toughness": null,
+            "add_types": [],
+            "add_subtypes": [],
+            "not_legendary": false,
+            "counters_if": [],
+            "keep_color": false,
+            "add_abilities": []
+          },
+          "then": null
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

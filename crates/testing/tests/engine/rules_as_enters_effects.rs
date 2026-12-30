@@ -947,6 +947,40 @@ fn a_choice_of_what_it_becomes_ends_as_it_leaves() {
     assert_eq!(*s.object(card).unwrap().card, clay);
 }
 
+/// Rules 208.2b / 707.2: what it became is copied, and so is the ability:
+/// a creature entering as a copy of a Primal Plasma makes the choice anew
+/// (its later values over the copied ones, the abilities of both), and one
+/// that becomes a copy has what was chosen.
+#[test]
+fn a_copy_that_enters_chooses_what_it_becomes_again() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[RUNECLAW_BEAR])
+        .hand(P0, &[PRIMAL_PLASMA, CLONE, CYTOSHAPE])
+        .build();
+    let bear = s.find_on_battlefield(P0, &RUNECLAW_BEAR).unwrap();
+    let s = resolve_top(&cast(&s, P0, &PRIMAL_PLASMA, vec![], Payment::from_pool()));
+    let s = option(&s, P0, 1);
+    let plasma = s.find_on_battlefield(P0, &PRIMAL_PLASMA).unwrap();
+    assert_eq!((s.power(plasma), s.toughness(plasma)), (Some(2), Some(2)));
+    let json = serde_json::to_string(&s).unwrap();
+    assert_eq!(serde_json::from_str::<GameState>(&json).unwrap(), s);
+
+    let t = resolve_top(&cast(&s, P0, &CLONE, vec![], Payment::from_pool()));
+    let t = choose(&t, P0, vec![plasma]);
+    assert!(matches!(t.pending, Some(Decision::EnterChoice { .. })));
+    let t = option(&t, P0, 2);
+    let copy = *t.battlefield.last().unwrap();
+    assert_eq!((t.power(copy), t.toughness(copy)), (Some(1), Some(6)));
+    assert!(t.has_keyword(copy, Keyword::Flying) && t.has_keyword(copy, Keyword::Defender));
+
+    let target = vec![Target::Object(bear)];
+    let t = resolve_top(&cast(&s, P0, &CYTOSHAPE, target, Payment::from_pool()));
+    let t = choose(&t, P0, vec![plasma]);
+    assert!(t.pending.is_none());
+    assert_eq!((t.power(bear), t.toughness(bear)), (Some(2), Some(2)));
+    assert!(t.has_keyword(bear, Keyword::Flying));
+}
+
 /// "[Filter] lose all abilities."
 fn silence(name: &str, what: CardType) -> CardDefinition {
     CardDefinition::enchantment(OracleId::new(name), name, "{0}").with_ability(Ability::Static(

@@ -1929,6 +1929,22 @@ fn mindlink_mech_becomes_a_copy_of_its_crew() {
     assert!(!s.is_creature(mech));
 }
 
+/// Mindlink Mech: crewed by a land that's a creature for the turn, it's a
+/// creature only by its crewing, with no power or toughness of its own: 0/0
+/// (its ruling).
+#[test]
+fn mindlink_mech_crewed_by_an_animated_land_dies() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[MINDLINK_MECH, TREETOP_VILLAGE])
+        .build();
+    let mech = bf(&s, P0, &MINDLINK_MECH);
+    let village = bf(&s, P0, &TREETOP_VILLAGE);
+    let s = use_ability(&s, P0, &TREETOP_VILLAGE, "becomes", vec![]).unwrap();
+    let s = resolve_top(&crew_mech_with(&resolve_top(&s), mech, village));
+    let s = resolve_top(&choose_targets(&s, P0, vec![Target::Object(village)]));
+    assert!(s.object(mech).is_none());
+}
+
 /// Mindlink Mech: a legendary creature can't be the one it copies, so
 /// crewing with one only crews; and only the first crewing each turn
 /// triggers it (a second one, with a legal Bear Cub, doesn't).
