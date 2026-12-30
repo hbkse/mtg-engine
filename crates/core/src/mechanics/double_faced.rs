@@ -138,8 +138,11 @@ impl CardDefinition {
         // card turned over twice is the card it was.
         up.printing = None;
         let mut other = dfc.other_face.clone();
-        // Which printing it is doesn't change (display only).
+        // Which printing it is doesn't change (display only), nor whether
+        // it's a token (rule 111.1), which goes with the face that's up too.
         other.printing = self.printing.clone();
+        up.is_token = other.is_token;
+        other.is_token = self.is_token;
         other.double_faced = Some(Box::new(DoubleFaced {
             kind: dfc.kind,
             back: !dfc.back,

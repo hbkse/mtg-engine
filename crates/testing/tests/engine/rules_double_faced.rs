@@ -615,6 +615,53 @@ fn a_token_copy_of_a_transformed_permanent_is_double_faced_back_face_up() {
     assert_eq!(face_name(&s, token), "Test Villager");
 }
 
+/// Rules 111.7 / 707.8a / 712.6a: a token that's a copy of a double-faced
+/// permanent is a token whichever face is up, however often it has turned
+/// over: it ceases to exist once it leaves the battlefield, though a card
+/// with its back face up turns to its front face there.
+#[test]
+fn a_double_faced_token_is_a_token_with_either_face_up() {
+    for (copied, turns) in [
+        (transformed(shifter()), 0),
+        (transformed(shifter()), 1),
+        (shifter(), 1),
+        (shifter(), 2),
+    ] {
+        let murder = CardDefinition::instant(OracleId::new("test-murder"), "Murder", "{0}").spell(
+            vec![TargetSpec::creature()],
+            Effect::Destroy(Objects::Target(0)),
+        );
+        let s = Scenario::new()
+            .mana(P0, ManaType::Red, 3)
+            .mana(P0, ManaType::Colorless, 2)
+            .permanent(P0, copied)
+            .hand(P0, &[ELECTRODUPLICATE])
+            .card_in_hand(P0, murder)
+            .build();
+        let original = on_battlefield(&s, &SHIFTER);
+        let target = vec![Target::Object(original)];
+        let s = cast(&s, P0, &ELECTRODUPLICATE, target, Payment::from_pool());
+        let mut s = resolve_top(&s);
+        let token = *s.battlefield.iter().find(|id| **id != original).unwrap();
+        for _ in 0..turns {
+            // "{1}: Transform this", after trample on the back face.
+            let transforms = usize::from(face_name(&s, token) == "Test Werewolf");
+            let turning = activate(&s, P0, token, transforms, vec![], Payment::from_pool());
+            s = resolve_top(&turning.unwrap());
+        }
+        assert!(s.object(token).unwrap().card.is_token, "{turns} turns");
+        let murder = s.find_in_hand_named(P0, "Murder").unwrap();
+        let target = vec![Target::Object(token)];
+        let s = cast_from(&s, P0, murder, target, Payment::default()).unwrap();
+        let s = resolve_top(&s);
+        assert!(s.battlefield.iter().all(|id| *id == original));
+        let left: Vec<&str> = (s.player(P0).graveyard.iter())
+            .map(|id| s.object(*id).unwrap().card.name.as_str())
+            .collect();
+        assert_eq!(left, ["Electroduplicate", "Murder"], "{turns} turns");
+    }
+}
+
 /// Rule 712.11a: "return it to the battlefield transformed under its
 /// owner's control" (`PutOntoBattlefieldTransformedUnder`).
 #[test]
