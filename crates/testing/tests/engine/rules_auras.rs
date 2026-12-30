@@ -690,6 +690,42 @@ fn rule_702_89a_umbra_armor_destroys_the_aura_instead() {
     assert!(s.find_in_graveyard_named(P0, "Umbra").is_some());
 }
 
+/// Rules 704.3 / 702.89a: an umbra destroyed instead of a creature with
+/// lethal damage is something state-based actions did, so they're checked
+/// again: a token umbra ceases to exist (704.5d), and a creature with no
+/// toughness but the umbra's goes to the graveyard (704.5f).
+#[test]
+fn rule_704_3_state_based_actions_are_checked_again_after_an_umbra() {
+    for (toughness, token) in [(1, true), (0, false)] {
+        let mut umbra =
+            test_umbra("Umbra", true).with_ability(Ability::anthem(ObjectFilter::attached(), 0, 2));
+        umbra.is_token = token;
+        let body = CardDefinition::creature(
+            OracleId::new("test-body"),
+            "Test Body",
+            "{0}",
+            &["Spirit"],
+            1,
+            toughness,
+        );
+        let s = Scenario::new()
+            .permanent(P0, body)
+            .permanent(P0, umbra)
+            .hand(P0, &[LIGHTNING_BOLT])
+            .mana(P0, ManaType::Red, 1)
+            .build();
+        let (body, umbra) = (s.battlefield[0], s.battlefield[1]);
+        let mut s = s;
+        s.object_mut(umbra).unwrap().attached_to = Some(body);
+        let bolt = vec![Target::Object(body)];
+        let s = resolve_top(&cast(&s, P0, &LIGHTNING_BOLT, bolt, Payment::from_pool()));
+        let left = |name: &str| s.find_in_graveyard_named(P0, name).is_some();
+        assert_eq!(left("Umbra"), !token);
+        assert_eq!(left("Test Body"), toughness == 0);
+        assert_eq!(s.object(body).is_some(), toughness > 0);
+    }
+}
+
 /// Rules 702.89a / 613.1f: umbra armor granted ("Auras attached to
 /// permanents you control have umbra armor") works like printed umbra armor;
 /// `KeywordAbility::UmbraArmor` finds it.

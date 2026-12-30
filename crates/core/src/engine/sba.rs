@@ -475,9 +475,12 @@ pub(crate) fn run(s: &mut GameState) -> bool {
             put_into_graveyard(s, id, true);
         }
         for id in zones::regenerating_last(s, found.to_destroy) {
-            if zones::destroy(s, id).is_some() {
-                changed = true;
-            }
+            // Rule 704.3: also when something else happened instead (614.6:
+            // umbra armor, a regeneration shield), which may leave more to
+            // do; to an indestructible creature nothing did (702.12b).
+            let indestructible = zones::indestructible_as_destroyed(s, id);
+            zones::destroy(s, id);
+            changed |= !indestructible;
         }
         for id in found.unattach {
             zones::unattach(s, id);

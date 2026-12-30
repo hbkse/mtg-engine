@@ -6355,7 +6355,7 @@ fn destroy_with(s: &mut GameState, id: ObjectId, by_effect: bool) -> Option<Obje
 /// state-based actions, 704.3) at once are judged at once, as they were just
 /// before the first of them left: one that gives others indestructible still
 /// does, and one that has it only without the others doesn't have it yet.
-fn indestructible_as_destroyed(s: &GameState, id: ObjectId) -> bool {
+pub(crate) fn indestructible_as_destroyed(s: &GameState, id: ObjectId) -> bool {
     crate::engine::history::as_before_departures(s, id)
         .or_else(|| s.characteristics_arc(id))
         .is_some_and(|c| c.has_printed_keyword(Keyword::Indestructible))
