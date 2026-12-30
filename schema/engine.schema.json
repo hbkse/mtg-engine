@@ -7839,6 +7839,11 @@
           "type": "string",
           "const": "Secretly",
           "description": "Only the chooser sees the choice until every player has made theirs\n(`Effect::SecretlyChooseObjects`): a client keeps the answer from\nthe other players."
+        },
+        {
+          "type": "string",
+          "const": "Graveyard",
+          "description": "To be put into its owner's graveyard by a state-based action, where\nwhat happens instead of a player losing the game at the same time\nwould move it elsewhere (rule 704.3)."
         }
       ],
       "description": "What an object is chosen for (`EffectChoice::ChooseObjects`), when the\nquestion says so."

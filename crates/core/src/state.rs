@@ -1734,6 +1734,10 @@ pub enum ChosenFor {
     /// (`Effect::SecretlyChooseObjects`): a client keeps the answer from
     /// the other players.
     Secretly,
+    /// To be put into its owner's graveyard by a state-based action, where
+    /// what happens instead of a player losing the game at the same time
+    /// would move it elsewhere (rule 704.3).
+    Graveyard,
 }
 
 impl ChosenFor {

@@ -402,6 +402,10 @@ decision-choose-objects-up-to-counter-removed = Choose up to { $what } to remove
 decision-counter-noun = { $counter } counter
 decision-choose-objects-per-type = Choose { $what } of each permanent type
 decision-choose-ring-bearer = Choose a creature to be your Ring-bearer
+# Permanents that a state-based action would put into the graveyard as what
+# happens instead of a player losing the game would move them elsewhere.
+decision-choose-to-graveyard = Choose { $what } to put into the graveyard
+decision-choose-to-graveyard-detail = The others are moved by what happens instead of losing the game
 decision-vote = Vote
 # Another player whose vote this player chooses ("Choose Bob's vote").
 decision-vote-for-another = Choose { $whose } vote

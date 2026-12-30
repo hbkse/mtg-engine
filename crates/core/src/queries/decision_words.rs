@@ -2043,6 +2043,8 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
             out.ask(if *chosen_for == crate::state::ChosenFor::RingBearer {
                 // Rule 701.54a.
                 tr!("decision-choose-ring-bearer")
+            } else if *chosen_for == crate::state::ChosenFor::Graveyard {
+                tr!("decision-choose-to-graveyard", what = what)
             } else if let Some(kind) = counter {
                 // Rule 122.6: which one gets a counter of that kind.
                 let counter = with_article(&tr!(
@@ -2084,6 +2086,9 @@ fn effect_choice_words(out: &mut Prompt, choice: &EffectChoice) {
                     what = with_together(what, together)
                 )
             });
+            if *chosen_for == crate::state::ChosenFor::Graveyard {
+                out.detail(tr!("decision-choose-to-graveyard-detail"));
+            }
             if *chosen_for == crate::state::ChosenFor::Secretly {
                 out.detail(tr!("decision-choose-secretly"));
             }

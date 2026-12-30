@@ -81,6 +81,60 @@ fn lichs_mirror_resets_a_losing_player() {
     assert!(!t.players_in_game().all(|p| p != P0));
 }
 
+/// Lich's Mirror, ruling: a creature you own that would be put into your
+/// graveyard as you'd lose the game is either shuffled into your library or
+/// put into your graveyard, whichever its controller chooses; it dies only
+/// if that's chosen, and then isn't shuffled in. Creatures of the opponent's,
+/// and those that survive, aren't asked about.
+#[test]
+fn lichs_mirror_leaves_a_creature_dying_at_once_to_its_controller() {
+    let s = Scenario::new()
+        .battlefield(P0, &[LICHS_MIRROR, GRIZZLY_BEARS, DOOMED_TRAVELER, FOREST])
+        .battlefield(P0, &[AIR_ELEMENTAL])
+        .battlefield(P1, &[HILL_GIANT])
+        .hand(P0, &[EARTHQUAKE])
+        .graveyard(P0, &[SAVANNAH_LIONS])
+        .library(P0, &[FOREST; 8])
+        .unknown_library(P1, 10)
+        .life(P0, 3)
+        .mana(P0, ManaType::Red, 4)
+        .build();
+    let bears = s.find_on_battlefield(P0, &GRIZZLY_BEARS).unwrap();
+    let traveler = s.find_on_battlefield(P0, &DOOMED_TRAVELER).unwrap();
+    let quake = cast_x(&s, P0, &EARTHQUAKE, vec![], 3, Payment::from_pool());
+    let s = resolve_top(&quake);
+    let words = queries::pending_description(&s).unwrap().text;
+    assert_eq!(
+        words,
+        "Choose any number of creatures to put into the graveyard"
+    );
+    let Some(Decision::EffectChoice {
+        player: P0,
+        choice: EffectChoice::ChooseObjects { candidates, .. },
+    }) = &s.pending
+    else {
+        panic!("{:?}", s.pending)
+    };
+    assert_eq!(candidates, &vec![bears, traveler]);
+    for dies in [vec![], vec![traveler], vec![bears, traveler]] {
+        let t = act(
+            &s,
+            GameAction::ChooseObjects {
+                player: P0,
+                objects: dies.clone(),
+            },
+        );
+        assert_eq!((t.player(P0).life, t.player(P0).hand.len()), (20, 7));
+        assert_eq!(t.player(P0).graveyard.len(), dies.len());
+        // The rest of the 8 + Earthquake, the Lions and five permanents.
+        assert_eq!(t.player(P0).library.len(), 15 - dies.len() - 7);
+        // "When this creature dies".
+        assert_eq!(t.stack.len(), usize::from(!dies.is_empty()));
+        assert!(t.find_in_graveyard(P1, &HILL_GIANT).is_some());
+        assert!(t.permanents().next().is_none());
+    }
+}
+
 /// Lich's Mirror also replaces the loss for drawing from an empty library
 /// (Esper Charm draws two from an empty library), and a second loss right
 /// after can't be replaced again: the Mirror was shuffled away.

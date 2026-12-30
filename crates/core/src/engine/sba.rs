@@ -25,13 +25,13 @@
 use crate::ability::{ProposedEvent, StaticAbility};
 use crate::action::GameAction;
 use crate::card::CardType;
-use crate::engine::ask::{Shown, ask, option_of};
+use crate::engine::ask::{Shown, ask, option_of, trial};
 use crate::engine::asker::Asker;
 use crate::engine::{targets, zones};
 use crate::error::InvalidAction;
 use crate::i18n::msg;
 use crate::ids::{ObjectId, PlayerId};
-use crate::object::CounterKind;
+use crate::object::{CounterKind, GameObject};
 use crate::player::PlayerStatus;
 use crate::state::{Decision, GameState, GameStatus};
 use crate::zone::Zone;
@@ -78,7 +78,7 @@ impl Check {
 /// Rule 704.5g: whether lethal damage is marked on `creature`; for one that
 /// only lethal damage from a single source destroys, whether one source dealt
 /// that much of it.
-fn lethally_damaged(s: &GameState, creature: &crate::object::GameObject) -> bool {
+fn lethally_damaged(s: &GameState, creature: &GameObject) -> bool {
     let lethal = |marked| crate::engine::damage::lethal_damage_left(s, creature.id, marked) == 0;
     lethal(creature.damage)
         && (!s.restricted(creature.id, |r| {
@@ -351,7 +351,8 @@ fn check(s: &GameState) -> Check {
 /// whether anything happened.
 ///
 /// Rule 704.2: nothing here asks a player whether to perform an action;
-/// the only choice (which legend to keep, 704.5j) is the rule's own.
+/// the choices are the rules' own: which legend to keep (704.5j), and which
+/// of two things done at once to a permanent happens (`dying_first`).
 pub(crate) fn run(s: &mut GameState) -> bool {
     // What the legend rule's choices put into their owners' graveyards with
     // everything else the check does (704.3).
@@ -399,6 +400,9 @@ pub(crate) fn run(s: &mut GameState) -> bool {
             legends.extend(leave);
             continue;
         }
+        let Some(dying) = dying_first(s, &found) else {
+            return true;
+        };
         crate::engine::history::new_group(s);
         // Rules 704.5b / 704.5h: a draw from an empty library and damage
         // from a deathtouch source count "since the last time state-based
@@ -425,6 +429,7 @@ pub(crate) fn run(s: &mut GameState) -> bool {
             !found.is_empty_but_destroy() || !legends.is_empty() || !sectors.is_empty();
         crate::mechanics::sector::assign(s, sectors);
 
+        let died = dying_apart(s, &dying, &found.to_destroy);
         for id in found.losers {
             // Rule 614.1a: "if you would lose the game, instead ...".
             if loss_replaced(s, id) {
@@ -433,6 +438,10 @@ pub(crate) fn run(s: &mut GameState) -> bool {
             }
             player_lost(s, id);
             s.log(msg!("log-loses-game", player = s.player_arg(id)));
+        }
+        for card in died {
+            s.player_mut(card.owner).graveyard.push(card.id);
+            s.objects.insert(card.id, card);
         }
         for id in found.speeds_start {
             s.player_mut(id).speed = Some(1);
@@ -507,6 +516,128 @@ pub(crate) fn run(s: &mut GameState) -> bool {
         any = true;
     }
     any
+}
+
+/// Rule 704.3: state-based actions are performed as one event, and what
+/// happens instead of a player losing the game may move a permanent that
+/// another of them puts into a graveyard ("instead shuffle all permanents
+/// you own into your library", as a creature of theirs dies): only one of
+/// the two happens to it, and its controller chooses which. Those chosen to
+/// go to the graveyard; `None` while that's still to be answered.
+fn dying_first(s: &mut GameState, found: &Check) -> Option<Vec<ObjectId>> {
+    use crate::state::{ChosenFor, EffectChoice, Wanted};
+    use crate::target::ObjectFilter;
+    let leaving = || found.to_graveyard.iter().chain(&found.to_destroy).copied();
+    let replaces_losing = |st: &StaticAbility| {
+        matches!(
+            st,
+            StaticAbility::Replace {
+                event: ProposedEvent::LoseGame { .. },
+                ..
+            }
+        )
+    };
+    if found.losers.is_empty()
+        || leaving().next().is_none()
+        || !crate::engine::replacement::could_apply(s, None, &replaces_losing)
+    {
+        return Some(vec![]);
+    }
+    let mut moved = trial(s);
+    for player in &found.losers {
+        loss_replaced(&mut moved, *player);
+    }
+    let mut died = trial(s);
+    for id in &found.to_graveyard {
+        put_into_graveyard(&mut died, *id, false);
+    }
+    for id in &found.to_destroy {
+        zones::destroy(&mut died, *id);
+    }
+    let gone = |s: &GameState, id| !s.object(id).is_some_and(|o| o.is_on_battlefield());
+    let torn: Vec<ObjectId> = leaving()
+        .filter(|id| gone(&moved, *id) && gone(&died, *id))
+        .collect();
+    let mut chosen = vec![];
+    // Rule 101.4: in turn order.
+    for player in s.apnap_order() {
+        let theirs: Vec<ObjectId> = torn
+            .iter()
+            .copied()
+            .filter(|id| s.object(*id).is_some_and(|o| o.controller == player))
+            .collect();
+        if theirs.is_empty() {
+            continue;
+        }
+        let creatures = theirs.iter().all(|id| s.is_creature(*id));
+        let filter = if creatures {
+            ObjectFilter::creature()
+        } else {
+            ObjectFilter::permanent()
+        };
+        let choice = EffectChoice::ChooseObjects {
+            candidates: theirs.clone(),
+            count: theirs.len(),
+            per_type: false,
+            up_to: true,
+            together: vec![],
+            add_to_chosen: false,
+            counter: None,
+            counter_removed: false,
+            chosen_for: ChosenFor::Graveyard,
+            wanted: Some(Wanted {
+                filter,
+                you: player,
+                any_number: true,
+            }),
+        };
+        let question = Decision::EffectChoice { player, choice };
+        let answer = ask(s, question, Shown::Now, |_, answer| {
+            let GameAction::ChooseObjects { objects, .. } = answer else {
+                return Err(InvalidAction::NoDecisionPending);
+            };
+            let mut seen = objects.clone();
+            seen.sort();
+            seen.dedup();
+            if seen.len() < objects.len() || !objects.iter().all(|id| theirs.contains(id)) {
+                return Err(InvalidAction::InvalidChoice {
+                    reason: msg!("errors-choose-any-candidates"),
+                });
+            }
+            Ok(objects.clone())
+        });
+        chosen.extend(answer?);
+    }
+    Some(chosen)
+}
+
+/// Puts `dying` (those of them in `destroyed` are destroyed) into their
+/// owners' graveyards, and takes the cards out of there until what happens
+/// instead of a player losing the game at the same time is done, which sees
+/// the graveyards as they were.
+fn dying_apart(
+    s: &mut GameState,
+    dying: &[ObjectId],
+    destroyed: &[ObjectId],
+) -> Vec<crate::shared::Shared<GameObject>> {
+    let mut died = vec![];
+    for id in dying {
+        let Some(owner) = s.object(*id).map(|o| o.owner) else {
+            continue;
+        };
+        let before = s.player(owner).graveyard.clone();
+        if destroyed.contains(id) {
+            zones::destroy(s, *id);
+        } else {
+            put_into_graveyard(s, *id, false);
+        }
+        let mut arrived = s.player(owner).graveyard.clone();
+        arrived.retain(|card| !before.contains(card));
+        let there = &mut s.player_mut(owner).graveyard;
+        there.retain(|card| !arrived.contains(card));
+        died.extend(arrived.iter().filter_map(|card| s.objects.remove(card)));
+    }
+    died
 }
 
 fn put_into_graveyard(s: &mut GameState, id: ObjectId, not_legally_attached: bool) {

@@ -1649,6 +1649,7 @@ type ChosenFor =
   | "RingBearer"  // To be the player's Ring-bearer (rule 701.54a).
   | { Vote: { voter: PlayerId, secretly: boolean } }  // `voter`'s vote (rule 701.38a); `secretly`: a client keeps the answer from the other players.
   | "Secretly"  // Only the chooser sees the choice until every player has made theirs (`Effect::SecretlyChooseObjects`): a client keeps the answer from the other players.
+  | "Graveyard"  // To be put into its owner's graveyard by a state-based action, where what happens instead of a player losing the game at the same time would move it elsewhere (rule 704.3).
 
 /** "Choose one result" (rules 706.4, 608.2d: whoever rolled chooses, among the rolls not ignored): the names what follows reads the results by. */
 type ChosenResult = { that: Name, other: Name };
