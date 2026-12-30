@@ -4128,3 +4128,65 @@ fn a_choice_for_each_kind_of_counter() {
     ends.sort();
     assert_eq!(ends, [0, 1, 1, 1, 1, 2, 2, 2, 2]);
 }
+
+/// Rules 109.2 / 400.7: an ability that triggers on its own source leaving
+/// too ("whenever you sacrifice a creature") finds the card it became, but
+/// "this creature" isn't that card: it gets no counter and no bonus in the
+/// graveyard, nor in exile.
+#[test]
+fn a_creature_that_left_gets_no_counter_from_its_own_leaving() {
+    let grows = |to: FilterZone, together: bool| {
+        let left = EventFilter::new(EventKind::ZoneChange)
+            .from(FilterZone::Battlefield)
+            .to(to)
+            .object(ObjectFilter::creature());
+        let trigger = if together {
+            Trigger::OneOrMore(left)
+        } else {
+            Trigger::On(left)
+        };
+        CardDefinition::creature(OracleId::new("grower"), "Grower", "{0}", &["Imp"], 1, 1)
+            .with_ability(Ability::triggered(
+                trigger,
+                vec![],
+                Effect::seq(vec![
+                    Effect::plus_one_counters_on_self(1),
+                    Effect::pump_self(2, 0),
+                ]),
+            ))
+    };
+    let removal = |effect: Effect| {
+        CardDefinition::instant(OracleId::new("removal"), "Removal", "{0}")
+            .spell(vec![TargetSpec::creature()], effect)
+    };
+    let destroy = Effect::Destroy(Objects::Target(0));
+    let exile = Effect::exile(Objects::Target(0));
+    for (to, effect) in [(FilterZone::Graveyard, destroy), (FilterZone::Exile, exile)] {
+        for together in [false, true] {
+            let s = Scenario::new()
+                .permanent(P0, grows(to, together))
+                .battlefield(P0, &[BEAR_CUB])
+                .card_in_hand(P0, removal(effect.clone()))
+                .card_in_hand(P0, removal(effect.clone()))
+                .build();
+            let grower = s.battlefield[0];
+            let remove = |s: &GameState, id: ObjectId| {
+                let spell = s.player(P0).hand[0];
+                let s = cast_from(s, P0, spell, vec![Target::Object(id)], Payment::default());
+                let s = resolve_top(&s.unwrap());
+                assert_eq!(s.stack.len(), 1, "it triggered");
+                resolve_top(&s)
+            };
+            let s = remove(&s, bf(&s, P0, &BEAR_CUB));
+            assert_eq!(s.power(grower), Some(4));
+            let s = remove(&s, grower);
+            let card = s
+                .objects
+                .values()
+                .find(|o| o.card.name == "Grower")
+                .unwrap();
+            assert!(card.counters.is_empty(), "{to:?}: {:?}", card.counters);
+            assert_eq!(s.power(card.id), Some(1));
+        }
+    }
+}

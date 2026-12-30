@@ -1799,6 +1799,31 @@ fn pair_off(
     Some(pairs)
 }
 
+/// Rules 109.2 / 400.7: whether `id`, found as "this", is still what "put a
+/// counter on this creature" means: not a new object the source became since,
+/// nor the card it became by leaving the battlefield when that's what the
+/// ability triggered on ("whenever a creature dies"), though an effect that
+/// moves "this card" finds that one (400.7e). An ability that works in exile
+/// does put counters on its card there (suspend).
+fn still_what_it_was(s: &GameState, ctx: &ResolutionContext, id: ObjectId) -> bool {
+    if id != ctx.source {
+        return false;
+    }
+    let Some(obj) = s.object(id) else {
+        return false;
+    };
+    let by_leaving = || {
+        s.last_known
+            .get(&id)
+            .is_some_and(|was| was.is_on_battlefield())
+            && (ctx.roles.object == Some(Target::Object(id))
+                || ctx
+                    .known(Name::GROUP)
+                    .is_some_and(|group| group.objects.contains(&id)))
+    };
+    obj.is_on_battlefield() || !(matches!(obj.zone, Zone::Graveyard(_)) || by_leaving())
+}
+
 /// Rule 122.6: `by` puts counters on an object; replacement effects
 /// (614.1a) may multiply the counters put on permanents their controller
 /// controls. Returns how many were put.
@@ -7246,13 +7271,11 @@ pub(super) fn step(
             // is put (per listing of an object, `Amount::Listings`).
             // "For each creature ... equal to the difference": the number
             // for each object, with it as `Objects::Affected`.
-            let source = ctx.source;
             let affected = ctx.affected;
-            let each: Vec<(ObjectId, u32)> = objects(s, ctx, on)
+            let mut onto = objects(s, ctx, on);
+            onto.retain(|(id, _)| !matches!(on, Objects::This) || still_what_it_was(s, ctx, *id));
+            let each: Vec<(ObjectId, u32)> = onto
                 .into_iter()
-                // Rule 400.7: "put a counter on this creature" can't find a
-                // source that has changed zones since (a new object).
-                .filter(|(id, _)| !matches!(on, Objects::This) || *id == source)
                 .map(|(id, listings)| {
                     ctx.listings = listings;
                     ctx.affected = Some(id);
@@ -7304,10 +7327,9 @@ pub(super) fn step(
         // Rules 702.149a / 702.149c; 702.100a / 702.100d.
         Effect::Train(what) | Effect::Evolve(what) => {
             let evolve = matches!(effect, Effect::Evolve(_));
-            let source = ctx.source;
             let ids: Vec<ObjectId> = object_ids(s, ctx, what)
                 .into_iter()
-                .filter(|id| !matches!(what, Objects::This) || *id == source)
+                .filter(|id| !matches!(what, Objects::This) || still_what_it_was(s, ctx, *id))
                 .collect();
             for id in ids {
                 if put_counters(s, id, &CounterKind::PlusOnePlusOne, 1, ctx.controller) > 0 {
