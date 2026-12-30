@@ -1432,3 +1432,26 @@ fn rule_118_8b_an_optional_cost_of_mana_is_paid_too() {
         [(vec![], 0), (vec![], 1)].into_iter().collect()
     );
 }
+
+/// A choice with millions of answers (ten cards put on the bottom "in any
+/// order") gives the first ones, without making the others.
+#[test]
+fn a_choice_with_millions_of_answers_gives_the_first_ones() {
+    let bottom = CardDefinition::instant(OracleId::new("test-bottom"), "Bottom", "{0}").spell(
+        vec![],
+        Effect::PutIntoLibrary {
+            what: Objects::Matching(ObjectFilter::in_zone(FilterZone::Hand).you_own()),
+            position: LibraryPosition::BottomInAnyOrder,
+        },
+    );
+    let s = Scenario::new()
+        .hand(P0, &[BEAR_CUB; 10])
+        .card_in_hand(P0, bottom)
+        .build();
+    let id = *s.player(P0).hand.last().unwrap();
+    let s = resolve_top(&cast_from(&s, P0, id, vec![], Payment::default()).unwrap());
+    let mut gaps = Gaps::default();
+    let tried = moves::moves(&s, &moves::Context::of(&s), &mut gaps);
+    assert_eq!(tried.len(), 20_000);
+    assert!(!gaps.is_empty(), "not all of them, and it says so");
+}

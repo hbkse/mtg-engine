@@ -31,7 +31,7 @@ use crate::play::apply;
 
 use crate::canon::Key;
 use crate::costs;
-use crate::gaps::{Gaps, permutations, product, subsets};
+use crate::gaps::{Gaps, permutations_capped, product, subsets, subsets_capped};
 use crate::payments::{Read, Sources, payment_mut, payments};
 use crate::play::{YOU, flags};
 use crate::targets::target_vectors;
@@ -1697,18 +1697,21 @@ fn object_answers(
     ordered: bool,
     gaps: &mut Gaps,
 ) -> Vec<GameAction> {
+    // One more than are kept shows that there are more: ten cards in any
+    // order are millions, never all made.
+    let cap = MAX_DECISION_ANSWERS + 1;
     let mut out = vec![];
-    for set in subsets(c.len(), min, max) {
+    for set in subsets_capped(c.len(), min, max, cap) {
         let picked: Vec<ObjectId> = set.iter().map(|&i| c[i]).collect();
         if ordered && picked.len() > 1 {
-            for p in permutations(&picked) {
-                out.push(objects(p));
-            }
+            let orders = permutations_capped(&picked, cap - out.len());
+            out.extend(orders.into_iter().map(objects));
         } else {
             out.push(objects(picked));
         }
-        if out.len() > MAX_DECISION_ANSWERS {
+        if out.len() >= cap {
             gaps.add("over 20000 answers to a decision (first ones)");
+            out.pop();
             break;
         }
     }
