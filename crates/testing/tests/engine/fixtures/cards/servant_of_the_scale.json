@@ -1,0 +1,126 @@
+{
+  "oracle_id": "7d404420-e3de-47a8-a159-2f634a73f2c9",
+  "name": "Servant of the Scale",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Colored": "Green"
+      }
+    ]
+  },
+  "colors": [
+    "Green"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Soldier"
+  ],
+  "power": 0,
+  "toughness": 0,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "EntersWithCounters": {
+          "filter": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Source": "Itself"
+              }
+            ]
+          },
+          "counter": "PlusOnePlusOne",
+          "count": {
+            "Fixed": 1
+          },
+          "condition": null
+        }
+      }
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "ZoneChange",
+            "when": [
+              {
+                "From": "Battlefield"
+              },
+              {
+                "To": "Graveyard"
+              },
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "Controller": "You"
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "PutCounters": {
+            "on": {
+              "Target": 0
+            },
+            "counter": "PlusOnePlusOne",
+            "count": {
+              "Quantity": {
+                "of": "This",
+                "what": {
+                  "Counters": "PlusOnePlusOne"
+                }
+              }
+            }
+          }
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "When this creature dies, put X +1/+1 counters on target creature you control, where X is the number of +1/+1 counters on this creature.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

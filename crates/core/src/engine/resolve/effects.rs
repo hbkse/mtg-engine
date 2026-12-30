@@ -1488,7 +1488,7 @@ fn copy_spell(
     // Rules 707.10 / 707.9b: the copy's copiable values, with the
     // effect's exceptions ("except the copy isn't legendary").
     let mut card = (*original.copiable_values()).clone();
-    let _ = zones::copy_with_exceptions(&mut card, &original.card, except);
+    let _ = zones::copy_with_exceptions(&mut card, &original.card, except, &|c| c.types.clone());
     let copy = s.new_object(card, copier, Zone::Stack);
     if let Some(obj) = s.object_mut(copy) {
         obj.controller = copier;
@@ -2886,7 +2886,8 @@ fn token_batches(
                 // Rule 707.9b: the exceptions modify the copied values;
                 // 707.9e-f: the token enters with the additional counters
                 // the copy effect gives it (122.6a).
-                let mut counters = zones::copy_with_exceptions(&mut token, &own, except);
+                let types = |c: &CardDefinition| zones::token_types_as(s, ctx.controller, c);
+                let mut counters = zones::copy_with_exceptions(&mut token, &own, except, &types);
                 // Rule 702.128b: a token a resolving embalm ability creates
                 // is embalmed.
                 counters.extend(zones::conditional_exceptions(
@@ -2896,6 +2897,7 @@ fn token_batches(
                     except,
                     (id, ctx.source, ctx.controller),
                     embalmed,
+                    &types,
                 ));
                 let creators = match player {
                     // "For each creature token, its controller creates a
@@ -10069,7 +10071,9 @@ pub(super) fn step(
                 // Rules 707.9b / 719.3b: exceptions about its own values
                 // read them (prototyped, if it was cast so).
                 let own_values = crate::mechanics::prototype::own_values(me);
-                let mut extra = zones::copy_with_exceptions(&mut card, &own_values, &except);
+                let types = |c: &CardDefinition| zones::permanent_types_as(s, id, c);
+                let mut extra =
+                    zones::copy_with_exceptions(&mut card, &own_values, &except, &types);
                 extra.extend(zones::copied_object_counters(
                     s,
                     &except,

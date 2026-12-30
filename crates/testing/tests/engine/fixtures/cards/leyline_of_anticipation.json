@@ -1,0 +1,47 @@
+{
+  "oracle_id": "9dc65ffe-17fc-4280-b4bd-78073ac7e12b",
+  "name": "Leyline of Anticipation",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Blue"
+      }
+    ]
+  },
+  "colors": [
+    "Blue"
+  ],
+  "supertypes": [],
+  "types": [
+    "Enchantment"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Static": {
+        "MayBeginGameOnBattlefield": {}
+      }
+    },
+    {
+      "Static": {
+        "CastAsThoughFlash": {
+          "spells": {
+            "zone": "Stack",
+            "all": []
+          }
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

@@ -266,6 +266,127 @@ fn spark_double_copy_exceptions() {
     assert!(s.object(thalia).is_some(), "no legend rule");
 }
 
+/// Rules 707.9f / 614.12: what the copy is as it enters, its own static
+/// abilities applied, says which exceptions it gets: Gideon Blackblade is a
+/// creature on your turn, so Spark Double copying it then has both the
+/// loyalty counter and the +1/+1 counter (its ruling), and on another
+/// player's turn only the loyalty counter.
+#[test]
+fn a_copy_exception_looks_at_the_copy_as_it_would_enter() {
+    let enter = |active: PlayerId| {
+        let mut s = Scenario::new()
+            .battlefield(P0, &[GIDEON_BLACKBLADE, LEYLINE_OF_ANTICIPATION])
+            .hand(P0, &[SPARK_DOUBLE])
+            .mana(P0, ManaType::Blue, 4)
+            .build();
+        let gideon = s.find_on_battlefield(P0, &GIDEON_BLACKBLADE).unwrap();
+        s.turn.active_player = active;
+        let s = resolve_top(&cast(&s, P0, &SPARK_DOUBLE, vec![], Payment::from_pool()));
+        let s = choose(&s, P0, vec![gideon]);
+        let copy = *s.battlefield.last().unwrap();
+        let counters = &s.object(copy).unwrap().counters;
+        let of = |kind| counters.get(&kind).copied().unwrap_or(0);
+        (of(CounterKind::Loyalty), of(CounterKind::PlusOnePlusOne))
+    };
+    assert_eq!(enter(P0), (5, 1));
+    assert_eq!(enter(P1), (5, 0));
+}
+
+/// Rule 707.9f: so does an ability it gains only if it's a creature.
+#[test]
+fn an_ability_a_copy_gains_only_as_a_creature_looks_at_it_as_it_enters() {
+    let s = Scenario::new()
+        .battlefield(P0, &[GIDEON_BLACKBLADE])
+        .hand(P0, &[MORITTE_OF_THE_FROST])
+        .mana(P0, ManaType::Blue, 6)
+        .mana(P0, ManaType::Green, 1)
+        .build();
+    let gideon = s.find_on_battlefield(P0, &GIDEON_BLACKBLADE).unwrap();
+    let s = resolve_top(&cast(
+        &s,
+        P0,
+        &MORITTE_OF_THE_FROST,
+        vec![],
+        Payment::from_pool(),
+    ));
+    let s = choose(&s, P0, vec![gideon]);
+    let copy = *s.battlefield.last().unwrap();
+    assert!(s.has_keyword(copy, Keyword::Changeling));
+    let counters = &s.object(copy).unwrap().counters;
+    assert_eq!(counters.get(&CounterKind::PlusOnePlusOne), Some(&2));
+}
+
+/// Rules 614.5 / 614.16: the counters a copy effect adds and those the
+/// copied abilities have it enter with are put on it at once, so "that many
+/// plus one" adds one, not two.
+#[test]
+fn a_copy_effects_counters_are_put_on_it_with_its_others() {
+    let mut s = Scenario::new()
+        .battlefield(P0, &[SERVANT_OF_THE_SCALE, HARDENED_SCALES])
+        .hand(P0, &[SPARK_DOUBLE])
+        .mana(P0, ManaType::Blue, 4)
+        .build();
+    let servant = s.find_on_battlefield(P0, &SERVANT_OF_THE_SCALE).unwrap();
+    s.object_mut(servant)
+        .unwrap()
+        .counters
+        .insert(CounterKind::PlusOnePlusOne, 1);
+    let s = resolve_top(&cast(&s, P0, &SPARK_DOUBLE, vec![], Payment::from_pool()));
+    let s = choose(&s, P0, vec![servant]);
+    let copy = *s.battlefield.last().unwrap();
+    assert_eq!(s.power(copy), Some(3));
+}
+
+/// Rule 707.9e: when what it copied has it enter as a copy again, the first
+/// copy effect's additional counter isn't put on it.
+#[test]
+fn a_copy_effects_counters_are_lost_to_the_next_copy() {
+    let s = Scenario::new()
+        .battlefield(P0, &[GLORIOUS_ANTHEM, CLONE, RUNECLAW_BEAR])
+        .hand(P0, &[SPARK_DOUBLE])
+        .mana(P0, ManaType::Blue, 4)
+        .build();
+    let clone = s.find_on_battlefield(P0, &CLONE).unwrap();
+    let bear = s.find_on_battlefield(P0, &RUNECLAW_BEAR).unwrap();
+    let s = resolve_top(&cast(&s, P0, &SPARK_DOUBLE, vec![], Payment::from_pool()));
+    let entered = choose(&s, P0, vec![clone]);
+    let s = choose(&entered, P0, vec![bear]);
+    let copy = *s.battlefield.last().unwrap();
+    assert_eq!(s.object(copy).unwrap().card.name, "Runeclaw Bear");
+    assert!(s.object(copy).unwrap().counters.is_empty());
+    // Declining the second, it's a Clone with the counter.
+    let s = choose(&entered, P0, vec![]);
+    let copy = *s.battlefield.last().unwrap();
+    assert_eq!(s.object(copy).unwrap().card.name, "Clone");
+    assert_eq!(s.power(copy), Some(2));
+}
+
+/// Rule 707.9e: nor does it enter tapped because the first copy effect says
+/// so.
+#[test]
+fn entering_tapped_as_a_copy_is_lost_to_the_next_copy() {
+    let s = Scenario::new()
+        .battlefield(P0, &[GLORIOUS_ANTHEM, CLONE, RUNECLAW_BEAR])
+        .hand(P0, &[CALLIDUS_ASSASSIN])
+        .mana(P0, ManaType::Blue, 5)
+        .mana(P0, ManaType::Black, 1)
+        .build();
+    let clone = s.find_on_battlefield(P0, &CLONE).unwrap();
+    let bear = s.find_on_battlefield(P0, &RUNECLAW_BEAR).unwrap();
+    let s = resolve_top(&cast(
+        &s,
+        P0,
+        &CALLIDUS_ASSASSIN,
+        vec![],
+        Payment::from_pool(),
+    ));
+    let entered = choose(&s, P0, vec![clone]);
+    let tapped = |s: &GameState| s.object(*s.battlefield.last().unwrap()).unwrap().tapped;
+    assert!(!tapped(&choose(&entered, P0, vec![bear])));
+    assert!(tapped(&choose(&entered, P0, vec![])));
+    assert!(tapped(&choose(&s, P0, vec![bear])));
+}
+
 /// Rule 614.11b-style "draw a card and reveal it": the drawn card is
 /// discarded if it isn't a land.
 #[test]

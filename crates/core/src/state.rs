@@ -2961,6 +2961,14 @@ pub struct EnteringChoice {
     /// it's turned face up).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub becomes_chosen: bool,
+    /// Rules 614.1c / 707.9e: the copy effect it enters with has it enter
+    /// tapped. A later copy effect's takes its place.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub copy_enters_tapped: bool,
+    /// Rules 122.6a / 707.9e: the additional counters that copy effect has
+    /// it enter with. A later copy effect's take their place.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub copy_enters_with: Vec<(crate::object::CounterKind, u32)>,
 }
 
 /// A resolution that stopped for a player's choice (rule 608.2d) and will

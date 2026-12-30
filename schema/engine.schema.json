@@ -9193,7 +9193,7 @@
             "CopyIs"
           ],
           "additionalProperties": false,
-          "description": "Rule 707.9f: \"if it's a [card type]\": the copy, as the copy effect\nwithout that exception would make it, has the type."
+          "description": "Rule 707.9f: \"if it's a [card type]\": the permanent, as the copy\neffect without that exception would make it, has the type, by its\nown static abilities or another effect too (614.12)."
         },
         {
           "type": "object",
@@ -27030,6 +27030,29 @@
         "becomes_chosen": {
           "type": "boolean",
           "description": "Rule 708.11: its `AlsoAsTurnedFaceUp(AsEntersBecomes)` choice was\nmade in this pass (the ability stays, to apply again the next time\nit's turned face up)."
+        },
+        "copy_enters_tapped": {
+          "type": "boolean",
+          "description": "Rules 614.1c / 707.9e: the copy effect it enters with has it enter\ntapped. A later copy effect's takes its place."
+        },
+        "copy_enters_with": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/CounterKind"
+              },
+              {
+                "type": "integer",
+                "format": "uint32",
+                "minimum": 0
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "description": "Rules 122.6a / 707.9e: the additional counters that copy effect has\nit enter with. A later copy effect's take their place."
         }
       },
       "required": [

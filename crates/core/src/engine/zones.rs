@@ -1511,6 +1511,8 @@ fn enter_battlefield(s: &mut GameState, id: ObjectId, choose_enchanted: bool) {
             attack_target: None,
             turning_face_up: None,
             becomes_chosen: false,
+            copy_enters_tapped: false,
+            copy_enters_with: vec![],
         });
         // Rule 603.6a: it entered with the rest of the batch, though its
         // entry completes once its choices are made.
@@ -3177,10 +3179,16 @@ fn ask_enter_choice(s: &mut GameState) -> bool {
             .chain(crate::mechanics::riot::counters(&entering))
             .chain(crate::mechanics::unleash::counters(&entering))
             .chain(entering.chosen_counters.iter().map(|k| (k.clone(), 1)))
+            .chain(entering.copy_enters_with.iter().cloned())
             .map(|(kind, n)| (kind, n, None))
             .chain(crate::mechanics::tribute::counters(s, &entering))
             .collect();
         s.entering.remove(0);
+        if entering.copy_enters_tapped
+            && let Some(o) = s.object_mut(entering.object)
+        {
+            o.put_onto_battlefield_tapped = true;
+        }
         complete_entry_with(
             s,
             entering.object,
@@ -3452,6 +3460,8 @@ pub(crate) fn await_face_up_choice(s: &mut GameState, id: ObjectId, by: PlayerId
             attack_target: None,
             turning_face_up: Some(by),
             becomes_chosen: false,
+            copy_enters_tapped: false,
+            copy_enters_with: vec![],
         },
     );
 }
@@ -3725,7 +3735,8 @@ pub(crate) fn answer_enter_as_copy(
             let own_values = crate::mechanics::prototype::own_values(obj);
             let ctx = entering_context(s, object);
             let except = except.computed(|a| crate::engine::resolve::amount(s, &ctx, a));
-            let mut extra = copy_with_exceptions(&mut card, &own_values, &except);
+            let types = |card: &CardDefinition| permanent_types_as(s, object, card);
+            let mut extra = copy_with_exceptions(&mut card, &own_values, &except, &types);
             // Rule 702.128b: "if this creature was embalmed".
             let embalmed = obj.embalmed;
             extra.extend(conditional_exceptions(
@@ -3735,6 +3746,7 @@ pub(crate) fn answer_enter_as_copy(
                 &except,
                 (chosen, object, obj.controller),
                 embalmed,
+                &types,
             ));
             extra.extend(copied_object_counters(
                 s,
@@ -3805,13 +3817,18 @@ pub(crate) fn answer_enter_as_copy(
             // enchant, chosen once what it copies is settled.
             let unattached = obj.attached_to.is_none() && obj.attached_to_player.is_none();
             let chooses = unattached && has_enchant(s, object);
+            // Rules 614.1c / 707.9e: "enters tapped as a copy", "enters with
+            // an additional counter": kept until its entry completes, in
+            // place of what an earlier copy effect gave it.
+            let mut put_now = vec![];
             if let Some(e) = s.entering.iter_mut().find(|e| e.object == object) {
                 e.choose_enchanted = chooses;
-            }
-            let obj = s.object_mut(object).unwrap();
-            // Rules 614.1c / 707.9e: "enter tapped as a copy".
-            if except.enters_tapped {
-                obj.put_onto_battlefield_tapped = true;
+                if e.turning_face_up.is_some() {
+                    put_now = extra;
+                } else {
+                    e.copy_enters_tapped = except.enters_tapped;
+                    e.copy_enters_with = extra;
+                }
             }
             for ability in &except.until_end_of_turn {
                 crate::engine::resolve::add_continuous_with(
@@ -3821,9 +3838,8 @@ pub(crate) fn answer_enter_as_copy(
                     crate::state::Duration::UntilEndOfTurn,
                 );
             }
-            // Rule 122.6a: counters it enters with are put by its controller.
             let by = s.object(object).unwrap().controller;
-            for (counter, n) in extra {
+            for (counter, n) in put_now {
                 crate::engine::resolve::put_counters(s, object, &counter, n, by);
             }
             let obj = s.object_mut(object).unwrap();
@@ -5575,23 +5591,67 @@ pub(crate) fn discard_to_library_top(
 /// into the copy's, applying the copy effect's exceptions; `own` is what
 /// the copying object really is. Returns the counters it enters or becomes
 /// a copy with (707.9e-f). A flip card's other half gets the exceptions
-/// too (110.5c's example).
+/// too (110.5c's example). `types` is what `CopyCountersIf::CopyIs` looks
+/// at.
 pub(crate) fn copy_with_exceptions(
     card: &mut CardDefinition,
     own: &CardDefinition,
     except: &crate::ability::CopyExceptions,
+    types: TypesAs,
 ) -> Vec<(CounterKind, u32)> {
     if let Some(flip) = &mut card.flip {
-        half_with_exceptions(&mut flip.other_half, own, except);
+        half_with_exceptions(&mut flip.other_half, own, except, types);
         flip.other_half.is_token = false;
     }
-    half_with_exceptions(card, own, except)
+    half_with_exceptions(card, own, except, types)
+}
+
+/// Rule 707.9f: the card types the copy would have with these copiable
+/// values, whatever applies to it included: Gideon Blackblade is a creature
+/// on its controller's turn.
+pub(crate) type TypesAs<'a> = &'a dyn Fn(&CardDefinition) -> Vec<crate::card::CardType>;
+
+/// `TypesAs` for the permanent `id`, entering or already there.
+pub(crate) fn permanent_types_as(
+    s: &GameState,
+    id: ObjectId,
+    card: &CardDefinition,
+) -> Vec<crate::card::CardType> {
+    let mut there = s.clone();
+    // Rule 708.11: it's being turned face up.
+    let turning = s
+        .entering
+        .iter()
+        .any(|e| e.object == id && e.turning_face_up.is_some());
+    if let Some(o) = there.object_mut(id) {
+        o.card = card.clone().into();
+        if turning {
+            o.face_down = false;
+            o.face_down_as = None;
+        }
+    }
+    entry_characteristics(&there, id).map_or_else(Vec::new, |c| c.types.clone())
+}
+
+/// `TypesAs` for a token `controller` creates (rule 614.12).
+pub(crate) fn token_types_as(
+    s: &GameState,
+    controller: PlayerId,
+    card: &CardDefinition,
+) -> Vec<crate::card::CardType> {
+    let mut there = s.clone();
+    let id = there.new_object(card.clone(), controller, Zone::Battlefield);
+    there.battlefield.push(id);
+    there
+        .characteristics_arc(id)
+        .map_or_else(Vec::new, |c| c.types.clone())
 }
 
 fn half_with_exceptions(
     card: &mut CardDefinition,
     own: &CardDefinition,
     except: &crate::ability::CopyExceptions,
+    types: TypesAs,
 ) -> Vec<(CounterKind, u32)> {
     // Rule 707.9b: the exceptions modify the copied values.
     if let Some(name) = &except.name {
@@ -5711,7 +5771,7 @@ fn half_with_exceptions(
         .add_abilities_if
         .iter()
         .filter(|(c, _)| match c {
-            CopyCountersIf::CopyIs(t) => card.types.contains(t),
+            CopyCountersIf::CopyIs(t) => types(card).contains(t),
             CopyCountersIf::Always => true,
             CopyCountersIf::Copied(_) | CopyCountersIf::Embalmed => false,
         })
@@ -5726,7 +5786,7 @@ fn half_with_exceptions(
         .counters_if
         .iter()
         .filter(|(c, _, _)| match c {
-            CopyCountersIf::CopyIs(t) => card.types.contains(t),
+            CopyCountersIf::CopyIs(t) => types(card).contains(t),
             CopyCountersIf::Always => true,
             CopyCountersIf::Copied(_) | CopyCountersIf::Embalmed => false,
         })
@@ -5746,11 +5806,12 @@ pub(crate) fn conditional_exceptions(
     except: &crate::ability::CopyExceptions,
     (copied, copy, controller): (ObjectId, ObjectId, PlayerId),
     embalmed: bool,
+    types: TypesAs,
 ) -> Vec<(CounterKind, u32)> {
     let mut counters = vec![];
     for (condition, more) in &except.except_if {
         let holds = match condition {
-            CopyCountersIf::CopyIs(t) => card.types.contains(t),
+            CopyCountersIf::CopyIs(t) => types(card).contains(t),
             CopyCountersIf::Always => true,
             CopyCountersIf::Embalmed => embalmed,
             CopyCountersIf::Copied(filter) => crate::engine::targets::matches_now_or_last_known(
@@ -5761,7 +5822,7 @@ pub(crate) fn conditional_exceptions(
             ),
         };
         if holds {
-            counters.extend(copy_with_exceptions(card, own, more));
+            counters.extend(copy_with_exceptions(card, own, more, types));
         }
     }
     counters

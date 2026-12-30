@@ -1,0 +1,145 @@
+{
+  "oracle_id": "4240dab9-ace7-490d-97c3-489a9fd52038",
+  "name": "Callidus Assassin",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 4
+      },
+      {
+        "Colored": "Blue"
+      },
+      {
+        "Colored": "Black"
+      }
+    ]
+  },
+  "colors": [
+    "Blue",
+    "Black"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Shapeshifter",
+    "Assassin"
+  ],
+  "power": 3,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Flash"
+    },
+    {
+      "Static": {
+        "EntersAsCopy": {
+          "of": {
+            "zone": "Battlefield",
+            "all": [
+              {
+                "Type": [
+                  "Creature"
+                ]
+              }
+            ]
+          },
+          "except": {
+            "name": null,
+            "power_toughness": null,
+            "add_types": [],
+            "add_subtypes": [],
+            "not_legendary": false,
+            "counters_if": [],
+            "keep_color": false,
+            "add_abilities": [
+              {
+                "Triggered": {
+                  "trigger": {
+                    "On": {
+                      "kind": "Entered",
+                      "when": [
+                        {
+                          "Object": {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Source": "Itself"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "condition": null,
+                  "targets": [
+                    {
+                      "filter": {
+                        "Object": {
+                          "zone": "Battlefield",
+                          "all": [
+                            {
+                              "Type": [
+                                "Creature"
+                              ]
+                            },
+                            {
+                              "Not": {
+                                "Source": "Itself"
+                              }
+                            },
+                            {
+                              "Shares": {
+                                "quality": "Name",
+                                "with": {
+                                  "zone": "Battlefield",
+                                  "all": [
+                                    {
+                                      "Source": "Itself"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "optional": true,
+                      "different_controller_from": null,
+                      "any_number": false,
+                      "separate_word": false,
+                      "same_zone_as": null,
+                      "attached_to_target": null,
+                      "distinct_controllers": false,
+                      "one_per_card_type": false
+                    }
+                  ],
+                  "effect": {
+                    "Destroy": {
+                      "Target": 0
+                    }
+                  },
+                  "modes": [],
+                  "once_per_turn": false,
+                  "modes_once": false,
+                  "choose": 0,
+                  "text": "When this creature enters, destroy up to one other target creature with the same name as this creature.",
+                  "do_only_once_each_turn": false,
+                  "choose_up_to": false
+                }
+              }
+            ],
+            "enters_tapped": true
+          },
+          "then": null
+        }
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false
+}

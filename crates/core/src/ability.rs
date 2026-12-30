@@ -4226,8 +4226,9 @@ impl CopyExceptions {
     mtg_engine_derive::Walk,
 )]
 pub enum CopyCountersIf {
-    /// Rule 707.9f: "if it's a [card type]": the copy, as the copy effect
-    /// without that exception would make it, has the type.
+    /// Rule 707.9f: "if it's a [card type]": the permanent, as the copy
+    /// effect without that exception would make it, has the type, by its
+    /// own static abilities or another effect too (614.12).
     CopyIs(crate::card::CardType),
     /// "If you control that creature": the copied object matches the
     /// filter, judged for the copy's controller as it becomes a copy.

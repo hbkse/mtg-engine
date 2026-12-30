@@ -138,6 +138,7 @@ pub mod ids {
     pub const BURNING_WISH: OracleId = OracleId::from_static("13a884b5-8970-4d71-9082-a8b6c8db9a01");
     pub const BURNISHED_HART: OracleId = OracleId::from_static("893fed41-c144-433f-af88-bc7d419b7fb3");
     pub const BURST_LIGHTNING: OracleId = OracleId::from_static("ac2086fe-98ee-4280-9c7c-c5c2d6548a8b");
+    pub const CALLIDUS_ASSASSIN: OracleId = OracleId::from_static("4240dab9-ace7-490d-97c3-489a9fd52038");
     pub const CANCEL: OracleId = OracleId::from_static("7d00fb28-ea6c-49a9-b4af-ffb38860a9a7");
     pub const CAPTAINS_HOOK: OracleId = OracleId::from_static("25143290-2dd5-4def-a857-a1db6d3ed2eb");
     pub const CAPTIVATING_VAMPIRE: OracleId = OracleId::from_static("acd382ee-94fb-4a29-b14e-c2a3c6dde7e0");
@@ -377,6 +378,7 @@ pub mod ids {
     pub const GIANT_CINDERMAW: OracleId = OracleId::from_static("bd0c0e85-ff24-46c9-a547-4f633355c131");
     pub const GIANT_GROWTH: OracleId = OracleId::from_static("5748ebf1-24e3-499d-ab7c-c2cebd462a24");
     pub const GIANT_SPIDER: OracleId = OracleId::from_static("e740ce2f-2134-473c-afa1-1b6d2d1e38ef");
+    pub const GIDEON_BLACKBLADE: OracleId = OracleId::from_static("813c19f5-3580-488d-9eee-c7a563def532");
     pub const GIGANTIC_BIG_BEAR: OracleId = OracleId::from_static("88d7bd11-7b1d-426c-8552-01448531c6ad");
     pub const GIGANTOPLASM: OracleId = OracleId::from_static("52fdfe4b-10a7-421d-80ea-f6c39013062b");
     pub const GIGANTOSAURUS: OracleId = OracleId::from_static("e666bae7-dd51-4921-8b89-7e8d423caba0");
@@ -423,6 +425,7 @@ pub mod ids {
     pub const HALLOW: OracleId = OracleId::from_static("60b6a31f-043e-4de3-ad37-67eec02114f8");
     pub const HALLOWED_MOONLIGHT: OracleId = OracleId::from_static("e9541db2-2874-4307-b896-c403f6d82e68");
     pub const HALL_OF_THE_BANDIT_LORD: OracleId = OracleId::from_static("32fe7ac4-86f5-44af-9f73-ee8f6a9ce2ba");
+    pub const HARDENED_SCALES: OracleId = OracleId::from_static("a1f3da21-af6d-450e-bf0b-985d158418e6");
     pub const HARMLESS_OFFERING: OracleId = OracleId::from_static("f5d32e5f-066b-42cf-8dd1-072a96275313");
     pub const HARMONIZE: OracleId = OracleId::from_static("7eff84f1-f772-497a-b350-bbc93d0230f7");
     pub const HAUNTED_PLATE_MAIL: OracleId = OracleId::from_static("84594f86-724b-4f6b-b374-2265a00db566");
@@ -539,6 +542,7 @@ pub mod ids {
     pub const LEVELER: OracleId = OracleId::from_static("ba1d34ab-7529-4f47-a5e7-7d8f66d7b901");
     pub const LEVIATHAN: OracleId = OracleId::from_static("d8c49932-9b4f-4cb0-a7e9-4b7eb12203ee");
     pub const LEYLINE_AXE: OracleId = OracleId::from_static("4f597675-0f6d-438c-990c-337171927a5e");
+    pub const LEYLINE_OF_ANTICIPATION: OracleId = OracleId::from_static("9dc65ffe-17fc-4280-b4bd-78073ac7e12b");
     pub const LEYLINE_OF_RESONANCE: OracleId = OracleId::from_static("f69574dd-097f-4908-9cab-344b0eb39c62");
     pub const LEYLINE_OF_SANCTITY: OracleId = OracleId::from_static("492e0e6c-8c27-4376-938b-f8a8b6205810");
     pub const LEYLINE_OF_THE_VOID: OracleId = OracleId::from_static("f4e32fc1-1b8d-441e-8e76-71f19f98e925");
@@ -830,6 +834,7 @@ pub mod ids {
     pub const SENTINEL: OracleId = OracleId::from_static("c30e8efb-d097-4388-8d5c-1037ccc29fba");
     pub const SERAPH: OracleId = OracleId::from_static("a1c50bd1-120d-44ac-af20-13a90fc991e6");
     pub const SERRA_ANGEL: OracleId = OracleId::from_static("4b7ac066-e5c7-43e6-9e7e-2739b24a905d");
+    pub const SERVANT_OF_THE_SCALE: OracleId = OracleId::from_static("7d404420-e3de-47a8-a159-2f634a73f2c9");
     pub const SEVERED_LEGION: OracleId = OracleId::from_static("34a8a658-a5f6-406f-99d8-c32ea2e26202");
     pub const SHADOWBORN_APOSTLE: OracleId = OracleId::from_static("595a15f0-77f3-4544-8acc-10630e12cc14");
     pub const SHADOWSPEAR: OracleId = OracleId::from_static("8b27326f-e7b8-4a4d-b589-df459246d19a");
@@ -1468,6 +1473,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("42081a57-b521-45c2-928d-0a0a4641818d", include_str!("cards/storm_fleet_spy.json")),
     ("42208fea-8c24-451f-861d-6d70c0a7a502", include_str!("cards/moat.json")),
     ("42226b87-0746-4ebf-9fd0-108d508462af", include_str!("cards/clone.json")),
+    ("4240dab9-ace7-490d-97c3-489a9fd52038", include_str!("cards/callidus_assassin.json")),
     ("42bccda5-1754-4619-b94f-7a72f934a718", include_str!("cards/titania_voice_of_gaea.json")),
     ("43037ef5-09e8-4881-beff-ed38cf7574c6", include_str!("cards/heirloom_epic.json")),
     ("43230d70-4d60-4ceb-bb45-fbc043280652", include_str!("cards/titania_gaea_incarnate.json")),
@@ -1722,6 +1728,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("7c779721-cd1b-4696-9ae9-68ccc284ed2a", include_str!("cards/aetherize.json")),
     ("7d00fb28-ea6c-49a9-b4af-ffb38860a9a7", include_str!("cards/cancel.json")),
     ("7d079c78-b2a9-444f-ab54-c61c041baa6d", include_str!("cards/selfless_squire.json")),
+    ("7d404420-e3de-47a8-a159-2f634a73f2c9", include_str!("cards/servant_of_the_scale.json")),
     ("7d4b6613-9000-4f53-9737-fe0338f3f629", include_str!("cards/erudite_wizard.json")),
     ("7da0e5de-3e4c-420a-8685-991206100b9d", include_str!("cards/zetalpa_primal_dawn.json")),
     ("7de464e3-fae3-44cc-8233-776fc727c00a", include_str!("cards/dazzling_angel.json")),
@@ -1737,6 +1744,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("808d5a67-8c38-42f5-9413-8771d8b4ae38", include_str!("cards/mistcaller.json")),
     ("80bc56a9-40e0-48da-ae86-190e39c8a4a3", include_str!("cards/copy_artifact.json")),
     ("80ea56ad-e741-4a85-b4e8-ce62e7d593d5", include_str!("cards/blanchwood_armor.json")),
+    ("813c19f5-3580-488d-9eee-c7a563def532", include_str!("cards/gideon_blackblade.json")),
     ("814b87fe-2a75-4ff2-8637-7e69e3fb285b", include_str!("cards/marauding_blight_priest.json")),
     ("814f06aa-b48e-4c7f-b4cd-595d89176d0e", include_str!("cards/rise_fall.json")),
     ("8161248c-16a3-47db-a3ae-cdfd878d49e0", include_str!("cards/terror_of_mount_velus.json")),
@@ -1848,6 +1856,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("9d637892-26d7-46f1-bd7d-89bda523f649", include_str!("cards/necrotic_plague.json")),
     ("9d95d173-5c7f-4e0c-bcdc-9b90fcd7339b", include_str!("cards/glistener_elf.json")),
     ("9dbc3530-b278-4c8d-b2cc-a09dfac9d5e5", include_str!("cards/reassembling_skeleton.json")),
+    ("9dc65ffe-17fc-4280-b4bd-78073ac7e12b", include_str!("cards/leyline_of_anticipation.json")),
     ("9e43805d-3576-47d4-9331-524869ab99d0", include_str!("cards/flamewake_phoenix.json")),
     ("9e4db334-4698-4986-820f-1daf1bffda83", include_str!("cards/angels_herald.json")),
     ("9f560b83-32d4-4bb4-a956-8f5db18599db", include_str!("cards/banisher_priest.json")),
@@ -1864,6 +1873,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("a1c50bd1-120d-44ac-af20-13a90fc991e6", include_str!("cards/seraph.json")),
     ("a1d02a70-2543-45c6-a9a1-c1941f2f68f3", include_str!("cards/seismic_stomp.json")),
     ("a1ed0f7e-56c3-4866-89c4-77b81a952955", include_str!("cards/remove.json")),
+    ("a1f3da21-af6d-450e-bf0b-985d158418e6", include_str!("cards/hardened_scales.json")),
     ("a1f55890-31c5-4ed4-a2cd-7a4a9f05f8ca", include_str!("cards/reverberate.json")),
     ("a21d321b-2172-4577-a05b-399a019e3448", include_str!("cards/tyvar_the_bellicose.json")),
     ("a24e05fb-dffb-4400-b4ca-22fdde45e7a7", include_str!("cards/conversion.json")),
@@ -2529,6 +2539,7 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Burnished Hart", "893fed41-c144-433f-af88-bc7d419b7fb3"),
     ("Burst Lightning", "ac2086fe-98ee-4280-9c7c-c5c2d6548a8b"),
     ("Call", "5b8472c8-a7e7-46f2-aecf-e954082a5ef5"),
+    ("Callidus Assassin", "4240dab9-ace7-490d-97c3-489a9fd52038"),
     ("Cancel", "7d00fb28-ea6c-49a9-b4af-ffb38860a9a7"),
     ("Captain's Hook", "25143290-2dd5-4def-a857-a1db6d3ed2eb"),
     ("Captivating Vampire", "acd382ee-94fb-4a29-b14e-c2a3c6dde7e0"),
@@ -2799,6 +2810,7 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Giant Cindermaw", "bd0c0e85-ff24-46c9-a547-4f633355c131"),
     ("Giant Growth", "5748ebf1-24e3-499d-ab7c-c2cebd462a24"),
     ("Giant Spider", "e740ce2f-2134-473c-afa1-1b6d2d1e38ef"),
+    ("Gideon Blackblade", "813c19f5-3580-488d-9eee-c7a563def532"),
     ("Gigantic Big Bear", "88d7bd11-7b1d-426c-8552-01448531c6ad"),
     ("Gigantoplasm", "52fdfe4b-10a7-421d-80ea-f6c39013062b"),
     ("Gigantosaurus", "e666bae7-dd51-4921-8b89-7e8d423caba0"),
@@ -2851,6 +2863,7 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Hall of the Bandit Lord", "32fe7ac4-86f5-44af-9f73-ee8f6a9ce2ba"),
     ("Hallow", "60b6a31f-043e-4de3-ad37-67eec02114f8"),
     ("Hallowed Moonlight", "e9541db2-2874-4307-b896-c403f6d82e68"),
+    ("Hardened Scales", "a1f3da21-af6d-450e-bf0b-985d158418e6"),
     ("Harmless Offering", "f5d32e5f-066b-42cf-8dd1-072a96275313"),
     ("Harmonize", "7eff84f1-f772-497a-b350-bbc93d0230f7"),
     ("Haunted Plate Mail", "84594f86-724b-4f6b-b374-2265a00db566"),
@@ -2980,6 +2993,7 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Leveler", "ba1d34ab-7529-4f47-a5e7-7d8f66d7b901"),
     ("Leviathan", "d8c49932-9b4f-4cb0-a7e9-4b7eb12203ee"),
     ("Leyline Axe", "4f597675-0f6d-438c-990c-337171927a5e"),
+    ("Leyline of Anticipation", "9dc65ffe-17fc-4280-b4bd-78073ac7e12b"),
     ("Leyline of Resonance", "f69574dd-097f-4908-9cab-344b0eb39c62"),
     ("Leyline of Sanctity", "492e0e6c-8c27-4376-938b-f8a8b6205810"),
     ("Leyline of the Void", "f4e32fc1-1b8d-441e-8e76-71f19f98e925"),
@@ -3309,6 +3323,7 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Sentinel", "c30e8efb-d097-4388-8d5c-1037ccc29fba"),
     ("Seraph", "a1c50bd1-120d-44ac-af20-13a90fc991e6"),
     ("Serra Angel", "4b7ac066-e5c7-43e6-9e7e-2739b24a905d"),
+    ("Servant of the Scale", "7d404420-e3de-47a8-a159-2f634a73f2c9"),
     ("Severed Legion", "34a8a658-a5f6-406f-99d8-c32ea2e26202"),
     ("Shadowborn Apostle", "595a15f0-77f3-4544-8acc-10630e12cc14"),
     ("Shadowspear", "8b27326f-e7b8-4a4d-b589-df459246d19a"),
@@ -3899,6 +3914,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("42081a57-b521-45c2-928d-0a0a4641818d", "Raid — When this creature enters, if you attacked this turn, draw a card."),
     ("42208fea-8c24-451f-861d-6d70c0a7a502", "Creatures without flying can't attack."),
     ("42226b87-0746-4ebf-9fd0-108d508462af", "You may have this creature enter as a copy of any creature on the battlefield."),
+    ("4240dab9-ace7-490d-97c3-489a9fd52038", "Flash\nPolymorphine — You may have this creature enter tapped as a copy of any creature on the battlefield, except it has \"When this creature enters, destroy up to one other target creature with the same name as this creature.\""),
     ("42bccda5-1754-4619-b94f-7a72f934a718", "Reach\nWhenever one or more land cards are put into your graveyard from anywhere, you gain 2 life.\nAt the beginning of your upkeep, if there are four or more land cards in your graveyard and you both own and control Titania, Voice of Gaea and a land named Argoth, Sanctum of Nature, exile them, then meld them into Titania, Gaea Incarnate."),
     ("43037ef5-09e8-4881-beff-ed38cf7574c6", "{4}, {T}: Draw a card. For each mana in this ability's activation cost, you may tap an untapped creature you control rather than pay that mana. Activate only as a sorcery."),
     ("43230d70-4d60-4ceb-bb45-fbc043280652", "Reach, vigilance, trample, haste\nTitania's power and toughness are each equal to the number of lands you control.\nWhen Titania enters, return all land cards from your graveyard to the battlefield tapped.\n{3}{G}: Put four +1/+1 counters on target land you control. It becomes a 0/0 Elemental creature with haste. It's still a land."),
@@ -4179,6 +4195,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("7c779721-cd1b-4696-9ae9-68ccc284ed2a", "Return all attacking creatures to their owner's hand."),
     ("7d00fb28-ea6c-49a9-b4af-ffb38860a9a7", "Counter target spell."),
     ("7d079c78-b2a9-444f-ab54-c61c041baa6d", "Flash\nWhen this creature enters, prevent all damage that would be dealt to you this turn.\nWhenever damage that would be dealt to you is prevented, put that many +1/+1 counters on this creature."),
+    ("7d404420-e3de-47a8-a159-2f634a73f2c9", "This creature enters with a +1/+1 counter on it.\nWhen this creature dies, put X +1/+1 counters on target creature you control, where X is the number of +1/+1 counters on this creature."),
     ("7d4b6613-9000-4f53-9737-fe0338f3f629", "Whenever you draw your second card each turn, put a +1/+1 counter on this creature."),
     ("7da0e5de-3e4c-420a-8685-991206100b9d", "Flying, double strike, vigilance, trample, indestructible"),
     ("7de464e3-fae3-44cc-8233-776fc727c00a", "Flying\nWhenever another creature you control enters, you gain 1 life."),
@@ -4194,6 +4211,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("808d5a67-8c38-42f5-9413-8771d8b4ae38", "Sacrifice this creature: Until end of turn, if a nontoken creature would enter and it wasn't cast, exile it instead."),
     ("80bc56a9-40e0-48da-ae86-190e39c8a4a3", "You may have this enchantment enter as a copy of any artifact on the battlefield, except it's an enchantment in addition to its other types."),
     ("80ea56ad-e741-4a85-b4e8-ce62e7d593d5", "Enchant creature\nEnchanted creature gets +1/+1 for each Forest you control."),
+    ("813c19f5-3580-488d-9eee-c7a563def532", "During your turn, Gideon Blackblade is a 4/4 Human Soldier creature with indestructible that's still a planeswalker.\nPrevent all damage that would be dealt to Gideon Blackblade during your turn.\n+1: Up to one other target creature you control gains your choice of vigilance, lifelink, or indestructible until end of turn.\n−6: Exile target nonland permanent."),
     ("814b87fe-2a75-4ff2-8637-7e69e3fb285b", "Whenever you gain life, each opponent loses 1 life."),
     ("814c8e0b-694e-4b65-a0b6-518ac005b218", "Flying, vigilance"),
     ("814f06aa-b48e-4c7f-b4cd-595d89176d0e", "Return target creature card from a graveyard and target creature on the battlefield to their owners' hands.\n//\nTarget player reveals two cards at random from their hand, then discards each nonland card revealed this way."),
@@ -4313,6 +4331,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("9d637892-26d7-46f1-bd7d-89bda523f649", "Enchant creature\nEnchanted creature has \"At the beginning of your upkeep, sacrifice this creature.\"\nWhen enchanted creature dies, its controller chooses target creature one of their opponents controls. Return this card from its owner's graveyard to the battlefield attached to that creature."),
     ("9d95d173-5c7f-4e0c-bcdc-9b90fcd7339b", "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)"),
     ("9dbc3530-b278-4c8d-b2cc-a09dfac9d5e5", "{1}{B}: Return this card from your graveyard to the battlefield tapped."),
+    ("9dc65ffe-17fc-4280-b4bd-78073ac7e12b", "If this card is in your opening hand, you may begin the game with it on the battlefield.\nYou may cast spells as though they had flash."),
     ("9e43805d-3576-47d4-9331-524869ab99d0", "Flying, haste\nThis creature attacks each combat if able.\nFerocious — At the beginning of combat on your turn, if you control a creature with power 4 or greater, you may pay {R}. If you do, return this card from your graveyard to the battlefield."),
     ("9e4db334-4698-4986-820f-1daf1bffda83", "{2}{W}, {T}, Sacrifice a green creature, a white creature, and a blue creature: Search your library for a card named Empyrial Archangel, put it onto the battlefield, then shuffle."),
     ("9f560b83-32d4-4bb4-a956-8f5db18599db", "When this creature enters, exile target creature an opponent controls until this creature leaves the battlefield."),
@@ -4331,6 +4350,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("a1c50bd1-120d-44ac-af20-13a90fc991e6", "Flying\nWhenever a creature dealt damage by this creature this turn dies, put that card onto the battlefield under your control at the beginning of the next end step. Sacrifice the creature when you lose control of this creature."),
     ("a1d02a70-2543-45c6-a9a1-c1941f2f68f3", "Creatures without flying can't block this turn."),
     ("a1ed0f7e-56c3-4866-89c4-77b81a952955", "Cast this spell only during the declare attackers step and only if you've been attacked this step.\nReturn target attacking creature to its owner's hand."),
+    ("a1f3da21-af6d-450e-bf0b-985d158418e6", "If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead."),
     ("a1f55890-31c5-4ed4-a2cd-7a4a9f05f8ca", "Copy target instant or sorcery spell. You may choose new targets for the copy."),
     ("a21d321b-2172-4577-a05b-399a019e3448", "Whenever one or more Elves you control attack, they gain deathtouch until end of turn.\nEach creature you control has \"Whenever a mana ability of this creature resolves, put a number of +1/+1 counters on it equal to the amount of mana this creature produced. This ability triggers only once each turn.\""),
     ("a24e05fb-dffb-4400-b4ca-22fdde45e7a7", "At the beginning of your upkeep, sacrifice this enchantment unless you pay {W}{W}.\nAll Mountains are Plains."),
@@ -5736,6 +5756,7 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("42226b87-0746-4ebf-9fd0-108d508462af", "sld", "7164"),
     ("42226b87-0746-4ebf-9fd0-108d508462af", "sum", "51"),
     ("42226b87-0746-4ebf-9fd0-108d508462af", "tle", "11"),
+    ("4240dab9-ace7-490d-97c3-489a9fd52038", "40k", "109"),
     ("42bccda5-1754-4619-b94f-7a72f934a718", "bro", "193"),
     ("43037ef5-09e8-4881-beff-ed38cf7574c6", "blb", "246"),
     ("43230d70-4d60-4ceb-bb45-fbc043280652", "bro", "256b"),
@@ -6842,6 +6863,9 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("7d079c78-b2a9-444f-ab54-c61c041baa6d", "c21", "103"),
     ("7d079c78-b2a9-444f-ab54-c61c041baa6d", "ltc", "176"),
     ("7d079c78-b2a9-444f-ab54-c61c041baa6d", "mkc", "82"),
+    ("7d404420-e3de-47a8-a159-2f634a73f2c9", "dtk", "203"),
+    ("7d404420-e3de-47a8-a159-2f634a73f2c9", "j22", "727"),
+    ("7d404420-e3de-47a8-a159-2f634a73f2c9", "j25", "711"),
     ("7d4b6613-9000-4f53-9737-fe0338f3f629", "fdn", "37"),
     ("7da0e5de-3e4c-420a-8685-991206100b9d", "c19", "79"),
     ("7da0e5de-3e4c-420a-8685-991206100b9d", "c20", "107"),
@@ -6906,6 +6930,8 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("80ea56ad-e741-4a85-b4e8-ce62e7d593d5", "fdn", "213"),
     ("80ea56ad-e741-4a85-b4e8-ce62e7d593d5", "m19", "169"),
     ("80ea56ad-e741-4a85-b4e8-ce62e7d593d5", "usg", "237"),
+    ("813c19f5-3580-488d-9eee-c7a563def532", "sld", "503"),
+    ("813c19f5-3580-488d-9eee-c7a563def532", "war", "13"),
     ("814b87fe-2a75-4ff2-8637-7e69e3fb285b", "fdn", "178"),
     ("814b87fe-2a75-4ff2-8637-7e69e3fb285b", "j22", "439"),
     ("814b87fe-2a75-4ff2-8637-7e69e3fb285b", "znr", "112"),
@@ -7305,6 +7331,9 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("9dbc3530-b278-4c8d-b2cc-a09dfac9d5e5", "m19", "116"),
     ("9dbc3530-b278-4c8d-b2cc-a09dfac9d5e5", "sld", "1406"),
     ("9dbc3530-b278-4c8d-b2cc-a09dfac9d5e5", "tdc", "195"),
+    ("9dc65ffe-17fc-4280-b4bd-78073ac7e12b", "clb", "726"),
+    ("9dc65ffe-17fc-4280-b4bd-78073ac7e12b", "m11", "61"),
+    ("9dc65ffe-17fc-4280-b4bd-78073ac7e12b", "m20", "64"),
     ("9e43805d-3576-47d4-9331-524869ab99d0", "fdn", "198"),
     ("9e43805d-3576-47d4-9331-524869ab99d0", "frf", "100"),
     ("9e4db334-4698-4986-820f-1daf1bffda83", "ala", "2"),
@@ -7343,6 +7372,15 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("a1d02a70-2543-45c6-a9a1-c1941f2f68f3", "ema", "146"),
     ("a1d02a70-2543-45c6-a9a1-c1941f2f68f3", "m14", "152"),
     ("a1ed0f7e-56c3-4866-89c4-77b81a952955", "p02", "43"),
+    ("a1f3da21-af6d-450e-bf0b-985d158418e6", "2x2", "151"),
+    ("a1f3da21-af6d-450e-bf0b-985d158418e6", "40k", "215"),
+    ("a1f3da21-af6d-450e-bf0b-985d158418e6", "c16", "152"),
+    ("a1f3da21-af6d-450e-bf0b-985d158418e6", "fic", "307"),
+    ("a1f3da21-af6d-450e-bf0b-985d158418e6", "ktk", "133"),
+    ("a1f3da21-af6d-450e-bf0b-985d158418e6", "lcc", "243"),
+    ("a1f3da21-af6d-450e-bf0b-985d158418e6", "pip", "200"),
+    ("a1f3da21-af6d-450e-bf0b-985d158418e6", "sld", "2365"),
+    ("a1f3da21-af6d-450e-bf0b-985d158418e6", "soc", "272"),
     ("a1f55890-31c5-4ed4-a2cd-7a4a9f05f8ca", "40k", "207"),
     ("a1f55890-31c5-4ed4-a2cd-7a4a9f05f8ca", "m11", "155"),
     ("a1f55890-31c5-4ed4-a2cd-7a4a9f05f8ca", "m12", "152"),

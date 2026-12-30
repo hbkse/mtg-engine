@@ -1798,7 +1798,7 @@ type Copied = { components: usize, values: SavedCard };
 
 /** When a copy effect's additional counters apply (rule 707.9e: an additional effect of the copy effect, not a copiable value). */
 type CopyCountersIf =
-  | { CopyIs: CardType }  // Rule 707.9f: "if it's a [card type]": the copy, as the copy effect without that exception would make it, has the type.
+  | { CopyIs: CardType }  // Rule 707.9f: "if it's a [card type]": the permanent, as the copy effect without that exception would make it, has the type, by its own static abilities or another effect too (614.12).
   | { Copied: ObjectFilter }  // "If you control that creature": the copied object matches the filter, judged for the copy's controller as it becomes a copy.
   | "Always"  // No condition: "except it enters with an additional +1/+1 counter on it" (rule 707.9e).
   | "Embalmed"  // "If this creature was embalmed" (rule 702.128b): the copy is a token a resolving embalm ability created.
@@ -3366,6 +3366,10 @@ type EnteringChoice = {
   turning_face_up?: PlayerId | null;
   /** Rule 708.11: its `AlsoAsTurnedFaceUp(AsEntersBecomes)` choice was made in this pass (the ability stays, to apply again the next time it's turned face up). */
   becomes_chosen?: boolean;
+  /** Rules 614.1c / 707.9e: the copy effect it enters with has it enter tapped. */
+  copy_enters_tapped?: boolean;
+  /** Rules 122.6a / 707.9e: the additional counters that copy effect has it enter with. */
+  copy_enters_with?: ([CounterKind, u32])[];
 };
 
 /** What a permanent put onto the battlefield enters attached to (rule 303.4f): an object, or a player (702.5d: an Aura that enchants players). */
