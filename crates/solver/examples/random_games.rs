@@ -2,7 +2,8 @@
 //! reports each state that breaks a rule that always holds, with the last
 //! actions that led there: a card lost or made out of nothing, a token off
 //! the battlefield, a creature left with lethal damage, an effect that
-//! outlives its turn, a panic.
+//! outlives its turn, a game that goes on otherwise once saved and loaded, a
+//! panic.
 //!
 //! ```text
 //! cargo run --release -p mtg-engine-solver --features jemalloc --example random_games -- <seconds> <first seed>
@@ -287,14 +288,50 @@ fn answer(s: &GameState, p: PlayerId, dice: &mut Dice) -> Option<GameState> {
     .find_map(|a| apply(s, a, &flags()).ok())
 }
 
-/// Five permanents, four cards in hand and in the graveyard and twelve in the
-/// library for each player, and ten mana for player 0.
-fn position(all: &[CardDefinition], dice: &mut Dice, seed: u64) -> GameState {
+/// The cards to draw positions from.
+struct Cards {
+    all: Vec<CardDefinition>,
+    /// Those that change how others work (copies, control, replacement and
+    /// static effects), where mistakes hide: half of what's drawn.
+    meddling: Vec<CardDefinition>,
+}
+
+impl Cards {
+    fn new() -> Cards {
+        let all: Vec<CardDefinition> = cards::compiled_cards()
+            .into_iter()
+            .filter(|c| !c.is_token && !c.is_meld_back_face())
+            .collect();
+        let says = ["Cop", "Replace", "GainControl", "Exchange", "Static"];
+        let meddles = |c: &&CardDefinition| {
+            let c = serde_json::to_string(c).expect("a card serializes");
+            says.iter().any(|word| c.contains(&format!("\"{word}")))
+        };
+        let meddling = all.iter().filter(meddles).cloned().collect();
+        Cards { all, meddling }
+    }
+
+    fn draw(
+        &self,
+        n: usize,
+        dice: &mut Dice,
+        wanted: fn(&CardDefinition) -> bool,
+    ) -> Vec<&CardDefinition> {
+        std::iter::repeat_with(|| {
+            let from = [&self.all, &self.meddling][dice.below(2)];
+            &from[dice.below(from.len())]
+        })
+        .filter(|c| wanted(c))
+        .take(n)
+        .collect()
+    }
+}
+
+/// Five permanents, some turned over or with counters, four cards in hand and
+/// in the graveyard and twelve in the library for each player, and ten mana
+/// for player 0.
+fn position(cards: &Cards, dice: &mut Dice, seed: u64) -> GameState {
     let id = |c: &CardDefinition| c.oracle_id.clone().expect("a card has one");
-    let mut any = |n: usize, wanted: fn(&CardDefinition) -> bool| -> Vec<OracleId> {
-        let picks = std::iter::repeat_with(|| &all[dice.below(all.len())]);
-        picks.filter(|c| wanted(c)).take(n).map(id).collect()
-    };
     let stays = |c: &CardDefinition| {
         !c.has_type(CardType::Instant)
             && !c.has_type(CardType::Sorcery)
@@ -302,12 +339,26 @@ fn position(all: &[CardDefinition], dice: &mut Dice, seed: u64) -> GameState {
     };
     let mut start = Scenario::new().seed(seed);
     for p in [YOU, OPP] {
+        for c in cards.draw(5, dice, stays) {
+            // Rule 712.12: a back face that's an instant or sorcery is never up.
+            let turns = c.back_face_definition().is_some_and(stays) && dice.below(2) == 0;
+            start = match turns {
+                true => start.battlefield_transformed(p, &[id(c)]),
+                false => start.battlefield(p, &[id(c)]),
+            };
+            if c.is_creature() && dice.below(3) == 0 {
+                start = start.counters(p, &id(c), CounterKind::PlusOnePlusOne, 2);
+            }
+        }
+        let mut any = |n| -> Vec<OracleId> {
+            let drawn = cards.draw(n, dice, |_| true);
+            drawn.into_iter().map(id).collect()
+        };
         start = start
             .life(p, 12)
-            .battlefield(p, &any(5, stays))
-            .hand(p, &any(4, |_| true))
-            .graveyard(p, &any(4, |_| true))
-            .library(p, &any(12, |_| true));
+            .hand(p, &any(4))
+            .graveyard(p, &any(4))
+            .library(p, &any(12));
     }
     use ManaType::{Black, Blue, Green, Red, White};
     for mana in [White, Blue, Black, Red, Green] {
@@ -318,7 +369,7 @@ fn position(all: &[CardDefinition], dice: &mut Dice, seed: u64) -> GameState {
 
 /// Plays `seed`'s game, reporting to `found`, and returns how many states it
 /// went through.
-fn game(seed: u64, all: &[CardDefinition], found: &mut BTreeSet<String>, show: bool) -> u64 {
+fn game(seed: u64, all: &Cards, found: &mut BTreeSet<String>, show: bool) -> u64 {
     let mut dice = Dice(seed);
     let mut s = position(all, &mut dice, seed);
     if show {
@@ -338,11 +389,18 @@ fn game(seed: u64, all: &[CardDefinition], found: &mut BTreeSet<String>, show: b
         let asked = s.pending.as_ref();
         let who = asked.map_or(YOU, |d| d.player());
         let mut next = None;
+        let mut same_once_loaded = true;
         if who == YOU {
             let mut moves = moves_with(&s, &context, &mut Gaps::default(), false);
             while next.is_none() && !moves.is_empty() {
                 let action = moves.swap_remove(dice.below(moves.len())).action;
                 if let Ok(n) = apply(&s, action.clone(), &flags()) {
+                    // What a save leaves out, or a cache keeps too long,
+                    // would show here.
+                    let saved = serde_json::to_string(&s).expect("a state serializes");
+                    let loaded: GameState = serde_json::from_str(&saved).expect("and loads");
+                    same_once_loaded = loaded == s
+                        && apply(&loaded, action.clone(), &flags()).is_ok_and(|m| m == n);
                     let words = describe(&s, &action);
                     line.push(words.unwrap_or_else(|| format!("{action:?}")));
                     next = Some(n);
@@ -361,6 +419,9 @@ fn game(seed: u64, all: &[CardDefinition], found: &mut BTreeSet<String>, show: b
         }
         let mut wrong = wrong(&next);
         wrong.extend(outlived(&s, &next));
+        if !same_once_loaded {
+            wrong.push(format!("the saved game goes on otherwise (step {step})"));
+        }
         // Rule 104.2: what the end of the game leaves behind doesn't matter.
         if !next.is_finished() {
             let (had, has) = (cards(&s), cards(&next));
@@ -396,10 +457,7 @@ fn main() {
         std::process::exit(2);
     };
     let show = std::env::var("SHOW").is_ok();
-    let all: Vec<CardDefinition> = cards::compiled_cards()
-        .into_iter()
-        .filter(|c| !c.is_token && !c.is_meld_back_face())
-        .collect();
+    let all = Cards::new();
     let begun = Instant::now();
     static SEED: AtomicU64 = AtomicU64::new(0);
     static SINCE: AtomicU64 = AtomicU64::new(0);
