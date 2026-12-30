@@ -1303,6 +1303,7 @@ fn answers(s: &GameState, viewer: PlayerId) -> Vec<String> {
             format!("{:?}", q::mana_sources(s, viewer)),
             format!("{:?}", q::attack_options(s, viewer)),
             format!("{:?}", q::special_actions(s, viewer)),
+            format!("{:?}", q::offered_elsewhere(s, viewer)),
         ]);
     }
     out

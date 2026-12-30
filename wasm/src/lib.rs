@@ -582,6 +582,29 @@ pub fn usable_elsewhere(state: &str, player: u8) -> String {
     })
 }
 
+/// `queries::offered_elsewhere`: every card outside `player`'s hand and the
+/// battlefield that something lets them play or activate an ability of from
+/// where it is, whether or not they can right now: `[{ object, zone, label,
+/// now }]`, `label` as in `usable_elsewhere`; `why_not` says what's wanting
+/// for one that isn't usable `now`.
+#[wasm_bindgen]
+pub fn offered_elsewhere(state: &str, player: u8) -> String {
+    on_state(state, |state| {
+        Ok(queries::offered_elsewhere(state, PlayerId(player)))
+    })
+}
+
+/// `queries::why_not`: why `player` can't use the card or permanent `object`
+/// now, as a short sentence ("Not enough mana", "No legal targets", "You
+/// can't play another land this turn"); `null` when they can, and when
+/// there's nothing they could do with it.
+#[wasm_bindgen]
+pub fn why_not(state: &str, player: u8, object: u32) -> String {
+    on_state(state, |state| {
+        Ok(queries::why_not(state, PlayerId(player), ObjectId(object)))
+    })
+}
+
 /// `queries::can_activate`: whether `player` can activate ability
 /// `ability` of `object` right now. Returns `true` or `false`.
 #[wasm_bindgen]

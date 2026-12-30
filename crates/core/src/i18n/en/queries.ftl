@@ -196,6 +196,7 @@ cost-choice-discard-count = discard { $count } { $what }
 cost-choice-discard-count-same-name = discard { $count } { $what } with the same name
 cost-choice-sacrifice-x = sacrifice X { $what }
 cost-choice-discard = discard { $what }
+cost-choice-tap-one = tap { $what }
 cost-choice-tap = tap { $count } untapped { $what }
 cost-choice-tap-sharing-a-creature-type = tap { $count } untapped { $what } that share a creature type
 cost-choice-unattach = unattach { $what }
@@ -211,7 +212,7 @@ cost-choice-put-on-bottom-count = put { $count } { $what } on the bottom of thei
 cost-choice-tap-x = tap X untapped { $what }
 cost-choice-tap-any-number = tap any number of untapped { $what }
 cost-choice-tap-total-power = tap any number of untapped { $what } with total power { $power } or greater
-cost-choice-tap-or-pay = tap an untapped { $what } or pay { $mana }
+cost-choice-tap-or-pay = tap { $what } or pay { $mana }
 cost-choice-crew = crew { $count }: tap other creatures with total power { $count } or more
 cost-choice-saddle = saddle { $count }: tap other creatures with total power { $count } or more
 cost-choice-reveal = reveal { $what } from your hand
@@ -374,6 +375,23 @@ elsewhere-from-graveyard = From graveyard
 elsewhere-from-exile = From exile
 elsewhere-from-library = Top of library
 elsewhere-from-command = Command zone
+
+## Why a card or permanent can't be used now (queries::why_not): a sentence
+## without its full stop, shown when a player tries. Other reasons are those
+## of errors.ftl, capitalized.
+
+why-not-mana = Not enough mana
+why-not-targets = No legal targets
+# $cost: a cost there's nothing to pay with (cost-choice-*: "discard a card").
+why-not-cost = You can't { $cost }
+why-not-sorcery-timing = Only in your main phase, with nothing on the stack
+why-not-land-played = You can't play another land this turn
+why-not-condition = The condition for casting it from there isn't met
+why-not-tapped = It's tapped
+why-not-summoning-sick = It has summoning sickness
+why-not-loyalty = Not enough loyalty
+why-not-loyalty-again = You've already activated one of its loyalty abilities this turn
+why-not-now = You can't use it now
 
 ## Attacking (queries::attack_options).
 

@@ -4,11 +4,14 @@
 //! those with an ability they can activate there (602.1, 113.6b), and those
 //! they can plot from there (702.170f). Each says in a word or
 //! two what lets it be used from there, for a client that shows it with
-//! their hand ("Flashback", "From exile").
+//! their hand ("Flashback", "From exile"). And those cards whether or not
+//! they can be used at this moment ([`offered_elsewhere`]).
 
+use super::casting::Way;
 use super::playable::{PlayableCard, candidates, castable, playable_land};
 use crate::ability::{Ability, Keyword};
 use crate::action::{AlternativeCost, ApplyFlags, GameAction};
+use crate::card::SplitHalf;
 use crate::i18n::tr;
 use crate::ids::{ObjectId, PlayerId};
 use crate::object::GameObject;
@@ -62,9 +65,87 @@ pub fn usable_elsewhere(state: &GameState, player: PlayerId) -> Vec<UsableElsewh
         .collect()
 }
 
+/// One card [`offered_elsewhere`] lists.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, schemars::JsonSchema)]
+pub struct OfferedElsewhere {
+    pub object: ObjectId,
+    /// The zone it's in and is used from.
+    pub zone: Zone,
+    /// What lets it be used from there, as in [`UsableElsewhere`].
+    pub label: String,
+    /// It can be used right now; if not, [`why_not`](super::why_not())
+    /// says why.
+    pub now: bool,
+}
+
+/// Every card outside `player`'s hand and the battlefield that something
+/// lets them play, plot, or activate an ability of from where it is: those
+/// [`usable_elsewhere`] lists, and those only the mana, the targets, the
+/// other costs, the time or a condition is wanting for ("Flashback" on a
+/// card with nothing to target). Not one that can't be used from there this
+/// turn whatever happens: plotted or foretold this turn, or with mayhem and
+/// not discarded this turn. In the same order.
+pub fn offered_elsewhere(state: &GameState, player: PlayerId) -> Vec<OfferedElsewhere> {
+    if state.pending.is_some() || state.priority != Some(player) {
+        return vec![];
+    }
+    let now = usable_elsewhere(state, player);
+    candidates(state, player)
+        .into_iter()
+        .filter(|(_, zone)| *zone != Zone::Hand(player))
+        .filter_map(|(object, zone)| {
+            let usable = now.iter().find(|u| u.object == object);
+            let label = match usable {
+                Some(usable) => usable.label.clone(),
+                // Rule 401.2: nothing is said of a card they can't see.
+                None if !state.knows(object, player) => return None,
+                None => offered(state, player, object, zone)?,
+            };
+            Some(OfferedElsewhere {
+                object,
+                zone,
+                label,
+                now: usable.is_some(),
+            })
+        })
+        .collect()
+}
+
+/// What lets `player` use the card from `zone`, though they can't now.
+fn offered(state: &GameState, player: PlayerId, id: ObjectId, zone: Zone) -> Option<String> {
+    let card = state.object(id)?;
+    let ways = super::why_not::ways_let(state, player, id);
+    let keyword = ways.iter().find_map(|way| {
+        let half = match way.way {
+            Way::Half(half) => Some(half),
+            _ => None,
+        };
+        casting_keyword(state, player, card, way.cost, half)
+    });
+    let land = super::why_not::land_let_from_here(state, player, id);
+    if keyword.is_some() {
+        return keyword;
+    }
+    if land {
+        return on_adventure(player, card)
+            .or_else(|| costless_mayhem(state, player, card))
+            .or_else(|| Some(from_zone(zone)));
+    }
+    if !ways.is_empty() {
+        return Some(from_zone(zone));
+    }
+    let abilities = state.ability_list(id);
+    if let Some(first) = super::why_not::abilities_here(state, player, id).first() {
+        let keyword = abilities.get(*first).and_then(activated_keyword);
+        return Some(keyword.unwrap_or_else(|| from_zone(zone)));
+    }
+    let plots = !crate::mechanics::plot::plot_costs(state, player, id).is_empty();
+    plots.then(|| tr!("elsewhere-plot"))
+}
+
 /// Rules 702.170a / 702.170f: whether `player` can plot the card from where
-/// it is, for one of its plot costs.
-fn plottable(state: &GameState, player: PlayerId, id: ObjectId) -> bool {
+/// it is now, for one of its plot costs.
+pub(super) fn plottable(state: &GameState, player: PlayerId, id: ObjectId) -> bool {
     let costs = crate::mechanics::plot::plot_costs(state, player, id);
     (0..costs.len()).any(|ability| {
         let plot = GameAction::plot(player, id).ability(ability).build();
@@ -114,7 +195,19 @@ fn playing_keyword(
         // with mayhem, discarded this turn.
         return on_adventure(player, card).or_else(|| costless_mayhem(state, player, card));
     };
-    if let Some(alternative) = payment.alternative {
+    casting_keyword(state, player, card, payment.alternative, *half)
+}
+
+/// [`playing_keyword`] for casting the card for `alternative` (`None`: its
+/// mana cost), or that `half` of it.
+fn casting_keyword(
+    state: &GameState,
+    player: PlayerId,
+    card: &GameObject,
+    alternative: Option<AlternativeCost>,
+    half: Option<SplitHalf>,
+) -> Option<String> {
+    if let Some(alternative) = alternative {
         // Rule 702.170d.
         if alternative == AlternativeCost::WithoutPayingManaCost {
             return (card.zone == Zone::Exile && card.plotted_turn.is_some())

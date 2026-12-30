@@ -269,6 +269,13 @@ pub fn without_words<R>(f: impl FnOnce() -> R) -> R {
     f()
 }
 
+/// Runs `f` putting everything in words again, within [`without_words`]: for
+/// the part of a search whose words are kept.
+pub(crate) fn with_words<R>(f: impl FnOnce() -> R) -> R {
+    let _restore = Restore(&WORDLESS, WORDLESS.replace(false));
+    f()
+}
+
 /// Whether it's within [`without_words`].
 pub(crate) fn wordless() -> bool {
     WORDLESS.get()

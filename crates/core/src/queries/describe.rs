@@ -424,8 +424,9 @@ struct Phrase {
     without_tapped: bool,
 }
 
-/// `f` described after the word "untapped", which it doesn't repeat.
-pub fn untapped_filter(f: &ObjectFilter) -> String {
+/// One untapped `f`, with its article: "an untapped creature you control",
+/// "another untapped creature".
+pub fn an_untapped_filter(f: &ObjectFilter) -> String {
     let (another, words) = filter_phrase(
         f,
         Phrase {
@@ -433,7 +434,11 @@ pub fn untapped_filter(f: &ObjectFilter) -> String {
             ..Phrase::default()
         },
     );
-    with_another(another, false, words)
+    if another {
+        tr!("filter-another-untapped", phrase = words)
+    } else {
+        tr!("filter-an-untapped", phrase = words)
+    }
 }
 
 /// "another X" / "other Xs" when `another`.
@@ -2313,7 +2318,7 @@ pub fn describe_cost(c: &Cost) -> String {
         Cost::TapMatching {
             filter, count: 1, ..
         } => {
-            tr!("cost-tap-an-untapped", what = untapped_filter(filter))
+            tr!("cost-tap-an-untapped", what = an_untapped_filter(filter))
         }
         Cost::TapMatching { filter, count, .. } => tr!(
             "cost-tap-untapped",
@@ -2330,7 +2335,7 @@ pub fn describe_cost(c: &Cost) -> String {
         ),
         Cost::TapOrPay { filter, mana } => tr!(
             "cost-tap-or-pay",
-            what = untapped_filter(filter),
+            what = an_untapped_filter(filter),
             mana = mana.to_string()
         ),
         Cost::ReturnMatching {

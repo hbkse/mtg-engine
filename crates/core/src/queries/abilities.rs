@@ -2,6 +2,7 @@
 //! 613), with what activating each asks the client for.
 
 use super::activated_form_of;
+use super::casting::Tried;
 use super::costs::{Attempt, CostChoice, cost_choices_with_x, first_payment};
 use super::describe::{costs_list, describe_ability, short};
 use super::mana::find_payment_with_keyword_payers;
@@ -539,8 +540,23 @@ pub fn activation_action(
     ability: usize,
 ) -> Option<GameAction> {
     i18n::without_words(|| {
-        Attempt::each(|attempt| activation(state, player, object, ability, attempt))
+        Attempt::each(|attempt| activation(state, player, object, ability, attempt, None))
     })
+}
+
+/// Tries every way of activating ability `ability` of `object`, and notes
+/// how they fail; `None` when one doesn't.
+pub(crate) fn try_to_activate(
+    state: &GameState,
+    player: PlayerId,
+    object: ObjectId,
+    ability: usize,
+) -> Option<Tried> {
+    let tried = Tried::default();
+    let activated = i18n::without_words(|| {
+        Attempt::each(|attempt| activation(state, player, object, ability, attempt, Some(&tried)))
+    });
+    activated.is_none().then_some(tried)
 }
 
 fn activation(
@@ -549,6 +565,7 @@ fn activation(
     id: ObjectId,
     ability: usize,
     attempt: &Attempt,
+    tried: Option<&Tried>,
 ) -> Option<GameAction> {
     let abilities = state.ability_list(id);
     let form = activated_form_of(state, id, abilities.get(ability))?;
@@ -597,6 +614,9 @@ fn activation(
             ));
             let choices = cost_choices_with_x(state, player, id, &costs, Some(x));
             let Some(additional) = first_payment(state, player, choices, x, attempt) else {
+                if let Some(tried) = tried {
+                    tried.note_short(|| cost_choices_with_x(state, player, id, &costs, Some(x)));
+                }
                 continue;
             };
             let mut payment = Payment {
@@ -607,6 +627,9 @@ fn activation(
             let Some(targets) = first_legal_targets(at_x, &specs, player, id, Some(x), None) else {
                 continue;
             };
+            if let Some(tried) = tried {
+                tried.targets.set(true);
+            }
             if combination > 0 {
                 let options = combination_options(state, player, id, &form.effect);
                 let mana = match combination_counts(&form.effect).as_slice() {
@@ -641,7 +664,14 @@ fn activation(
                 if let Some(m) = mode {
                     action = action.mode(*m);
                 }
-                find_payment_with_keyword_payers(state, &action.build(), CAN_ACTIVATE_BUDGET).ok()
+                let action = action.build();
+                let paid = find_payment_with_keyword_payers(state, &action, CAN_ACTIVATE_BUDGET);
+                if paid.is_err()
+                    && let Some(tried) = tried
+                {
+                    tried.note_refused(&action);
+                }
+                paid.ok()
             };
             if let Some(paid) = paid_with(&targets) {
                 return Some(paid);

@@ -802,6 +802,42 @@ pub(crate) fn casting_cost<R>(try_it: impl FnOnce() -> R) -> (R, Option<CastingC
     (tried, COST.replace(before).flatten())
 }
 
+/// How far casting a spell got before it was refused, as `how_far` tells it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub(crate) enum CastingStage {
+    /// Nothing lets it be cast from where it is, for that cost.
+    NotLet,
+    /// Something lets it be cast from there (rule 601.3), but not now.
+    Let,
+    /// It may be cast now: what's left is its modes, targets and costs
+    /// (601.2b-h).
+    Begun,
+}
+
+thread_local! {
+    /// What `how_far` is told by the cast it tries; `None` when it isn't
+    /// trying one.
+    static STAGE: std::cell::Cell<Option<CastingStage>> = const { std::cell::Cell::new(None) };
+}
+
+/// `try_it` (casting one spell), and how far that got. A cast that only a
+/// condition of what lets it be cast from there keeps from beginning ("you
+/// may cast this card from your graveyard as long as you control a Zombie",
+/// with no Zombie) got to `CastingStage::Let`.
+pub(crate) fn how_far<R>(try_it: impl FnOnce() -> R) -> (R, CastingStage) {
+    let before = STAGE.replace(Some(CastingStage::NotLet));
+    let tried = try_it();
+    let stage = STAGE.replace(before).unwrap_or(CastingStage::NotLet);
+    (tried, stage)
+}
+
+/// Notes, for `how_far`, that a cast got to `stage`.
+fn note_stage(stage: CastingStage) {
+    if let Some(before) = STAGE.get() {
+        STAGE.set(Some(before.max(stage)));
+    }
+}
+
 /// Notes that something asked what the targets of the spell being cast are.
 pub(crate) fn note_targets_asked() {
     TARGETS_ASKED.set(true);
@@ -1691,7 +1727,7 @@ pub(crate) fn tapped_mana_is_for_spells(s: &GameState, player: PlayerId, source:
 
 /// Looks up an activated ability of a permanent the player controls. Rule
 /// 602.1c: only activated abilities can be activated.
-fn activated_ability(
+pub(crate) fn activated_ability(
     s: &GameState,
     player: PlayerId,
     source: ObjectId,
@@ -5033,6 +5069,55 @@ fn own_permission(s: &GameState, player: PlayerId, obj: &GameObject) -> Option<V
     })
 }
 
+/// For `how_far`: whether `card` (`def` as proposed) may be cast from where
+/// it is for the cost `payment` names, `refused` being why `cast_from` won't
+/// have it now: also at another time (a plotted card outside a main phase,
+/// 702.170d), or if the condition of what lets it were met.
+fn lets_it_be_cast(
+    s: &GameState,
+    player: PlayerId,
+    card: ObjectId,
+    def: &CardDefinition,
+    payment: &Payment,
+    refused: Option<&InvalidAction>,
+) -> bool {
+    let another_time = match refused {
+        None | Some(InvalidAction::SorceryTiming) => true,
+        Some(InvalidAction::WrongZone { .. }) if payment.alternative.is_none() => {
+            let on_its_own = s.object(card).is_some_and(|o| {
+                s.in_graveyard_to_play_from(player, o.zone)
+                    && s.ability_list(card)
+                        .iter()
+                        .any(|a| matches!(a, Ability::CastFromGraveyardIf(_)))
+            });
+            on_its_own
+                || s.permissions_to_play(player, card)
+                    .any(|p| p.has_begun(s) && p.condition.is_some() && !p.free)
+        }
+        Some(_) => false,
+    };
+    // Rule 118.9: the keyword whose cost it is, on this card.
+    another_time
+        && match payment.alternative {
+            None
+            | Some(
+                AlternativeCost::WithoutPayingManaCost
+                | AlternativeCost::LifeEqualToManaValue
+                | AlternativeCost::WaterbendManaValue,
+            ) => true,
+            Some(alternative) => crate::mechanics::alternative_cost(
+                s,
+                player,
+                card,
+                &abilities_as_cast(s, def, card, player),
+                def,
+                alternative,
+                None,
+            )
+            .is_ok(),
+        }
+}
+
 /// Rule 101.2: `player` has "you can't play cards from your hand"
 /// (`StaticAbility::CantPlayFromHand`).
 fn cant_play_from_hand(s: &GameState, player: PlayerId) -> bool {
@@ -5589,7 +5674,12 @@ pub(crate) fn cast_spell(
             reason: crate::i18n::msg!("errors-unknown-card"),
         });
     }
-    let from = cast_from(s, player, card, x, payment, permanent_type)?;
+    let from = cast_from(s, player, card, x, payment, permanent_type);
+    if STAGE.get().is_some() && lets_it_be_cast(s, player, card, &def, payment, from.as_ref().err())
+    {
+        note_stage(CastingStage::Let);
+    }
+    let from = from?;
     // Rule 601.3: cast some other way (flashback, say), it isn't "a spell
     // cast this way", and leaves the permission to the other cards it was
     // given for.
@@ -5694,6 +5784,7 @@ pub(crate) fn cast_spell(
             });
         }
     }
+    note_stage(CastingStage::Begun);
     let min_x = crate::mechanics::offered_min_x(s, card);
     if x < min_x {
         return Err(InvalidAction::InvalidChoice {

@@ -95,6 +95,28 @@ fn usable_elsewhere_lists_cards_with_what_lets_them_be_used() {
     );
 }
 
+/// A card with flashback and no mana for it is offered all the same, and
+/// `why_not` says what's wanting.
+#[test]
+fn offered_elsewhere_and_why_not_cover_what_cant_be_used() {
+    let s = Scenario::new()
+        .battlefield(P0, &cards_named(&["Island", "Island"]))
+        .hand(P0, &cards_named(&["Think Twice"]))
+        .graveyard(P0, &cards_named(&["Think Twice", "Lightning Bolt"]))
+        .build();
+    let buried = s.find_in_graveyard(P0, &card("Think Twice")).unwrap();
+    let held = s.find_in_hand(P0, &card("Think Twice")).unwrap();
+    let s = json(&s);
+    assert_eq!(value(&usable_elsewhere(&s, 0)), serde_json::json!([]));
+    assert_eq!(
+        value(&offered_elsewhere(&s, 0)),
+        serde_json::json!([{ "object": buried.0, "zone": { "Graveyard": 0 },
+            "label": "Flashback", "now": false }])
+    );
+    assert_eq!(value(&why_not(&s, 0, buried.0)), "Not enough mana");
+    assert_eq!(value(&why_not(&s, 0, held.0)), serde_json::Value::Null);
+}
+
 #[test]
 fn opponent_blocks_lists_the_blocks_to_declare() {
     let s = Scenario::new()

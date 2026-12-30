@@ -50,6 +50,12 @@
             "$ref": "#/$defs/UsableElsewhere"
           }
         },
+        "offered_elsewhere": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/OfferedElsewhere"
+          }
+        },
         "modes_to_choose": {
           "anyOf": [
             {
@@ -39850,6 +39856,33 @@
         "alternative"
       ],
       "description": "Rule 118.9: an alternative cost a resolving effect lets a card be cast\nfor, rather than its mana cost (`Effect::CastIfAble::cost`): \"by paying\n[cost] rather than its mana cost\" (miracle, 702.94a), \"by discarding a\ncard rather than paying its mana cost\"."
+    },
+    "OfferedElsewhere": {
+      "type": "object",
+      "properties": {
+        "object": {
+          "$ref": "#/$defs/ObjectId"
+        },
+        "zone": {
+          "$ref": "#/$defs/Zone",
+          "description": "The zone it's in and is used from."
+        },
+        "label": {
+          "type": "string",
+          "description": "What lets it be used from there, as in [`UsableElsewhere`]."
+        },
+        "now": {
+          "type": "boolean",
+          "description": "It can be used right now; if not, [`why_not`](super::why_not())\nsays why."
+        }
+      },
+      "required": [
+        "object",
+        "zone",
+        "label",
+        "now"
+      ],
+      "description": "One card [`offered_elsewhere`] lists."
     },
     "OptionalCostInfo": {
       "type": "object",

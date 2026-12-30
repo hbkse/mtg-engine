@@ -43,7 +43,10 @@
 //!   from any zone, lands and spells, with the action, and their land
 //!   plays this turn ([`land_plays`]); [`playable_lands`] for lands alone.
 //! - [`elsewhere`]: [`usable_elsewhere`], the cards a player can use now
-//!   from outside their hand, each with what lets them ("Flashback").
+//!   from outside their hand, each with what lets them ("Flashback"), and
+//!   [`offered_elsewhere`], those and the ones they can't use at the moment.
+//! - [`why_not`]: [`why_not`](why_not()), why a card or permanent can't be
+//!   used now ("Not enough mana", "No legal targets").
 //! - [`combat`]: [`attack_options`], what each creature may attack (a
 //!   player, a planeswalker, a battle); [`band_options`], which of the
 //!   chosen attackers can attack as a band.
@@ -99,6 +102,7 @@ pub mod special;
 pub mod stack;
 pub mod targets;
 pub mod view;
+pub mod why_not;
 
 pub use crate::i18n::without_words;
 pub use crate::state::DecisionDescription;
@@ -123,7 +127,7 @@ pub use combat::{
 pub use costs::{CostChoice, CostChoiceKind, cost_choices, cost_choices_with_x};
 pub use decisions::{choice_labels, choice_order, pending_description, pending_description_for};
 pub use effects::{EffectView, EffectViewKind, effects_view};
-pub use elsewhere::{UsableElsewhere, usable_elsewhere};
+pub use elsewhere::{OfferedElsewhere, UsableElsewhere, offered_elsewhere, usable_elsewhere};
 pub use log::{ReplacementChoiceText, log_text, replacement_choice_text};
 pub use mana::{
     CastingCost, LifePayable, ManaNeeded, ManaSourceOption, ManaTaken, ManaWay, TriggeredManaAsk,
@@ -149,6 +153,7 @@ pub use view::{
     PhaseView, PhaseWhen, PlayerCounterView, PlayerDesignationView, RoomView, StepView, TurnView,
     board_view, board_view_for, card_summary, dungeon_view, turn_view, turn_view_for,
 };
+pub use why_not::why_not;
 
 use crate::ability::{Ability, ActivatedAbility};
 use crate::card::SplitHalf;

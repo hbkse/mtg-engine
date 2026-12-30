@@ -545,7 +545,7 @@ pub fn pending_cast(state: &GameState) -> Option<PendingCast> {
 /// "you may play that card", even one another player owns), the player with
 /// priority for a card in a graveyard they may play from as though it were
 /// theirs, else its owner.
-fn caster(state: &GameState, id: ObjectId) -> PlayerId {
+pub(crate) fn caster(state: &GameState, id: ObjectId) -> PlayerId {
     resolving_cast(state, id)
         .map(|r| r.player)
         .or_else(|| {
@@ -708,7 +708,11 @@ pub const ALTERNATIVE_COSTS: [AlternativeCost; 32] = [
 /// Whether anything in this game could let `id` be cast for `alternative`,
 /// one with its costs (`AlternativeRoute::WithItsCosts`): `false` only when
 /// casting it for that cost can't work, found without trying.
-fn could_be_offered(state: &GameState, id: ObjectId, alternative: AlternativeCost) -> bool {
+pub(crate) fn could_be_offered(
+    state: &GameState,
+    id: ObjectId,
+    alternative: AlternativeCost,
+) -> bool {
     use AlternativeCost as A;
     let Some(o) = state.object(id) else {
         return true;
@@ -810,7 +814,7 @@ fn alternative_route(alternative: AlternativeCost) -> AlternativeRoute {
 
 /// A way of casting a card, as `castable` tries it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Way {
+pub(crate) enum Way {
     Normal,
     /// Rule 712.8b: a modal double-faced card's back face.
     BackFace,
@@ -834,11 +838,68 @@ enum Way {
     Fused,
 }
 
+/// How a card or ability that can't be used fails, noted as every way of
+/// using it is tried: for `why_not`, which says it.
+#[derive(Default)]
+pub(crate) struct Tried {
+    /// The alternative costs (rule 118.9; `None`: the mana cost) it may be
+    /// cast for from where it is.
+    pub costs: Vec<Option<AlternativeCost>>,
+    /// Some legal targets were found, or it needs none.
+    pub targets: std::cell::Cell<bool>,
+    /// The first cost with too few objects to pay it.
+    pub short: std::cell::RefCell<Option<CostChoice>>,
+    /// The first of the actions refused with everything chosen for it.
+    pub refused: std::cell::RefCell<Option<GameAction>>,
+}
+
+impl Tried {
+    /// Notes the first of a cost's `choices` that can't be paid, with its
+    /// words: one with too few objects, or the only one there is.
+    pub(crate) fn note_short(&self, choices: impl FnOnce() -> Vec<CostChoice>) {
+        if self.short.borrow().is_none() {
+            let choices = crate::i18n::with_words(choices);
+            let must: Vec<CostChoice> = choices.into_iter().filter(|c| !c.optional).collect();
+            let short = must
+                .iter()
+                .find(|c| c.too_few())
+                .or(must.first().filter(|_| must.len() == 1))
+                .cloned();
+            *self.short.borrow_mut() = short;
+        }
+    }
+
+    pub(crate) fn note_refused(&self, action: &GameAction) {
+        self.refused
+            .borrow_mut()
+            .get_or_insert_with(|| action.clone());
+    }
+}
+
+/// Tries every way of paying to cast `id` the `way` given, and notes how
+/// they fail; `None` when one doesn't.
+pub(crate) fn try_to_cast(
+    state: &GameState,
+    id: ObjectId,
+    way: Way,
+    costs: Vec<Option<AlternativeCost>>,
+) -> Option<Tried> {
+    let tried = Tried {
+        costs,
+        ..Tried::default()
+    };
+    let cast = crate::i18n::without_words(|| {
+        Attempt::each(|attempt| castable_as_is(state, id, way, attempt, Some(&tried)))
+    });
+    cast.is_none().then_some(tried)
+}
+
 /// Whether `id` can be cast now the `way` given: normally, as its
 /// Adventure or Omen, as a modal double-faced card's back face, as that
 /// half of a split card (rule 709.3), or prototyped (719.3).
 fn castable(state: &GameState, id: ObjectId, way: Way) -> Option<GameAction> {
-    let each = |state: &GameState| Attempt::each(|attempt| castable_as_is(state, id, way, attempt));
+    let each =
+        |state: &GameState| Attempt::each(|attempt| castable_as_is(state, id, way, attempt, None));
     let any = || {
         each(state).or_else(|| {
             // Rule 601.3: by another permission than the one it's cast by with
@@ -853,12 +914,14 @@ fn castable(state: &GameState, id: ObjectId, way: Way) -> Option<GameAction> {
 }
 
 /// [`castable`] by the permission the state names, if any, else the one the
-/// engine picks, with this `attempt` at its costs.
+/// engine picks, with this `attempt` at its costs. How it fails is noted in
+/// `notes`.
 fn castable_as_is(
     original: &GameState,
     id: ObjectId,
     way: Way,
     attempt: &Attempt,
+    notes: Option<&Tried>,
 ) -> Option<GameAction> {
     let back_face = way == Way::BackFace;
     let adventure = way == Way::Adventure;
@@ -1040,6 +1103,17 @@ fn castable_as_is(
         costs
     };
     let costs_of = |alternative: Option<AlternativeCost>| costs_of_instance(alternative, None);
+    // `pay_first` for `alternative`, a failure of which is noted.
+    let pay_for = |alternative: Option<AlternativeCost>, x: Option<u32>| {
+        let costs = costs_of(alternative);
+        let paid = pay_first(&costs, x);
+        if paid.is_none()
+            && let Some(notes) = notes.filter(|t| t.costs.contains(&alternative))
+        {
+            notes.note_short(|| cost_choices_with_x(state, player, id, &costs, x));
+        }
+        paid
+    };
     // Each way of paying the spell's cost with its additional costs, those
     // costs naming X ("sacrifice a creature with mana value X") paid with
     // `x` (rules 107.3a / 601.2b), or with any X when it isn't announced.
@@ -1047,25 +1121,25 @@ fn castable_as_is(
         // Rules 702.146a / 702.162a: only the disturb or More Than Meets
         // the Eye cost.
         if let Some(alternative) = transformed {
-            let extra = pay_first(&costs_of(Some(alternative)), x)?;
+            let extra = pay_for(Some(alternative), x)?;
             return Some(vec![(Some(alternative), None, extra)]);
         }
         // Rules 702.148a / 702.96a: only the cleave or overload cost.
         if let Some(alternative) = text_changed {
-            let extra = pay_first(&costs_of(Some(alternative)), x)?;
+            let extra = pay_for(Some(alternative), x)?;
             return Some(vec![(Some(alternative), None, extra)]);
         }
         // Rule 702.103a: only the bestow cost.
         if bestow {
-            let extra = pay_first(&costs_of(Some(AlternativeCost::Bestow)), x)?;
+            let extra = pay_for(Some(AlternativeCost::Bestow), x)?;
             return Some(vec![(Some(AlternativeCost::Bestow), None, extra)]);
         }
         // Rule 702.140a: only the mutate cost.
         if mutate {
-            let extra = pay_first(&costs_of(Some(AlternativeCost::Mutate)), x)?;
+            let extra = pay_for(Some(AlternativeCost::Mutate), x)?;
             return Some(vec![(Some(AlternativeCost::Mutate), None, extra)]);
         }
-        let additional = pay_first(&costs_of(None), x)?;
+        let additional = pay_for(None, x)?;
         // Rule 118.9: each way of paying the spell's cost, with the
         // additional costs that way asks for.
         let mut alternatives: Vec<WayToPay> = std::iter::once((None, None, additional.clone()))
@@ -1074,9 +1148,7 @@ fn castable_as_is(
                     .into_iter()
                     .filter(|a| alternative_route(*a) == AlternativeRoute::WithItsCosts)
                     .filter(|a| could_be_offered(original, id, *a))
-                    .filter_map(|a| {
-                        pay_first(&costs_of(Some(a)), x).map(|extra| (Some(a), None, extra))
-                    }),
+                    .filter_map(|a| pay_for(Some(a), x).map(|extra| (Some(a), None, extra))),
             )
             .collect();
         // Rule 118.9a: its other flashback, escape or foretell costs.
@@ -1157,6 +1229,12 @@ fn castable_as_is(
                     let mut extra = additional.clone();
                     extra.push(AdditionalCost::Return(*r));
                     alternatives.push((Some(AlternativeCost::BeamMeUp), Some(i), extra));
+                } else if let Some(notes) =
+                    notes.filter(|t| t.costs.contains(&Some(AlternativeCost::BeamMeUp)))
+                {
+                    let filter = crate::target::ObjectFilter::creature().you_control();
+                    let returns = [Cost::ReturnMatching { filter, count: 1 }];
+                    notes.note_short(|| cost_choices_with_x(state, player, id, &returns, x));
                 }
             }
         }
@@ -1526,6 +1604,9 @@ fn castable_as_is(
                 ) else {
                     continue;
                 };
+                if let Some(notes) = notes {
+                    notes.targets.set(true);
+                }
                 let alternatives = match &plain_alternatives {
                     Some(plain) => plain.clone(),
                     None => match alternatives_at(x) {
@@ -1565,7 +1646,7 @@ fn castable_as_is(
                             None => action,
                         };
                         let way = (*alternative, *instance);
-                        cast_pays(original, action, half, additional.clone(), way)
+                        cast_pays(original, action, half, additional.clone(), way, notes)
                     };
                     if let Some(paid) = paid_with(&targets) {
                         return Some(paid);
@@ -1660,6 +1741,7 @@ fn cast_pays(
     half: Option<SplitHalf>,
     additional: Vec<AdditionalCost>,
     (alternative, alternative_instance): (Option<AlternativeCost>, Option<usize>),
+    tried: Option<&Tried>,
 ) -> Option<GameAction> {
     let action = action.payment(Payment {
         additional,
@@ -1672,9 +1754,15 @@ fn cast_pays(
         None => action,
     }
     .build();
-    find_payment_with_keyword_payers(original, &action, CAN_CAST_BUDGET)
+    let paid = find_payment_with_keyword_payers(original, &action, CAN_CAST_BUDGET)
         .ok()
-        .or_else(|| castable_with_help(original, &action))
+        .or_else(|| castable_with_help(original, &action));
+    if paid.is_none()
+        && let Some(tried) = tried.filter(|t| t.costs.contains(&alternative))
+    {
+        tried.note_refused(&action);
+    }
+    paid
 }
 
 /// Rules 107.4f / 118.13: the symbols of `card`'s mana cost `player` may each
@@ -2260,7 +2348,10 @@ pub struct PermissionInfo {
 /// permanent type" permission letting its caster cast it from where it is
 /// (Muldrotha), or by a resolved effect's "for each nonland card type, you
 /// may cast a spell of that type", when there are several to choose from.
-fn permanent_type_choices(state: &GameState, id: ObjectId) -> Vec<crate::card::CardType> {
+pub(crate) fn permanent_type_choices(
+    state: &GameState,
+    id: ObjectId,
+) -> Vec<crate::card::CardType> {
     let player = caster(state, id);
     if state
         .object(id)

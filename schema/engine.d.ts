@@ -4769,6 +4769,9 @@ type OfferedCost = {
   by_face?: KeywordCost | null;
 };
 
+/** One card [`offered_elsewhere`] lists. */
+type OfferedElsewhere = { object: ObjectId, zone: Zone, label: string, now: boolean };
+
 /** A spell's optional additional cost (rule 118.8b). */
 type OptionalCostInfo = { description: string, costs: CostChoice[] };
 

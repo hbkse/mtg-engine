@@ -309,7 +309,8 @@ fn craft_materials_are_offered_to_the_client() {
     // the description says one rather than "any number".
     assert_eq!(choice.max, Some(1));
     assert!(
-        choice.description.starts_with("exile 1 ") && !choice.description.contains("at most"),
+        choice.description.starts_with("exile another artifact")
+            && !choice.description.contains("at most"),
         "{}",
         choice.description
     );

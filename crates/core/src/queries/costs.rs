@@ -3,9 +3,8 @@
 //! entries in `Payment.additional`.
 
 use super::describe::{
-    HowMany, describe_counted, describe_filter, describe_filter_a, describe_filter_plural,
-    describe_qualities, describe_quality_a, describe_together, untapped_filter,
-    untapped_filter_plural,
+    HowMany, an_untapped_filter, describe_counted, describe_filter_a, describe_filter_plural,
+    describe_qualities, describe_quality_a, describe_together, untapped_filter_plural,
 };
 use crate::ability::{Ability, Cost, TapCost};
 use crate::action::AdditionalCost;
@@ -326,6 +325,33 @@ pub struct CostChoice {
 }
 
 impl CostChoice {
+    /// Whether it must be paid and there aren't objects enough to pay it.
+    pub(crate) fn too_few(&self) -> bool {
+        use CostChoiceKind as K;
+        if self.optional || self.mana.is_some() || self.life.is_some() {
+            return false;
+        }
+        // What adds up to a number: the most they come to.
+        let sum = |least: Option<u32>| {
+            let most: i64 = self.values.iter().map(|v| i64::from((*v).max(0))).sum();
+            least.is_some_and(|least| most < i64::from(least))
+        };
+        match self.kind {
+            K::OneOf => self
+                .options
+                .iter()
+                .all(|o| o.choices.iter().any(CostChoice::too_few)),
+            K::CreatureType => false,
+            K::RemoveCounters => {
+                let there: usize = self.counters.iter().map(|(_, _, n)| *n as usize).sum();
+                there < self.count
+            }
+            K::Crew => sum(self.power),
+            K::CollectEvidence => sum(self.mana_value),
+            _ => self.candidates.len() < self.count || (self.count > 0 && sum(self.mana_value)),
+        }
+    }
+
     /// Keeps only these candidates, each with its value.
     pub(crate) fn keep(&mut self, kept: impl Fn(ObjectId) -> bool) {
         if !self.values.is_empty() {
@@ -649,11 +675,7 @@ fn exile_any_description(
     let plural = describe_filter_plural(filter);
     let mut description = match max {
         Some(m) if m == min && min == 1 => {
-            tr!(
-                "cost-choice-exile-exactly",
-                count = min,
-                what = describe_filter(filter)
-            )
+            tr!("cost-choice-exile", what = describe_filter_a(filter))
         }
         Some(m) if m == min && min > 0 => {
             tr!("cost-choice-exile-exactly", count = min, what = plural)
@@ -946,15 +968,13 @@ fn listed_cost_choices(
                 let each = together.iter().find_map(|t| one_of_each(t, min, max));
                 let mut description = if let Some(what) = &each {
                     tr!("cost-choice-sacrifice", what = what.clone())
+                } else if max == Some(min) && min == 1 {
+                    tr!("cost-choice-sacrifice", what = describe_filter_a(filter))
                 } else if max == Some(min) {
                     tr!(
                         "cost-choice-sacrifice-exactly",
                         count = min,
-                        what = if min == 1 {
-                            describe_filter(filter)
-                        } else {
-                            describe_filter_plural(filter)
-                        }
+                        what = describe_filter_plural(filter)
                     )
                 } else {
                     tr!(
@@ -1063,7 +1083,7 @@ fn listed_cost_choices(
                         what = untapped_filter_plural(filter)
                     )
                 } else if *count == 1 {
-                    tr!("cost-choice-tap", count = 1, what = untapped_filter(filter))
+                    tr!("cost-choice-tap-one", what = an_untapped_filter(filter))
                 } else {
                     tr!("cost-choice-tap", count = *count, what = untapped_filter_plural(filter))
                 },
@@ -1260,7 +1280,7 @@ fn listed_cost_choices(
             // Rule 118.8: "tap an untapped [filter] or pay [mana]".
             Cost::TapOrPay { filter, mana } => CostChoice::new(
                 K::TapOrPay,
-                tr!("cost-choice-tap-or-pay", what = untapped_filter(filter), mana = mana.to_string()),
+                tr!("cost-choice-tap-or-pay", what = an_untapped_filter(filter), mana = mana.to_string()),
             )
             .count(1)
             .mana(mana)

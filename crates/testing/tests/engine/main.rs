@@ -53,6 +53,7 @@ mod queries_labels;
 mod queries_playable;
 mod queries_stack;
 mod queries_targets;
+mod queries_why_not;
 mod replacement_ordering;
 mod replacement_prevention;
 mod rules_abilities;

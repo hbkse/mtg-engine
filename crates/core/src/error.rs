@@ -219,10 +219,15 @@ impl InvalidAction {
     /// The refusal in words for a player of `state`, which refused it: with
     /// the names of the objects and players it's about in place of their ids.
     pub fn in_words(&self, state: &GameState) -> String {
-        self.message()
-            .with_texts(&|text| named(state, text))
-            .render()
+        in_words(state, &self.message())
     }
+}
+
+/// `message` rendered with the names of the objects and players of `state`
+/// it's about in place of their ids.
+pub(crate) fn in_words(state: &GameState, message: &Message) -> String {
+    let message = message.clone();
+    message.with_texts(&|text| named(state, text)).render()
 }
 
 /// The name of the object or player whose id `text` is ("#12", "P1").

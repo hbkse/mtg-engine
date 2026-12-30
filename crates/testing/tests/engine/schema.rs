@@ -39,6 +39,7 @@ fn schema() -> Value {
         "pending_cast": generator.subschema_for::<Option<queries::PendingCast>>(),
         "playable_cards": generator.subschema_for::<queries::PlayableCards>(),
         "usable_elsewhere": generator.subschema_for::<Vec<queries::UsableElsewhere>>(),
+        "offered_elsewhere": generator.subschema_for::<Vec<queries::OfferedElsewhere>>(),
         "modes_to_choose": generator.subschema_for::<Option<queries::ModesToChoose>>(),
         "life_payable": generator.subschema_for::<Option<queries::LifePayable>>(),
         "mana_choice": generator.subschema_for::<Option<queries::ManaChoice>>(),
