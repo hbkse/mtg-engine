@@ -1873,6 +1873,39 @@ fn a_planeswalker_with_no_loyalty_goes_to_its_owners_graveyard() {
     assert!(s.find_in_graveyard_named(P1, "Test Walker").is_some());
 }
 
+/// Rule 306.9: so is one that's also a creature, whatever its toughness and
+/// though it's indestructible (it isn't destroyed): Gideon Blackblade on his
+/// controller's turn, dealt damage that can't be prevented or with his last
+/// loyalty counters removed.
+#[test]
+fn a_planeswalker_creature_with_no_loyalty_goes_to_the_graveyard() {
+    let drain = |n: i32| {
+        instant(
+            "Drain",
+            vec![TargetSpec::object(
+                ObjectFilter::permanent().with_type(CardType::Planeswalker),
+            )],
+            Effect::RemoveCounters {
+                from: Objects::Target(0),
+                counter: CounterKind::Loyalty,
+                count: Amount::Fixed(n),
+            },
+        )
+    };
+    for (n, stays) in [(3, true), (4, false)] {
+        let s = Scenario::new()
+            .battlefield(P0, &[GIDEON_BLACKBLADE])
+            .card_in_hand(P0, drain(n))
+            .build();
+        let gideon = s.find_on_battlefield(P0, &GIDEON_BLACKBLADE).unwrap();
+        assert!(s.is_creature(gideon));
+        let s = resolve_top(&cast_named(&s, P0, "Drain", vec![Target::Object(gideon)]));
+        assert_eq!(s.object(gideon).is_some(), stays);
+        let gone = s.find_in_graveyard(P0, &GIDEON_BLACKBLADE);
+        assert_eq!(gone.is_some(), !stays);
+    }
+}
+
 /// Rule 111.4: a token whose creating effect doesn't specify a name is
 /// named its subtypes plus the word "Token": "create a 1/1 white Soldier
 /// creature token" makes a "Soldier Token", a predefined Treasure (111.10a

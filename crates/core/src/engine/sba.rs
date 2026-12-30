@@ -122,6 +122,11 @@ fn check(s: &GameState) -> Check {
         let Some(chars) = s.characteristics_arc(obj.id) else {
             continue;
         };
+        // Rules 306.9 / 704.5i: a planeswalker with 0 loyalty, one that's also
+        // a creature too.
+        let no_loyalty = chars.has_type(CardType::Planeswalker)
+            && obj.counter(&CounterKind::Loyalty) == 0
+            && !s.zero_loyalty_exempt(obj.id);
         if chars.is_creature() {
             let toughness = s.toughness(obj.id).unwrap_or(0);
             // Rule 302.4b: toughness is the damage needed to destroy it
@@ -129,16 +134,12 @@ fn check(s: &GameState) -> Check {
             // 1 damage, 120.6). Rule 704.7: a creature with 0 toughness and
             // lethal damage is put into the graveyard once, by 704.5f (so
             // it can't be regenerated), not also destroyed.
-            if toughness <= 0 {
+            if toughness <= 0 || no_loyalty {
                 c.to_graveyard.push(obj.id);
             } else if lethally_damaged(s, obj) || obj.deathtouch_damage {
                 c.to_destroy.push(obj.id);
             }
-        } else if chars.has_type(CardType::Planeswalker)
-            && obj.counter(&CounterKind::Loyalty) == 0
-            && !s.zero_loyalty_exempt(obj.id)
-        {
-            // Rules 306.9 / 704.5i: a planeswalker with 0 loyalty.
+        } else if no_loyalty {
             c.to_graveyard.push(obj.id);
         }
     }
