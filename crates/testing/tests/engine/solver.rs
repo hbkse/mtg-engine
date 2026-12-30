@@ -927,6 +927,41 @@ fn any_number_of_targets_among_a_crowd() {
     assert_eq!(sizes[..34], [vec![0], vec![1; 32], vec![2]].concat());
 }
 
+/// Rule 601.2f: a spell's cost is known before its targets are. When the mana
+/// there is has the wrong types for it, its targets, however many ways there
+/// are to choose them, aren't gone through.
+#[test]
+fn rule_601_2f_mana_of_the_wrong_types_needs_no_targets() {
+    let call = |crowd: usize| {
+        let call = CardDefinition::instant(OracleId::new("test-call"), "Call", "{1}{U}{U}").spell(
+            vec![TargetSpec::creature().any_number()],
+            Effect::gain_life(1),
+        );
+        let mut s = Scenario::new()
+            .card_in_hand(P0, call)
+            .mana(P0, ManaType::Red, 2)
+            .mana(P0, ManaType::Blue, 1);
+        for _ in 0..crowd {
+            s = s.permanent(P1, body("A", 1, 1));
+        }
+        s
+    };
+    let casts = |s: &GameState| {
+        let cast = |a: &&GameAction| matches!(a, GameAction::CastSpell { .. });
+        all_tried(s).iter().filter(cast).count()
+    };
+    // (`all_tried` would be told of the sets left out.)
+    assert_eq!(casts(&call(32).build()), 0);
+    // An Island is the blue mana it lacks.
+    assert_eq!(casts(&call(2).battlefield(P0, &[ISLAND]).build()), 4);
+    // Rule 609.4b: mana that may be spent as though it were blue is enough.
+    let any = CardDefinition::artifact(OracleId::new("test-lens"), "Lens", "{0}").with_ability(
+        Ability::Static(StaticAbility::spend_mana_as_though(None, None)),
+    );
+    // There's no more than that, so no choice of which to spend.
+    assert_eq!(casts(&call(2).permanent(P0, any).build()), 4);
+}
+
 /// Several threads that share a search find the wins that one does, and are
 /// done when all is searched.
 #[test]

@@ -782,6 +782,9 @@ pub struct CastingCost {
     /// less, or other symbols, with other targets. Otherwise it's the same
     /// whatever they are, but for generic mana some may add.
     pub by_targets: bool,
+    /// The mana it takes of each type (`ManaType::index`) that no mana of
+    /// another type pays, unless it may be spent as though it were (609.4b).
+    pub of_one_type: [u32; 6],
 }
 
 thread_local! {
@@ -800,6 +803,21 @@ pub(crate) fn casting_cost<R>(try_it: impl FnOnce() -> R) -> (R, Option<CastingC
     let before = COST.replace(Some(None));
     let tried = try_it();
     (tried, COST.replace(before).flatten())
+}
+
+thread_local! {
+    /// Whether `total_cost_of` is trying a cast.
+    static ASKS_TOTAL: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// The total cost (rule 601.2f) of the one spell `try_it` casts with nothing
+/// but what's in the pool, as something still to be paid, if it got as far as
+/// determining it, whether or not its targets were legal.
+pub(crate) fn total_cost_of<R>(try_it: impl FnOnce() -> R) -> Option<crate::mana::UnpaidMana> {
+    let before = ASKS_TOTAL.replace(true);
+    let ((_, cost), total) = casting_cost(|| with_unpaid(vec![], try_it));
+    ASKS_TOTAL.set(before);
+    total.and(cost)
 }
 
 /// How far casting a spell got before it was refused, as `how_far` tells it.
@@ -5875,7 +5893,21 @@ pub(crate) fn cast_spell(
             mana: crate::mana::ManaPool::fewest_to_pay(&cost, x),
             payable_with_life,
             by_targets: TARGETS_ASKED.get(),
+            of_one_type: ManaType::ALL.map(|kind| match kind.color() {
+                Some(color) => cost.colored_requirement(color),
+                None => cost.colorless_requirement(),
+            }),
         })));
+        if ASKS_TOTAL.get() {
+            // As it will be once it's paid for (601.2a).
+            let mut paying = s.clone();
+            if let Some(o) = paying.object_mut(card) {
+                o.x = x;
+            }
+            zones::begin_to_pay_for(&mut paying, card);
+            let purpose = PaymentPurpose::Spell(card);
+            note_unpaid(&paying, player, purpose, &cost, cost_contains_x, x);
+        }
     }
     // Rule 601.2b: a modal spell needs its mode chosen (700.2a); 601.2c:
     // choose targets, which for an Aura come from its enchant ability

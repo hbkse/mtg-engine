@@ -685,6 +685,16 @@ pub fn mana_taken<R>(try_it: impl FnOnce() -> R) -> (R, ManaTaken) {
     (tried, taken)
 }
 
+/// The total cost of the spell `action` casts (its payment as it is, its
+/// targets perhaps still missing): what tells which mana could pay it
+/// ([`UnpaidMana::could_be_paid_with`]). `None` if it's refused before that's
+/// determined, or another player may pay part of it (assist).
+pub fn total_cost(state: &GameState, action: &GameAction) -> Option<UnpaidMana> {
+    crate::engine::casting::total_cost_of(|| {
+        crate::apply(state, action.clone(), &ApplyFlags::NONE).is_ok()
+    })
+}
+
 /// How much of a cost may be paid with life (`life_payable`).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 pub struct LifePayable {

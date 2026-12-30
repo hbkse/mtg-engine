@@ -132,7 +132,7 @@ pub use log::{ReplacementChoiceText, log_text, replacement_choice_text};
 pub use mana::{
     CastingCost, LifePayable, ManaNeeded, ManaSourceOption, ManaTaken, ManaWay, TriggeredManaAsk,
     auto_payment, life_payable, life_payable_symbols, mana_sources, mana_taken, paying_life_for,
-    triggered_mana_asked, with_triggered_mana,
+    total_cost, triggered_mana_asked, with_triggered_mana,
 };
 pub use mana_choice::{ManaChoice, ManaView, mana_choice, mana_view};
 pub use playable::{

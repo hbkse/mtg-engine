@@ -51,7 +51,7 @@ use mtg_engine_core::lookups::Kinds;
 use mtg_engine_core::mana::{ManaUnit, MaySpend, UnpaidMana, life_choices};
 use mtg_engine_core::queries::{
     CastingCost, ManaNeeded, ManaSourceOption, ManaTaken, ManaWay, life_payable_symbols,
-    mana_sources, mana_taken, paying_life_for, with_triggered_mana,
+    mana_sources, mana_taken, paying_life_for, total_cost, with_triggered_mana,
 };
 use mtg_engine_core::{GameAction, GameState, InvalidAction, ManaType, ObjectId, PlayerId};
 
@@ -665,9 +665,52 @@ impl Sources {
         };
         !cost.by_targets
             && cost.payable_with_life == 0
-            && self
-                .most_mana(s, action.player())
-                .is_some_and(|most| most < cost.mana as usize)
+            && self.most_mana(s, action.player()).is_some_and(|most| {
+                most < cost.mana as usize || self.of_wrong_types(s, action, &cost)
+            })
+    }
+
+    /// Whether all the mana there is, of the types it may have, couldn't pay
+    /// `cost`, which `action` casts a spell for.
+    fn of_wrong_types(&self, s: &GameState, action: &GameAction, cost: &CastingCost) -> bool {
+        let player = action.player();
+        // Each mana by the types it may have: a source's all by every type
+        // any use of it adds.
+        let mut mana: Vec<Vec<(ManaType, bool)>> = types_of(&s.player(player).mana_pool.units)
+            .into_iter()
+            .map(|kind| vec![kind])
+            .collect();
+        for class in &self.classes {
+            let mut kinds: Vec<(ManaType, bool)> = vec![];
+            let mut most = 0;
+            for used in self.adds(s, player, class) {
+                let Some(types) = &used.types else {
+                    return false;
+                };
+                most = most.max(types.len());
+                kinds.extend(types);
+            }
+            kinds.sort_unstable();
+            kinds.dedup();
+            mana.extend(std::iter::repeat_n(kinds, most * class.members.len()));
+        }
+        // Unless an effect lets mana be spent as though it were of another
+        // type, which takes longer to tell, one type is enough to look at.
+        let short_of_one = ManaType::ALL.iter().any(|kind| {
+            let of_it = |types: &&Vec<(ManaType, bool)>| types.iter().any(|(k, _)| k == kind);
+            mana.iter().filter(of_it).count() < cost.of_one_type[kind.index()] as usize
+        });
+        short_of_one
+            && total_cost(s, &without_sources(action)).is_some_and(|total| {
+                let spends = |types: &Vec<(ManaType, bool)>| {
+                    let spend = types
+                        .iter()
+                        .map(|(kind, snow)| total.may_spend(*kind, *snow));
+                    spend.fold(0, |all, one| all | one)
+                };
+                let mana: Vec<MaySpend> = mana.iter().map(spends).collect();
+                !total.could_be_paid_with(&mana, &[], 0, 0)
+            })
     }
 
     /// Each way to activate source `i`: the mana it adds when it chooses,
@@ -988,8 +1031,17 @@ pub fn payments(
                     let mut a = paying_life_for(action, life, &payable);
                     let p = payment_mut(&mut a).expect("an action with a payment");
                     p.mana_sources.clear();
-                    p.pool = Some(units.clone());
-                    if let Ok(after) = apply(s, a.clone(), &flags()) {
+                    let chosen_for_them = a.clone();
+                    payment_mut(&mut a).expect("a payment").pool = Some(units.clone());
+                    let Ok(after) = apply(s, a.clone(), &flags()) else {
+                        continue;
+                    };
+                    // Those the engine takes by itself are no other choice.
+                    let left = |s: &GameState| s.player(player).mana_pool.units.clone();
+                    let again = |(b, by_itself): &(GameAction, GameState)| {
+                        *b == chosen_for_them && left(by_itself) == left(&after)
+                    };
+                    if !out.iter().any(again) {
                         out.push((a, after));
                     }
                 }
@@ -1109,12 +1161,18 @@ pub fn unaided(
     s: &GameState,
     action: &GameAction,
 ) -> (Result<GameState, InvalidAction>, ManaTaken) {
+    let a = without_sources(action);
+    mana_taken(|| apply(s, a, &flags()))
+}
+
+/// `action` paid for with what's in the pool.
+fn without_sources(action: &GameAction) -> GameAction {
     let mut a = action.clone();
     if let Some(p) = payment_mut(&mut a) {
         p.mana_sources.clear();
         p.pool = None;
     }
-    mana_taken(|| apply(s, a, &flags()))
+    a
 }
 
 /// Whether an action was refused for its payment.

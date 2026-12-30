@@ -1114,7 +1114,7 @@ impl ManaCost {
             .sum()
     }
 
-    fn colored_requirement(&self, color: Color) -> u32 {
+    pub(crate) fn colored_requirement(&self, color: Color) -> u32 {
         self.symbols
             .iter()
             .filter(|s| **s == ManaSymbol::Colored(color))
@@ -1134,7 +1134,7 @@ impl ManaCost {
         self.colorless_requirement() > 0
     }
 
-    fn colorless_requirement(&self) -> u32 {
+    pub(crate) fn colorless_requirement(&self) -> u32 {
         self.symbols
             .iter()
             .filter(|s| matches!(s, ManaSymbol::Colorless))
