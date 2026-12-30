@@ -10,8 +10,10 @@
 //!   SHOW=1   play the first seed's game alone and print its actions
 //! ```
 //!
-//! Player 0 makes any move the solver lists (`moves`); player 1 attacks,
-//! blocks and answers what they're asked. Each finding is printed once. Some
+//! Player 0 makes any move the solver lists (`moves`); player 1 plays what
+//! the queries offer them, each as offered or at targets drawn at random,
+//! attacks, blocks and answers what they're asked. Now and then a step
+//! begins with mana for both. Each finding is printed once. Some
 //! are the cards' doing ("the legend rule doesn't apply", "damage doesn't
 //! wear off"): read the position before taking it for a mistake. A game whose
 //! moves take over 30 seconds or 3 GB to list ends the program, which names
@@ -33,7 +35,7 @@ use mtg_engine::*;
 use mtg_engine_solver::describe::describe;
 use mtg_engine_solver::gaps::Gaps;
 use mtg_engine_solver::moves::{Context, moves_with};
-use mtg_engine_solver::play::{OPP, YOU, apply, decision_kind, flags, settle, step_index};
+use mtg_engine_solver::play::{OPP, YOU, apply, decision_kind, settle, step_index};
 
 /// SplitMix64.
 struct Dice(u64);
@@ -288,6 +290,66 @@ fn answer(s: &GameState, p: PlayerId, dice: &mut Dice) -> Option<GameState> {
     .find_map(|a| apply(s, a, &flags()).ok())
 }
 
+/// No priority is passed for anyone.
+fn flags() -> ApplyFlags {
+    ApplyFlags::default()
+}
+
+/// What `p`, who has priority in `s`, does: something the queries offer, or
+/// they pass. The action, and what comes of it.
+fn play(
+    s: &GameState,
+    p: PlayerId,
+    dice: &mut Dice,
+    wrong: &mut Vec<String>,
+) -> (GameAction, Option<GameState>) {
+    let pass = GameAction::pass(p);
+    if dice.below(2) == 0 {
+        let after = apply(s, pass.clone(), &flags()).ok();
+        return (pass, after);
+    }
+    let cards = queries::playable_cards(s, p).cards;
+    let mut offered: Vec<GameAction> = cards.into_iter().map(|c| c.action).collect();
+    for (id, _) in queries::candidates(s, p)
+        .into_iter()
+        .chain(s.battlefield.iter().map(|id| (*id, Zone::Battlefield)))
+    {
+        for ability in queries::abilities_for(s, id, p, None) {
+            offered.extend(queries::activation_action(s, p, id, ability.index));
+        }
+    }
+    if offered.is_empty() {
+        let after = apply(s, pass.clone(), &flags()).ok();
+        return (pass, after);
+    }
+    let action = offered.swap_remove(dice.below(offered.len()));
+    let mut any: Vec<Target> = s.battlefield.iter().map(|id| Target::Object(*id)).collect();
+    let spells = s.objects.values().filter(|o| o.zone == Zone::Stack);
+    any.extend(spells.map(|o| Target::Object(o.id)));
+    any.extend([YOU, OPP].map(Target::Player));
+    for _ in 0..4 {
+        let mut other = action.clone();
+        if let GameAction::CastSpell { targets, .. } | GameAction::ActivateAbility { targets, .. } =
+            &mut other
+        {
+            for t in targets.iter_mut() {
+                *t = any[dice.below(any.len())];
+            }
+        }
+        if let Ok(after) = apply(s, other.clone(), &flags()) {
+            return (other, Some(after));
+        }
+    }
+    match apply(s, action.clone(), &flags()) {
+        Ok(after) => (action, Some(after)),
+        Err(e) => {
+            wrong.push(format!("offered, and refused ({e:?}): {action:?}"));
+            let after = apply(s, pass.clone(), &flags()).ok();
+            (pass, after)
+        }
+    }
+}
+
 /// The cards to draw positions from.
 struct Cards {
     all: Vec<CardDefinition>,
@@ -362,9 +424,18 @@ fn position(cards: &Cards, dice: &mut Dice, seed: u64) -> GameState {
     }
     use ManaType::{Black, Blue, Green, Red, White};
     for mana in [White, Blue, Black, Red, Green] {
-        start = start.mana(YOU, mana, 2);
+        start = start.mana(YOU, mana, 2).mana(OPP, mana, 1);
     }
     start.build()
+}
+
+/// `action`'s name, card and targets.
+fn in_short(action: &GameAction) -> String {
+    let all = format!("{action:?}");
+    match action {
+        GameAction::PassPriority { .. } => "passes".into(),
+        _ => all.chars().take(160).collect(),
+    }
 }
 
 /// Plays `seed`'s game, reporting to `found`, and returns how many states it
@@ -382,12 +453,13 @@ fn game(seed: u64, all: &Cards, found: &mut BTreeSet<String>, show: bool) -> u64
     let context = Context::default();
     let begun = Instant::now();
     let mut line: Vec<String> = vec![];
-    for step in 0..60 {
+    for step in 0..100 {
         if s.is_finished() || begun.elapsed() > Duration::from_secs(4) {
             return step;
         }
         let asked = s.pending.as_ref();
-        let who = asked.map_or(YOU, |d| d.player());
+        let who = asked.map_or(s.priority.unwrap_or(YOU), |d| d.player());
+        let mut wrong_moves = vec![];
         let mut next = None;
         let mut same_once_loaded = true;
         if who == YOU {
@@ -407,17 +479,32 @@ fn game(seed: u64, all: &Cards, found: &mut BTreeSet<String>, show: bool) -> u64
                 }
             }
         }
+        if who != YOU && asked.is_none() {
+            let (action, after) = play(&s, who, &mut dice, &mut wrong_moves);
+            line.push(format!("player {}: {}", who.0, in_short(&action)));
+            next = after;
+        }
         if let (None, Some(asked)) = (&next, asked) {
             line.push(format!("player {} answers {}", who.0, decision_kind(asked)));
             next = answer(&s, who, &mut dice);
         }
-        let Some(next) = next else {
+        let Some(mut next) = next else {
             return step;
         };
+        // Rule 500.5: mana is gone as a step ends, and few cards make more.
+        if next.turn.step != s.turn.step && next.pending.is_none() && dice.below(3) == 0 {
+            use ManaType::{Black, Blue, Green, Red, White};
+            for p in [YOU, OPP] {
+                for mana in [White, Blue, Black, Red, Green] {
+                    next.player_mut(p).mana_pool.add(mana, 1);
+                }
+            }
+        }
         if show {
             println!("- {}", line.last().expect("just played"));
         }
         let mut wrong = wrong(&next);
+        wrong.append(&mut wrong_moves);
         wrong.extend(outlived(&s, &next));
         if !same_once_loaded {
             wrong.push(format!("the saved game goes on otherwise (step {step})"));
@@ -447,7 +534,7 @@ fn game(seed: u64, all: &Cards, found: &mut BTreeSet<String>, show: bool) -> u64
         }
         s = next;
     }
-    60
+    100
 }
 
 fn main() {
