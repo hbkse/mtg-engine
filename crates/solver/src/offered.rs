@@ -7,7 +7,7 @@
 //! a cast by `playable_cards` (or the pending cast decision,
 //! `pending_cast`) and `cast_info` (the alternative cost and each
 //! cost-paying keyword it names), foretelling by `cast_info`'s `foretell`,
-//! an activation by `abilities` and `can_activate`, playing a land by
+//! an activation by `abilities_for` and `can_activate`, playing a land by
 //! `playable_lands`, attacks by `attack_options`, special actions by
 //! `special_actions`. Answers to a pending decision are offered by it.
 
@@ -84,11 +84,14 @@ pub fn not_offered(s: &GameState, action: &GameAction) -> Option<String> {
             ability,
             ..
         } => {
-            let listed = queries::abilities(s, *source, None)
+            let listed = queries::abilities_for(s, *source, *player, None)
                 .iter()
                 .any(|a| a.index == *ability);
             if !listed {
-                return Some(format!("abilities doesn't list {}'s {ability}", source.0));
+                return Some(format!(
+                    "abilities_for doesn't list {}'s {ability}",
+                    source.0
+                ));
             }
             (!queries::can_activate(s, *player, *source, *ability))
                 .then(|| format!("can_activate says no to {}'s {ability}", source.0))

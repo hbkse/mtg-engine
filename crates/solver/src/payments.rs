@@ -40,6 +40,8 @@
 //!   permanent that differ in nothing but the type (`Adds::kind`: each is
 //!   tried).
 
+use std::ops::RangeInclusive;
+
 use std::cell::OnceCell;
 
 use mtg_engine_core::ability::{Ability, Cost};
@@ -754,7 +756,8 @@ pub fn payments(
         return out;
     }
     let most_mana = srcs.most_mana(s, player);
-    let mut needs: Vec<Option<usize>> = vec![];
+    // How many mana the costs take: the fewest that pay them, and the most.
+    let mut needs: Vec<Option<RangeInclusive<usize>>> = vec![];
     let mut tried = 0;
     for life in &lifes {
         let a0 = paying_life_for(action, life, &payable);
@@ -773,13 +776,13 @@ pub fn payments(
                 .is_some_and(|(most, short)| most < short.fewest()),
         };
         if hopeless {
-            needs.push(Some(usize::MAX));
+            needs.push(Some(usize::MAX..=usize::MAX));
             continue;
         }
         // The mana the costs need: known from that try if they take one
-        // number of mana, whichever pays (a spell's mana is paid at once, so
-        // what the pool fell short of is all of it); else found by paying
-        // from a pool holding plenty of every type.
+        // number of mana, whichever pays, or it's a spell (whose mana is paid
+        // at once, so what the pool fell short of is all of it); else found
+        // by paying from a pool holding plenty of every type.
         let cost = taken
             .short_of
             .filter(|_| matches!(a0, GameAction::CastSpell { .. }));
@@ -787,8 +790,8 @@ pub fn payments(
             (Ok(_), _) => taken
                 .paid
                 .filter(|paid| paid.exactly)
-                .map(|paid| paid.least as usize),
-            (Err(_), Some(cost)) if cost.takes_a_fixed_number() => Some(cost.fewest()),
+                .map(|paid| paid.least as usize..=paid.least as usize),
+            (Err(_), Some(cost)) => Some(cost.fewest()..=cost.most()),
             _ => None,
         };
         let mut unaided = Some(unaided);
@@ -803,19 +806,21 @@ pub fn payments(
             Ok(n) => Some(n),
             Err(Probe::Unpaid) => None,
             Err(Probe::Illegal) => {
-                needs.push(Some(usize::MAX));
+                needs.push(Some(usize::MAX..=usize::MAX));
                 continue;
             }
         };
-        needs.push(needed);
-        if left_out && needed != Some(0) {
+        needs.push(needed.clone());
+        if left_out && needed != Some(0..=0) {
             gaps.add("mana ability whose cost names objects, while paying (beforehand only)");
         }
         // A minimal payment taps at most as many sources as the mana the
         // cost needs, and the sources' own costs: each source pays at least
         // one of it, or it could be left out.
         let own: u32 = srcs.takes.iter().sum();
-        let most = needed.map_or(sources.len(), |n| (n + own as usize).min(sources.len()));
+        let most = needed.as_ref().map_or(sources.len(), |n| {
+            (n.end() + own as usize).min(sources.len())
+        });
         let pool: Vec<(ManaType, bool)> = types_of(&s.player(player).mana_pool.units);
         // How many of each class are used in the payments found that leave no
         // mana over, by kind (`Adds::kind`): one with other types is no other
@@ -843,14 +848,14 @@ pub fn payments(
                 }
                 // Not enough mana in all: can't pay.
                 let mut left_over = true;
-                if let Some(n) = needed {
+                if let Some(n) = &needed {
                     let total = used().try_fold(pool_total, |total, (class, u)| {
                         Some(total + srcs.amount(&class.members[0], &class.uses[u])?)
                     });
-                    if total.is_some_and(|t| t < n) {
+                    if total.is_some_and(|t| t < *n.start()) {
                         return;
                     }
-                    left_over = total != Some(n);
+                    left_over = total.is_none_or(|t| *n != (t..=t));
                 }
                 // Nor with mana of the wrong types.
                 if let Some(cost) = &cost {
@@ -943,8 +948,8 @@ pub fn payments(
                     // Mana left over: which of the pool's units pay is
                     // the player's choice too (rule 106.4), each
                     // distinct choice by unit content.
-                    if let Some(n) = needed {
-                        for (b, after_b) in pool_choices(s, &a, n, srcs.read.types) {
+                    if let Some(n) = &needed {
+                        for (b, after_b) in pool_choices(s, &a, &after, n, srcs.read.types) {
                             out.push((b, after_b));
                         }
                     }
@@ -976,8 +981,8 @@ pub fn payments(
                 units.sort_unstable();
                 for (li, life) in lifes.iter().enumerate() {
                     // Exactly the units that pay the mana cost.
-                    let need = needs.get(li).copied().flatten();
-                    if total == 0 || (need.is_some() && need != Some(total)) {
+                    let need = needs.get(li).and_then(Option::as_ref);
+                    if total == 0 || need.is_some_and(|need| !need.contains(&total)) {
                         continue;
                     }
                     let mut a = paying_life_for(action, life, &payable);
@@ -994,21 +999,23 @@ pub fn payments(
     out
 }
 
-/// `paid` (a payment with mana sources that `apply` accepts) with each
+/// `paid` (a payment with mana sources that `apply` accepts, leading to
+/// `paid_after`) with each
 /// other choice of the units that pay its `needed` mana, when its sources
 /// leave mana over and the pool then holds units of two or more kinds: the
 /// pool the sources make is found by activating them in order on a copy.
 fn pool_choices(
     s: &GameState,
     paid: &GameAction,
-    needed: usize,
+    paid_after: &GameState,
+    needed: &RangeInclusive<usize>,
     types_read: bool,
 ) -> Vec<(GameAction, GameState)> {
     let mut a = paid.clone();
     let Some(p) = payment_mut(&mut a) else {
         return vec![];
     };
-    if p.mana_sources.is_empty() || needed == 0 {
+    if p.mana_sources.is_empty() || *needed.end() == 0 {
         return vec![];
     }
     let player = paid.player();
@@ -1042,9 +1049,10 @@ fn pool_choices(
         }
     }
     let units = &scratch.player(player).mana_pool.units;
-    if units.len() <= needed {
+    if units.len() <= *needed.start() {
         return vec![];
     }
+    let left = |after: &GameState| after.player(player).mana_pool.units.clone();
     let kinds = kinds(units, types_read);
     if kinds.len() < 2 {
         return vec![];
@@ -1052,7 +1060,7 @@ fn pool_choices(
     let picks: Vec<Vec<usize>> = kinds.iter().map(|(_, v)| (0..=v.len()).collect()).collect();
     let mut out = vec![];
     for counts in crate::gaps::product(&picks) {
-        if counts.iter().sum::<usize>() != needed {
+        if !needed.contains(&counts.iter().sum()) {
             continue;
         }
         let mut chosen: Vec<usize> = vec![];
@@ -1062,7 +1070,9 @@ fn pool_choices(
         chosen.sort_unstable();
         let mut b = paid.clone();
         payment_mut(&mut b).expect("a payment").pool = Some(chosen);
-        if let Ok(after) = apply(s, b.clone(), &flags()) {
+        if let Ok(after) = apply(s, b.clone(), &flags())
+            && left(&after) != left(paid_after)
+        {
             out.push((b, after));
         }
     }
@@ -1125,8 +1135,9 @@ fn rich(s: &GameState, player: PlayerId) -> GameState {
 }
 
 /// `action` tried with a pool holding plenty of every type of mana: the
-/// mana it spends, or the engine's refusal.
-pub fn probe(s: &GameState, action: &GameAction) -> Result<usize, InvalidAction> {
+/// fewest and the most mana that would pay its costs, or the engine's
+/// refusal.
+fn probe(s: &GameState, action: &GameAction) -> Result<RangeInclusive<usize>, InvalidAction> {
     let player = action.player();
     let rich = rich(s, player);
     let before = rich.player(player).mana_pool.total();
@@ -1135,8 +1146,12 @@ pub fn probe(s: &GameState, action: &GameAction) -> Result<usize, InvalidAction>
         p.mana_sources.clear();
         p.pool = None;
     }
-    apply(&rich, a, &crate::play::flags())
-        .map(|after| before.saturating_sub(after.player(player).mana_pool.total()) as usize)
+    let (after, taken) = mana_taken(|| apply(&rich, a, &crate::play::flags()));
+    let left = after?.player(player).mana_pool.total();
+    let spent = before.saturating_sub(left) as usize;
+    // Rule 107.4e: a monocolored hybrid symbol takes one or two.
+    let fixed = taken.paid.is_some_and(|paid| paid.exactly);
+    Ok(spent..=if fixed { spent } else { 2 * spent })
 }
 
 /// Why the rich-pool probe failed.
@@ -1148,9 +1163,9 @@ enum Probe {
     Illegal,
 }
 
-/// The mana `action`'s costs need: what it spends from a pool holding
-/// plenty of every type.
-fn mana_needed(s: &GameState, action: &GameAction) -> Result<usize, Probe> {
+/// The mana `action`'s costs need: what a pool holding plenty of every type
+/// tells of them.
+fn mana_needed(s: &GameState, action: &GameAction) -> Result<RangeInclusive<usize>, Probe> {
     match probe(s, action) {
         Ok(n) => Ok(n),
         Err(e) if is_unpaid(&e) => Err(Probe::Unpaid),

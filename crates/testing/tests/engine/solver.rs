@@ -1193,3 +1193,242 @@ fn rule_702_170f_plotting_from_the_library_is_tried() {
         .collect();
     assert_eq!(plotted, [s.player(P0).library[0]]);
 }
+
+/// Rule 107.4e: {2/W} is paid with one white mana or two of any kind, and
+/// every way there is to is tried, however many lands it takes.
+#[test]
+fn rule_107_4e_a_monocolored_hybrid_cost_is_paid_every_way() {
+    let hybrid = || {
+        CardDefinition::sorcery(OracleId::new("test-hybrid"), "Hybrid", "{2/W}{2/W}")
+            .spell(vec![], opponent_loses(1))
+    };
+    let with = |plains: usize, islands: usize| {
+        Scenario::new()
+            .battlefield(P0, &vec![PLAINS; plains])
+            .battlefield(P0, &vec![ISLAND; islands])
+            .card_in_hand(P0, hybrid())
+            .build()
+    };
+    // Two white; one and two blue; four blue.
+    assert_eq!(ways_to_cast(&with(2, 0)), 1);
+    assert_eq!(ways_to_cast(&with(1, 2)), 1);
+    assert_eq!(ways_to_cast(&with(0, 4)), 1);
+    assert_eq!(ways_to_cast(&with(2, 4)), 3);
+    assert_eq!(ways_to_cast(&with(1, 1)), 0);
+    // The same of the mana in the pool.
+    let mut s = Scenario::new().card_in_hand(P0, hybrid()).build();
+    s.players[0].mana_pool.add(ManaType::White, 1);
+    s.players[0].mana_pool.add(ManaType::Blue, 3);
+    let left: BTreeSet<(u32, u32)> =
+        moves::moves(&s, &moves::Context::of(&s), &mut Gaps::default())
+            .into_iter()
+            .filter(|m| matches!(m.action, GameAction::CastSpell { .. }))
+            .map(|m| {
+                let s = apply(&s, m.action, &ApplyFlags::NONE).unwrap();
+                let pool = &s.player(P0).mana_pool;
+                (pool.get(ManaType::White), pool.get(ManaType::Blue))
+            })
+            .collect();
+    // The white for one of them, or as any mana with a blue.
+    assert_eq!(left, BTreeSet::from([(0, 0), (0, 1)]));
+}
+
+/// The activations tried of `name`, each by what it names for its cost.
+fn activated_naming(s: &GameState, player: PlayerId, name: &str) -> Vec<Vec<AdditionalCost>> {
+    let id = named(s, player, name);
+    all_tried(s)
+        .into_iter()
+        .filter_map(|a| match a {
+            GameAction::ActivateAbility {
+                source, payment, ..
+            } if source == id => Some(payment.additional),
+            _ => None,
+        })
+        .collect()
+}
+
+/// Rule 118.3: a cost that returns several permanents names each of them.
+#[test]
+fn rule_118_3_a_cost_that_returns_two_lands_is_paid_every_way() {
+    let land = ObjectFilter::permanent()
+        .with_type(CardType::Land)
+        .you_control();
+    let returns = body("returns", 1, 1).with_ability(Ability::activated(
+        vec![Cost::ReturnMatching {
+            filter: land,
+            count: 2,
+        }],
+        vec![],
+        Effect::gain_life(1),
+    ));
+    let s = Scenario::new()
+        .permanent(P0, returns)
+        .battlefield(P0, &[PLAINS, ISLAND, SWAMP])
+        .build();
+    let tried = activated_naming(&s, P0, "returns");
+    assert_eq!(tried.len(), 3);
+    assert!(tried.iter().all(|named| named.len() == 2), "{tried:?}");
+}
+
+/// Rule 602.2a: whoever activates an ability pays its costs, with what's
+/// theirs, also when the permanent is the opponent's.
+#[test]
+fn rule_602_2a_the_opponents_permanents_ability_is_paid_with_your_things() {
+    let discards = body("discards", 1, 1).with_ability(
+        Ability::activated(vec![Cost::DiscardCard], vec![], Effect::gain_life(1))
+            .activated_by(Activator::AnyPlayer),
+    );
+    let s = Scenario::new()
+        .permanent(P1, discards)
+        .hand(P0, &[FOREST, SERRA_ANGEL])
+        .build();
+    let mut tried = activated_naming(&s, P1, "discards");
+    tried.sort_by_key(|named| format!("{named:?}"));
+    let hand = &s.player(P0).hand;
+    let each = hand.iter().map(|card| vec![AdditionalCost::Discard(*card)]);
+    assert_eq!(tried, each.collect::<Vec<_>>());
+}
+
+/// Rule 601.2b: "you may sacrifice any number of creatures": none is a number.
+#[test]
+fn rule_601_2b_sacrificing_any_number_may_be_none() {
+    let spell = CardDefinition::sorcery(OracleId::new("test-greed"), "Greed", "{0}")
+        .with_ability(Ability::AdditionalCost(Cost::sacrifice_any_number(
+            ObjectFilter::creature().you_control(),
+            0,
+        )))
+        .spell(vec![], opponent_loses(1));
+    let with = |bears: usize| {
+        Scenario::new()
+            .battlefield(P0, &vec![BEAR_CUB; bears])
+            .card_in_hand(P0, spell.clone())
+            .build()
+    };
+    assert_eq!(ways_to_cast(&with(0)), 1);
+    assert_eq!(ways_to_cast(&with(2)), 4);
+}
+
+/// The modes and the costs named of each cast tried in `s`, once each.
+fn modes_tried(s: &GameState) -> BTreeSet<(Vec<usize>, usize)> {
+    all_tried(s)
+        .into_iter()
+        .filter_map(|a| match a {
+            GameAction::CastSpell {
+                mode,
+                modes,
+                payment,
+                ..
+            } => {
+                let modes = mode.map_or(modes, |mode| vec![mode]);
+                Some((modes, payment.additional.len()))
+            }
+            _ => None,
+        })
+        .collect()
+}
+
+fn choosing(name: &str, modes: Vec<(Vec<TargetSpec>, Effect)>) -> CardDefinition {
+    CardDefinition::sorcery(OracleId::new(format!("test-{name}")), name, "{0}").modal(modes)
+}
+
+fn gains(life: i32) -> (Vec<TargetSpec>, Effect) {
+    (vec![], Effect::gain_life(life))
+}
+
+/// Rule 702.42a: a spell with entwine may be cast with every mode, for the
+/// entwine cost.
+#[test]
+fn rule_702_42a_a_spell_is_tried_entwined() {
+    let with = |entwine: Ability| {
+        Scenario::new()
+            .battlefield(P0, &[FOREST, FOREST])
+            .card_in_hand(
+                P0,
+                choosing("Entwined", vec![gains(1), gains(2), gains(3)]).with_ability(entwine),
+            )
+            .build()
+    };
+    let singles = [(vec![0], 0), (vec![1], 0), (vec![2], 0)];
+    let all = |named: usize| singles.iter().cloned().chain([(vec![0, 1, 2], named)]);
+    assert_eq!(
+        modes_tried(&with(Ability::entwine("{2}"))),
+        all(0).collect()
+    );
+    assert_eq!(
+        modes_tried(&with(Ability::entwine("{3}"))),
+        singles.iter().cloned().collect(),
+        "too much mana"
+    );
+    let land = ObjectFilter::permanent().with_type(CardType::Land);
+    let lands = Ability::entwine_with(vec![Cost::sacrifice_permanents(land, 2, vec![])]);
+    assert_eq!(modes_tried(&with(lands)), all(2).collect());
+}
+
+/// Rule 702.120a: an escalate cost is paid for each mode beyond the first.
+#[test]
+fn rule_702_120a_escalate_costs_are_paid_for_each_mode_beyond_the_first() {
+    let with = |hand: &[OracleId]| {
+        let spell = CardDefinition::sorcery(OracleId::new("test-escalated"), "Escalated", "{0}")
+            .modal_choose(3, false, vec![gains(1), gains(2), gains(3)])
+            .choosing_at_least(1)
+            .escalate_with(vec![Cost::DiscardCard]);
+        Scenario::new()
+            .card_in_hand(P0, spell)
+            .hand(P0, hand)
+            .build()
+    };
+    let one = [(vec![0], 0), (vec![1], 0), (vec![2], 0)];
+    let two = [(vec![0, 1], 1), (vec![0, 2], 1), (vec![1, 2], 1)];
+    let tried = |hand: &[OracleId]| modes_tried(&with(hand));
+    let named = |modes: &[&[(Vec<usize>, usize)]]| modes.concat().into_iter().collect();
+    assert_eq!(tried(&[]), named(&[&one]));
+    assert_eq!(tried(&[SERRA_ANGEL]), named(&[&one, &two]));
+    assert_eq!(
+        tried(&[SERRA_ANGEL, SERRA_ANGEL]),
+        named(&[&one, &two, &[(vec![0, 1, 2], 2)]])
+    );
+}
+
+/// Rule 702.37c: cast face down it's a creature spell with no targets, also
+/// when the card is an Aura.
+#[test]
+fn rule_702_37c_an_aura_cast_face_down_has_no_target() {
+    let aura = CardDefinition::aura(
+        OracleId::new("test-aura"),
+        "Aura",
+        "{4}",
+        ObjectFilter::creature(),
+    )
+    .with_ability(Ability::morph("{1}"));
+    let s = Scenario::new()
+        .mana(P0, ManaType::Colorless, 3)
+        .battlefield(P0, &[BEAR_CUB])
+        .card_in_hand(P0, aura)
+        .build();
+    let casts: Vec<Vec<Target>> = all_tried(&s)
+        .into_iter()
+        .filter_map(|a| match a {
+            GameAction::CastSpell { targets, .. } => Some(targets),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(casts, [vec![]]);
+}
+
+/// Rule 118.8b: an additional cost a spell's caster may pay can be mana.
+#[test]
+fn rule_118_8b_an_optional_cost_of_mana_is_paid_too() {
+    let spell = CardDefinition::instant(OracleId::new("test-optional"), "Optional", "{G}")
+        .with_ability(Ability::OptionalAdditionalCost(Cost::Mana(
+            ManaCost::parse("{2}{R}").unwrap(),
+        )))
+        .spell(vec![], Effect::gain_life(1));
+    let s = Scenario::new()
+        .battlefield(P0, &[FOREST, FOREST, FOREST, MOUNTAIN])
+        .card_in_hand(P0, spell)
+        .build();
+    assert_eq!(
+        modes_tried(&s),
+        [(vec![], 0), (vec![], 1)].into_iter().collect()
+    );
+}

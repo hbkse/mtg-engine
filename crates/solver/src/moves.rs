@@ -1,7 +1,7 @@
 //! Move generation: every legal action of the player (player 0) in a
 //! state, with every choice it carries, up to the equivalences documented
 //! in `payments` — built from the engine's queries (`playable_cards`,
-//! `cast_info`, `abilities`, `can_activate`, `target_options`,
+//! `cast_info`, `abilities_for`, `can_activate`, `target_options`,
 //! `cost_choices`, `mana_sources`, `attack_options`, `choice_order`, ...)
 //! and checked with `apply`. What a client offers is what's
 //! enumerated: casts of the cards `playable_cards` lists (in every way
@@ -19,7 +19,7 @@ use mtg_engine_core::card::SplitHalf;
 use mtg_engine_core::lookups::Kinds;
 use mtg_engine_core::queries::{
     self, AbilityKind, Asked, CastInfo, CastingCost, DivisionAnswer, Least, Reach, TargetQuery,
-    abilities, activation_action, attack_options, can_activate, cast_info, mana_sources,
+    abilities_for, activation_action, attack_options, can_activate, cast_info, mana_sources,
     without_words,
 };
 use mtg_engine_core::state::{Decision, EffectChoice};
@@ -860,20 +860,12 @@ impl<'a> Gen<'a> {
         if *modes_chosen_by_opponent {
             self.gaps.add("a spell whose mode the opponent chooses");
         }
-        if entwine.is_some() {
-            self.gaps
-                .add("entwine (every mode for a cost) not enumerated");
-        }
         if !splice.is_empty() {
             self.gaps.add("splice not enumerated");
         }
         if !x_colors.is_empty() {
             self.gaps
                 .add("which colors of mana pay a restricted X not enumerated");
-        }
-        if escalate.is_some() {
-            self.gaps
-                .add("escalate (extra modes for a cost) not enumerated");
         }
         if !mana_for_counters.is_empty() {
             self.gaps
@@ -1040,7 +1032,7 @@ impl<'a> Gen<'a> {
         }
         let optional_combos = product(&optional);
         // Modes.
-        let mode_choices = mode_choices(
+        let mut mode_choices = mode_choices(
             *modes,
             *choose,
             *choose_x,
@@ -1051,6 +1043,11 @@ impl<'a> Gen<'a> {
             *more_modes,
             *more_modes_min,
         );
+        // Rule 702.42a: or every mode, for the entwine cost.
+        let every_mode: Vec<usize> = (0..*modes).collect();
+        if entwine.is_some() {
+            mode_choices.push((None, every_mode.clone()));
+        }
         let types: Vec<Option<mtg_engine_core::CardType>> = if permanent_types.is_empty() {
             vec![None]
         } else {
@@ -1111,6 +1108,37 @@ impl<'a> Gen<'a> {
                     .collect();
                 let required_combos = product(&per);
                 for (mode, modes_vec) in &mode_choices {
+                    // What choosing these modes costs besides mana, which
+                    // the engine adds by itself.
+                    let mut for_modes = vec![];
+                    if let Some(entwine) = entwine
+                        && *modes_vec == every_mode
+                    {
+                        for_modes.extend(entwine.costs.iter().cloned());
+                    }
+                    // Rule 702.120a: once for each beyond the first.
+                    let extra = modes_vec.len().saturating_sub(1);
+                    if let Some(escalate) = escalate
+                        && extra > 0
+                    {
+                        for_modes.extend(escalate.costs.iter().cloned().map(|mut cost| {
+                            cost.count = cost.count.max(1) * extra;
+                            cost
+                        }));
+                    }
+                    let for_modes: Vec<Vec<Vec<AdditionalCost>>> = for_modes
+                        .iter()
+                        .map(|c| costs::answers(c, x, self.gaps))
+                        .collect();
+                    let required_combos: Vec<Vec<Vec<AdditionalCost>>> = product(&for_modes)
+                        .iter()
+                        .flat_map(|named| {
+                            let with = |req: &Vec<Vec<AdditionalCost>>| {
+                                req.iter().chain(named).cloned().collect()
+                            };
+                            required_combos.iter().map(with).collect::<Vec<_>>()
+                        })
+                        .collect();
                     for ty in &types {
                         for req in &required_combos {
                             for opt in &optional_combos {
@@ -1177,10 +1205,17 @@ impl<'a> Gen<'a> {
                                 if let Way::Half(h) = way {
                                     q.half = Some(h);
                                 }
-                                let Some(vectors) = target_vectors(s, YOU, &q, Some(x), self.gaps)
-                                else {
-                                    continue;
+                                // Rules 702.37c / 702.168b: face down, it's a
+                                // creature spell with no text.
+                                let face_down = matches!(
+                                    alt,
+                                    Some(AlternativeCost::Morph | AlternativeCost::Disguise)
+                                );
+                                let vectors = match face_down {
+                                    true => Some(vec![vec![]]),
+                                    false => target_vectors(s, YOU, &q, Some(x), self.gaps),
                                 };
+                                let Some(vectors) = vectors else { continue };
                                 for targets in vectors {
                                     let mut a = base.clone();
                                     if let GameAction::CastSpell { targets: t, .. } = &mut a {
@@ -1215,7 +1250,7 @@ impl<'a> Gen<'a> {
             if self.beyond_reach(self.reach.activating(id)) {
                 continue;
             }
-            for info in without_words(|| abilities(s, id, None)) {
+            for info in without_words(|| abilities_for(s, id, YOU, None)) {
                 if info.kind != AbilityKind::Activated || info.mana_ability {
                     continue;
                 }
@@ -1230,6 +1265,10 @@ impl<'a> Gen<'a> {
                     info.modes.len(),
                     info.alternative.is_some(),
                 );
+                if self.out.len() == before {
+                    self.gaps
+                        .add("an ability that can be activated, but no way was found");
+                }
                 self.mark_free(before, id);
             }
         }
@@ -1288,7 +1327,7 @@ impl<'a> Gen<'a> {
         };
         for &x in &xs {
             let mut found_at_x = false;
-            let infos = without_words(|| abilities(s, id, Some(x)));
+            let infos = without_words(|| abilities_for(s, id, YOU, Some(x)));
             let Some(info) = infos.iter().find(|i| i.index == index) else {
                 continue;
             };
@@ -1364,7 +1403,7 @@ impl<'a> Gen<'a> {
             let src = &srcs.sources[first];
             let infos = {
                 let _t = crate::prof::time(10);
-                without_words(|| abilities(s, src.object, None))
+                without_words(|| abilities_for(s, src.object, YOU, None))
             };
             let Some(info) = infos.iter().find(|a| a.index == src.ability) else {
                 continue;
@@ -1920,7 +1959,7 @@ fn mana_ability_answers(
     gaps.add("a mana ability an effect has a player activate (one way for each)");
     let mut v = vec![];
     for &id in permanents {
-        for info in without_words(|| abilities(s, id, None)) {
+        for info in without_words(|| abilities_for(s, id, YOU, None)) {
             if !info.mana_ability {
                 continue;
             }

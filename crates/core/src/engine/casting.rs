@@ -4365,11 +4365,12 @@ fn total_cost(
             // Rules 118.8 / 701.67a: "as an additional cost to cast this
             // spell, waterbend [cost]": its mana is part of the total cost
             // (tapping permanents pays some of it, `tap_to_pay`).
-            Ability::AdditionalCost(Cost::Waterbend(mana)) => {
+            Ability::AdditionalCost(Cost::Mana(mana) | Cost::Waterbend(mana)) => {
                 total.symbols.extend(mana.symbols.iter().cloned());
             }
-            // Rule 118.8b: "you may waterbend [cost]", when chosen.
-            Ability::OptionalAdditionalCost(Cost::Waterbend(mana))
+            // Rule 118.8b: "you may pay [mana]" or "you may waterbend
+            // [cost]", when chosen.
+            Ability::OptionalAdditionalCost(Cost::Mana(mana) | Cost::Waterbend(mana))
                 if payment.additional.contains(&AdditionalCost::OptionalCost) =>
             {
                 total.symbols.extend(mana.symbols.iter().cloned());
@@ -5883,13 +5884,15 @@ pub(crate) fn cast_spell(
     }
     targets::check_required_targets(s, &specs, &targets, card, Some(&def), &target_ctx)?;
     // Rules 118.8 / 118.8a / 601.2f: additional costs printed on the spell,
-    // any number of them.
+    // any number of them. Mana is part of the total cost (above).
     // The rest of a keyword's alternative cost (702.34a flashback, 702.185a
     // warp) and the costs of the permission it's cast with (601.3) too.
     let mut extra_costs: Vec<Cost> = def
         .abilities
         .iter()
         .filter_map(|a| match a {
+            Ability::AdditionalCost(Cost::Mana(_))
+            | Ability::OptionalAdditionalCost(Cost::Mana(_)) => None,
             Ability::AdditionalCost(c) => Some(c.clone()),
             // Rule 118.8b: an optional additional cost, when chosen.
             Ability::OptionalAdditionalCost(c) if optional_cost => Some(c.clone()),

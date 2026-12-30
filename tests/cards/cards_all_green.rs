@@ -335,6 +335,7 @@ fn undergrowth_lets_red_through_for_a_price() {
             ..Payment::from_pool()
         };
         let s = resolve_top(&cast(&s, P0, &UNDERGROWTH, vec![], payment));
+        assert_eq!(s.player(P0).mana_pool.total(), if paid { 0 } else { 3 });
         let ids = [&HILL_GIANT, &GRIZZLY_BEARS].map(|c| on(&s, P0, c));
         let s = attack(&to_declare_attackers(&s), P0, &ids, P1);
         let s = advance_until(&s, |s| s.turn.step == Step::EndOfCombat);

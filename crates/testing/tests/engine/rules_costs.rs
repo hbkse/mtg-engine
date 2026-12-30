@@ -3152,6 +3152,40 @@ fn a_reduction_sees_the_optional_additional_cost_being_paid() {
     assert!(s.player(P0).graveyard.is_empty());
 }
 
+/// Rules 118.8b / 601.2f: "as an additional cost to cast this spell, you may
+/// pay {2}{R}": that mana is part of the total cost, so lands tapped as it's
+/// cast pay it and a reduction applies to it.
+#[test]
+fn optional_additional_mana_is_part_of_the_total_cost() {
+    let spell = |less: u32| {
+        let cost = ManaCost::parse("{2}{R}").unwrap();
+        CardDefinition::instant(OracleId::new("test-optional"), "Optional", "{G}")
+            .with_ability(Ability::OptionalAdditionalCost(Cost::Mana(cost)))
+            .with_ability(Ability::CostsLess {
+                amount: less,
+                per: None,
+                condition: Some(Condition::AdditionalCostPaid),
+            })
+            .spell(vec![], Effect::gain_life(1))
+    };
+    let tapped = |less: u32, lands: &[OracleId]| {
+        let s = Scenario::new()
+            .card_in_hand(P0, spell(less))
+            .battlefield(P0, lands)
+            .build();
+        let card = s.find_in_hand_named(P0, "Optional").unwrap();
+        let cast = GameAction::cast(P0, card)
+            .payment(with_additional(vec![AdditionalCost::OptionalCost]))
+            .build();
+        let s = act(&s, queries::auto_payment(&s, &cast).ok()?);
+        let tapped = |id: &&ObjectId| s.object(**id).unwrap().tapped;
+        Some(s.battlefield.iter().filter(tapped).count())
+    };
+    assert_eq!(tapped(0, &[FOREST, FOREST, FOREST, MOUNTAIN]), Some(4));
+    assert_eq!(tapped(0, &[FOREST, FOREST, MOUNTAIN]), None);
+    assert_eq!(tapped(2, &[FOREST, FOREST, MOUNTAIN]), Some(2));
+}
+
 /// Rules 601.2b / 601.2h: whether the optional cost is paid is chosen before
 /// it's paid, so a payment that lists the two the other way around is the
 /// same: also where the game stops for a target as the spell is cast

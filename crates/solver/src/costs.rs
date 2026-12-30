@@ -161,7 +161,7 @@ pub fn answers(c: &CostChoice, x: u32, gaps: &mut Gaps) -> Vec<Vec<AdditionalCos
         K::Behold => one_each(count.max(1), count.max(1), &A::Behold),
         K::Blight => each(&A::Blight),
         K::BlightOrPay => [none(), each(&A::Blight)].concat(),
-        K::Return => each(&A::Return),
+        K::Return => one_each(count.max(1), count.max(1), &A::Return),
         K::Unattach => each(&A::Unattach),
         K::PutIntoGraveyard => one_each(count.max(1), count.max(1), &A::PutIntoGraveyard),
         K::Choose => each(&A::Choose),
@@ -180,7 +180,7 @@ pub fn answers(c: &CostChoice, x: u32, gaps: &mut Gaps) -> Vec<Vec<AdditionalCos
         K::Harmonize => [none(), each(&A::Harmonize)].concat(),
         K::Emerge => each(&A::Emerge),
         K::Offering => [none(), each(&A::Offering)].concat(),
-        K::SacrificeAny => one_each(count.max(1), c.max.unwrap_or(n), &A::Sacrifice),
+        K::SacrificeAny => one_each(count, c.max.unwrap_or(n), &A::Sacrifice),
         K::Forage => {
             let exile_from: Vec<ObjectId> = c.exile.clone();
             let mut v: Vec<Vec<A>> = vec![];
