@@ -22,8 +22,8 @@ pub fn card() -> CardDefinition {
     let instead = |subtype: &str, id| {
         Ability::Static(StaticAbility::Replace {
             event: ProposedEvent::TokensCreated {
-                by: Who::You,
-                what: Some(ObjectFilter::permanent().subtype(subtype)),
+                by: Who::Any,
+                what: Some(ObjectFilter::permanent().you_own().subtype(subtype)),
             },
             instead: Instead::CreateTokens(Box::new(token("blc", id))),
         })

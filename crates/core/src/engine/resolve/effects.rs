@@ -2542,7 +2542,11 @@ fn as_event_was_about(s: &GameState, id: ObjectId) -> ObjectId {
 #[derive(Clone, PartialEq)]
 struct TokenBatch {
     token: CardDefinition,
+    /// The player who creates them, their owner (rule 111.2).
     player: PlayerId,
+    /// The player they're created under the control of: that player, unless
+    /// an effect gives them to another (616.1b).
+    under: PlayerId,
     count: u32,
     enter: TokensEnter,
     /// Rules 303.4f / 702.5d: the object or player they enter attached to.
@@ -2583,11 +2587,13 @@ fn create_token_batches(
     batches: Vec<TokenBatch>,
     names: &[(usize, &Effect)],
 ) -> Progress {
+    let mut batches = batches;
+    for batch in batches.iter_mut().filter(|b| b.count > 0) {
+        batch.under = created_under(s, batch);
+    }
     let mut answers: Vec<OptionalAnswer> = vec![];
     for batch in batches.iter().filter(|b| b.count > 0) {
-        for (source, ability, controller) in
-            optional_token_replacements(s, &batch.token, batch.player)
-        {
+        for (source, ability, controller) in optional_token_replacements(s, batch) {
             if answers.iter().any(|a| a.effect == (source, ability)) {
                 continue;
             }
@@ -2612,7 +2618,7 @@ fn create_token_batches(
     }
     // Rule 701.7a: what one player creates by this instruction is one
     // event, whatever kinds of tokens it is.
-    let mut events: Vec<(PlayerId, Vec<TokenBatch>)> = vec![];
+    let mut events: Vec<((PlayerId, PlayerId), Vec<TokenBatch>)> = vec![];
     for mut batch in batches {
         // Rule 201.5a: an ability of the token naming this object names it
         // alone, on a copy of the token too.
@@ -2626,14 +2632,15 @@ fn create_token_batches(
                 toughness.bind_creator(ctx.source);
             }
         }
-        match events.iter_mut().find(|(p, _)| *p == batch.player) {
+        let whose = (batch.player, batch.under);
+        match events.iter_mut().find(|(w, _)| *w == whose) {
             Some((_, event)) => event.push(batch),
-            None => events.push((batch.player, vec![batch])),
+            None => events.push((whose, vec![batch])),
         }
     }
     let mut created: Vec<TokenBatch> = vec![];
-    for (player, event) in events {
-        created.extend(tokens_created_instead(s, event, player, &answers));
+    for (whose, event) in events {
+        created.extend(tokens_created_instead(s, event, whose, &answers));
     }
     // Rules 111.1 / 603.6a / 614.12: one instruction creates its tokens at
     // once, for whichever players and attached to whichever objects: each
@@ -2696,6 +2703,7 @@ fn token_batches(
             .map(|player| TokenBatch {
                 token: token.clone(),
                 player,
+                under: player,
                 count,
                 enter: enter.clone(),
                 attach: None,
@@ -2926,6 +2934,7 @@ fn token_batches(
                     batches.extend(hosts.iter().map(|host| TokenBatch {
                         token: token.clone(),
                         player: p,
+                        under: p,
                         count: n,
                         enter: TokensEnter {
                             tapped: *tapped,
@@ -2948,11 +2957,7 @@ fn token_batches(
 /// number and controller (who chooses).
 type OptionalReplacement = (ObjectId, usize, PlayerId);
 
-fn optional_token_replacements(
-    s: &GameState,
-    token: &CardDefinition,
-    player: PlayerId,
-) -> Vec<OptionalReplacement> {
+fn optional_token_replacements(s: &GameState, batch: &TokenBatch) -> Vec<OptionalReplacement> {
     crate::engine::replacement::static_replacements(s, None, |e| {
         matches!(e, ProposedEvent::TokensCreated { .. })
     })
@@ -2970,7 +2975,7 @@ fn optional_token_replacements(
             Instead::OneOf(ways) => ways.iter().collect(),
             one => vec![one],
         };
-        let applies = token_replacement_applies(s, src, &by, what.as_ref(), token, player)
+        let applies = token_replacement_applies(s, src, &by, what.as_ref(), batch)
             && ways
                 .iter()
                 .any(|w| token_replacement_kind(s, src, w, None).is_some());
@@ -3102,29 +3107,103 @@ pub(crate) fn apply_optional(
     Some(answer)
 }
 
-/// Whether a "tokens created" replacement of `src` applies to `player`
-/// creating `token`s (the filter matched against the tokens as the effect
-/// would create them, rule 111.4).
+/// Whether a "tokens created" replacement of `src` applies to the creation
+/// of `batch` (the filter matched against the tokens as the effect would
+/// create them, rule 111.4, owned by the player creating them, 111.2).
 fn token_replacement_applies(
     s: &GameState,
     src: &crate::object::GameObject,
     by: &crate::ability::Who,
     what: Option<&crate::target::ObjectFilter>,
-    token: &CardDefinition,
-    player: PlayerId,
+    batch: &TokenBatch,
 ) -> bool {
-    GameState::who_ok(*by, player, src.controller)
+    GameState::who_ok(*by, batch.under, src.controller)
         && what.is_none_or(|f| {
-            targets::matches_last_known(
-                s,
-                f,
-                token,
-                player,
-                true,
-                ObjectId(u32::MAX),
-                Asker::new(src.controller, Some(src.id)),
-            )
+            let asker = Asker::new(src.controller, Some(src.id));
+            targets::matches_token_created(s, f, &batch.token, batch.player, batch.under, asker)
         })
+}
+
+/// Rule 616.1b: whose control the tokens of `batch` are created under, once
+/// the effects changing that ("each token that would be created under an
+/// opponent's control is created under your control instead") have applied:
+/// before any other that would change their creation, which then sees their
+/// new controller. Among several, the player whose control they would be
+/// created under chooses, and each applies once (614.5).
+fn created_under(s: &mut GameState, batch: &TokenBatch) -> PlayerId {
+    use crate::engine::replacement::{self, Applicable, EffectId};
+    let taken = |s: &GameState, batch: &TokenBatch| -> Vec<Applicable<PlayerId>> {
+        replacement::static_replacements(s, None, |e| {
+            matches!(e, ProposedEvent::TokensCreated { .. })
+        })
+        .into_iter()
+        .filter_map(|(src, index, st)| {
+            let StaticAbility::Replace {
+                event: ProposedEvent::TokensCreated { by, what },
+                instead: Instead::EntersUnderYourControl,
+            } = st
+            else {
+                return None;
+            };
+            let to = src.controller;
+            let applies =
+                to != batch.under && token_replacement_applies(s, src, &by, what.as_ref(), batch);
+            applies.then(|| {
+                let label = msg!(
+                    "replacement-label-enters-under-control",
+                    player = s.player_arg(to)
+                );
+                Applicable::new(EffectId::Static(src.id, index), src.timestamp, label, to)
+            })
+        })
+        .collect()
+    };
+    let mut to = batch.clone();
+    replacement::apply_all(
+        s,
+        &mut to,
+        batch.player,
+        Target::Player(batch.player),
+        |s, batch| creation_event(s, batch.player, std::slice::from_ref(batch)),
+        taken,
+        |s, batch, to| {
+            s.log(msg!(
+                "log-enters-under-control",
+                card = Arg::name(batch.token.name.clone()),
+                player = s.player_arg(to)
+            ));
+            batch.under = to;
+        },
+    );
+    to.under
+}
+
+/// "[Player] creates [two Treasure and one Food] tokens", as a choice of
+/// replacement effects' order shows it.
+fn creation_event(s: &GameState, player: PlayerId, event: &[TokenBatch]) -> crate::i18n::Message {
+    let mut kinds: Vec<(&CardDefinition, u32)> = vec![];
+    for b in event {
+        match kinds.iter_mut().find(|(t, _)| t.name == b.token.name) {
+            Some((_, count)) => *count += b.count,
+            None => kinds.push((&b.token, b.count)),
+        }
+    }
+    let kinds: Vec<Arg> = kinds
+        .into_iter()
+        .map(|(token, count)| {
+            msg!(
+                "replacement-token-count",
+                count = count,
+                token = crate::i18n::token_kind(token)
+            )
+            .into()
+        })
+        .collect();
+    msg!(
+        "replacement-event-tokens",
+        player = s.player_arg(player),
+        tokens = crate::engine::log::and_list(kinds)
+    )
 }
 
 /// How a replacement effect modifies token creation (rules 614.1a, 701.7):
@@ -3186,12 +3265,13 @@ fn token_replacement_kind(
 }
 
 /// The tokens created once the replacement effects that apply have changed
-/// the creation of `event`, what `player` would create by one instruction.
+/// the creation of `event`, what one player would create by one instruction
+/// under one player's control (`whose`: the two of them).
 /// `answers`: the optional ones, and the way each is applied (0 for not).
 fn tokens_created_instead(
     s: &mut GameState,
     mut event: Vec<TokenBatch>,
-    player: PlayerId,
+    whose: (PlayerId, PlayerId),
     answers: &[OptionalAnswer],
 ) -> Vec<TokenBatch> {
     // Rules 701.7 / 701.7b: creating tokens; replacement effects apply
@@ -3204,6 +3284,7 @@ fn tokens_created_instead(
     // many ... instead": what the instruction says besides the tokens'
     // characteristics (tapped, attached, with counters) is true of those
     // an effect creates in their place or along with them.
+    let (player, under) = whose;
     // Which of the event's kinds of tokens a "tokens created" effect's
     // filter matches (rule 111.4: as the effect would create them).
     let kind_matches = |s: &GameState,
@@ -3211,47 +3292,16 @@ fn tokens_created_instead(
                         what: Option<&crate::target::ObjectFilter>,
                         token: &CardDefinition| {
         what.is_none_or(|f| {
-            targets::matches_last_known(
-                s,
-                f,
-                token,
-                player,
-                true,
-                ObjectId(u32::MAX),
-                Asker::new(src.1, Some(src.0)),
-            )
+            let asker = Asker::new(src.1, Some(src.0));
+            targets::matches_token_created(s, f, token, player, under, asker)
         })
     };
     crate::engine::replacement::apply_all(
         s,
         &mut event,
-        player,
+        under,
         crate::target::Target::Player(player),
-        |s, event| {
-            let mut kinds: Vec<(&CardDefinition, u32)> = vec![];
-            for b in event {
-                match kinds.iter_mut().find(|(t, _)| t.name == b.token.name) {
-                    Some((_, count)) => *count += b.count,
-                    None => kinds.push((&b.token, b.count)),
-                }
-            }
-            let kinds: Vec<Arg> = kinds
-                .into_iter()
-                .map(|(token, count)| {
-                    msg!(
-                        "replacement-token-count",
-                        count = count,
-                        token = crate::i18n::token_kind(token)
-                    )
-                    .into()
-                })
-                .collect();
-            msg!(
-                "replacement-event-tokens",
-                player = s.player_arg(player),
-                tokens = crate::engine::log::and_list(kinds)
-            )
-        },
+        |s, event| creation_event(s, player, event),
         |s, event| {
             if event.iter().all(|b| b.count == 0) {
                 return vec![];
@@ -3268,7 +3318,7 @@ fn tokens_created_instead(
                 else {
                     return None;
                 };
-                let applies = GameState::who_ok(by, player, src.controller)
+                let applies = GameState::who_ok(by, under, src.controller)
                     && event.iter().any(|b| {
                         let asker = (src.id, src.controller);
                         b.count > 0 && kind_matches(s, asker, what.as_ref(), &b.token)
@@ -3370,7 +3420,9 @@ fn tokens_created_instead(
 
 /// Puts the tokens of `batch` onto the battlefield.
 fn put_tokens(s: &mut GameState, batch: &TokenBatch) -> Vec<ObjectId> {
-    let TokenBatch { token, player, .. } = batch;
+    let TokenBatch { token, .. } = batch;
+    // Rule 111.2: who creates them, and whose control they enter under.
+    let whose = (batch.player, batch.under);
     let enter = &batch.enter;
     // Rules 301.5 / 303.4: only an Equipment or an Aura is attached to
     // something; another kind of token enters unattached.
@@ -3385,9 +3437,9 @@ fn put_tokens(s: &mut GameState, batch: &TokenBatch) -> Vec<ObjectId> {
         let counters = enter.counters.clone();
         ids.extend(match attach {
             Some(host) => {
-                zones::create_token_attached(s, token, *player, enter.tapped, counters, host)
+                zones::create_token_attached(s, token, whose, enter.tapped, counters, host)
             }
-            None => zones::create_token(s, token, *player, enter.tapped, counters),
+            None => zones::create_token(s, token, whose, enter.tapped, counters),
         });
     }
     ids

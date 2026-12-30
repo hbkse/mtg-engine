@@ -2681,8 +2681,9 @@ fn rule_616_1b_tokens_created_under_your_control_instead() {
     let purse = instant(
         "Purse",
         Effect::this_turn_only(StaticAbility::Replace {
-            event: ProposedEvent::Enters {
-                what: ObjectFilter::permanent().token(true).opponent_controls(),
+            event: ProposedEvent::TokensCreated {
+                by: Who::Opponent,
+                what: None,
             },
             instead: Instead::EntersUnderYourControl,
         }),
@@ -2708,6 +2709,65 @@ fn rule_616_1b_tokens_created_under_your_control_instead() {
         .map(|o| (o.controller, o.owner))
         .collect();
     assert_eq!(trinkets, vec![(P0, P0), (P0, P1)]);
+}
+
+/// Rule 616.1b: whose control a token is created under is settled before the
+/// other effects that would change its creation: "if tokens would be created
+/// under your control, twice that many" is then the new controller's, not
+/// the creating player's. Rule 111.2: the player creating it is still its
+/// owner, so "if you would create a token, ..." is still theirs.
+#[test]
+fn rule_616_1b_who_gets_the_tokens_is_settled_before_how_many() {
+    let trinket = || CardDefinition::artifact_token("Trinket", &[]);
+    let replaces = |name: &str, by: Who, what: Option<ObjectFilter>, instead: Instead| {
+        CardDefinition::enchantment(OracleId::new(format!("test-{name}")), name, "{0}")
+            .with_ability(Ability::Static(StaticAbility::Replace {
+                event: ProposedEvent::TokensCreated { by, what },
+                instead,
+            }))
+    };
+    let purse = || {
+        replaces(
+            "Purse",
+            Who::Opponent,
+            None,
+            Instead::EntersUnderYourControl,
+        )
+    };
+    let twice = || replaces("Twice", Who::You, None, Instead::Double);
+    let creating = || {
+        let yours = Some(ObjectFilter::permanent().you_own());
+        replaces("Creating", Who::Any, yours, Instead::Triple)
+    };
+    // The controllers and owners of the Trinkets `P0` creates one of.
+    let made = |mine: Vec<CardDefinition>, theirs: Vec<CardDefinition>| {
+        let make = CardDefinition::sorcery(OracleId::new("test-make"), "Make", "{0}")
+            .spell(vec![], Effect::create_tokens(trinket(), 1));
+        let mut s = Scenario::new().card_in_hand(P0, make);
+        for (p, cards) in [(P0, mine), (P1, theirs)] {
+            for card in cards {
+                s = s.permanent(p, card);
+            }
+        }
+        let s = s.build();
+        let card = s.find_in_hand_named(P0, "Make").unwrap();
+        let s = resolve_top(&cast_from(&s, P0, card, vec![], Payment::default()).unwrap());
+        s.permanents()
+            .filter(|o| o.card.name == "Trinket")
+            .map(|o| (o.controller, o.owner))
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(made(vec![twice()], vec![]), vec![(P0, P0); 2]);
+    assert_eq!(made(vec![twice()], vec![purse()]), vec![(P1, P0)]);
+    assert_eq!(made(vec![], vec![purse(), twice()]), vec![(P1, P0); 2]);
+    assert_eq!(made(vec![creating()], vec![purse()]), vec![(P1, P0); 3]);
+    assert_eq!(made(vec![], vec![purse(), creating()]), vec![(P1, P0)]);
+    // Each effect applies once (614.5): with one on each side the token
+    // stays with the player creating it.
+    assert_eq!(
+        made(vec![purse(), twice()], vec![purse()]),
+        vec![(P0, P0); 2]
+    );
 }
 
 /// Rules 113.7a / 608.2h / 609.7a: "when this dies, it deals 1 damage to

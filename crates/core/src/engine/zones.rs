@@ -456,7 +456,8 @@ fn move_object_inner(
             let mut card = crate::mechanics::room::whole_card((*s.object(id)?.card).clone());
             card.is_token = true;
             let controller = controller.unwrap_or(s.object(id)?.owner);
-            return create_token_carrying(s, card, controller, Some(id), false, vec![], attach_to);
+            let whose = (controller, controller);
+            return create_token_carrying(s, card, whose, Some(id), false, vec![], attach_to);
         }
         s.log(msg!("log-copy-ceases-to-exist", card = s.name_arg(id)));
         // Rules 113.7a / 608.2h: a copy that left the stack is judged by
@@ -4806,8 +4807,6 @@ fn entering_controller(s: &mut GameState, id: ObjectId, controller: PlayerId) ->
         Target::Object(id),
         |_, _| msg!("replacement-event-enters", card = name.clone()),
         |s, to| {
-            // Rule 111.2: a token being created too ("each token that would
-            // be created under an opponent's control").
             AsItEnters::about_to(s, id, *to)
                 .changed_by(taken)
                 .into_iter()
@@ -4938,15 +4937,16 @@ fn sent(
 /// Rule 111.2 / 111.10: creates a token on the battlefield. An Aura token
 /// is attached to what its controller chooses as it enters (303.4f), and
 /// isn't created with nothing it could enchant (303.4g).
-/// `counters`: the counters it enters with (rule 122.6a).
+/// `whose`: the player who creates it, its owner, and the one whose control
+/// it enters under. `counters`: the counters it enters with (rule 122.6a).
 pub(crate) fn create_token(
     s: &mut GameState,
     token: CardDefinition,
-    controller: PlayerId,
+    whose: (PlayerId, PlayerId),
     tapped: bool,
     counters: Vec<(CounterKind, u32)>,
 ) -> Option<ObjectId> {
-    create_token_carrying(s, token, controller, None, tapped, counters, None)
+    create_token_carrying(s, token, whose, None, tapped, counters, None)
 }
 
 /// Rules 303.4f / 111.2: creates a token on the battlefield attached to
@@ -4959,12 +4959,12 @@ pub(crate) fn create_token(
 pub(crate) fn create_token_attached(
     s: &mut GameState,
     token: CardDefinition,
-    controller: PlayerId,
+    whose: (PlayerId, PlayerId),
     tapped: bool,
     counters: Vec<(CounterKind, u32)>,
     host: Target,
 ) -> Option<ObjectId> {
-    create_token_carrying(s, token, controller, None, tapped, counters, Some(host))
+    create_token_carrying(s, token, whose, None, tapped, counters, Some(host))
 }
 
 /// Creates a token; with `spell`, the token a copy of a permanent spell
@@ -4974,7 +4974,7 @@ pub(crate) fn create_token_attached(
 fn create_token_carrying(
     s: &mut GameState,
     token: CardDefinition,
-    controller: PlayerId,
+    (owner, controller): (PlayerId, PlayerId),
     spell: Option<ObjectId>,
     tapped: bool,
     counters: Vec<(CounterKind, u32)>,
@@ -4989,10 +4989,11 @@ fn create_token_carrying(
         .into_iter()
         .collect();
     let from_spell = spell.and_then(|sp| s.object(sp)).cloned();
-    let id = s.new_object(token.clone(), controller, Zone::Battlefield);
+    let id = s.new_object(token.clone(), owner, Zone::Battlefield);
     // Rule 110.5b: "create a tapped token"; 122.6a: "a token that enters
     // with N counters on it".
     if let Some(o) = s.object_mut(id) {
+        o.controller = controller;
         o.put_onto_battlefield_tapped = tapped;
         o.put_onto_battlefield_with = counters;
         o.unlocked = unlocked;
@@ -5091,8 +5092,8 @@ fn create_token_carrying(
         }
         remove_object(s, spell);
     }
-    // Rule 616.1b: "enters / is created under [a player]'s control
-    // instead" (a creature, or any token being created).
+    // Rule 616.1b: "enters under [a player]'s control instead". (One that
+    // changes whose control it's created under has applied already.)
     {
         let to = entering_controller(s, id, controller);
         s.object_mut(id).unwrap().controller = to;
@@ -5116,7 +5117,7 @@ fn create_token_carrying(
     s.battlefield.push(id);
     s.log(msg!(
         "log-creates-token",
-        player = s.player_arg(controller),
+        player = s.player_arg(owner),
         token = crate::i18n::token_kind(&token),
         id = id.to_string()
     ));

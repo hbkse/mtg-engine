@@ -19,8 +19,8 @@ pub fn card() -> CardDefinition {
     .also_type(CardType::Artifact)
     .with_ability(Ability::Static(StaticAbility::Replace {
         event: ProposedEvent::TokensCreated {
-            by: Who::You,
-            what: Some(ObjectFilter::permanent().any_of(vec![
+            by: Who::Any,
+            what: Some(ObjectFilter::permanent().you_own().any_of(vec![
                 named("Clue"),
                 named("Food"),
                 named("Treasure"),

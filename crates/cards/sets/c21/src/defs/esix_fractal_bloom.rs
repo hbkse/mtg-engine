@@ -26,8 +26,8 @@ pub fn card() -> CardDefinition {
         Condition::All(vec![Condition::YourTurn, first_token_creation_this_turn()]),
         StaticAbility::Replace {
             event: ProposedEvent::TokensCreated {
-                by: Who::You,
-                what: None,
+                by: Who::Any,
+                what: Some(ObjectFilter::permanent().you_own()),
             },
             instead: Instead::Optional(Box::new(Instead::CreateCopiesOfChosen(
                 ObjectFilter::creature().other(),

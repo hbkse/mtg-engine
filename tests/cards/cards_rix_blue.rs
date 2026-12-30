@@ -1066,6 +1066,55 @@ fn crafty_cutpurse_takes_the_opponents_tokens() {
     assert_eq!((treasure.controller, treasure.owner), (P0, P1));
 }
 
+/// Rulings: Crafty Cutpurse's effect applies before Anointed Procession's,
+/// so an opponent's Procession doesn't double the tokens; tokens that would
+/// be created attacking are only tapped, as their controller isn't the
+/// attacking player. Rule 111.2: that opponent still creates them, so their
+/// Xorn adds a Treasure. Rule 111.13: a copy of a creature spell isn't
+/// created, so it stays with its controller.
+#[test]
+fn crafty_cutpurse_applies_before_what_multiplies_the_tokens() {
+    let treasure = mtg_engine::cards::token(&mtg_engine::cards::token_ids::TREASURE).unwrap();
+    let loot = CardDefinition::instant(OracleId::new("rix-u-loot"), "Test Loot", "{0}")
+        .spell(vec![], Effect::create_tokens(treasure, 1));
+    let s = Scenario::new()
+        .battlefield(P0, &[ANOINTED_PROCESSION, XORN, HERO_OF_BLADEHOLD])
+        .hand(P0, &[GRIZZLY_BEARS, DOUBLE_MAJOR])
+        .card_in_hand(P0, loot)
+        .hand(P1, &[CRAFTY_CUTPURSE])
+        .mana(P0, ManaType::Green, 3)
+        .mana(P0, ManaType::Blue, 1)
+        .mana(P1, ManaType::Blue, 4)
+        .build();
+    let s = cast(&s, P0, &GRIZZLY_BEARS, vec![], Payment::from_pool());
+    let bears = Target::Object(s.stack[0].source_object());
+    let s = cast(&s, P0, &DOUBLE_MAJOR, vec![bears], Payment::from_pool());
+    let s = act(&s, GameAction::pass(P0));
+    let s = cast(&s, P1, &CRAFTY_CUTPURSE, vec![], Payment::from_pool());
+    let s = settle(&s);
+    let of = |s: &GameState, name: &str| {
+        s.permanents()
+            .filter(|o| o.card.is_token && o.card.name == name)
+            .map(|o| (o.controller, o.owner))
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(of(&s, "Grizzly Bears"), vec![(P0, P0)]);
+    let card = s.find_in_hand_named(P0, "Test Loot").unwrap();
+    let s = resolve_top(&cast_from(&s, P0, card, vec![], Payment::default()).unwrap());
+    assert_eq!(of(&s, "Treasure Token"), vec![(P1, P0); 2]);
+    let hero = s.find_on_battlefield(P0, &HERO_OF_BLADEHOLD).unwrap();
+    let s = advance_until(&s, |s| {
+        matches!(s.pending, Some(Decision::DeclareAttackers { .. }))
+    });
+    let s = settle(&attack(&s, P0, &[hero], P1));
+    let soldiers: Vec<_> = s
+        .permanents()
+        .filter(|o| o.card.is_token && o.card.name.starts_with("Soldier"))
+        .map(|o| (o.controller, o.tapped, o.attacking.is_some()))
+        .collect();
+    assert_eq!(soldiers, vec![(P1, true, false); 2]);
+}
+
 /// Ruling: if it leaves the battlefield before its enters trigger resolves,
 /// the cards still go to exile and stay there.
 #[test]

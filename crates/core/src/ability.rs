@@ -4672,7 +4672,9 @@ pub enum ProposedEvent {
     },
     /// "If an effect would create one or more [filter] tokens under [a
     /// player's] control" (the filter is matched against the tokens'
-    /// characteristics as the effect would create them, rule 111.4).
+    /// characteristics as the effect would create them, rule 111.4). "If
+    /// you would create one or more tokens": any player's control, of
+    /// tokens you own, as the player creating a token is its owner (111.2).
     TokensCreated {
         by: Who,
         #[serde(default)]
@@ -5042,9 +5044,11 @@ impl ProposedEvent {
     mtg_engine_derive::Walk,
 )]
 pub enum Instead {
-    /// "It enters under your control instead" (of `ProposedEvent::Enters`,
-    /// rule 616.1b: applied before what modifies how it enters). A token is
-    /// still owned by the player creating it (111.2).
+    /// "It enters under your control instead" (of `ProposedEvent::Enters`),
+    /// "it's created under your control instead" (of
+    /// `ProposedEvent::TokensCreated`); rule 616.1b: applied before the
+    /// other effects that would modify the event. A token is still owned by
+    /// the player creating it (111.2).
     EntersUnderYourControl,
     Exile,
     ShuffleIntoLibrary,

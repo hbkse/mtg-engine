@@ -10,8 +10,8 @@ pub fn card() -> CardDefinition {
     CardDefinition::creature(XORN, "Xorn", "{2}{R}", &["Elemental"], 3, 2).with_ability(
         Ability::Static(StaticAbility::Replace {
             event: ProposedEvent::TokensCreated {
-                by: Who::You,
-                what: Some(ObjectFilter::permanent().subtype("Treasure")),
+                by: Who::Any,
+                what: Some(ObjectFilter::permanent().you_own().subtype("Treasure")),
             },
             instead: Instead::AlsoCreateToken(Box::new(token("afr", token_ids::TREASURE))),
         }),

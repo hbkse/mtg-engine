@@ -4338,7 +4338,7 @@ type InsetKind = "Adventure" | "Omen";
 /** What happens instead (rule 614.1a). */
 type Instead =
   | "Exile" | "ShuffleIntoLibrary" | "PutOntoBattlefield"
-  | "EntersUnderYourControl"  // "It enters under your control instead" (of `ProposedEvent::Enters`, rule 616.1b: applied before what modifies how it enters).
+  | "EntersUnderYourControl"  // "It enters under your control instead" (of `ProposedEvent::Enters`), "it's created under your control instead" (of `ProposedEvent::TokensCreated`); rule 616.1b: applied before the other effects that would modify the event.
   | "PutOnTopOfLibrary"  // "Put it on top of its owner's library instead" (rule 614.1a), for `ProposedEvent::PutIntoGraveyard` ("if this creature would die").
   | "PutOnBottomOfLibrary"  // "Put it on the bottom of its owner's library instead" (rule 614.1a), for `ProposedEvent::PutIntoGraveyard` ("if that spell would be put into a graveyard").
   | "ReturnToHand"  // "Return it to its owner's hand instead" (rule 614.1a), for `ProposedEvent::PutIntoGraveyard` ("if a creature you control would die"): judged by the object where it is (a creature dying is one on the battlefield).

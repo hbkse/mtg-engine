@@ -2665,6 +2665,37 @@ pub(crate) fn matches_last_known(
     matches_snapshot(s, filter, card, controller, token, id, by, None)
 }
 
+/// Rule 111.4: does a token an effect would create match the filter, by the
+/// characteristics the effect gives it? Rule 111.2: it's owned by the player
+/// `creating` it, and would be under `controller`'s control.
+pub(crate) fn matches_token_created(
+    s: &GameState,
+    filter: &ObjectFilter,
+    token: &CardDefinition,
+    creating: PlayerId,
+    controller: PlayerId,
+    by: Asker,
+) -> bool {
+    Probe {
+        s,
+        card: token,
+        id: ObjectId(u32::MAX),
+        zone: filter.zone,
+        by,
+        subject: Subject::LastKnown {
+            owner: Some(creating),
+            controller,
+            token: true,
+            copy: false,
+            status: None,
+            permanent: true,
+        },
+        casting_from: None,
+        being_cast: false,
+    }
+    .matches(filter)
+}
+
 /// Rules 700.1 / 603.10: does object `id` match the filter by the
 /// characteristics, controller and token-ness it had at a recorded event
 /// (`card`, `controller`, `token`: "red sources you controlled dealt

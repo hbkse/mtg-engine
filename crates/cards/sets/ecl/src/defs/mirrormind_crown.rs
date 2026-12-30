@@ -21,8 +21,8 @@ pub fn card() -> CardDefinition {
             ]),
             StaticAbility::Replace {
                 event: ProposedEvent::TokensCreated {
-                    by: Who::You,
-                    what: None,
+                    by: Who::Any,
+                    what: Some(ObjectFilter::permanent().you_own()),
                 },
                 instead: Instead::Optional(Box::new(Instead::CreateTokenCopies(Objects::Attached))),
             },

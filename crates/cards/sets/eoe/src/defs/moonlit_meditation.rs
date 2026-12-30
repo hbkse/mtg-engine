@@ -3,6 +3,7 @@ use crate::ids::MOONLIT_MEDITATION;
 use mtg_engine_core::ability::{Ability, Instead, ProposedEvent, StaticAbility, Who};
 use mtg_engine_core::card::CardDefinition;
 use mtg_engine_core::effect::Objects;
+use mtg_engine_core::target::ObjectFilter;
 
 // Moonlit Meditation: Enchant artifact or creature you control
 // The first time you would create one or more tokens each turn, you may instead create that many tokens that are copies of enchanted permanent.
@@ -19,8 +20,8 @@ pub fn card() -> CardDefinition {
         first_token_creation_this_turn(),
         StaticAbility::Replace {
             event: ProposedEvent::TokensCreated {
-                by: Who::You,
-                what: None,
+                by: Who::Any,
+                what: Some(ObjectFilter::permanent().you_own()),
             },
             instead: Instead::Optional(Box::new(Instead::CreateTokenCopies(Objects::Attached))),
         },

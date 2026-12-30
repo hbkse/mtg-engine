@@ -18,8 +18,8 @@ pub fn card() -> CardDefinition {
     .legendary() // Rules 614.1a, 111.1.
     .with_ability(Ability::Static(StaticAbility::Replace {
         event: ProposedEvent::TokensCreated {
-            by: Who::You,
-            what: Some(ObjectFilter::permanent().subtype("Food")),
+            by: Who::Any,
+            what: Some(ObjectFilter::permanent().you_own().subtype("Food")),
         },
         instead: Instead::AlsoCreateThatMany(Box::new(token("hoc", token_ids::TREASURE))),
     }))

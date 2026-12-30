@@ -35858,7 +35858,7 @@
         {
           "type": "string",
           "const": "EntersUnderYourControl",
-          "description": "\"It enters under your control instead\" (of `ProposedEvent::Enters`,\nrule 616.1b: applied before what modifies how it enters). A token is\nstill owned by the player creating it (111.2)."
+          "description": "\"It enters under your control instead\" (of `ProposedEvent::Enters`),\n\"it's created under your control instead\" (of\n`ProposedEvent::TokensCreated`); rule 616.1b: applied before the\nother effects that would modify the event. A token is still owned by\nthe player creating it (111.2)."
         },
         {
           "type": "string",
@@ -44218,7 +44218,7 @@
             "TokensCreated"
           ],
           "additionalProperties": false,
-          "description": "\"If an effect would create one or more [filter] tokens under [a\nplayer's] control\" (the filter is matched against the tokens'\ncharacteristics as the effect would create them, rule 111.4)."
+          "description": "\"If an effect would create one or more [filter] tokens under [a\nplayer's] control\" (the filter is matched against the tokens'\ncharacteristics as the effect would create them, rule 111.4). \"If\nyou would create one or more tokens\": any player's control, of\ntokens you own, as the player creating a token is its owner (111.2)."
         },
         {
           "type": "object",

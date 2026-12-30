@@ -15,8 +15,12 @@ pub fn card() -> CardDefinition {
         // Rules 614.1a, 111.1.
         .with_ability(Ability::Static(StaticAbility::Replace {
             event: ProposedEvent::TokensCreated {
-                by: Who::You,
-                what: Some(ObjectFilter::permanent().with_type(CardType::Artifact)),
+                by: Who::Any,
+                what: Some(
+                    ObjectFilter::permanent()
+                        .you_own()
+                        .with_type(CardType::Artifact),
+                ),
             },
             instead: Instead::AlsoCreateToken(Box::new(token("big", token_ids::MAP))),
         }))
