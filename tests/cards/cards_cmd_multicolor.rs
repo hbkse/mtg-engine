@@ -48,6 +48,39 @@ fn basandra_stops_spells_during_combat() {
     assert!(bolt(&after, P0).is_ok());
 }
 
+/// Basandra, Battle Seraph: a creature that attacked "this turn if able"
+/// has done so, and needn't attack again in an additional combat phase
+/// (rule 508.1d).
+#[test]
+fn basandra_makes_a_creature_attack_once() {
+    let s = Scenario::new()
+        .battlefield(P0, &[BASANDRA_BATTLE_SERAPH, GRIZZLY_BEARS])
+        .battlefield(P0, &[MOUNTAIN, MOUNTAIN, MOUNTAIN, MOUNTAIN])
+        .hand(P0, &[RELENTLESS_ASSAULT])
+        .mana(P0, ManaType::Red, 1)
+        .build();
+    let basandra = bf(&s, P0, &BASANDRA_BATTLE_SERAPH);
+    let bears = bf(&s, P0, &GRIZZLY_BEARS);
+    let i = ability_index(&s, basandra, "attacks this turn");
+    let target = vec![Target::Object(bears)];
+    let s = resolve_top(&activate(&s, P0, basandra, i, target, Payment::from_pool()).unwrap());
+    let s = to_declare_attackers(&s);
+    assert!(try_declare_attack(&s, P0, &[], P1).is_err());
+    let s = attack(&s, P0, &[bears], P1);
+    let s = advance_until(&s, |s| s.turn.step == Step::PostcombatMain);
+    let mountains = s.find_all_on_battlefield(P0, &MOUNTAIN);
+    let s = resolve_top(&cast(
+        &s,
+        P0,
+        &RELENTLESS_ASSAULT,
+        vec![],
+        Payment::tap(&mountains),
+    ));
+    let s = to_declare_attackers(&s);
+    assert!(!s.object(bears).unwrap().tapped);
+    assert!(try_declare_attack(&s, P0, &[], P1).is_ok());
+}
+
 /// Tariel: a creature card at random, from the opponent's graveyard only,
 /// onto the battlefield under your control.
 #[test]

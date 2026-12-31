@@ -32,7 +32,7 @@ pub fn card() -> CardDefinition {
         Ability::activated(
             vec![mana("{R}")],
             vec![TargetSpec::creature()],
-            Effect::restrict(Objects::Target(0), Restriction::AttacksEachCombatIfAble),
+            Effect::restrict(Objects::Target(0), Restriction::attacks_this_turn_if_able()),
         )
         .with_text("{R}: Target creature attacks this turn if able."),
     )

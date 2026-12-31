@@ -3768,7 +3768,8 @@ fn create_damage_shields(s: &mut GameState, ctx: &mut ResolutionContext, spec: &
 }
 
 /// Rule 107.1b: how much "+X" or "-X" changes a power or toughness. An X
-/// read off an object ("where X is its power") is 0 when it's negative,
+/// read off an object ("where X is its power") or worked out ("-X/-X, where
+/// X is 7 minus ...": `Amount::Scaled` by -1) is 0 when it's negative,
 /// except in doubling (701.10c), which reads each creature's own value
 /// (`Objects::Affected`, `Effect::double_power`).
 fn pump_change(s: &GameState, ctx: &ResolutionContext, change: &Amount) -> i32 {
@@ -3778,7 +3779,13 @@ fn pump_change(s: &GameState, ctx: &ResolutionContext, change: &Amount) -> i32 {
             ..
         } => amount(s, ctx, change),
         Amount::Quantity { .. } | Amount::Aggregate { .. } => amount(s, ctx, change).max(0),
-        Amount::Scaled(x, times) => pump_change(s, ctx, x) * times,
+        Amount::Scaled(x, times) => {
+            let x = match x.as_ref() {
+                Amount::Minus(..) | Amount::Plus(..) => amount(s, ctx, x).max(0),
+                x => pump_change(s, ctx, x),
+            };
+            x * times
+        }
         _ => amount(s, ctx, change),
     }
 }

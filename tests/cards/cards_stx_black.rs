@@ -379,6 +379,27 @@ fn flunk_shrinks_by_seven_minus_its_controllers_hand() {
     }
 }
 
+/// Flunk on a creature whose controller has nine cards in hand: X would be
+/// -2, so it's 0 (rule 107.1b).
+#[test]
+fn flunk_never_grows_the_creature() {
+    let s = Scenario::new()
+        .hand(P0, &[FLUNK])
+        .battlefield(P1, &[SERRA_ANGEL])
+        .unknown_hand(P1, 9)
+        .mana(P0, ManaType::Black, 2)
+        .build();
+    let angel = s.find_on_battlefield(P1, &SERRA_ANGEL).unwrap();
+    let s = resolve_top(&cast(
+        &s,
+        P0,
+        &FLUNK,
+        vec![Target::Object(angel)],
+        Payment::from_pool(),
+    ));
+    assert_eq!((s.power(angel), s.toughness(angel)), (Some(4), Some(4)));
+}
+
 /// Go Blank: "Target player discards two cards. Then exile that player's graveyard."
 #[test]
 fn go_blank_discards_two_then_exiles_the_graveyard() {
