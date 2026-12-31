@@ -788,3 +788,20 @@ fn fell_beasts_shriek_goads_their_choice() {
     assert_eq!(s.player(P1).life, 17);
     assert!(s.find_in_hand(P0, &FELL_BEASTS_SHRIEK).is_some());
 }
+
+/// Archivist of Gondor: "that player draws" is whoever was the monarch as
+/// their end step began, also if someone else is by then (ruling).
+#[test]
+fn archivist_of_gondor_draws_for_who_was_the_monarch() {
+    let s = Scenario::new()
+        .active_player(P1)
+        .battlefield(P0, &[ARCHIVIST_OF_GONDOR])
+        .unknown_library(P0, 5)
+        .unknown_library(P1, 5)
+        .monarch(P1)
+        .build();
+    let mut s = advance_until(&s, |s| s.turn.step == Step::End && s.priority.is_some());
+    s.monarch = Some(P0);
+    let s = resolve_stack(&s);
+    assert_eq!((hand_size(&s, P0), hand_size(&s, P1)), (0, 2));
+}

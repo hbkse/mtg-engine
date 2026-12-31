@@ -1064,3 +1064,42 @@ fn arcane_melee_makes_every_players_instants_and_sorceries_cheaper() {
         );
     }
 }
+
+/// Infinite Reflection: "that creature" is the one it entered attached to,
+/// whatever it's attached to as the ability resolves (ruling), also if it's
+/// gone by then (603.2, 608.2h).
+#[test]
+fn infinite_reflection_copies_the_creature_it_entered_attached_to() {
+    for moved in [true, false] {
+        let s = Scenario::new()
+            .battlefield(P0, &[HILL_GIANT, SAVANNAH_LIONS, GRIZZLY_BEARS])
+            .hand(P0, &[INFINITE_REFLECTION])
+            .hand(P1, &[DISENCHANT])
+            .mana(P0, ManaType::Blue, 6)
+            .build();
+        let giant = s.find_on_battlefield(P0, &HILL_GIANT).unwrap();
+        let lions = s.find_on_battlefield(P0, &SAVANNAH_LIONS).unwrap();
+        let on = vec![Target::Object(giant)];
+        let s = cast(&s, P0, &INFINITE_REFLECTION, on, Payment::from_pool());
+        let mut s = resolve_top(&s);
+        let aura = s.find_on_battlefield(P0, &INFINITE_REFLECTION).unwrap();
+        if moved {
+            s.object_mut(aura).unwrap().attached_to = Some(lions);
+        } else {
+            s = plenty_white(&s);
+            let disenchant = vec![Target::Object(aura)];
+            s = resolve_top(&cast(&s, P1, &DISENCHANT, disenchant, Payment::from_pool()));
+            assert!(s.object(aura).is_none());
+        }
+        let s = resolve_top(&s);
+        let giants = s.find_all_on_battlefield(P0, &HILL_GIANT);
+        assert_eq!(giants.len(), 3, "moved: {moved}");
+    }
+}
+
+/// P1 has priority, and the mana for a Disenchant.
+fn plenty_white(s: &GameState) -> GameState {
+    let mut s = act(s, GameAction::pass(P0));
+    s.player_mut(P1).mana_pool.add(ManaType::White, 2);
+    s
+}

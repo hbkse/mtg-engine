@@ -1402,3 +1402,29 @@ fn warren_instigator_triggers_for_each_strike() {
     assert_eq!(s.player(P1).life, 18, "two strikes of 1");
     assert_eq!(goblins, 2, "both Goblins came in");
 }
+
+/// Pyromancer Ascension: rule 603.2: "while this enchantment has two or more
+/// quest counters on it" is only looked at as the spell is cast.
+#[test]
+fn pyromancer_ascension_copies_even_if_it_loses_its_counters() {
+    let (kind, n) = quest_counters(2);
+    let s = Scenario::new()
+        .battlefield(P0, &[PYROMANCER_ASCENSION])
+        .battlefield(P1, &[VAMPIRE_HEXMAGE])
+        .counters(P0, &PYROMANCER_ASCENSION, kind, n)
+        .hand(P0, &[SHOCK])
+        .mana(P0, ManaType::Red, 1)
+        .build();
+    let ascension = on_battlefield(&s, P0, &PYROMANCER_ASCENSION);
+    let hexmage = on_battlefield(&s, P1, &VAMPIRE_HEXMAGE);
+    let face = vec![Target::Player(P1)];
+    let s = cast(&s, P0, &SHOCK, face, Payment::from_pool());
+    let s = act(&s, GameAction::pass(P0));
+    let sacrifice = ability_index(&s, hexmage, "Sacrifice");
+    let counters_off = vec![Target::Object(ascension)];
+    let s = activate(&s, P1, hexmage, sacrifice, counters_off, Payment::default());
+    let s = resolve_top(&s.unwrap());
+    assert_eq!(counters(&s, ascension, "quest"), 0);
+    let s = option(&resolve_top(&s), P0, 1);
+    assert_eq!(s.stack.len(), 2, "the Shock and its copy");
+}

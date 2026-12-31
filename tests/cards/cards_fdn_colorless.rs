@@ -768,3 +768,29 @@ fn pirates_cutlass_can_target_a_noncreature_pirate() {
     let cutlass = s.find_on_battlefield(P0, &PIRATES_CUTLASS).unwrap();
     assert_eq!(s.object(cutlass).unwrap().attached_to, None);
 }
+
+/// Mazemind Tome: rule 603.8: it triggers on its state, which isn't an
+/// intervening "if": it's exiled though it has lost its counters since.
+#[test]
+fn mazemind_tome_is_exiled_even_if_it_loses_its_pages() {
+    let page = CounterKind::Named("page".into());
+    let s = Scenario::new()
+        .battlefield(P0, &[MAZEMIND_TOME])
+        .battlefield(P1, &[VAMPIRE_HEXMAGE])
+        .counters(P0, &MAZEMIND_TOME, page, 3)
+        .library(P0, &[FOREST, PLAINS])
+        .build();
+    let tome = s.find_on_battlefield(P0, &MAZEMIND_TOME).unwrap();
+    let hexmage = s.find_on_battlefield(P1, &VAMPIRE_HEXMAGE).unwrap();
+    let scry = activated_index(&s, tome, 0);
+    let s = activate(&s, P0, tome, scry, vec![], Payment::from_pool()).unwrap();
+    let s = act(&s, GameAction::pass(P0));
+    let sacrifice = ability_index(&s, hexmage, "Sacrifice");
+    let counters_off = vec![Target::Object(tome)];
+    let s = activate(&s, P1, hexmage, sacrifice, counters_off, Payment::default()).unwrap();
+    let s = resolve_top(&s);
+    assert!(s.object(tome).unwrap().counters.is_empty());
+    let s = resolve_top(&s);
+    assert!(s.object(tome).is_none());
+    assert_eq!(s.player(P0).life, 24);
+}

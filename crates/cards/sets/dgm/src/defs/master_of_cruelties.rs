@@ -22,12 +22,15 @@ pub fn card() -> CardDefinition {
         restriction: Restriction::AttacksOnlyAlone,
     }))
     .with_ability(
-        Ability::triggered_if(
-            Trigger::AttacksAndIsntBlocked(ObjectFilter::attached_self()),
-            // Rule 508.3f: attacking a player, not a planeswalker.
-            Condition::Matches {
-                what: Objects::This,
-                filter: ObjectFilter::creature().attacking_player(ControllerFilter::Opponent),
+        Ability::triggered(
+            // Rules 508.3f / 603.2: attacking a player, not a planeswalker;
+            // part of the trigger event, not checked again on resolution.
+            Trigger::While {
+                trigger: Box::new(Trigger::AttacksAndIsntBlocked(ObjectFilter::attached_self())),
+                condition: Condition::Matches {
+                    what: Objects::This,
+                    filter: ObjectFilter::creature().attacking_player(ControllerFilter::Opponent),
+                },
             },
             vec![],
             Effect::seq(vec![

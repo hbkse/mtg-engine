@@ -1194,3 +1194,57 @@ fn damage_of_one_sentence_is_dealt_at_once() {
         .collect();
     assert!(wrong.is_empty(), "{wrong:?}");
 }
+
+/// Rule 603.4: an ability's condition is checked again as it resolves only
+/// where its text says "[trigger event], if [condition]"; "attacks a
+/// player", "while ..." and the like are the trigger event's own
+/// (`Trigger::While`, 603.2), checked as it triggers and never again.
+#[test]
+fn a_condition_checked_again_is_an_if_in_the_text() {
+    use serde_json::Value;
+    /// What's the same as the ability resolves, whoever does what before.
+    const UNCHANGING: [&str; 8] = [
+        "\"YourTurn\"",
+        "\"DuringStep\"",
+        "\"DuringCombat\"",
+        "\"EventAmount\"",
+        "\"ManaFromSourcesSpentToCast\"",
+        "\"PaidForCost\"",
+        "\"SamePlayer\"",
+        "\"StepBegan\"",
+    ];
+    /// The text without what it quotes.
+    fn unquoted(text: &str) -> String {
+        text.split('"').step_by(2).collect()
+    }
+    fn walk(v: &Value, name: &str, wrong: &mut Vec<String>) {
+        match v {
+            Value::Object(m) => {
+                if let Some(t) = m.get("Triggered")
+                    && let Some(text) = t["text"].as_str().map(unquoted)
+                    && !t["condition"].is_null()
+                {
+                    let words = text.split(" — ").last().unwrap_or(&text);
+                    let words = words.replace("triggers only if", "triggers only");
+                    let condition = t["condition"].to_string();
+                    let written_out = ["When", "At "].iter().any(|w| words.starts_with(w));
+                    if written_out
+                        && !words.contains(" if ")
+                        && !UNCHANGING.iter().any(|c| condition.contains(c))
+                    {
+                        wrong.push(format!("{name}: {text}"));
+                    }
+                }
+                m.values().for_each(|v| walk(v, name, wrong));
+            }
+            Value::Array(a) => a.iter().for_each(|v| walk(v, name, wrong)),
+            _ => {}
+        }
+    }
+    let mut wrong = vec![];
+    for (id, name) in cards::implemented() {
+        let def = crate::common::definition_json(&cards::card(&id).unwrap());
+        walk(&def, &name, &mut wrong);
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}

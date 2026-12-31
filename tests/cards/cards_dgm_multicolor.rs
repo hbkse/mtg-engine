@@ -3788,3 +3788,21 @@ fn council_of_the_absolute_stops_opponents_casting_the_name() {
         .is_ok()
     );
 }
+
+/// Rule 603.2: "attacks a player and isn't blocked" is only the trigger; the
+/// life total becomes 1 even if Master of Cruelties has left combat by then.
+#[test]
+fn master_of_cruelties_works_from_outside_combat() {
+    let s = Scenario::new()
+        .battlefield(P0, &[MASTER_OF_CRUELTIES, RECONNAISSANCE])
+        .unknown_library(P1, 4)
+        .build();
+    let find = |c: &OracleId| s.find_on_battlefield(P0, c).unwrap();
+    let (master, back) = (find(&MASTER_OF_CRUELTIES), find(&RECONNAISSANCE));
+    let s = attack(&to_declare_attackers(&s), P0, &[master], P1);
+    let s = advance_until(&s, |s| !s.stack.is_empty() && s.priority == Some(P0));
+    let home = vec![Target::Object(master)];
+    let s = resolve_top(&activate(&s, P0, back, 0, home, Payment::default()).unwrap());
+    assert!(!s.object(master).unwrap().is_attacking());
+    assert_eq!(resolve_top(&s).player(P1).life, 1);
+}

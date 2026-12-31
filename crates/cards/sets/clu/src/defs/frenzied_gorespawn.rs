@@ -32,17 +32,13 @@ pub fn card() -> CardDefinition {
     )
     .with_ability(
         Ability::triggered(
-            Trigger::AttacksPlayer {
-                attacker: Who::Any,
-                defender: Who::Opponent,
-            },
+            // Rule 603.2c: "those creatures" are the ones that attacked
+            // the player, whoever controls them.
+            Trigger::OneOrMore(EventFilter::new(EventKind::Attacked).object(
+                ObjectFilter::creature().attacking_player(ControllerFilter::Opponent),
+            )),
             vec![],
-            Effect::gain_keyword(
-                Objects::Matching(
-                    ObjectFilter::creature().attacking_player(ControllerFilter::TriggeringPlayer),
-                ),
-                Keyword::Menace,
-            ),
+            Effect::gain_keyword(Objects::named("them"), Keyword::Menace),
         )
         .with_text("Whenever one or more creatures attack one of your opponents, those creatures gain menace until end of turn."),
     )

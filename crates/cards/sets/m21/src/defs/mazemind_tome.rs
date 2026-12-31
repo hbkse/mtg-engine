@@ -32,14 +32,22 @@ pub fn card() -> CardDefinition {
             vec![],
             Effect::draw(1),
         ).with_text("{2}, {T}, Put a page counter on this artifact: Draw a card."))
-        .with_ability(Ability::triggered_if(
-            Trigger::counters_put(ObjectFilter::attached_self(), named("page"), Who::Any),
-            Condition::AmountAtLeast {
-                amount: Amount::Quantity {
-                    of: Objects::This,
-                    what: Quantity::Counters(named("page")),
+        .with_ability(Ability::triggered(
+            // Rule 603.8: a state it triggers on, not checked again on
+            // resolution.
+            Trigger::While {
+                trigger: Box::new(Trigger::counters_put(
+                    ObjectFilter::attached_self(),
+                    named("page"),
+                    Who::Any,
+                )),
+                condition: Condition::AmountAtLeast {
+                    amount: Amount::Quantity {
+                        of: Objects::This,
+                        what: Quantity::Counters(named("page")),
+                    },
+                    n: 4,
                 },
-                n: 4,
             },
             vec![],
             Effect::seq(vec![

@@ -1584,3 +1584,27 @@ fn volatile_wanderglyph_loots_when_tapped() {
     let s = choose(&s, P0, vec![]);
     assert!(s.find_in_hand(P0, &SWAMP).is_none(), "declined: no draw");
 }
+
+/// Tecutlan: the spell's mana is what it was cast with (rule 608.2h), so
+/// countering the spell doesn't stop the discover.
+#[test]
+fn tecutlan_discovers_for_a_countered_spell() {
+    let s = Scenario::new()
+        .battlefield_transformed(P0, &[BRASSS_TUNNEL_GRINDER_TECUTLAN_THE_SEARING_RIFT])
+        .battlefield(P0, &[FOREST])
+        .hand(P0, &[GRIZZLY_BEARS])
+        .hand(P1, &[COUNTERSPELL])
+        .mana(P1, ManaType::Blue, 2)
+        .library(P0, &[MOUNTAIN, LLANOWAR_ELVES])
+        .build();
+    let find = |c: &OracleId| s.find_on_battlefield(P0, c).unwrap();
+    let tecutlan = find(&BRASSS_TUNNEL_GRINDER_TECUTLAN_THE_SEARING_RIFT);
+    let pay = Payment::tap(&[tecutlan, find(&FOREST)]);
+    let s = cast(&s, P0, &GRIZZLY_BEARS, vec![], pay);
+    let s = act(&s, GameAction::pass(P0));
+    let bears = vec![Target::Object(spell_at(&s, 0))];
+    let s = resolve_top(&cast(&s, P1, &COUNTERSPELL, bears, Payment::from_pool()));
+    let s = resolve_top(&s);
+    let (_, card) = discover_offer(&s);
+    assert_eq!(s.object(card).unwrap().card.name, "Llanowar Elves");
+}

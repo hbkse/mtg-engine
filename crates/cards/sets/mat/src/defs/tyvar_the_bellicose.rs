@@ -1,16 +1,13 @@
 use crate::ids::TYVAR_THE_BELLICOSE;
 use mtg_engine_core::ability::{Ability, Keyword::*, StaticAbility, Trigger, Who};
 use mtg_engine_core::card::CardDefinition;
-use mtg_engine_core::effect::{Aggregate, Amount, Condition, Effect, Objects};
+use mtg_engine_core::effect::{Amount, Effect, Objects};
+use mtg_engine_core::event::{EventFilter, EventKind};
 use mtg_engine_core::object::CounterKind;
 use mtg_engine_core::target::ObjectFilter;
 
 // Tyvar the Bellicose: Whenever one or more Elves you control attack, they gain deathtouch until end of turn. Each creature you control has "Whenever a mana ability of this creature resolves, put a number of +1/+1 counters on it equal to the amount of mana this creature produced. This ability triggers only once each turn."
 pub fn card() -> CardDefinition {
-    let attacking_elves = ObjectFilter::creature()
-        .subtype("Elf")
-        .you_control()
-        .attacking();
     CardDefinition::creature(
         TYVAR_THE_BELLICOSE,
         "Tyvar the Bellicose",
@@ -21,17 +18,14 @@ pub fn card() -> CardDefinition {
     )
     .legendary()
     .with_ability(
-        Ability::triggered_if(
-            Trigger::attack(Who::You, 1),
-            Condition::AmountAtLeast {
-                amount: Amount::Aggregate {
-                    over: Objects::Matching(attacking_elves.clone()),
-                    what: Aggregate::Count,
-                },
-                n: 1,
-            },
+        Ability::triggered(
+            // Rule 603.2c: "they" are the Elves that attacked.
+            Trigger::OneOrMore(
+                EventFilter::new(EventKind::Attacked)
+                    .object(ObjectFilter::creature().subtype("Elf").you_control()),
+            ),
             vec![],
-            Effect::gain_keyword(Objects::Matching(attacking_elves), Deathtouch),
+            Effect::gain_keyword(Objects::named("them"), Deathtouch),
         )
         .with_text("Whenever one or more Elves you control attack, they gain deathtouch until end of turn."),
     )

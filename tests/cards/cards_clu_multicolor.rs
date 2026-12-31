@@ -1034,3 +1034,20 @@ fn corporeal_projection_gives_myriad_to_one_or_to_each() {
         assert_eq!(s.stack.len(), if overloaded { 2 } else { 1 });
     }
 }
+
+/// Frenzied Gorespawn: rule 603.2c: "those creatures" are the ones that
+/// attacked, one that's no longer attacking among them.
+#[test]
+fn frenzied_gorespawn_frightens_with_a_creature_removed_from_combat() {
+    let s = Scenario::new()
+        .battlefield(P0, &[FRENZIED_GORESPAWN, GRIZZLY_BEARS, RECONNAISSANCE])
+        .unknown_library(P1, 5)
+        .build();
+    let bears = bf(&s, P0, &GRIZZLY_BEARS);
+    let back = bf(&s, P0, &RECONNAISSANCE);
+    let s = attack(&to_declare_attackers(&s), P0, &[bears], P1);
+    let home = vec![obj(bears)];
+    let s = resolve_top(&activate(&s, P0, back, 0, home, Payment::default()).unwrap());
+    let s = resolve_top(&s);
+    assert!(s.has_keyword(bears, Keyword::Menace));
+}

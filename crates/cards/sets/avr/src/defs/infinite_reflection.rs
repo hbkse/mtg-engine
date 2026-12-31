@@ -5,7 +5,8 @@ use mtg_engine_core::ability::{
 };
 use mtg_engine_core::card::CardDefinition;
 use mtg_engine_core::effect::{Condition, Effect, Objects};
-use mtg_engine_core::target::{ObjectFilter, Predicate};
+use mtg_engine_core::event::{EventFilter, EventKind, Window};
+use mtg_engine_core::target::{EventRole, ObjectFilter, Predicate};
 
 // Infinite Reflection: Enchant creature
 // When this Aura enters attached to a creature, each other nontoken creature you control becomes a copy of that creature.
@@ -18,26 +19,45 @@ pub fn card() -> CardDefinition {
         ObjectFilter::creature(),
     )
     .with_ability(
-        Ability::triggered_if(
-            Trigger::this_enters(),
-            // "Enters attached to a creature" (rule 603.4).
-            Condition::Matches {
-                what: Objects::This,
-                filter: ObjectFilter::permanent()
-                    .with(Predicate::AttachedTo(Box::new(ObjectFilter::creature()))),
+        Ability::triggered(
+            // Rule 603.2: "attached to a creature" is part of the trigger
+            // event, checked only as it enters.
+            Trigger::While {
+                trigger: Box::new(Trigger::this_enters()),
+                condition: Condition::Matches {
+                    what: Objects::This,
+                    filter: ObjectFilter::permanent()
+                        .with(Predicate::AttachedTo(Box::new(ObjectFilter::creature()))),
+                },
             },
             vec![],
-            Effect::BecomeCopy {
-                what: Objects::Matching(
-                    creatures_you_control()
-                        .token(false)
-                        .except(ObjectFilter::attached()),
+            Effect::seq(vec![
+                // "That creature": the first it was attached to, wherever
+                // it's attached by now.
+                Effect::call(
+                    "enchanted",
+                    Objects::InEvents {
+                        event: Box::new(
+                            EventFilter::new(EventKind::BecameAttached)
+                                .source(ObjectFilter::attached_self())
+                                .nth(1),
+                        ),
+                        window: Window::ThisTurn,
+                        role: EventRole::Object,
+                    },
                 ),
-                of: Objects::Attached,
-                except: CopyExceptions::default(),
-                keep_this_ability: false,
-                until_end_of_turn: false,
-            },
+                Effect::BecomeCopy {
+                    what: Objects::Matching(
+                        creatures_you_control()
+                            .token(false)
+                            .other_than(Objects::named("enchanted")),
+                    ),
+                    of: Objects::named("enchanted"),
+                    except: CopyExceptions::default(),
+                    keep_this_ability: false,
+                    until_end_of_turn: false,
+                },
+            ]),
         )
         .with_text("When this Aura enters attached to a creature, each other nontoken creature you control becomes a copy of that creature."),
     )

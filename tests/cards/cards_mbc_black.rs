@@ -308,3 +308,18 @@ fn sahir_grows_from_exactly_one_damage_or_life() {
     assert_eq!(size(&s), 5);
     assert_eq!(s.player(P0).hand.len(), hand + 1);
 }
+
+/// Sahir: where it is matters only as the ability triggers (its own words;
+/// rule 603.4 checks an "if" again, and there's none).
+#[test]
+fn sahir_deals_its_damage_even_once_its_gone() {
+    let s = Scenario::new()
+        .battlefield(P0, &[SAHIR_VISITOR_IN_DARKNESS])
+        .hand(P0, &[UNSUMMON]);
+    let mut s = at_upkeep_of(s, P0);
+    s.player_mut(P0).mana_pool.add(ManaType::Blue, 1);
+    let sahir = bf(&s, P0, &SAHIR_VISITOR_IN_DARKNESS);
+    let s = play(&s, P0, &UNSUMMON, vec![Target::Object(sahir)]);
+    assert!(s.object(sahir).is_none());
+    assert_eq!(resolve_top(&s).player(P0).life, 19);
+}

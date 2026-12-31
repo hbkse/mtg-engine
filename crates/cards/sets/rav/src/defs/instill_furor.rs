@@ -17,17 +17,20 @@ pub fn card() -> CardDefinition {
         filter: ObjectFilter::attached(),
         ability: Box::new(
             // "Your" is the creature's controller.
-            Ability::triggered_if(
+            // "Unless" is asked as it resolves; it triggers either way.
+            Ability::triggered(
                 Trigger::your_end_step(),
-                Condition::Not(Box::new(Condition::Matches {
-                    what: Objects::This,
-                    filter: ObjectFilter::creature().attacked_this_turn(),
-                })),
                 vec![],
-                Effect::Sacrifice {
-                    what: Objects::This,
-                    player: None,
-                },
+                Effect::when(
+                    Condition::Not(Box::new(Condition::Matches {
+                        what: Objects::This,
+                        filter: ObjectFilter::creature().attacked_this_turn(),
+                    })),
+                    Effect::Sacrifice {
+                        what: Objects::This,
+                        player: None,
+                    },
+                ),
             )
             .with_text("At the beginning of your end step, sacrifice this creature unless it attacked this turn."),
         ),

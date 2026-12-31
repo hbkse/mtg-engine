@@ -28,14 +28,18 @@ pub fn card() -> CardDefinition {
             .with_text("Whenever you cast an instant or sorcery spell that has the same name as a card in your graveyard, you may put a quest counter on this enchantment."),
         )
         .with_ability(
-            Ability::triggered_if(
-                you_cast_instant_or_sorcery(),
-                Condition::AmountAtLeast {
-                    amount: Amount::Quantity {
-                        of: Objects::This,
-                        what: Quantity::Counters(named("quest")),
+            Ability::triggered(
+                // Rule 603.2: "while ..." is part of the trigger event,
+                // checked only as the spell is cast.
+                Trigger::While {
+                    trigger: Box::new(you_cast_instant_or_sorcery()),
+                    condition: Condition::AmountAtLeast {
+                        amount: Amount::Quantity {
+                            of: Objects::This,
+                            what: Quantity::Counters(named("quest")),
+                        },
+                        n: 2,
                     },
-                    n: 2,
                 },
                 vec![],
                 Effect::Optional {

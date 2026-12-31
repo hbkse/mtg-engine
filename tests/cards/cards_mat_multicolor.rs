@@ -1352,3 +1352,24 @@ fn calix_saying_yes_with_nothing_to_copy_doesnt_use_up_the_turn() {
     });
     assert_eq!(s.stack.len(), 1, "Calix's damage triggers it again");
 }
+
+/// Tyvar the Bellicose: rule 603.2c: "they" are the Elves that attacked, one
+/// that's no longer attacking among them.
+#[test]
+fn tyvar_gives_deathtouch_to_the_elves_that_attacked() {
+    let s = Scenario::new()
+        .battlefield(P0, &[TYVAR_THE_BELLICOSE, LLANOWAR_ELVES, GRIZZLY_BEARS])
+        .battlefield(P0, &[RECONNAISSANCE])
+        .unknown_library(P1, 3)
+        .build();
+    let find = |c: &OracleId| s.find_on_battlefield(P0, c).unwrap();
+    let (tyvar, elves) = (find(&TYVAR_THE_BELLICOSE), find(&LLANOWAR_ELVES));
+    let (bears, back) = (find(&GRIZZLY_BEARS), find(&RECONNAISSANCE));
+    let s = attack(&to_declare_attackers(&s), P0, &[elves, bears], P1);
+    let home = vec![Target::Object(elves)];
+    let s = resolve_top(&activate(&s, P0, back, 0, home, Payment::default()).unwrap());
+    let s = resolve_top(&s);
+    assert!(s.has_keyword(elves, Keyword::Deathtouch));
+    assert!(!s.has_keyword(bears, Keyword::Deathtouch));
+    assert!(!s.has_keyword(tyvar, Keyword::Deathtouch));
+}
