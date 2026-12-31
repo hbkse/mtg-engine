@@ -19,12 +19,11 @@ pub fn card() -> CardDefinition {
     )
     // Rules 614.1a / 122.6a: counters a permanent enters with too.
     .with_ability(Ability::Static(StaticAbility::Replace {
-        event: ProposedEvent::CountersPut {
-            on: ObjectFilter::permanent().you_control(),
-            counter: Some(CounterKind::PlusOnePlusOne),
-            by: Who::Any,
-            on_players: None,
-        },
+        event: ProposedEvent::counters_put(
+            ObjectFilter::permanent().you_control(),
+            Some(CounterKind::PlusOnePlusOne),
+            Who::Any,
+        ),
         instead: Instead::Plus(Amount::Fixed(1)),
     }))
     .with_ability(tap_mana_ability(Effect::ProduceMana {

@@ -16,12 +16,11 @@ pub fn card() -> CardDefinition {
         1,
     )
     .with_ability(Ability::Static(StaticAbility::Replace {
-        event: ProposedEvent::CountersPut {
-            on: ObjectFilter::creature().you_control(),
-            counter: Some(CounterKind::MinusOneMinusOne),
-            by: Who::Any,
-            on_players: None,
-        },
+        event: ProposedEvent::counters_put(
+            ObjectFilter::creature().you_control(),
+            Some(CounterKind::MinusOneMinusOne),
+            Who::Any,
+        ),
         instead: Instead::Plus(Amount::Fixed(-1)),
     }))
 }

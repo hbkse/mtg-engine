@@ -17,14 +17,13 @@ pub fn card() -> CardDefinition {
     .legendary()
     // Rules 614.1a / 122.6: "you would put", on an artifact you control.
     .with_ability(Ability::Static(StaticAbility::Replace {
-        event: ProposedEvent::CountersPut {
-            on: ObjectFilter::permanent()
+        event: ProposedEvent::counters_put(
+            ObjectFilter::permanent()
                 .with_type(CardType::Artifact)
                 .you_control(),
-            counter: Some(charge()),
-            by: Who::You,
-            on_players: None,
-        },
+            Some(charge()),
+            Who::You,
+        ),
         instead: Instead::Double,
     }))
 }

@@ -44259,6 +44259,10 @@
                       "type": "null"
                     }
                   ]
+                },
+                "by_effect": {
+                  "description": "\"If an effect would put\" them (rule 614.16): not those put on to\npay a cost (118.1, 606.4), by a turn-based action (a Saga's lore\ncounter, 715.3c) or as a result of combat damage (120.3d).",
+                  "type": "boolean"
                 }
               },
               "required": [
@@ -44270,7 +44274,7 @@
             "CountersPut"
           ],
           "additionalProperties": false,
-          "description": "\"If an effect would put one or more [kind] counters on [filter]\"\n(any kind when `counter` is `None`)."
+          "description": "\"If one or more [kind] counters would be put on [filter]\" (any kind\nwhen `counter` is `None`), whatever puts them."
         },
         {
           "type": "object",

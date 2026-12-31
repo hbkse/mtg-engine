@@ -18,7 +18,8 @@ pub fn card() -> CardDefinition {
                 ObjectFilter::permanent().you_control(),
                 None,
                 Who::Any,
-            ),
+            )
+            .by_an_effect(),
             instead: Instead::Double,
         }))
 }

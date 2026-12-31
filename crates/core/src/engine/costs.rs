@@ -17,7 +17,9 @@ use crate::engine::casting::{
     loyalty_activation_statics, pay_from_pool, phyrexian_payment,
 };
 use crate::engine::damage::pay_life;
-use crate::engine::resolve::{put_counters, remove_counters, remove_counters_from};
+use crate::engine::resolve::{
+    CountersFrom, put_counters_from, remove_counters, remove_counters_from,
+};
 use crate::engine::{status, targets, zones};
 use crate::error::{InvalidAction, object_name};
 use crate::event::GameEvent;
@@ -1390,7 +1392,7 @@ impl<'a> CostPayer<'a> {
                             count = n,
                             card = s.name_arg(*id)
                         ));
-                        put_counters(s, *id, &CounterKind::MinusOneMinusOne, n, player);
+                        put_counters_as_cost(s, *id, &CounterKind::MinusOneMinusOne, n, player);
                     }
                     Ok(ids)
                 })
@@ -1405,7 +1407,7 @@ impl<'a> CostPayer<'a> {
                     ));
                 }
                 Box::new(move |s| {
-                    put_counters(s, source, counter, *count, player);
+                    put_counters_as_cost(s, source, counter, *count, player);
                     Ok(vec![])
                 })
             }
@@ -1456,7 +1458,7 @@ impl<'a> CostPayer<'a> {
                 Box::new(move |s| {
                     let n = change.unsigned_abs();
                     if *change > 0 {
-                        put_counters(s, source, &CounterKind::Loyalty, n, player);
+                        put_counters_as_cost(s, source, &CounterKind::Loyalty, n, player);
                     } else if *change < 0 {
                         remove_counters(s, source, &CounterKind::Loyalty, n, Some(player));
                     }
@@ -1877,4 +1879,16 @@ pub(crate) fn to_be_paid_with(
         }
     }
     paid
+}
+
+/// Rules 118.1 / 614.16: counters put on `id` to pay a cost, which no effect
+/// puts there.
+fn put_counters_as_cost(
+    s: &mut GameState,
+    id: ObjectId,
+    counter: &CounterKind,
+    count: u32,
+    by: PlayerId,
+) -> u32 {
+    put_counters_from(s, id, counter, count, by, CountersFrom::CostOrGame)
 }

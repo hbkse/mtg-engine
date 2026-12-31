@@ -4680,8 +4680,8 @@ pub enum ProposedEvent {
         #[serde(default)]
         what: Option<ObjectFilter>,
     },
-    /// "If an effect would put one or more [kind] counters on [filter]"
-    /// (any kind when `counter` is `None`).
+    /// "If one or more [kind] counters would be put on [filter]" (any kind
+    /// when `counter` is `None`), whatever puts them.
     CountersPut {
         on: ObjectFilter,
         #[serde(default)]
@@ -4699,6 +4699,11 @@ pub enum ProposedEvent {
         /// only.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         on_players: Option<Who>,
+        /// "If an effect would put" them (rule 614.16): not those put on to
+        /// pay a cost (118.1, 606.4), by a turn-based action (a Saga's lore
+        /// counter, 715.3c) or as a result of combat damage (120.3d).
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        by_effect: bool,
     },
     /// "[Kind] counters [would be] removed from [filter]" (rule 122.1; any
     /// kind when `counter` is `None`), by a cost, an effect or the rules. It
@@ -4997,7 +5002,18 @@ impl ProposedEvent {
             counter,
             by,
             on_players: None,
+            by_effect: false,
         }
+    }
+
+    /// "If an effect would put one or more [counter] counters on [on]" (rule
+    /// 614.16): a `CountersPut` of an effect's counters only. Other events
+    /// are unchanged.
+    pub fn by_an_effect(mut self) -> Self {
+        if let ProposedEvent::CountersPut { by_effect, .. } = &mut self {
+            *by_effect = true;
+        }
+        self
     }
 
     /// "If [by] would put one or more [counter] counters on [on]" with `on`
@@ -5010,24 +5026,18 @@ impl ProposedEvent {
             counter,
             by,
             on_players: Some(on),
+            by_effect: false,
         }
     }
 
     /// "... on a permanent or player": a `CountersPut` that also applies
     /// to counters put on these players (rule 122.6). Other events are
     /// unchanged.
-    pub fn or_players(self, who: Who) -> Self {
-        match self {
-            ProposedEvent::CountersPut {
-                on, counter, by, ..
-            } => ProposedEvent::CountersPut {
-                on,
-                counter,
-                by,
-                on_players: Some(who),
-            },
-            other => other,
+    pub fn or_players(mut self, who: Who) -> Self {
+        if let ProposedEvent::CountersPut { on_players, .. } = &mut self {
+            *on_players = Some(who);
         }
+        self
     }
 }
 

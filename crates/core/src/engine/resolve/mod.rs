@@ -47,12 +47,12 @@ pub(crate) use context::{
     defending_player_of_source, object_ids, players,
 };
 pub(crate) use effects::{
-    add_combat_and_main_phase, add_continuous_with, apply_optional, attach_to_a_player,
-    attack_options, attack_options_of, chose_at_random, coins_come_up_heads, doubled_counters,
-    end_lapsed_stack_durations, fire_milled, grant_ability_until_end_of_turn,
+    CountersFrom, add_combat_and_main_phase, add_continuous_with, apply_optional,
+    attach_to_a_player, attack_options, attack_options_of, chose_at_random, coins_come_up_heads,
+    doubled_counters, end_lapsed_stack_durations, fire_milled, grant_ability_until_end_of_turn,
     grant_keyword_until_end_of_turn, grant_until_end_of_turn, guessed_or_made_piles, is_any_card,
     main_phase_number, mill, modified_counter_count, optional_replacement, put_counters,
-    remove_counters, remove_counters_from, times_flipped,
+    put_counters_from, remove_counters, remove_counters_from, times_flipped,
 };
 pub(crate) use mana_of_each::{answer as answer_mana_ability, check as check_mana_ability};
 

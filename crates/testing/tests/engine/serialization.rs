@@ -1240,8 +1240,9 @@ fn a_history_saved_without_its_group_start_still_loads() {
     assert_eq!(loaded.history.group_start, 0);
 }
 
-/// A counter replacement saved before it could name players (rule 122.6)
-/// loads as one about permanents only.
+/// A counter replacement saved before it could name players (rule 122.6), or
+/// be about an effect's counters only (614.16), loads as one about
+/// permanents only, whatever puts the counters.
 #[test]
 fn a_counter_replacement_saved_without_players_still_loads() {
     let json = serde_json::json!({ "CountersPut": { "on": { "zone": "Battlefield" }, "counter": null, "by": "You" } });
@@ -1250,6 +1251,7 @@ fn a_counter_replacement_saved_without_players_still_loads() {
         loaded,
         ProposedEvent::CountersPut {
             on_players: None,
+            by_effect: false,
             ..
         }
     ));

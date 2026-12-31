@@ -1824,15 +1824,38 @@ fn still_what_it_was(s: &GameState, ctx: &ResolutionContext, id: ObjectId) -> bo
     obj.is_on_battlefield() || !(matches!(obj.zone, Zone::Graveyard(_)) || by_leaving())
 }
 
-/// Rule 122.6: `by` puts counters on an object; replacement effects
-/// (614.1a) may multiply the counters put on permanents their controller
-/// controls. Returns how many were put.
+/// Rule 122.6: an effect of `by`'s puts counters on an object; replacement
+/// effects (614.1a) may multiply the counters put on permanents their
+/// controller controls. Returns how many were put.
 pub(crate) fn put_counters(
     s: &mut GameState,
     id: ObjectId,
     counter: &crate::object::CounterKind,
     count: u32,
     by: PlayerId,
+) -> u32 {
+    put_counters_from(s, id, counter, count, by, CountersFrom::Effect)
+}
+
+/// What puts counters on something, as "if an effect would put one or more
+/// counters" asks (rule 614.16).
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum CountersFrom {
+    /// An effect, or a replacement effect.
+    Effect,
+    /// A cost being paid (118.1, 606.4), or the game itself: a turn-based
+    /// action (703), combat damage among them.
+    CostOrGame,
+}
+
+/// `put_counters`, by an effect or not.
+pub(crate) fn put_counters_from(
+    s: &mut GameState,
+    id: ObjectId,
+    counter: &crate::object::CounterKind,
+    count: u32,
+    by: PlayerId,
+    from: CountersFrom,
 ) -> u32 {
     // Rule 122.1: counters can be on any object ("exile it with a stash
     // counter on it").
@@ -1852,6 +1875,7 @@ pub(crate) fn put_counters(
         by,
         counter,
         count,
+        from,
     );
     if count == 0 {
         return 0;
@@ -1891,9 +1915,9 @@ pub(crate) fn put_counters(
 /// applied once (614.5, 616.1); `on` is the permanent or player getting
 /// them, `controller` the one who chooses their order (616.1: the
 /// affected object's controller, or the affected player), `by` the player
-/// putting them (122.6). Rule 614.16: this applies whether an effect or
-/// another replacement effect ("enters with ... counters") puts the
-/// counters.
+/// putting them (122.6). Rule 614.16: "if an effect would put" them applies
+/// whether an effect or another replacement effect ("enters with ...
+/// counters") puts the counters, and to no others (`from`).
 pub(crate) fn doubled_counters(
     s: &mut GameState,
     on: crate::target::Target,
@@ -1901,6 +1925,7 @@ pub(crate) fn doubled_counters(
     by: PlayerId,
     counter: &crate::object::CounterKind,
     count: u32,
+    from: CountersFrom,
 ) -> u32 {
     let mut count = count;
     crate::engine::replacement::apply_all(
@@ -1937,6 +1962,7 @@ pub(crate) fn doubled_counters(
                             counter: kind,
                             by: putter,
                             on_players,
+                            by_effect,
                         },
                     instead:
                         instead @ (Instead::Double
@@ -1944,6 +1970,7 @@ pub(crate) fn doubled_counters(
                         | Instead::Plus(_)
                         | Instead::Exactly { .. }),
                 } if kind.as_ref().is_none_or(|k| k == counter)
+                    && (!by_effect || from == CountersFrom::Effect)
                     && GameState::who_ok(putter, by, src.controller)
                     && match on {
                         crate::target::Target::Object(id) => targets::object_matches(

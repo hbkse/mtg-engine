@@ -20,6 +20,7 @@ use crate::effect::Effect;
 use crate::engine::ask::{Shown, ask, stopped};
 use crate::engine::asker::Asker;
 use crate::engine::replacement::{self, Applicable, EffectId};
+use crate::engine::resolve::{CountersFrom, put_counters_from};
 use crate::engine::targets;
 use crate::engine::triggers;
 use crate::error::InvalidAction;
@@ -1614,12 +1615,18 @@ fn damage_results(
                 // Rules 120.3d / 702.80a / 702.90c: -1/-1 counters instead,
                 // put by the source's controller.
                 let controller = s.object(id).map_or(PlayerId(0), |o| o.controller);
-                crate::engine::resolve::put_counters(
+                // Rules 614.16 / 510.2: combat damage is no effect's.
+                let from = match combat {
+                    true => CountersFrom::CostOrGame,
+                    false => CountersFrom::Effect,
+                };
+                put_counters_from(
                     s,
                     id,
                     &CounterKind::MinusOneMinusOne,
                     amount as u32,
                     source_controller.unwrap_or(controller),
+                    from,
                 );
             }
         }

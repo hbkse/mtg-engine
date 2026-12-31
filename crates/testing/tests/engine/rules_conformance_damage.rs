@@ -333,6 +333,26 @@ fn rule_120_3d_wither_damage() {
     assert_eq!(s.player(P1).life, 18);
 }
 
+/// Rules 614.16 / 120.3d / 510.2: combat damage is a turn-based action, so
+/// the -1/-1 counters it puts with wither aren't put by an effect ("if an
+/// effect would put one or more counters", Doubling Season); those of a
+/// resolving spell's damage are.
+#[test]
+fn rule_614_16_wither_counters_of_combat_damage_are_not_an_effects() {
+    let s = Scenario::new()
+        .step(Step::DeclareAttackers)
+        .battlefield(P1, &[DOUBLING_SEASON])
+        .permanent(P1, creature("Wall", 0, 9))
+        .permanent(P0, creature_with("Ripper", 2, 2, &[Keyword::Wither]))
+        .card_in_hand(P0, burn("Wilt", 2, &[Keyword::Wither]))
+        .build();
+    let (ripper, wall) = (named(&s, P0, "Ripper"), named(&s, P1, "Wall"));
+    let s = combat(&s, &[ripper], &[(wall, ripper)], Clone::clone);
+    assert_eq!(counters(&s, wall, CounterKind::MinusOneMinusOne), 2);
+    let s = cast_named(&s, P0, "Wilt", vec![Target::Object(wall)]);
+    assert_eq!(counters(&s, wall, CounterKind::MinusOneMinusOne), 2 + 4);
+}
+
 /// Rule 120.3c: damage to a planeswalker removes that many loyalty
 /// counters, whatever the source's keywords: from an infect or wither
 /// source too (120.3d is about creatures).

@@ -6997,6 +6997,7 @@ impl GameState {
             by,
             kind,
             n,
+            crate::engine::resolve::CountersFrom::Effect,
         );
         if n == 0 {
             return 0;

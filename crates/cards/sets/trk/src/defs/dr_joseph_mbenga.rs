@@ -21,12 +21,7 @@ pub fn card() -> CardDefinition {
     ))
     // Rules 614.1a / 122.6: "you would put", any kind, on a creature you control.
     .with_ability(Ability::Static(StaticAbility::Replace {
-        event: ProposedEvent::CountersPut {
-            on: creatures_you_control(),
-            counter: None,
-            by: Who::You,
-            on_players: None,
-        },
+        event: ProposedEvent::counters_put(creatures_you_control(), None, Who::You),
         instead: Instead::Double,
     }))
 }

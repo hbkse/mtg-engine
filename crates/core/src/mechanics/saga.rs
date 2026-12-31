@@ -37,6 +37,7 @@
 use crate::ability::{Ability, Trigger};
 use crate::card::CardDefinition;
 use crate::effect::Effect;
+use crate::engine::resolve::{CountersFrom, put_counters_from};
 use crate::event::{EventFilter, EventKind};
 use crate::ids::ObjectId;
 use crate::object::CounterKind;
@@ -163,7 +164,9 @@ pub(crate) fn add_lore_counters(s: &mut GameState) {
             .collect()
     });
     for saga in sagas {
-        crate::engine::resolve::put_counters(s, saga, &CounterKind::lore(), 1, player);
+        // Rule 614.16: a turn-based action isn't an effect.
+        let from = CountersFrom::CostOrGame;
+        put_counters_from(s, saga, &CounterKind::lore(), 1, player, from);
     }
 }
 

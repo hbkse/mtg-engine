@@ -5396,7 +5396,16 @@ type ProposedEvent =
   | { SearchLibrary: { who: Who, own_effect?: boolean } }  // "If [who] would search a library" (rule 701.23f).
   | { Discarded: { what: ObjectFilter, by_opponent: boolean } }  // "If [a spell or ability an opponent controls causes you to] discard [filter]".
   | { TokensCreated: { by: Who, what?: ObjectFilter | null } }  // "If an effect would create one or more [filter] tokens under [a player's] control" (the filter is matched against the tokens' characteristics as the effect would create them, rule 111.4).
-  | { CountersPut: { on: ObjectFilter, counter?: CounterKind | null, by?: Who, on_players?: Who | null } }  // "If an effect would put one or more [kind] counters on [filter]" (any kind when `counter` is `None`).
+  | { CountersPut: {
+    on: ObjectFilter;
+    counter?: CounterKind | null;
+    /** Whose putting them it applies to (rule 122.6: a player puts counters; 122.6a: counters an object enters with are put by its controller unless the effect says otherwise): "if you would put one or more counters" is `You`, "if one or more counters would be put" `Any`. */
+    by?: Who;
+    /** "... */
+    on_players?: Who | null;
+    /** "If an effect would put" them (rule 614.16): not those put on to pay a cost (118.1, 606.4), by a turn-based action (a Saga's lore counter, 715.3c) or as a result of combat damage (120.3d). */
+    by_effect?: boolean;
+  } }  // "If one or more [kind] counters would be put on [filter]" (any kind when `counter` is `None`), whatever puts them.
   | { CountersRemoved: { from: ObjectFilter, counter?: CounterKind | null } }  // "[Kind] counters [would be] removed from [filter]" (rule 122.1; any kind when `counter` is `None`), by a cost, an effect or the rules.
   | { LifeGained: { who: Who, own_spell_or_ability?: boolean } }  // "If [a player] would gain life" (rules 614.1a, 119.3).
   | { LifeLost: { who: Who, from_damage?: boolean } }  // "If [a player] would lose life" (rules 614.1a, 119.3): life lost to an effect, from damage (120.3a: the damage itself is unchanged) or paid (119.4: paying life is losing it).

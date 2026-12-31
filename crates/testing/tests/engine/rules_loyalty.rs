@@ -524,12 +524,11 @@ fn compleated_counts_each_phyrexian_symbol_paid_with_life() {
 fn compleated_and_a_counter_doubler_apply_in_a_chosen_order() {
     let doubler = CardDefinition::enchantment(OracleId::new("test-doubler"), "Doubler", "{G}")
         .with_ability(Ability::Static(StaticAbility::Replace {
-            event: ProposedEvent::CountersPut {
-                on: ObjectFilter::permanent().you_control(),
-                counter: None,
-                by: Who::You,
-                on_players: None,
-            },
+            event: ProposedEvent::counters_put(
+                ObjectFilter::permanent().you_control(),
+                None,
+                Who::You,
+            ),
             instead: Instead::Double,
         }));
     let s = Scenario::new()

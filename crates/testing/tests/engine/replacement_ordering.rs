@@ -258,6 +258,95 @@ fn doubling_season_doubles_a_planeswalkers_starting_loyalty() {
     );
 }
 
+/// "If one or more counters would be put on a permanent you control, twice
+/// that many are put on it instead": whatever puts them.
+fn doubles_all_counters() -> CardDefinition {
+    CardDefinition::enchantment(OracleId::new("test-doubler"), "Test Doubler", "{0}").with_ability(
+        Ability::Static(StaticAbility::Replace {
+            event: ProposedEvent::counters_put(
+                ObjectFilter::permanent().you_control(),
+                None,
+                Who::Any,
+            ),
+            instead: Instead::Double,
+        }),
+    )
+}
+
+/// A game with Doubling Season ("if an effect would put one or more
+/// counters") and one with "if one or more counters would be put", each
+/// with the counters it should see where `n` are put, not by an effect.
+fn either_doubler(n: u32) -> [(Scenario, u32); 2] {
+    [
+        (Scenario::new().battlefield(P0, &[DOUBLING_SEASON]), n),
+        (Scenario::new().permanent(P0, doubles_all_counters()), 2 * n),
+    ]
+}
+
+/// Rules 614.16 / 606.4: counters put on a permanent to pay a cost aren't
+/// put on it by an effect, so "if an effect would put" doesn't see a loyalty
+/// ability's cost (Doubling Season's ruling); "would be put" does.
+#[test]
+fn an_effect_would_put_counters_leaves_a_loyalty_cost_alone() {
+    for (scenario, put) in either_doubler(1) {
+        let s = scenario
+            .battlefield(P0, &[LILIANA_VESS])
+            .unknown_library(P0, 5)
+            .unknown_library(P1, 5)
+            .build();
+        let vess = s.find_on_battlefield(P0, &LILIANA_VESS).unwrap();
+        let loyalty = |s: &GameState| s.object(vess).unwrap().counter(&CounterKind::Loyalty);
+        let plus = ability_index(&s, vess, "+1:");
+        let targets = vec![Target::Player(P1)];
+        let next = activate(&s, P0, vess, plus, targets, Payment::default()).unwrap();
+        assert_eq!(loyalty(&next), loyalty(&s) + put);
+    }
+}
+
+/// Rules 614.16 / 118.1: nor a "put a [kind] counter on this" cost.
+#[test]
+fn an_effect_would_put_counters_leaves_a_counter_cost_alone() {
+    let roots =
+        CardDefinition::creature(OracleId::new("test-roots"), "Test Roots", "{0}", &[], 0, 9)
+            .with_ability(
+                Ability::activated(
+                    vec![Cost::PutCounter {
+                        counter: CounterKind::MinusOneMinusOne,
+                        count: 1,
+                    }],
+                    vec![],
+                    Effect::gain_life(1),
+                )
+                .with_text("Put a -1/-1 counter on this creature: You gain 1 life."),
+            );
+    for (scenario, put) in either_doubler(1) {
+        let s = scenario.permanent(P0, roots.clone()).build();
+        let roots = s.find_on_battlefield_named(P0, "Test Roots").unwrap();
+        let next = activate(&s, P0, roots, 0, vec![], Payment::default()).unwrap();
+        let roots = next.object(roots).unwrap();
+        assert_eq!(roots.counter(&CounterKind::MinusOneMinusOne), put);
+    }
+}
+
+/// Rules 614.16 / 715.3c / 703.4f: nor the turn-based action that puts a
+/// lore counter on each Saga.
+#[test]
+fn an_effect_would_put_counters_leaves_a_sagas_turn_based_counter_alone() {
+    let saga = CardDefinition::saga(OracleId::new("test-saga"), "Test Saga", "{0}").with_ability(
+        Ability::chapter(&[1, 2, 3, 4, 5], vec![], Effect::gain_life(1)),
+    );
+    for (scenario, put) in either_doubler(1) {
+        let mut g = Game::from(scenario.permanent(P0, saga.clone()).step(Step::Draw));
+        let saga = g.s.find_on_battlefield_named(P0, "Test Saga").unwrap();
+        let lore = |s: &GameState| s.object(saga).unwrap().counter(&CounterKind::lore());
+        let before = lore(&g.s);
+        g.pass();
+        g.pass();
+        assert_eq!(g.s.turn.step, Step::PrecombatMain);
+        assert_eq!(lore(&g.s), before + put);
+    }
+}
+
 #[test]
 fn giadas_counters_are_doubled_by_doubling_season() {
     // Giada: "each other Angel you control enters with an additional +1/+1
