@@ -49,8 +49,9 @@ pub fn card() -> CardDefinition {
                         counters: vec![],
                     },
                 ),
-                // Rules 707.2 / 611.2a: the exiled card's copiable values,
-                // until the next end step begins.
+                // Rules 707.2 / 608.2h / 611.2a: that creature's copiable
+                // values as it last existed on the battlefield, until the
+                // next end step begins.
                 Effect::ForAsLongAs {
                     condition: ForAsLongAs::UntilTheNextEndStep,
                     effect: Box::new(Effect::BecomeCopy {

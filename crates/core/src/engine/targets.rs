@@ -2270,16 +2270,14 @@ fn eval_source(relation: SourceRelation, x: &Probe) -> Option<bool> {
         R::EnchantedOrEquippedThen(then) => x.now().is_some_and(|o| o.id == then),
         // Rules 608.2h / 113.7a: as the source last existed, once it has
         // left the battlefield.
-        R::AttachedToIt => {
-            let gone = !x.source_object().is_some_and(|o| o.is_on_battlefield());
-            source.is_some_and(|src| {
-                x.status().is_some_and(|o| o.attached_to == Some(src))
-                    || (gone
-                        && s.last_known
-                            .get(&src)
-                            .is_some_and(|o| was_attached_as_it_left(s, o, id)))
-            })
-        }
+        R::AttachedToIt => source.is_some_and(|src| {
+            let gone = !s.object(src).is_some_and(|o| o.is_on_battlefield());
+            x.status().is_some_and(|o| o.attached_to == Some(src))
+                || (gone
+                    && s.last_known
+                        .get(&src)
+                        .is_some_and(|o| was_attached_as_it_left(s, o, id)))
+        }),
         // Rule 603.10a: attached to the source as it last existed on the
         // battlefield.
         R::WasAttachedToIt => {

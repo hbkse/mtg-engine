@@ -1347,9 +1347,10 @@ pub enum Trigger {
     /// load).
     TappedForManaOfType { what: ObjectFilter, mana: ManaType },
     /// "Whenever [filter]'s ability causes you to add one or more mana of
-    /// the chosen color" (rules 106.12a, 607.2d: the color chosen as this
-    /// permanent entered): as `TappedForManaOfType` with this object's
-    /// chosen color; nothing triggers while no color was chosen.
+    /// the chosen color" (rules 605.1b, 607.2d: the color chosen as this
+    /// permanent entered): any ability of it, whoever controls it and tapped
+    /// or not, that has this object's controller add mana; nothing triggers
+    /// while no color was chosen.
     TappedForManaOfChosenColor(ObjectFilter),
     /// "Whenever [a creature] attacks a player alone" (rule 506.6: it's
     /// the only creature declared as an attacker attacking that player):
@@ -6088,13 +6089,15 @@ impl Trigger {
             what,
             mana,
             during: vec![],
+            by_any_ability: false,
         };
         match self {
             Trigger::TappedForMana(what) => Some(tapped(what, None)),
             Trigger::TappedForManaOfType { what, mana } => Some(tapped(what, Some(*mana))),
-            Trigger::TappedForManaOfChosenColor(what) => {
-                chosen_color.map(|c| tapped(what, Some(ManaType::from_color(c))))
-            }
+            Trigger::TappedForManaOfChosenColor(what) => chosen_color.map(|c| TappedForMana {
+                by_any_ability: true,
+                ..tapped(what, Some(ManaType::from_color(c)))
+            }),
             Trigger::While { trigger, condition } => {
                 let mut t = trigger.tapped_for_mana(chosen_color)?;
                 t.during.push(condition);
@@ -6125,6 +6128,9 @@ pub(crate) struct TappedForMana<'a> {
     pub what: &'a ObjectFilter,
     pub mana: Option<ManaType>,
     pub during: Vec<&'a Condition>,
+    /// It watches for any ability of theirs that has its controller add
+    /// mana, instead of for tapping them for mana.
+    pub by_any_ability: bool,
 }
 
 /// One mode of a modal spell (rule 700.2).

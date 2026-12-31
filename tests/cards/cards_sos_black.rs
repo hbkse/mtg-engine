@@ -1198,7 +1198,9 @@ fn decorum_dissertation_is_copied_after_its_card_leaves_exile() {
     let card = Target::Object(exiled(&s, &DECORUM_DISSERTATION));
     let s = play(&s, P0, &PULL_FROM_ETERNITY, vec![card]);
     assert!(s.find_in_graveyard(P0, &DECORUM_DISSERTATION).is_some());
-    let s = advance_until(&s, |s| s.pending.is_some());
+    let s = advance_until(&s, |s| {
+        matches!(s.pending, Some(Decision::EffectChoice { .. }))
+    });
     let Some(Decision::EffectChoice {
         choice: EffectChoice::CastCopy { copy, .. },
         ..
@@ -1233,7 +1235,9 @@ fn decorum_dissertation_copied_as_it_was_cast() {
             None => resolve_top(&s),
         };
     }
-    let s = advance_until(&s, |s| s.pending.is_some());
+    let s = advance_until(&s, |s| {
+        matches!(s.pending, Some(Decision::EffectChoice { .. }))
+    });
     assert!(matches!(
         s.pending,
         Some(Decision::EffectChoice {

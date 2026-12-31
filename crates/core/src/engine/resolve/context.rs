@@ -1261,6 +1261,11 @@ fn card_it_is<'a>(
     of: &Objects,
     id: ObjectId,
 ) -> Option<&'a GameObject> {
+    let there = || {
+        s.object(id)
+            .filter(|o| !o.is_on_battlefield())
+            .or_else(|| s.last_known_off_battlefield(id))
+    };
     match of {
         Objects::Target(i) if *i < ctx.chosen_targets().len() => s.as_graveyard_card(id),
         Objects::EachTarget => s.as_graveyard_card(id),
@@ -1278,12 +1283,9 @@ fn card_it_is<'a>(
         // counts no counter that permanent had).
         Objects::ExiledWithThis
         | Objects::LinkedToThis
-        | Objects::Matching(_)
         | Objects::TopOfLibrary { .. }
-        | Objects::BottomOfLibrary { .. } => s
-            .object(id)
-            .filter(|o| !o.is_on_battlefield())
-            .or_else(|| s.last_known_off_battlefield(id)),
+        | Objects::BottomOfLibrary { .. } => there(),
+        Objects::Matching(filter) if filter.zone != crate::target::FilterZone::Any => there(),
         _ => s.last_known_off_battlefield(id),
     }
 }
@@ -2838,13 +2840,39 @@ pub(super) fn objects_as_known(
 /// finds the card a melded permanent became ("return it to the
 /// battlefield"), it finds both and does the same to each. Only what moves
 /// them asks this: what asks about the permanent it was (its power, how many
-/// there were, 713.8e) still finds one object, through [`object_ids`].
+/// there were, 713.8e) still finds one object, through [`object_ids`]. A card
+/// that was itself chosen, targeted or picked out where it is ("each creature
+/// card in your graveyard") is that card alone.
 pub(super) fn cards_to_move(
     s: &GameState,
     ctx: &ResolutionContext,
     what: &Objects,
 ) -> Vec<ObjectId> {
-    crate::mechanics::meld::with_other_melded_cards(s, object_ids(s, ctx, what))
+    let ids = object_ids(s, ctx, what);
+    let itself = |id: &ObjectId| match what {
+        Objects::Matching(_) => true,
+        Objects::LastChosen => ctx.last_chosen.contains(id),
+        Objects::Called(n) => ctx
+            .known(*n)
+            .is_some_and(|o| !o.moved && o.objects.contains(id)),
+        Objects::Target(_) | Objects::EachTarget | Objects::TargetsOfInstance(_) => {
+            ctx.chosen_targets.contains(&Target::Object(*id))
+        }
+        _ => false,
+    };
+    let mut all: Vec<ObjectId> = Vec::with_capacity(ids.len());
+    for id in ids {
+        let found = match itself(&id) {
+            true => vec![id],
+            false => crate::mechanics::meld::with_other_melded_cards(s, vec![id]),
+        };
+        for id in found {
+            if !all.contains(&id) {
+                all.push(id);
+            }
+        }
+    }
+    all
 }
 
 /// Rule 400.7j: a target an instruction moved to a public zone is found

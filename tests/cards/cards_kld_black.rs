@@ -1045,3 +1045,65 @@ fn noxious_gearhulk_gains_life_for_a_creature_exiled_as_it_was_destroyed() {
     let s = option(&s, P0, 1);
     assert_eq!(s.player(P0).life, 23);
 }
+
+/// Gonti, Lord of Luxury exiles `card` from the top of P1's library, with
+/// P0 allowed to cast it, on a table with these lands of each.
+fn gonti_takes(card: &OracleId, lands: &[OracleId]) -> (GameState, ObjectId) {
+    let s = plenty(Scenario::new(), P0)
+        .hand(P0, &[GONTI_LORD_OF_LUXURY])
+        .battlefield(P0, lands)
+        .battlefield(P1, &[SWAMP, GRIZZLY_BEARS])
+        .library(P1, &[card.clone(), FOREST, FOREST, FOREST, FOREST])
+        .build();
+    let s = play(&s, P0, &GONTI_LORD_OF_LUXURY, vec![]);
+    let s = if matches!(s.pending, Some(Decision::TriggerTargets { .. })) {
+        choose_targets(&s, P0, vec![Target::Player(P1)])
+    } else {
+        s
+    };
+    let s = resolve_top(&s);
+    let there = find_in_library(&s, P1, card).unwrap();
+    let s = choose(&s, P0, vec![there]);
+    let id = exiled(&s, card);
+    (s, id)
+}
+
+/// A land card can't be played, but its caster may cast it face down for its
+/// morph (601.3, 702.37c).
+#[test]
+fn gonti_casts_a_land_card_with_morph_face_down() {
+    let (s, cavern) = gonti_takes(&ZOETIC_CAVERN, &[]);
+    assert!(
+        apply(
+            &s,
+            GameAction::play_land(P0, cavern).build(),
+            &ApplyFlags::NONE
+        )
+        .is_err()
+    );
+    let morph = Payment {
+        alternative: Some(AlternativeCost::Morph),
+        ..Payment::from_pool()
+    };
+    let s = resolve_top(&cast_from(&s, P0, cavern, vec![], morph).unwrap());
+    let down = s.permanents().find(|o| o.face_down).unwrap();
+    assert_eq!((down.controller, down.owner), (P0, P1));
+}
+
+/// "If you control a Swamp, you may pay 4 life": the player casting it,
+/// not its owner.
+#[test]
+fn gonti_casts_snuff_out_for_life_with_a_swamp_of_yours() {
+    let for_life = |lands: &[OracleId]| {
+        let (s, card) = gonti_takes(&SNUFF_OUT, lands);
+        let bears = Target::Object(bf(&s, P1, &GRIZZLY_BEARS));
+        let life = Payment {
+            alternative: Some(AlternativeCost::Printed),
+            ..Payment::default()
+        };
+        let cast = cast_from(&s, P0, card, vec![bears], life);
+        cast.ok().map(|s| s.player(P0).life)
+    };
+    assert_eq!(for_life(&[SWAMP]), Some(16));
+    assert_eq!(for_life(&[FOREST]), None);
+}

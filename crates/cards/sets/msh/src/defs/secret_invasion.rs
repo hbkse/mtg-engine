@@ -24,8 +24,9 @@ pub fn card() -> CardDefinition {
                     what: Objects::Target(0),
                     until_source_leaves: true,
                 }.named("exiled"),
-                // Rules 707.4 / 611.2b: a copy of the exiled card, for as
-                // long as this Aura is on the battlefield.
+                // Rules 707.4 / 608.2h / 611.2b: a copy of that creature as it
+                // last existed on the battlefield, for as long as this Aura
+                // is there.
                 Effect::ForAsLongAs {
                     condition: ForAsLongAs::SourceRemainsOnBattlefield,
                     effect: Box::new(Effect::BecomeCopy {

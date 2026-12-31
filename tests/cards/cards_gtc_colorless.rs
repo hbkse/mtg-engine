@@ -524,3 +524,17 @@ fn ability_index_exists(s: &GameState, source: ObjectId, fragment: &str) -> bool
         _ => false,
     })
 }
+
+/// Ruling: when the equipped creature is sacrificed for the ability's cost,
+/// the ability isn't copied.
+#[test]
+fn illusionists_bracers_copy_nothing_once_the_creature_is_sacrificed() {
+    let s = Scenario::new()
+        .battlefield(P0, &[BOTTLE_GNOMES])
+        .attached(P0, &ILLUSIONISTS_BRACERS, P0, &BOTTLE_GNOMES)
+        .build();
+    let gnomes = bf(&s, P0, &BOTTLE_GNOMES);
+    let s = activate(&s, P0, gnomes, 0, vec![], Payment::default()).unwrap();
+    assert_eq!(s.stack.len(), 1);
+    assert_eq!(resolve_stack(&s).player(P0).life, 23);
+}

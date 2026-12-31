@@ -371,7 +371,6 @@ impl Game {
 
 // ----- Free functions over `&GameState` -------------------------------------
 
-/// Applies `action`, panicking if it's refused.
 /// Whether the last action's log names `card` to `viewer`
 /// (`GameState::view_for`).
 pub fn log_names(s: &GameState, viewer: PlayerId, card: &str) -> bool {
@@ -379,6 +378,7 @@ pub fn log_names(s: &GameState, viewer: PlayerId, card: &str) -> bool {
     log.iter().any(|line| line.contains(card))
 }
 
+/// Applies `action`, panicking if it's refused.
 pub fn act(s: &GameState, action: GameAction) -> GameState {
     apply(s, action, &ApplyFlags::NONE).unwrap_or_else(|e| panic!("{e}"))
 }

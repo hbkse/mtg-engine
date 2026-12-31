@@ -16,7 +16,7 @@
 use crate::ability::{Ability, Trigger};
 use crate::effect::{Condition, Effect, Objects, PlayerRef, ResolutionCost};
 use crate::event::{EventFilter, EventKind, Window};
-use crate::target::{FilterZone, ObjectFilter};
+use crate::target::ObjectFilter;
 
 /// The reminder text of echo (rule 702.30a).
 const REMINDER: &str = "(At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)";
@@ -47,11 +47,7 @@ impl Ability {
         Ability::triggered_if(
             Trigger::your_upkeep(),
             Condition::Any(vec![
-                came(
-                    EventFilter::new(EventKind::ZoneChange)
-                        .to(FilterZone::Battlefield)
-                        .object(this()),
-                ),
+                came(EventFilter::enters(this())),
                 came(EventFilter::new(EventKind::ControlChanged).object(this())),
             ]),
             vec![],

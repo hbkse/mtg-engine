@@ -2674,6 +2674,8 @@ fn describe_objects(o: &Objects) -> String {
         Objects::Target(_) | Objects::EachTarget if UNTARGETED.get() => tr!("effect-it"),
         Objects::Target(_) | Objects::EachTarget => tr!("effect-target"),
         Objects::Attached => tr!("filter-attached"),
+        // This permanent itself, while it's there.
+        Objects::Matching(f) if *f == ObjectFilter::attached_self() => tr!("effect-this"),
         Objects::Matching(f) => tr!("effect-each", what = describe_filter(f)),
         _ => tr!("effect-it"),
     }

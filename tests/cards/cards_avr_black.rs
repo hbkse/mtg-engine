@@ -857,7 +857,9 @@ fn dread_slaver_returns_both_cards_of_a_melded_creature() {
     let on = vec![Target::Object(melded), Target::Object(slaver)];
     let s = resolve_stack(&play(&s, P0, &PREY_UPON, on));
     for card in [HANWEIR_GARRISON, HANWEIR_BATTLEMENTS] {
-        let id = bf(&s, P1, &card);
-        assert!(s.characteristics_arc(id).unwrap().has_subtype("Zombie"));
+        let now = s.characteristics_arc(bf(&s, P1, &card)).unwrap();
+        assert!(now.colors.contains(&Color::Black));
+        // Rule 205.3d: no creature type on what isn't a creature.
+        assert_eq!(now.has_subtype("Zombie"), now.is_creature());
     }
 }

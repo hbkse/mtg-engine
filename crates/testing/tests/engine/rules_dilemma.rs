@@ -224,11 +224,11 @@ fn rule_700_17_choosing_a_triggered_abilitys_mode_faces_a_dilemma() {
     assert_eq!(s.player(P0).life, 23);
 }
 
-/// Rule 700.17: modes chosen at random aren't chosen by a player, and
-/// choosing no mode ("choose up to one") isn't choosing one or more: no
-/// dilemma either way.
+/// Rule 700.17: a player who chooses a mode at random has chosen one;
+/// choosing no mode ("choose up to one") isn't choosing one or more, and is
+/// no dilemma.
 #[test]
-fn rule_700_17_random_modes_and_no_mode_are_no_dilemma() {
+fn rule_700_17_a_random_mode_is_a_dilemma_and_no_mode_is_none() {
     let random = Scenario::new()
         .card_in_hand(P0, modal_entrant(true, false))
         .mana(P0, ManaType::Green, 1)
@@ -242,7 +242,7 @@ fn rule_700_17_random_modes_and_no_mode_are_no_dilemma() {
     );
     let s = advance_until(&s, |s| s.stack.is_empty());
     assert!(s.player(P0).life > 20, "a random mode resolved");
-    assert!(dilemmas(&s).is_empty());
+    assert_eq!(dilemmas(&s).len(), 1);
 
     let up_to = Scenario::new()
         .card_in_hand(P0, modal_entrant(false, true))

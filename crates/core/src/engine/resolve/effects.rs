@@ -2478,6 +2478,44 @@ pub(super) fn player_sacrifices(
     moved(s, ctx, gone);
 }
 
+/// Rule 707.2: the objects "a copy of [these]" copies, each with whether it's
+/// copied as it last existed on the battlefield (rule 608.2h).
+fn originals_to_copy(
+    s: &GameState,
+    ctx: &ResolutionContext,
+    of: &Objects,
+) -> Vec<(ObjectId, bool)> {
+    match of {
+        // "A copy of it" (this permanent) is a copy of it as it is or, once
+        // it has left the battlefield, as it last existed there, not of the
+        // new object it became (400.7). Likewise the object of the
+        // triggering event ("whenever you sacrifice an artifact, ... a copy
+        // of that artifact", 603.10a), not the card it became.
+        Objects::This if !ctx.spell && s.last_known.contains_key(&ctx.source) => {
+            vec![(ctx.source, true)]
+        }
+        // Rules 603.10a / 400.7: "that creature" is the permanent the event
+        // was about, even after the card it became moved again ("exile it.
+        // If you do, create a token that's a copy of that creature").
+        what if names_event_object(ctx, what) => object_ids(s, ctx, of)
+            .into_iter()
+            .map(|id| (as_event_was_about(s, id), true))
+            .collect(),
+        // "Destroy [it] ... create a token that's a copy of it": a permanent
+        // that just left the battlefield is copied as it last existed there
+        // (its last known information is kept under the card it became).
+        what => {
+            let look_back = match what {
+                Objects::LastMoved => true,
+                Objects::Called(n) => ctx.known(*n).is_some_and(|o| o.moved),
+                _ => false,
+            };
+            let ids = object_ids(s, ctx, of).into_iter();
+            ids.map(|id| (id, look_back)).collect()
+        }
+    }
+}
+
 /// Rule 701.7a: creates tokens; replacement effects (614.1a) may multiply
 /// them. Rule 616.1g: creating a token contains its entering the
 /// battlefield, so these apply before any that modify how it enters.
@@ -2907,41 +2945,7 @@ fn token_batches(
             let except = &except.computed(|a| amount(s, ctx, a));
             let mut batches = vec![];
             let embalmed = crate::mechanics::embalm::resolving_embalm(s, ctx);
-            // Rule 608.2h: "a copy of it" (this permanent) is a copy of it as
-            // it is or, once it has left the battlefield, as it last existed
-            // there, not of the new object it became (400.7). Likewise the
-            // object of the triggering event ("whenever you sacrifice an
-            // artifact, ... a copy of that artifact", 603.10a), not the card
-            // it became.
-            let originals: Vec<(ObjectId, bool)> = match of {
-                Objects::This if !ctx.spell && s.last_known.contains_key(&ctx.source) => {
-                    vec![(ctx.source, true)]
-                }
-                // Rules 603.10a / 400.7: "that creature" is the permanent
-                // the event was about, even after the card it became moved
-                // again ("exile it. If you do, create a token that's a copy
-                // of that creature").
-                what if names_event_object(ctx, what) => object_ids(s, ctx, of)
-                    .into_iter()
-                    .map(|id| (as_event_was_about(s, id), true))
-                    .collect(),
-                // Rule 608.2h: "destroy [it] ... create a token that's a copy
-                // of it": a permanent that just left the battlefield is copied
-                // as it last existed there (its last known information is
-                // kept under the card it became).
-                what if matches!(what, Objects::LastMoved)
-                    || matches!(what, Objects::Called(n) if ctx.known(*n).is_some_and(|o| o.moved)) =>
-                {
-                    object_ids(s, ctx, of)
-                        .into_iter()
-                        .map(|id| (id, true))
-                        .collect()
-                }
-                _ => object_ids(s, ctx, of)
-                    .into_iter()
-                    .map(|id| (id, false))
-                    .collect(),
-            };
+            let originals = originals_to_copy(s, ctx, of);
             for (id, look_back) in originals {
                 // Rule 111.12: a copy of an object that no longer exists
                 // creates no token (unless last known information is used).
@@ -5041,11 +5045,17 @@ pub(super) fn step(
             // completed before the next. The cards drawn are "it" / "those
             // cards" for what follows; 121.6c / 614.11b: a replaced draw
             // draws none, so nothing more happens to a card for it.
+            // How many "cards drawn this way" there are does count the ones
+            // the player drew because of an effect in place of the draws.
             let mut drawn = vec![];
+            let mut count = 0;
             for p in players(s, ctx, *player) {
+                let before = s.cards_drawn_this_turn(p);
                 drawn.extend(zones::draw_cards(s, p, n as u32, &ctx.applied_replacements));
+                count += s.cards_drawn_this_turn(p).saturating_sub(before);
             }
             moved(s, ctx, drawn);
+            ctx.last_count = Some(count as i32);
         }
         Effect::DrawAndReveal { player } => {
             let mut drawn = vec![];
@@ -10166,20 +10176,24 @@ pub(super) fn step(
             keep_this_ability,
             until_end_of_turn,
         } => {
-            let Some(target) = object_ids(s, ctx, of).first().copied() else {
+            let Some((target, look_back)) = originals_to_copy(s, ctx, of).first().copied() else {
                 return Progress::Continue;
             };
             // Rule 707.8: the face that's up, not the double-faced card;
             // rule 707.2: the copiable values as they are now (a card in
             // exile included: "a copy of the exiled card"). Rule 608.2h: an
             // object that has left its zone (a spell countered while the
-            // ability waited) is copied as it last existed.
+            // ability waited, a creature this exiled) is copied as it last
+            // existed.
             let copied = if except.of_card {
                 s.card_it_is(target).map(|card| card.face_copy())
             } else {
-                s.object(target)
-                    .or_else(|| s.last_known.get(&target).map(|o| &**o))
-                    .map(|o| o.copiable_values().face_copy())
+                let now = s.object(target);
+                match look_back {
+                    true => s.last_known_object(target),
+                    false => now.or_else(|| s.last_known.get(&target).map(|o| &**o)),
+                }
+                .map(|o| o.copiable_values().face_copy())
             };
             let Some(copied) = copied else {
                 return Progress::Continue;

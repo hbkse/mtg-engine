@@ -1024,7 +1024,10 @@ impl Table<'_> {
     fn has_subtype(&self, id: ObjectId, said: &str) -> bool {
         let c = self.s.characteristics_arc(id).expect("a permanent");
         c.subtypes.iter().any(|t| plain(t) == plain(said))
-            || (c.is_creature() && self.s.has_keyword(id, Keyword::Changeling))
+            || (c.all_creature_types
+                && mtg_engine::subtypes::CREATURE_TYPES
+                    .iter()
+                    .any(|t| plain(t) == plain(said)))
     }
 
     fn winner(&self) -> Option<Option<PlayerId>> {

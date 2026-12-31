@@ -3038,6 +3038,10 @@ pub(crate) fn triggers_on_tapping(
     let Some(tapped) = t.trigger.tapped_for_mana(chosen) else {
         return false;
     };
+    // Of any ability: "causes you to add ...".
+    if tapped.by_any_ability && player != controller {
+        return false;
+    }
     // "Tapped for [type] mana": the ability produced that type.
     tapped.mana.is_none_or(|m| produced.contains(&m))
         // Rule 113.7a: a permanent its mana ability's cost sacrificed (a
@@ -3059,12 +3063,15 @@ pub(crate) fn triggers_on_tapping(
 
 /// Rule 106.12a: the triggered abilities that trigger as `player` taps
 /// `source` for mana and its ability makes `produced`, in the order they resolve:
-/// each with its source, controller, index and name.
+/// each with its source, controller, index and name; and those that trigger
+/// as any ability of it, by tapping it (`tapped_by`) or not, has `player` add
+/// mana.
 fn triggered_by_tapping(
     s: &GameState,
     source: ObjectId,
     player: PlayerId,
     produced: &[ManaType],
+    tapped_by: Option<PlayerId>,
 ) -> Vec<(ObjectId, PlayerId, TriggeredAbility, usize, String)> {
     // Decided in one layer session.
     let triggered = s.with_layers(|| {
@@ -3080,7 +3087,18 @@ fn triggered_by_tapping(
                 let Ability::Triggered(t) = ability else {
                     continue;
                 };
-                if triggers_on_tapping(s, t, id, controller, source, player, produced) {
+                let any_ability = |t: &TriggeredAbility| {
+                    let color = Some(crate::mana::Color::White);
+                    (t.trigger.tapped_for_mana(color)).is_some_and(|t| t.by_any_ability)
+                };
+                let who = if any_ability(t) {
+                    Some(player)
+                } else {
+                    tapped_by
+                };
+                if who.is_some_and(|who| {
+                    triggers_on_tapping(s, t, id, controller, source, who, produced)
+                }) {
                     out.push((id, controller, t.clone(), index, chars.name.clone()));
                 }
             }
@@ -3166,7 +3184,7 @@ pub(crate) fn triggered_mana_asked(
     player: PlayerId,
     produced: &[ManaType],
 ) -> Vec<(ObjectId, Vec<ManaType>)> {
-    triggered_by_tapping(s, source, player, produced)
+    triggered_by_tapping(s, source, player, produced, Some(player))
         .iter()
         .flat_map(|(id, controller, t, ..)| {
             let ctx = tapping_context(*id, *controller, source, player, produced);
@@ -3178,19 +3196,28 @@ pub(crate) fn triggered_mana_asked(
         .collect()
 }
 
-/// Rules 605.1b / 605.4 / 605.4a: `source` (controlled by `player`) was just tapped
-/// for mana by an activated mana ability (106.12). Triggered mana abilities
-/// that trigger on that resolve immediately, without the stack, right
-/// after the mana ability that triggered them.
-pub(crate) fn tapped_for_mana(
+/// Rules 605.1b / 605.4 / 605.4a: an ability of `source` just had `to` add
+/// the mana `produced`: an activated mana ability that `tapped_by` tapped
+/// `source` for (106.12), or some other. Triggered mana abilities that trigger on that
+/// resolve immediately, without the stack, right after the ability that
+/// triggered them.
+pub(crate) fn made_mana(
     s: &mut GameState,
     source: ObjectId,
-    player: PlayerId,
+    to: PlayerId,
     produced: &[ManaType],
+    tapped_by: Option<PlayerId>,
     mana_choice: Option<ManaType>,
     triggered_choices: &crate::engine::casting::TriggeredManaChoices,
 ) {
-    let triggered = triggered_by_tapping(s, source, player, produced);
+    let triggered = triggered_by_tapping(s, source, to, produced, tapped_by);
+    let player = tapped_by.unwrap_or(to);
+    // Rule 104.4b: one that has itself trigger, and always will (Caged Sun as
+    // a land), is a loop of mandatory actions, so the game is a draw.
+    if tapped_by.is_none() && triggered.iter().any(|(id, ..)| *id == source) {
+        crate::engine::sba::draw_game(s);
+        return;
+    }
     let mut choices = triggered_choices.mana.iter().copied();
     for (id, controller, t, index, name) in triggered {
         // Rule 605.1b: only one that could add mana is a triggered mana
@@ -3260,7 +3287,20 @@ pub(crate) fn tapped_for_mana(
             _ => ctx.mana_choice = chosen.first().copied().unwrap_or(mana_choice),
         }
         s.log(msg!("log-mana-ability-triggers", card = s.name_arg(id)));
-        crate::engine::resolve::execute(s, &effect, &ctx);
+        let before = ctx.mana_produced.len();
+        let done = crate::engine::resolve::execute(s, &effect, &ctx);
+        // An ability of a permanent caused that mana to be added too.
+        if let Some(added) = done.mana_produced.get(before..).filter(|m| !m.is_empty()) {
+            let to = match &effect {
+                Effect::ForEachPlayer { .. } => player,
+                _ => controller,
+            };
+            let choices = Default::default();
+            made_mana(s, id, to, added, None, None, &choices);
+        }
+    }
+    if tapped_by.is_none() {
+        return;
     }
     // Rules 603.7b / 605.1b: "until end of turn, whenever [a player taps a
     // Mountain] for mana": a delayed triggered mana ability with a stated
@@ -3995,12 +4035,18 @@ fn put_pending_on_stack(s: &mut GameState) {
                 ));
                 continue;
             }
-            // "Choose one at random": nobody chooses (state.rng), among
-            // the modes that can be chosen (700.2b).
+            // "Choose one at random": its controller chooses, by chance
+            // (state.rng), among the modes that can be chosen (700.2b).
             if trigger.modes_at_random {
                 let pick = available[s.rng.below(available.len() as u64) as usize];
                 let player = trigger.controller;
+                // Rule 700.17: at random or not, they chose a mode.
+                let first = trigger.modes_chosen.is_empty();
+                let source = trigger.source;
                 apply_mode(s, pick);
+                if first {
+                    crate::mechanics::dilemma::face(s, player, source);
+                }
                 let what = RandomChoice::Modes;
                 fire(s, GameEvent::ChoseAtRandom { player, what });
                 continue;

@@ -2480,12 +2480,14 @@ fn mana_ability_resolved(
         || s.last_known
             .get(&source)
             .is_some_and(|o| o.zone == Zone::Battlefield);
-    if done.tapped_for_mana && !done.mana_produced.is_empty() && was_permanent {
-        triggers::tapped_for_mana(
+    if !done.mana_produced.is_empty() && was_permanent {
+        triggers::made_mana(
             s,
             source,
-            player,
+            // "Choose a player. That player adds ...".
+            done.mana_player.unwrap_or(player),
             &done.mana_produced,
+            done.tapped_for_mana.then_some(player),
             mana_choice,
             triggered_choices,
         );
@@ -6829,6 +6831,10 @@ fn check_may_begin_casting(
         // Rule 113.6e: "you may cast this spell as though it had flash"
         // works from the zone it's cast from.
         || def.abilities.iter().any(is_own_flash)
+        // Rules 601.3d-e: flash that an effect gives it, as the spell it
+        // would be ("creature cards you own that aren't on the battlefield
+        // have flash").
+        || crate::layers::as_spell(s, def, player, card).has_printed_keyword(Keyword::Flash)
         || s.static_sources().any(|src| {
             s.active_statics(src).iter().any(|st| {
                 matches!(st, StaticAbility::CastAsThoughFlash { spells }

@@ -145,6 +145,45 @@ fn caged_sun_doubles_the_chosen_color() {
     assert_eq!(s.player(P0).mana_pool.get(ManaType::Red), 1);
 }
 
+/// Caged Sun cast, green chosen, beside `board` and with `hand`.
+fn green_caged_sun(board: &[OracleId], hand: &[OracleId]) -> GameState {
+    let s = Scenario::new()
+        .battlefield(P0, board)
+        .hand(P0, &[CAGED_SUN])
+        .hand(P0, hand)
+        .mana(P0, ManaType::Colorless, 6)
+        .build();
+    let s = resolve_top(&cast(&s, P0, &CAGED_SUN, vec![], Payment::from_pool()));
+    option(&s, P0, 4)
+}
+
+/// Caged Sun triggers on any ability of a land that has you add mana, not
+/// only on tapping it: Crumbling Vestige's as it enters. The mana is added at
+/// once (605.1b).
+#[test]
+fn caged_sun_sees_mana_from_a_land_that_enters() {
+    let s = green_caged_sun(&[], &[CRUMBLING_VESTIGE]);
+    let mut s = resolve_top(&play_land(&s, P0, &CRUMBLING_VESTIGE));
+    if s.pending.is_some() {
+        s = option(&s, P0, 4);
+    }
+    assert_eq!(s.player(P0).mana_pool.get(ManaType::Green), 2);
+    assert!(s.stack.is_empty());
+}
+
+/// Caged Sun as a land (Toph, the First Metalbender) triggers on its own
+/// mana for ever: a loop of mandatory actions, so a draw (104.4b).
+#[test]
+fn caged_sun_as_a_land_draws_the_game() {
+    let s = green_caged_sun(&[TOPH_THE_FIRST_METALBENDER, FOREST, MOUNTAIN], &[]);
+    let mountain = bf(&s, P0, &MOUNTAIN);
+    let s = activate(&s, P0, mountain, 0, vec![], Payment::from_pool()).unwrap();
+    assert_eq!(s.status, GameStatus::InProgress);
+    let forest = bf(&s, P0, &FOREST);
+    let s = activate(&s, P0, forest, 0, vec![], Payment::from_pool()).unwrap();
+    assert_eq!(s.status, GameStatus::Finished { winner: None });
+}
+
 /// Alloy Myr: "{T}: Add one mana of any color."
 #[test]
 fn alloy_myr_taps_for_any_color() {

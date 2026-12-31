@@ -3,6 +3,7 @@
 
 use crate::common::*;
 use mtg_engine::cards::ids::*;
+use mtg_engine::queries;
 use mtg_engine::*;
 
 /// Torch the Tower, not bargained: "deals 2 damage to target creature or
@@ -2260,4 +2261,29 @@ fn steam_clean_bounces_a_nonland_permanent_then_the_viper_is_cast_from_exile() {
         s.find_on_battlefield(P0, &SCALDING_VIPER_STEAM_CLEAN)
             .is_some()
     );
+}
+
+/// A split card exiled with Expensive Taste is cast as either half.
+#[test]
+fn expensive_taste_casts_a_half_of_a_split_card() {
+    let s = Scenario::new()
+        .mana(P0, ManaType::Black, 4)
+        .hand(P0, &[DECADENT_DRAGON_EXPENSIVE_TASTE])
+        .library(P1, &[PAIN_SUFFERING, FOREST])
+        .hand(P1, &[ISLAND])
+        .build();
+    let card = s
+        .find_in_hand(P0, &DECADENT_DRAGON_EXPENSIVE_TASTE)
+        .unwrap();
+    let at = vec![Target::Player(P1)];
+    let taste = cast_adventure(&s, P0, card, at.clone(), Payment::from_pool());
+    let s = resolve_top(&taste.unwrap());
+    let card = exiled(&s, &PAIN_SUFFERING);
+    assert!(queries::can_cast(&s, card, false, Some(SplitHalf::Left)));
+    let pain = GameAction::cast(P0, card)
+        .half(SplitHalf::Left)
+        .targets(at)
+        .payment(Payment::from_pool());
+    let s = resolve_stack(&act(&s, pain.build()));
+    assert!(s.player(P1).hand.is_empty());
 }

@@ -7,9 +7,10 @@
 //! opponent who chooses under 700.2e is the one who faces it), as a modal
 //! ability is activated (602.2b, `casting::activate_ability`) and as a
 //! modal triggered or reflexive ability is put on the stack (603.3c,
-//! `triggers::choose_mode`, once per ability on its first mode). Choosing
-//! no mode isn't facing a dilemma, nor are modes chosen at random (nobody
-//! chooses them) or a copy's modes (707.10: copied, not chosen).
+//! `triggers::choose_mode`, once per ability on its first mode; "choose one
+//! at random" too, which cards call choosing modes at random). Choosing no
+//! mode isn't facing a dilemma, nor are a copy's modes (707.10: copied, not
+//! chosen).
 //!
 //! Cards read it like any event: "whenever you face a dilemma" is
 //! [`Trigger::faces_dilemma`], "if you faced a dilemma this turn" is

@@ -3391,6 +3391,6 @@ fn fathom_mage_triggers_for_each_counter() {
         .build();
     let mage = bf(&s, P0, &FATHOM_MAGE);
     let s = play(&s, P0, &DRAGONSCALE_BOON, vec![Target::Object(mage)]);
-    assert_eq!(pt(&s, mage), (3, 3));
+    assert_eq!(pt(&s, mage), (Some(3), Some(3)));
     assert_eq!(s.stack.len(), 2);
 }

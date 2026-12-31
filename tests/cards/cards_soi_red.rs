@@ -1979,8 +1979,13 @@ fn falkenrath_gorger_and_a_card_with_madness_of_its_own() {
             additional: vec![AdditionalCost::Discard(card)],
             ..Payment::default()
         };
-        let s = activate(&s, P0, source, 0, vec![], discard).unwrap();
-        let s = resolve_top(&option(&s, P0, which));
+        // Rule 616.1: which of the two exiles it is the player's choice.
+        let order = ReplacementOrder {
+            choice: 0,
+            order: vec![which, 1 - which],
+        };
+        let discard = GameAction::activate(P0, source, 0).payment(discard);
+        let s = act(&s, discard.build().replacement_order(vec![order]));
         let before = s.player(P0).mana_pool.total();
         let s = cast_madness(&s, vec![], None);
         before - s.player(P0).mana_pool.total()

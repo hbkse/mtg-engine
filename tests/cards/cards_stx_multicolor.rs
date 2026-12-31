@@ -3201,7 +3201,7 @@ fn double_major_copies_a_blitzed_creature() {
 fn double_major_copies_a_sneaked_creature() {
     let s = Scenario::new()
         .battlefield(P0, &[SAVANNAH_LIONS])
-        .battlefield(P0, &[TROPICAL_ISLAND; 2])
+        .battlefield(P0, &[FOREST, ISLAND])
         .battlefield(P0, &[PLAINS; 4])
         .hand(P0, &[FOOT_NINJAS, DOUBLE_MAJOR])
         .step(Step::DeclareAttackers)
@@ -3217,7 +3217,7 @@ fn double_major_copies_a_sneaked_creature() {
     };
     let s = cast(&s, P0, &FOOT_NINJAS, vec![], sneak);
     let spell = vec![Target::Object(spell_at(&s, 0))];
-    let green_blue = Payment::tap(&s.find_all_on_battlefield(P0, &TROPICAL_ISLAND));
+    let green_blue = Payment::tap(&[bf(&s, P0, &FOREST), bf(&s, P0, &ISLAND)]);
     let s = resolve_stack(&cast(&s, P0, &DOUBLE_MAJOR, spell, green_blue));
     let ninjas = s.find_all_on_battlefield(P0, &FOOT_NINJAS);
     assert_eq!(ninjas.len(), 2);

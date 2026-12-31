@@ -42,7 +42,10 @@ pub fn card() -> CardDefinition {
                 vec![Cost::Mana(cost("{X}")), Cost::Tap],
                 vec![],
 
-Effect::may_cast_a_copy_of_the_exiled_card(),
+Effect::one_by_one(
+Objects::ExiledWithThis,
+Effect::cast_copy_of(Objects::LastChosen, true),
+),
             )
         })
         .with_text("{X}, {T}: Copy the exiled card. You may cast the copy without paying its mana cost. X is the mana value of the exiled card."),

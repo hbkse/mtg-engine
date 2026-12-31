@@ -366,7 +366,6 @@ fn containment_construct_finds_a_card_not_cast_for_madness() {
                 choice: EffectChoice::CastIfAble { .. },
                 ..
             }) => option(&s, P0, 0),
-            Some(Decision::OrderTriggers { .. }) => s.clone(),
             _ => resolve_top(&s),
         };
     }

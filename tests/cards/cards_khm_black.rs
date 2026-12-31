@@ -2055,8 +2055,8 @@ fn dream_devourer_reduces_an_x_cost_once_x_is_chosen() {
             pt(&s, bf(&s, P0, &STONECOIL_SERPENT))
         })
     };
-    assert_eq!(foretell(2, 0).unwrap(), (2, 2));
+    assert_eq!(foretell(2, 0).unwrap(), (Some(2), Some(2)));
     assert!(foretell(3, 0).is_err());
-    assert_eq!(foretell(3, 1).unwrap(), (3, 3));
-    assert_eq!(foretell(4, 2).unwrap(), (4, 4));
+    assert_eq!(foretell(3, 1).unwrap(), (Some(3), Some(3)));
+    assert_eq!(foretell(4, 2).unwrap(), (Some(4), Some(4)));
 }

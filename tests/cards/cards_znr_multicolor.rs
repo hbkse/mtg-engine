@@ -2,6 +2,7 @@
 
 use crate::common::*;
 use mtg_engine::cards::ids::*;
+use mtg_engine::queries;
 use mtg_engine::*;
 
 /// Yasharn, Implacable Earth: "When Yasharn enters, search your library
@@ -1418,4 +1419,28 @@ fn omnath_third_landfall_hits_only_opposing_planeswalkers() {
     assert!(s.find_on_battlefield(P0, &jace).is_some(), "mine is spared");
     assert!(s.find_on_battlefield(P1, &jace).is_none(), "theirs takes 4");
     assert_eq!(s.player(P1).life, 16);
+}
+
+/// A spell whose additional cost is life or a sacrifice can't be cast.
+#[test]
+fn yasharn_stops_both_ways_to_pay_for_final_payment() {
+    let s = plenty(Scenario::new(), P0)
+        .hand(P0, &[FINAL_PAYMENT])
+        .battlefield(P0, &[YASHARN_IMPLACABLE_EARTH, GRIZZLY_BEARS])
+        .build();
+    let bears = bf(&s, P0, &GRIZZLY_BEARS);
+    let with = |additional: Vec<AdditionalCost>| {
+        let payment = Payment {
+            additional,
+            ..Payment::from_pool()
+        };
+        try_cast(&s, P0, &FINAL_PAYMENT, vec![Target::Object(bears)], payment)
+    };
+    assert!(with(vec![AdditionalCost::OneOf(0)]).is_err());
+    let sacrifice = AdditionalCost::Sacrifice(bears);
+    assert!(with(vec![AdditionalCost::OneOf(1), sacrifice.clone()]).is_err());
+    assert!(with(vec![sacrifice]).is_err());
+    assert!(with(vec![]).is_err());
+    let card = s.find_in_hand(P0, &FINAL_PAYMENT).unwrap();
+    assert!(!queries::can_cast(&s, card, false, None));
 }

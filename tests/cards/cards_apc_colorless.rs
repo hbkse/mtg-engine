@@ -95,3 +95,29 @@ fn mask_of_intolerance_punishes_four_land_types() {
     // The other player's lands don't count for this player.
     assert_eq!(life(&[PLAINS], &four), (20, 20));
 }
+
+/// A reduction may cut the mana for the kicker's X instead of the {2}, so
+/// other mana may pay that much more (601.2f, 118.7a).
+#[test]
+fn emblazoned_golem_reduced_takes_colorless_mana_beside_its_x() {
+    use ManaType::*;
+    let run = |mana: &[(ManaType, u32)], x: u32| {
+        let mut sc = Scenario::new()
+            .battlefield(P0, &[FOUNDRY_INSPECTOR])
+            .hand(P0, &[EMBLAZONED_GOLEM]);
+        for (kind, n) in mana {
+            sc = sc.mana(P0, *kind, *n);
+        }
+        let s = sc.build();
+        let card = s.find_in_hand(P0, &EMBLAZONED_GOLEM).unwrap();
+        let cast = GameAction::cast(P0, card).x(x).payment(kicked(&[]));
+        let s = resolve_top(&apply(&s, cast.build(), &ApplyFlags::NONE).ok()?);
+        s.power(bf(&s, P0, &EMBLAZONED_GOLEM))
+    };
+    // {1} and X = 2, or {2} and one mana on X.
+    assert_eq!(run(&[(White, 1), (Green, 1), (Colorless, 1)], 2), Some(3));
+    assert_eq!(run(&[(Green, 1), (Colorless, 2)], 2), Some(3));
+    assert_eq!(run(&[(Green, 3)], 2), Some(3));
+    assert_eq!(run(&[(Colorless, 3)], 2), None);
+    assert_eq!(run(&[(Green, 1), (Colorless, 3)], 3), None);
+}

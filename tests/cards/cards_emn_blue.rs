@@ -984,3 +984,39 @@ fn wharf_infiltrator_makes_an_eldrazi_when_you_discard_a_creature() {
             .is_none()
     );
 }
+
+/// It copies the creature as it last existed on the battlefield: what that
+/// one was copying (ruling), and what Primal Clay became as it entered.
+#[test]
+fn identity_thief_copies_what_the_exiled_creature_was() {
+    let base = Scenario::new()
+        .battlefield(P0, &[IDENTITY_THIEF])
+        .battlefield(P1, &[SERRA_ANGEL])
+        .hand(P1, &[CLONE, PRIMAL_CLAY])
+        .unknown_library(P0, 10)
+        .unknown_library(P1, 10)
+        .active_player(P1);
+    let s = plenty(base, P1).build();
+    let angel = bf(&s, P1, &SERRA_ANGEL);
+    let cloned = choose(&play(&s, P1, &CLONE, vec![]), P1, vec![angel]);
+    let theirs = cloned.permanents_controlled_by(P1);
+    let clone = *theirs.iter().max().unwrap();
+    let clay = option(&play(&s, P1, &PRIMAL_CLAY, vec![]), P1, 1);
+    let clay_id = bf(&clay, P1, &PRIMAL_CLAY);
+    for (s, exiled, name, size) in [
+        (cloned, clone, "Serra Angel", (4, 4)),
+        (clay, clay_id, "Primal Clay", (2, 2)),
+    ] {
+        let thief = bf(&s, P0, &IDENTITY_THIEF);
+        let s = advance_until(&s, |s| {
+            s.turn.active_player == P0
+                && matches!(s.pending, Some(Decision::DeclareAttackers { .. }))
+        });
+        let s = attack(&s, P0, &[thief], P1);
+        let s = choose_targets(&s, P0, vec![Target::Object(exiled)]);
+        let s = option(&resolve_top(&s), P0, 1);
+        assert_eq!(face_name(&s, thief), name);
+        assert_eq!(pt(&s, thief), size);
+        assert!(s.has_keyword(thief, Keyword::Flying));
+    }
+}

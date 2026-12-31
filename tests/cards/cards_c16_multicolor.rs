@@ -666,3 +666,21 @@ fn the_legends_with_partner_have_it() {
         assert!(s.has_keyword(bf(&s, P0, &card), Keyword::Partner), "{card}");
     }
 }
+
+/// "Then discard a card for each card drawn this way": the one its caster
+/// drew because of Alms Collector counts, not the one its controller drew.
+#[test]
+fn ancient_excavation_counts_the_card_drawn_for_alms_collector() {
+    let s = plenty(Scenario::new(), P0)
+        .hand(P0, &[ANCIENT_EXCAVATION, SHOCK, FOREST])
+        .battlefield(P1, &[ALMS_COLLECTOR])
+        .unknown_library(P0, 5)
+        .unknown_library(P1, 5)
+        .build();
+    let shock = s.find_in_hand(P0, &SHOCK).unwrap();
+    let s = play(&s, P0, &ANCIENT_EXCAVATION, vec![]);
+    assert_eq!((hand(&s, P0), hand(&s, P1)), (3, 1));
+    let s = choose(&s, P0, vec![shock]);
+    assert!(s.pending.is_none());
+    assert_eq!((hand(&s, P0), s.player(P0).graveyard.len()), (2, 2));
+}

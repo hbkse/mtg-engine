@@ -440,11 +440,27 @@ fn run(
     // causes ..."), marked with its controller.
     let outer = s.resolving.replace(resolving(&ctx));
     let ability = (ctx.source, ctx.ability_index, ctx.event_amount);
-    let resolved = run_instructions(s, effects, ctx).is_some();
+    let done = run_instructions(s, effects, ctx);
+    let resolved = done.is_some();
     if resolved {
         finish_resolution(s, spell);
     }
     s.resolving = outer;
+    // Rule 605.1b: mana that an ability other than a mana ability had a
+    // player add ("when this land enters, add one mana of any color").
+    if let Some(done) = done.filter(|d| spell.is_none() && !d.mana_produced.is_empty()) {
+        let (source, player) = (done.source, done.controller);
+        let choices = Default::default();
+        crate::engine::triggers::made_mana(
+            s,
+            source,
+            player,
+            &done.mana_produced,
+            None,
+            None,
+            &choices,
+        );
+    }
     if resolved && spell.is_none() {
         crate::mechanics::saga::ability_resolved(s, ability);
     }
@@ -483,7 +499,7 @@ fn run_instructions(
     s: &mut GameState,
     effects: Vec<Effect>,
     mut ctx: ResolutionContext,
-) -> Option<()> {
+) -> Option<ResolutionContext> {
     let mut queue: VecDeque<Effect> = effects.into();
     // Rule 608.2c: what it does "this way" is what happens from here on.
     ctx.events_from
@@ -499,7 +515,7 @@ fn run_instructions(
             return None;
         }
         let Some(effect) = queue.pop_front() else {
-            return Some(());
+            return Some(ctx);
         };
         // Rules 608.2c / 603.2c: each instruction is a new event.
         if !one_instruction(done.as_ref(), &effect) {

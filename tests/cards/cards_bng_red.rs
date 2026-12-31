@@ -1613,7 +1613,7 @@ fn flame_wreathed_phoenix_enters_with_counters_two_players_put() {
     let mut s = play(&s, P0, &FLAME_WREATHED_PHOENIX, vec![]);
     while s.pending.is_some() {
         let who = s.pending.as_ref().unwrap().player();
-        s = option(&s, who, 0);
+        s = option(&s, who, if who == P1 { 1 } else { 0 });
     }
     assert_eq!(pt(&s, bf(&s, P0, &FLAME_WREATHED_PHOENIX)), (6, 6));
 }

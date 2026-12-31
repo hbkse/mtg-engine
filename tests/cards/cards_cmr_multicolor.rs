@@ -792,19 +792,26 @@ fn bell_borca_grows_with_the_card_it_exiles() {
 #[test]
 fn archelos_and_a_land_that_enters_tapped() {
     let build = |up: bool| {
-        let s = Scenario::new().hand(P0, &[EVOLVING_WILDS, THRIVING_GROVE]);
+        let s = Scenario::new().hand(P0, &[JUNGLE_HOLLOW]);
         match up {
             true => s.battlefield(P0, &[ARCHELOS_LAGOON_MYSTIC]).build(),
             false => s.battlefield_tapped(P0, &[ARCHELOS_LAGOON_MYSTIC]).build(),
         }
     };
-    let entered = |up: bool, first: usize| {
-        let mut s = play_land(&build(up), P0, &THRIVING_GROVE);
-        while s.pending.is_some() {
-            s = option(&s, P0, first);
-        }
-        s.object(bf(&s, P0, &THRIVING_GROVE)).unwrap().tapped
+    let play = |s: &GameState| {
+        let land = s.find_in_hand(P0, &JUNGLE_HOLLOW).unwrap();
+        GameAction::play_land(P0, land).build()
     };
-    assert_ne!(entered(true, 0), entered(true, 1));
-    assert!(entered(false, 0));
+    let tapped = |s: &GameState| s.object(bf(s, P0, &JUNGLE_HOLLOW)).unwrap().tapped;
+    let s = build(true);
+    let first = act(&s, play(&s));
+    assert_eq!(first.replacement_choices.len(), 1);
+    let other = ReplacementOrder {
+        choice: 0,
+        order: vec![1, 0],
+    };
+    let second = act(&s, play(&s).replacement_order(vec![other]));
+    assert_ne!(tapped(&first), tapped(&second));
+    let s = build(false);
+    assert!(tapped(&act(&s, play(&s))));
 }

@@ -485,3 +485,23 @@ fn possibility_storm_ignores_spells_not_cast_from_hand() {
     // Only the Shock on the stack: no new trigger.
     assert_eq!(s.stack.len(), 1);
 }
+
+/// A land card cast face down is a creature spell: the first creature card is
+/// what shares a card type with it, not the first land (708.4, 608.2h).
+#[test]
+fn possibility_storm_judges_a_face_down_spell_as_a_creature() {
+    let s = Scenario::new()
+        .battlefield(P0, &[POSSIBILITY_STORM])
+        .hand(P0, &[ZOETIC_CAVERN])
+        .library(P0, &[FOREST, GRIZZLY_BEARS])
+        .mana(P0, ManaType::Red, 3)
+        .build();
+    let cavern = s.find_in_hand(P0, &ZOETIC_CAVERN).unwrap();
+    let morph = Payment {
+        alternative: Some(AlternativeCost::Morph),
+        ..Payment::from_pool()
+    };
+    let s = storm_settle(&cast_from(&s, P0, cavern, vec![], morph).unwrap());
+    let offered = storm_offer(&s);
+    assert_eq!(s.object(offered).unwrap().card.name, "Grizzly Bears");
+}

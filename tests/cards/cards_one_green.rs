@@ -1622,3 +1622,32 @@ fn sylvok_battle_chair_comes_with_a_rebel_and_gives_plus_four_and_trample() {
     assert!(s.has_keyword(rebel, Keyword::Trample));
     assert_eq!(s.object(chair).unwrap().attached_to, Some(rebel));
 }
+
+/// "You may cast that card": an adventurer card as its Adventure too
+/// (715.3).
+#[test]
+fn conduit_of_worlds_casts_an_adventure() {
+    let s = Scenario::new()
+        .battlefield(P0, &[CONDUIT_OF_WORLDS])
+        .graveyard(P0, &[ORDER_OF_MIDNIGHT_ALTER_FATE, GRIZZLY_BEARS])
+        .mana(P0, ManaType::Black, 2)
+        .build();
+    let conduit = bf(&s, P0, &CONDUIT_OF_WORLDS);
+    let order = s
+        .find_in_graveyard(P0, &ORDER_OF_MIDNIGHT_ALTER_FATE)
+        .unwrap();
+    let bears = s.find_in_graveyard(P0, &GRIZZLY_BEARS).unwrap();
+    let i = ability_index(&s, conduit, "{T}: Choose target nonland");
+    let on = vec![Target::Object(order)];
+    let s = resolve_top(&activate(&s, P0, conduit, i, on, Payment::default()).unwrap());
+    let fate = cast_adventure(
+        &s,
+        P0,
+        order,
+        vec![Target::Object(bears)],
+        Payment::from_pool(),
+    );
+    let s = resolve_stack(&fate.unwrap());
+    assert!(s.find_in_hand(P0, &GRIZZLY_BEARS).is_some());
+    assert_eq!(s.exile.len(), 1);
+}

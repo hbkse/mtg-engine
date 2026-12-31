@@ -7,6 +7,13 @@ use mtg_engine_core::target::*;
 // Creature cards you own that aren't on the battlefield have flash.
 // Each opponent can cast spells only any time they could cast a sorcery.
 pub fn card() -> CardDefinition {
+    // Rule 613.1f: one static per place the cards can be.
+    let have_flash = |cards: ObjectFilter| {
+        Ability::Static(StaticAbility::GrantAbility {
+            filter: cards.with_type(CardType::Creature).you_own(),
+            ability: Box::new(Ability::Keyword(Keyword::Flash)),
+        })
+    };
     CardDefinition::creature(
         TEFERI_MAGE_OF_ZHALFIR,
         "Teferi, Mage of Zhalfir",
@@ -17,12 +24,12 @@ pub fn card() -> CardDefinition {
     )
     .legendary()
     .with_keywords(&[Keyword::Flash])
-    // Rule 702.8: flash for the creature cards you own, in any zone.
-    .with_ability(Ability::Static(StaticAbility::CastAsThoughFlash {
-        spells: ObjectFilter::spell()
-            .with_type(CardType::Creature)
-            .you_own(),
-    }))
+    .with_ability(have_flash(ObjectFilter::card_in_hand()))
+    .with_ability(have_flash(ObjectFilter::card_in_exile()))
+    .with_ability(have_flash(ObjectFilter::card_in_graveyard()))
+    .with_ability(have_flash(ObjectFilter::card_in_library()))
+    // Rule 108.2: a spell cast from a card you own is that card.
+    .with_ability(have_flash(ObjectFilter::spell().represented_by_card()))
     // Rules 101.2 / 613.10.
     .with_ability(Ability::Static(StaticAbility::ForPlayers {
         players: ControllerFilter::Opponent,

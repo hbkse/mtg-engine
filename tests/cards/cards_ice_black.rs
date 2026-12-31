@@ -793,3 +793,49 @@ fn spoils_of_war_counts_the_opponents_graveyard() {
     let s = resolve_top(&with(3, &[bears, bears, giant]).unwrap());
     assert_eq!((size(&s, bears), size(&s, giant)), ((4, 4), (4, 4)));
 }
+
+/// A reduction may cut the generic mana for X or the other generic mana, as
+/// its caster likes (601.2f, 118.7a): what's left of the other may be paid
+/// with anything.
+#[test]
+fn a_reduction_leaves_other_mana_to_pay_beside_x() {
+    use ManaType::*;
+    let life = |card: &OracleId, medallions: usize, mana: &[(ManaType, u32)], x: u32| {
+        let mut sc = Scenario::new().hand(P0, &[card.clone()]);
+        for _ in 0..medallions {
+            sc = sc.battlefield(P0, &[JET_MEDALLION]);
+        }
+        for (kind, n) in mana {
+            sc = sc.mana(P0, *kind, *n);
+        }
+        let s = sc.build();
+        let id = s.find_in_hand(P0, card).unwrap();
+        let action = GameAction::cast(P0, id)
+            .targets(vec![Target::Player(P1)])
+            .x(x)
+            .payment(Payment::from_pool())
+            .build();
+        let s = apply(&s, action, &ApplyFlags::NONE).ok()?;
+        assert!(s.player(P0).mana_pool.is_empty());
+        let s = resolve_top(&s);
+        Some((s.player(P0).life, s.player(P1).life))
+    };
+    // {X}{1}{B}, X = 2, {1} less: {B}, {B} on X, and {R}.
+    let drain = [(Black, 2), (Red, 1)];
+    assert_eq!(life(&DRAIN_LIFE, 1, &drain, 2), Some((22, 18)));
+    assert_eq!(life(&DRAIN_LIFE, 0, &drain, 1), Some((21, 19)));
+    // Only one mana was cut: X = 3 needs two black mana beside the {B}.
+    assert_eq!(life(&DRAIN_LIFE, 1, &[(Black, 2), (Red, 2)], 3), None);
+    // {X}{2}{B}, X = 3, {1} less: {B}, {B}{B} on X, and {U}{U}.
+    assert_eq!(
+        life(&SOUL_BURN, 1, &[(Black, 3), (Blue, 2)], 3),
+        Some((22, 17))
+    );
+    // All black: the other generic mana is what was cut, and X all black.
+    assert_eq!(life(&SOUL_BURN, 1, &[(Black, 5)], 3), Some((23, 17)));
+    // {4} less than {X}{2}{B} with X = 3: {B} and one more, of any color.
+    assert_eq!(
+        life(&SOUL_BURN, 4, &[(Black, 1), (Blue, 1)], 3),
+        Some((20, 17))
+    );
+}

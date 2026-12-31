@@ -12915,3 +12915,25 @@ fn chandra_roaring_flame_gives_an_emblem_only_to_a_player_dealt_damage() {
         assert_eq!(s.player(P1).life, if shielded { 20 } else { 14 });
     }
 }
+
+/// Alpine Moon entering after Urborg: Urborg loses the Swamp type with its
+/// others (layer 4, by timestamp), but its ability has begun to apply before
+/// it's lost (613.6), so the other lands are Swamps still.
+#[test]
+fn alpine_moon_takes_urborgs_own_swamp_type() {
+    let s = plenty(Scenario::new(), P0)
+        .hand(P0, &[ALPINE_MOON])
+        .battlefield(P1, &[URBORG_TOMB_OF_YAWGMOTH, ISLAND])
+        .build();
+    let s = name(
+        &play(&s, P0, &ALPINE_MOON, vec![]),
+        P0,
+        "Urborg, Tomb of Yawgmoth",
+    );
+    let swamp = |card: &OracleId| {
+        let c = s.characteristics(bf(&s, P1, card)).unwrap();
+        c.has_subtype("Swamp")
+    };
+    assert!(!swamp(&URBORG_TOMB_OF_YAWGMOTH));
+    assert!(swamp(&ISLAND));
+}

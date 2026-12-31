@@ -1,7 +1,7 @@
 use crate::ids::COME_BACK_WRONG;
 use mtg_engine_core::ability::Trigger;
 use mtg_engine_core::card::{CardDefinition, CardType};
-use mtg_engine_core::effect::{Effect, Objects};
+use mtg_engine_core::effect::{Condition, Effect, Objects};
 use mtg_engine_core::state::DelayedAt;
 use mtg_engine_core::target::{FilterZone, ObjectFilter, TargetSpec};
 
@@ -29,9 +29,15 @@ pub fn card() -> CardDefinition {
                 .named("entered"),
                 // Rule 603.7c: the delayed trigger follows the returned
                 // permanent, after the spell's one target.
-                Effect::delayed(
-                    DelayedAt::NextTime(Box::new(Trigger::your_end_step())),
-                    Effect::sacrifice(Objects::named("entered")),
+                Effect::when(
+                    Condition::Matches {
+                        what: Objects::named("entered"),
+                        filter: ObjectFilter::permanent(),
+                    },
+                    Effect::delayed(
+                        DelayedAt::NextTime(Box::new(Trigger::your_end_step())),
+                        Effect::sacrifice(Objects::named("entered")),
+                    ),
                 ),
             ]),
         ]),

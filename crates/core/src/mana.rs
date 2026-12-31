@@ -240,6 +240,11 @@ pub struct XMana {
     /// "No more than one mana of each color may be spent this way."
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     one_of_each: bool,
+    /// Rules 601.2f / 118.7a: a reduction cut other generic mana that it
+    /// could have cut this one instead of: any mana may pay it, the other
+    /// being the one left.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    or_any: bool,
 }
 
 impl From<Color> for XMana {
@@ -260,6 +265,8 @@ impl<'de> Deserialize<'de> for XMana {
                 colors: [bool; 5],
                 #[serde(default)]
                 one_of_each: bool,
+                #[serde(default)]
+                or_any: bool,
             },
         }
         Ok(match Saved::deserialize(d)? {
@@ -267,9 +274,11 @@ impl<'de> Deserialize<'de> for XMana {
             Saved::Now {
                 colors,
                 one_of_each,
+                or_any,
             } => XMana {
                 colors,
                 one_of_each,
+                or_any,
             },
         })
     }
@@ -281,6 +290,7 @@ impl XMana {
         XMana {
             colors: Color::ALL.map(|c| colors.contains(&c)),
             one_of_each: false,
+            or_any: false,
         }
     }
 
@@ -592,8 +602,12 @@ impl ManaCost {
     /// restricted, `ManaSymbol::OfX`) being of these colors, one for each
     /// mana of it; `None` when that's another number of them, or a color the
     /// restriction doesn't allow (or, when it allows one of each, twice).
+    /// Fewer colors than that leave mana of it that a reduction could have
+    /// cut (`XMana::or_any`) to be paid with any.
     pub fn with_x_colors(&self, colors: &[Color]) -> Option<ManaCost> {
-        let mut cost = self.clone();
+        let of_x = |s: &&ManaSymbol| matches!(s, ManaSymbol::OfX(_));
+        let more = self.symbols.iter().filter(of_x).count();
+        let mut cost = self.x_left_to_any(more.saturating_sub(colors.len()) as u32)?;
         let mut left = colors.iter().enumerate();
         for symbol in &mut cost.symbols {
             if let ManaSymbol::OfX(mana) = symbol {
@@ -607,6 +621,22 @@ impl ManaCost {
             }
         }
         left.next().is_none().then_some(cost)
+    }
+
+    /// Rules 601.2f / 118.7a: this cost where a reduction cut this much of
+    /// the mana for the X instead of other generic mana; `None` if it
+    /// couldn't have (`XMana::or_any`).
+    fn x_left_to_any(&self, mut n: u32) -> Option<ManaCost> {
+        let mut cost = self.clone();
+        for symbol in &mut cost.symbols {
+            if let ManaSymbol::OfX(XMana { or_any: true, .. }) = symbol
+                && n > 0
+            {
+                *symbol = ManaSymbol::Generic(1);
+                n -= 1;
+            }
+        }
+        (n == 0).then_some(cost)
     }
 
     /// This cost as it's paid with this X: the number in place of the {X},
@@ -784,7 +814,12 @@ impl ManaCost {
                 })
                 .collect()
         };
-        ways.iter().flat_map(colors_for_x).collect()
+        let any = |cost: &ManaCost| -> Vec<ManaCost> {
+            let most = of_x(cost).len() as u32;
+            (0..=most).map_while(|n| cost.x_left_to_any(n)).collect()
+        };
+        let ways = ways.iter().flat_map(any);
+        ways.flat_map(|way| colors_for_x(&way)).collect()
     }
 
     /// Rule 601.2b: every choice of a half for each hybrid symbol, with what
@@ -845,9 +880,12 @@ impl ManaCost {
     }
 
     /// Takes this much generic mana off its symbols: the mana anything pays
-    /// first, then the mana for an X whose payment is restricted. Returns how
-    /// much more there is to take.
+    /// first, then the mana for an X whose payment is restricted. (As much of
+    /// that as could have been taken instead of the first may then be paid
+    /// with anything, `XMana::or_any`.) Returns how much more there is to
+    /// take.
     fn take_generic(&mut self, mut n: u32) -> u32 {
+        let before = n;
         for symbol in &mut self.symbols {
             if let ManaSymbol::Generic(mana) = symbol {
                 let cut = n.min(*mana);
@@ -855,14 +893,26 @@ impl ManaCost {
                 n -= cut;
             }
         }
-        self.symbols.retain(|symbol| match symbol {
-            ManaSymbol::Generic(0) => false,
-            ManaSymbol::OfX(_) if n > 0 => {
-                n -= 1;
-                false
+        let mut instead = before - n;
+        // Those only its own mana pays first.
+        for any in [false, true] {
+            self.symbols.retain(|symbol| match symbol {
+                ManaSymbol::Generic(0) => false,
+                ManaSymbol::OfX(mana) if n > 0 && mana.or_any == any => {
+                    n -= 1;
+                    false
+                }
+                _ => true,
+            });
+        }
+        for symbol in &mut self.symbols {
+            if let ManaSymbol::OfX(mana @ XMana { or_any: false, .. }) = symbol
+                && instead > 0
+            {
+                mana.or_any = true;
+                instead -= 1;
             }
-            _ => true,
-        });
+        }
         n
     }
 
@@ -1646,10 +1696,11 @@ impl UnpaidMana {
             for symbol in &cost.symbols {
                 if let ManaSymbol::OfX(mana) = symbol {
                     let colors = mana.colors().into_iter().map(ManaType::from_color);
-                    needs.push(match mana.one_of_each {
+                    let own = match mana.one_of_each {
                         true => 0,
                         false => colors.map(bit).sum(),
-                    });
+                    };
+                    needs.push(own | if mana.or_any { FOR_GENERIC } else { 0 });
                 }
             }
             let generic = cost.generic() - needs.len() as u32 + x * cost.x_count();
@@ -2167,6 +2218,10 @@ impl ManaPool {
                 .as_ref()
                 .is_some_and(|r| r.not_generic)
         };
+        let of_its_colors = |i: usize, mana: XMana| {
+            let mut colors = mana.colors().into_iter();
+            colors.any(|c| spends_as(i, ManaType::from_color(c)))
+        };
         let pays = |i: usize, need: Need| {
             usable.get(i).copied().unwrap_or(true)
                 && match need {
@@ -2174,10 +2229,7 @@ impl ManaPool {
                     Need::OfX(mana) => {
                         !mana.one_of_each
                             && pays_generic(i)
-                            && mana
-                                .colors()
-                                .into_iter()
-                                .any(|c| spends_as(i, ManaType::from_color(c)))
+                            && (mana.or_any || of_its_colors(i, mana))
                     }
                     Need::Type(kind) => spends_as(i, kind),
                     // Rule 107.4h: one mana from a snow source, of any type.
@@ -2284,7 +2336,11 @@ impl ManaPool {
         Ok(owner
             .into_iter()
             .enumerate()
-            .filter_map(|(i, o)| o.map(|at| (i, matches!(needs[at].0, Need::OfX(_)))))
+            .filter_map(|(i, o)| {
+                // Other mana paid for the generic mana left instead.
+                let on_x = |need| matches!(need, Need::OfX(mana) if of_its_colors(i, mana));
+                o.map(|at| (i, on_x(needs[at].0)))
+            })
             .collect())
     }
 }

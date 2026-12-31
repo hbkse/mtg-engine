@@ -735,6 +735,32 @@ fn teferi_mage_of_zhalfir_changes_timing() {
     );
 }
 
+/// Teferi, Mage of Zhalfir: the creature cards have flash wherever they are
+/// (613.1f), so a search for a card with flash finds one, and one of another
+/// kind isn't found.
+#[test]
+fn teferi_mage_of_zhalfir_gives_flash_in_the_library() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[TEFERI_MAGE_OF_ZHALFIR])
+        .hand(P0, &[MYSTICAL_TEACHINGS])
+        .library(P0, &[KERANOS_GOD_OF_STORMS, SOL_RING])
+        .build();
+    let s = play(&s, P0, &MYSTICAL_TEACHINGS, vec![]);
+    let library = s.player(P0).library.clone();
+    let keranos = *library
+        .iter()
+        .find(|id| s.object(**id).unwrap().card.name == "Keranos, God of Storms")
+        .unwrap();
+    let ring = *library.iter().find(|id| **id != keranos).unwrap();
+    let find = GameAction::ChooseObjects {
+        player: P0,
+        objects: vec![ring],
+    };
+    assert!(apply(&s, find, &ApplyFlags::NONE).is_err());
+    let s = choose(&s, P0, vec![keranos]);
+    assert!(s.find_in_hand(P0, &KERANOS_GOD_OF_STORMS).is_some());
+}
+
 /// Temporal Eddy: put target creature or land on top of its owner's library.
 #[test]
 fn temporal_eddy_tucks_a_creature_or_land() {

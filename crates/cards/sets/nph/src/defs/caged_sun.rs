@@ -18,7 +18,7 @@ pub fn card() -> CardDefinition {
         // Rules 106.12a / 605.1b: a triggered mana ability.
         .with_ability(
             Ability::triggered(
-                Trigger::TappedForManaOfChosenColor(ObjectFilter::permanent().with_type(CardType::Land).you_control()),
+                Trigger::TappedForManaOfChosenColor(ObjectFilter::permanent().with_type(CardType::Land)),
                 vec![],
                 Effect::produce(ManaProduce::ChosenColor {
                     count: Amount::Fixed(1),
