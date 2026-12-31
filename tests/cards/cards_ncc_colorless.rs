@@ -234,6 +234,42 @@ fn threefold_signal_replicates_three_color_spells() {
     assert_eq!(s.player(P1).life, 11, "each one's enters trigger");
 }
 
+/// Rule 702.102c: a fused spell has the colors of both halves, so Beck //
+/// Call is exactly three colors and may be replicated.
+#[test]
+fn threefold_signal_replicates_a_fused_spell() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[THREEFOLD_SIGNAL])
+        .hand(P0, &[BECK_CALL])
+        .unknown_library(P0, 20)
+        .build();
+    let card = s.find_in_hand(P0, &BECK_CALL).unwrap();
+    let replicated = Payment {
+        additional: vec![AdditionalCost::Replicate {
+            instance: 0,
+            times: 1,
+        }],
+        ..Payment::from_pool()
+    };
+    let mut s = act(
+        &s,
+        GameAction::cast(P0, card)
+            .fused()
+            .payment(replicated)
+            .build(),
+    );
+    while !s.stack.is_empty() || s.pending.is_some() {
+        s = if s.pending.is_some() {
+            option(&s, P0, 1)
+        } else {
+            resolve_top(&s)
+        };
+    }
+    assert_eq!(named_on(&s, P0, "Bird").len(), 8);
+    // The copy's birds find one Beck, the original's two.
+    assert_eq!(s.player(P0).hand.len(), 12);
+}
+
 /// Threefold Signal: scry 3 as it enters.
 #[test]
 fn threefold_signal_scries() {

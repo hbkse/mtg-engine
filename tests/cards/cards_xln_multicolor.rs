@@ -532,7 +532,7 @@ fn huatli_dinosaur_knight_abilities() {
             &[HUATLI_DINOSAUR_KNIGHT, RAPTOR_COMPANION, GRIZZLY_BEARS],
         )
         .battlefield(P1, &[HILL_GIANT])
-        .counters(P0, &HUATLI_DINOSAUR_KNIGHT, CounterKind::Loyalty, 2)
+        .counters(P0, &HUATLI_DINOSAUR_KNIGHT, CounterKind::Loyalty, 3)
         .build();
     let h = s.find_on_battlefield(P0, &HUATLI_DINOSAUR_KNIGHT).unwrap();
     let raptor = s.find_on_battlefield(P0, &RAPTOR_COMPANION).unwrap();
@@ -583,7 +583,7 @@ fn huatli_dinosaur_knight_abilities() {
             P0,
             &[HUATLI_DINOSAUR_KNIGHT, RAPTOR_COMPANION, GRIZZLY_BEARS],
         )
-        .counters(P0, &HUATLI_DINOSAUR_KNIGHT, CounterKind::Loyalty, 2)
+        .counters(P0, &HUATLI_DINOSAUR_KNIGHT, CounterKind::Loyalty, 3)
         .build();
     let h = ult_state
         .find_on_battlefield(P0, &HUATLI_DINOSAUR_KNIGHT)

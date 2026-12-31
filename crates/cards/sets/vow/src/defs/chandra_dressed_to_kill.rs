@@ -16,7 +16,7 @@ pub fn card() -> CardDefinition {
             count: Box::new(Amount::Fixed(n)),
         })
     };
-    CardDefinition::planeswalker(CHANDRA_DRESSED_TO_KILL, "Chandra, Dressed to Kill", "{1}{R}{R}", "Chandra", 4)
+    CardDefinition::planeswalker(CHANDRA_DRESSED_TO_KILL, "Chandra, Dressed to Kill", "{1}{R}{R}", "Chandra", 3)
         .legendary()
         .with_ability(
             Ability::loyalty(

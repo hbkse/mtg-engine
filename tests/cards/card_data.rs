@@ -211,11 +211,6 @@ fn implemented_cards_match_scryfall_data() {
                 colors.sort();
                 printed.sort();
                 assert_eq!(colors, printed, "{label}: colors");
-                let loyalty = data["loyalty"].as_str().and_then(|l| l.parse::<u32>().ok());
-                assert_eq!(face.loyalty, loyalty, "{label}: loyalty");
-                // Rule 310.4a: a battle's printed defense.
-                let defense = data["defense"].as_str().and_then(|d| d.parse::<u32>().ok());
-                assert_eq!(face.defense, defense, "{label}: defense");
             }
             continue;
         }
@@ -502,10 +497,6 @@ fn token_definitions_match_scryfall_data() {
             colors.sort();
             printed.sort();
             assert_eq!(colors, printed, "{name}: colors");
-            let loyalty = data["loyalty"].as_str().and_then(|s| s.parse::<u32>().ok());
-            assert_eq!(def.loyalty, loyalty, "{name}: loyalty");
-            let defense = data["defense"].as_str().and_then(|s| s.parse::<u32>().ok());
-            assert_eq!(def.defense, defense, "{name}: defense");
             let oracle = data["oracle_text"].as_str().unwrap_or("").to_lowercase();
             for (i, ability) in def.abilities.iter().enumerate() {
                 let text = match ability {
@@ -544,7 +535,8 @@ fn token_definitions_match_scryfall_data() {
 }
 
 /// One face of Scryfall's data (or the whole card) against a definition:
-/// name, mana cost, types, supertypes, subtypes, power and toughness.
+/// name, mana cost, types, supertypes, subtypes, power, toughness, loyalty
+/// and defense.
 fn check_face(def: &mtg_engine::CardDefinition, data: &serde_json::Value, name: &str) {
     // Rule 111.4: the data calls a token whose effect gives it no name by its
     // subtypes alone; it's named those (all of them: see below) plus "Token".
@@ -639,6 +631,10 @@ fn check_face(def: &mtg_engine::CardDefinition, data: &serde_json::Value, name: 
     let pt = |key: &str| data[key].as_str().and_then(|s| s.parse::<i32>().ok());
     assert_eq!(def.power, pt("power"), "{name}: power");
     assert_eq!(def.toughness, pt("toughness"), "{name}: toughness");
+    // Rules 306.5a / 310.4a: a printed number ("X" isn't one).
+    let printed = |key: &str| data[key].as_str().and_then(|s| s.parse::<u32>().ok());
+    assert_eq!(def.loyalty, printed("loyalty"), "{name}: loyalty");
+    assert_eq!(def.defense, printed("defense"), "{name}: defense");
 }
 
 /// Every card's Oracle text, by `oracle_id`.

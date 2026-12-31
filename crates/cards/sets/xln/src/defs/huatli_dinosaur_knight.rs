@@ -15,7 +15,7 @@ pub fn card() -> CardDefinition {
         "Huatli, Dinosaur Knight",
         "{4}{R}{W}",
         "Huatli",
-        5,
+        4,
     )
     .legendary()
     .with_ability(

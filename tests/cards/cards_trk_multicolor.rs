@@ -766,6 +766,25 @@ fn live_long_and_prosper_doubles_a_negative_or_zero_life_total() {
     assert_eq!(at(0), 0);
 }
 
+/// Rule 701.10d: a negative life total doubled is life lost, which Exquisite
+/// Blood sees.
+#[test]
+fn live_long_and_prosper_loses_life_for_exquisite_blood() {
+    let s = Scenario::new()
+        .life(P0, -5)
+        .mana(P0, ManaType::White, 4)
+        .mana(P0, ManaType::Blue, 3)
+        .hand(P0, &[LIVE_LONG_AND_PROSPER])
+        .battlefield(P0, &[GEORGIOU_TERRAN_EMPEROR])
+        .battlefield(P1, &[EXQUISITE_BLOOD])
+        .unknown_library(P0, 10)
+        .unknown_library(P1, 10)
+        .build();
+    let s = cast(&s, P0, &LIVE_LONG_AND_PROSPER, vec![], Payment::from_pool());
+    let s = resolve_stack(&s);
+    assert_eq!((s.player(P0).life, s.player(P1).life), (-10, 25));
+}
+
 /// "This spell can't be countered."
 #[test]
 fn live_long_and_prosper_cant_be_countered() {

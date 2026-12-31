@@ -1336,6 +1336,45 @@ fn misdirection_can_take_a_counterspell_onto_itself() {
     assert!(s.find_on_battlefield(P0, &GRIZZLY_BEARS).is_some());
 }
 
+/// Misdirection: the new target is legal for the spell's controller, not for
+/// Misdirection's (rule 115.7a): "target creature an opponent controls" goes
+/// to another creature of the spell's controller's opponent.
+#[test]
+fn misdirection_moves_public_execution_among_its_controllers_opponents_creatures() {
+    let s = rich(rich(Scenario::new(), P0), P1)
+        .active_player(P1)
+        .hand(P1, &[PUBLIC_EXECUTION])
+        .hand(P0, &[MISDIRECTION])
+        .battlefield(P0, &[GRIZZLY_BEARS, HILL_GIANT])
+        .battlefield(P1, &[ORNITHOPTER])
+        .build();
+    let bears = on_bf(&s, P0, &GRIZZLY_BEARS);
+    let giant = on_bf(&s, P0, &HILL_GIANT);
+    let s = cast(
+        &s,
+        P1,
+        &PUBLIC_EXECUTION,
+        vec![Target::Object(bears)],
+        pool(),
+    );
+    let execution = spell_at(&s, 0);
+    let s = act(&s, GameAction::pass(P1));
+    let s = cast(
+        &s,
+        P0,
+        &MISDIRECTION,
+        vec![Target::Object(execution)],
+        pool(),
+    );
+    let mut s = resolve_top(&s);
+    if s.pending.is_some() {
+        s = choose_targets(&s, P0, vec![Target::Object(giant)]);
+    }
+    let s = resolve_stack(&s);
+    assert!(s.find_in_graveyard(P0, &HILL_GIANT).is_some());
+    assert_eq!(s.power(bears), Some(0));
+}
+
 /// Extravagant Spirit with an empty hand asks for {0}; the player may still
 /// let it go.
 #[test]

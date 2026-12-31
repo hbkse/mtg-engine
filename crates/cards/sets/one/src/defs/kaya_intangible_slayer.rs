@@ -16,7 +16,7 @@ pub fn card() -> CardDefinition {
         "Kaya, Intangible Slayer",
         "{3}{W}{W}{B}{B}",
         "Kaya",
-        7,
+        6,
     )
     .legendary()
     .with_keywords(&[Keyword::Hexproof])

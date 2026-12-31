@@ -547,6 +547,7 @@ pub(crate) fn answer_effect_choice(
             by_the_resolving_effect(s, permission)?;
             let card = named(card);
             // Rule 709.3: a split card is cast as one of its halves.
+            crate::mechanics::face_down::turn_up_to_play(s, player, card);
             crate::mechanics::room::begin_casting(s, card, half, fused)?;
             // Rule 719.3: a prototype card may be cast prototyped.
             if prototyped {
@@ -696,6 +697,7 @@ fn cast_with_mode(
     let card = named(card);
     name_permission(s, player, card, permission);
     // Rule 709.3: a split card is cast as one of its halves.
+    crate::mechanics::face_down::turn_up_to_play(s, player, card);
     crate::mechanics::room::begin_casting(s, card, half, fused)?;
     // Rules 719.3 / 719.3a: a prototype card may be cast prototyped; only
     // the prototyped characteristics are evaluated from here on.

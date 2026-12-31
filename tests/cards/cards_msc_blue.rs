@@ -687,6 +687,28 @@ fn immortus_adds_blue_for_each_card_drawn() {
     assert!(cast_it(&s, "costly").is_ok());
 }
 
+/// Its mana kept by Upwelling into the next main phase still pays for a
+/// noncreature spell and not for a creature spell.
+#[test]
+fn immortus_mana_kept_by_upwelling_keeps_its_restriction() {
+    let s = Scenario::new()
+        .battlefield(P0, &[IMMORTUS_MASTER_OF_ETERNITY, UPWELLING])
+        .card_in_hand(P0, blue_draws("three", 3))
+        .hand(P0, &[REACH_THROUGH_MISTS, FUGITIVE_WIZARD])
+        .unknown_library(P0, 10)
+        .build();
+    let immortus = bf(&s, P0, &IMMORTUS_MASTER_OF_ETERNITY);
+    let s = blue_run(&s, "three");
+    let s = activate(&s, P0, immortus, 0, vec![], Payment::default()).unwrap();
+    let s = advance_until(&s, |s| s.turn.step == Step::PostcombatMain);
+    let castable = |id: &OracleId| {
+        let card = s.find_in_hand(P0, id).unwrap();
+        mtg_engine::queries::can_cast(&s, card, false, None)
+    };
+    assert!(castable(&REACH_THROUGH_MISTS));
+    assert!(!castable(&FUGITIVE_WIZARD));
+}
+
 #[test]
 fn immortus_powers_up_once() {
     let s = Scenario::new()
