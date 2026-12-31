@@ -47,8 +47,8 @@ pub fn card() -> CardDefinition {
                             of: Objects::This,
                             what: Quantity::Counters(CounterKind::time()),
                         },
-                    },
-                    exile_instead_of_dying(0),
+                    }.named("damaged"),
+Effect::exile_instead_of_dying(Objects::Matching(ObjectFilter::creature().among(Objects::named("damaged")))),
                 ]),
             )
             .with_text("Whenever The War Doctor attacks, it deals damage equal to the number of time counters on it to any target. If a creature dealt damage this way would die this turn, exile it instead."),

@@ -29,6 +29,7 @@ pub fn card() -> CardDefinition {
                 effect: Box::new(Effect::when(
                     Condition::Happened {
                         event: EventFilter::new(EventKind::DamageDealt)
+                            .source(ObjectFilter::attached_self())
                             .with(EventPredicate::PlayerIs(PlayerRef::ThatPlayer)),
                         window: Window::ThisResolution,
                     },

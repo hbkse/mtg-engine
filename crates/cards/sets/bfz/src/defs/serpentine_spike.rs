@@ -1,4 +1,3 @@
-use crate::helpers::*;
 use crate::ids::SERPENTINE_SPIKE;
 use mtg_engine_core::card::CardDefinition;
 use mtg_engine_core::effect::{Amount, DamageTo, Effect, Objects};
@@ -27,10 +26,11 @@ pub fn card() -> CardDefinition {
                         (DamageTo::Target(1), Amount::Fixed(3)),
                         (DamageTo::Target(2), Amount::Fixed(4)),
                     ],
-                ),
-                exile_instead_of_dying(0),
-                exile_instead_of_dying(1),
-                exile_instead_of_dying(2),
+                )
+                .named("damaged"),
+                Effect::exile_instead_of_dying(Objects::Matching(
+                    ObjectFilter::creature().among(Objects::named("damaged")),
+                )),
             ]),
         )
 }

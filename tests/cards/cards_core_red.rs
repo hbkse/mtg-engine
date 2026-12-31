@@ -12894,3 +12894,24 @@ fn winds_of_change_shuffles_both_hands_before_the_draws() {
     let s = option(&s, P0, 0);
     assert_eq!((s.player(P0).hand.len(), s.player(P1).hand.len()), (1, 2));
 }
+
+/// Rules 120.3 / 614.9: a player whose damage a creature is dealt instead
+/// (Pariah's Shield) gets no emblem.
+#[test]
+fn chandra_roaring_flame_gives_an_emblem_only_to_a_player_dealt_damage() {
+    for (shielded, emblems) in [(false, 1), (true, 0)] {
+        let mut s = plenty(Scenario::new(), P1)
+            .battlefield_transformed(P0, &[CHANDRA_FIRE_OF_KALADESH_CHANDRA_ROARING_FLAME])
+            .battlefield(P1, &[PARIAHS_SHIELD, HILL_GIANT])
+            .build();
+        let chandra = bf(&s, P0, &CHANDRA_FIRE_OF_KALADESH_CHANDRA_ROARING_FLAME);
+        let (shield, giant) = (bf(&s, P1, &PARIAHS_SHIELD), bf(&s, P1, &HILL_GIANT));
+        let loyalty = &mut s.object_mut(chandra).unwrap().counters;
+        loyalty.insert(CounterKind::Loyalty, 7);
+        s.object_mut(shield).unwrap().attached_to = shielded.then_some(giant);
+        let s = activate(&s, P0, chandra, 2, vec![], Payment::default()).unwrap();
+        let s = resolve_top(&s);
+        assert_eq!(s.command.len(), emblems);
+        assert_eq!(s.player(P1).life, if shielded { 20 } else { 14 });
+    }
+}

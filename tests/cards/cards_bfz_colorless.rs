@@ -1898,3 +1898,69 @@ fn sire_of_stagnation_ignores_its_controllers_lands() {
     assert!(t.exile.is_empty());
     assert_eq!(t.player(P0).hand.len(), 0);
 }
+
+/// Rules 120.3 / 615.6: a creature whose damage is all prevented (Cho-Manno)
+/// isn't dealt damage this way, so it dies as usual.
+#[test]
+fn touch_of_the_void_leaves_a_creature_it_dealt_no_damage_alone() {
+    let s = plenty(Scenario::new(), P0)
+        .hand(P0, &[TOUCH_OF_THE_VOID, MURDER])
+        .battlefield(P1, &[CHO_MANNO_REVOLUTIONARY])
+        .build();
+    let cho = Target::Object(bf(&s, P1, &CHO_MANNO_REVOLUTIONARY));
+    let s = resolve_stack(&cast(
+        &s,
+        P0,
+        &TOUCH_OF_THE_VOID,
+        vec![cho],
+        Payment::from_pool(),
+    ));
+    let s = resolve_stack(&cast(&s, P0, &MURDER, vec![cho], Payment::from_pool()));
+    assert!(s.find_in_graveyard(P1, &CHO_MANNO_REVOLUTIONARY).is_some());
+}
+
+/// Rules 120.3 / 615.6: a creature whose damage is all prevented (Cho-Manno)
+/// isn't dealt damage this way, so it dies as usual.
+#[test]
+fn serpentine_spike_leaves_a_creature_it_dealt_no_damage_alone() {
+    let s = plenty(Scenario::new(), P0)
+        .hand(P0, &[SERPENTINE_SPIKE, MURDER])
+        .battlefield(P1, &[CHO_MANNO_REVOLUTIONARY, HILL_GIANT, GRIZZLY_BEARS])
+        .build();
+    let cho = Target::Object(bf(&s, P1, &CHO_MANNO_REVOLUTIONARY));
+    let others = [&HILL_GIANT, &GRIZZLY_BEARS].map(|c| Target::Object(bf(&s, P1, c)));
+    let targets = vec![cho, others[0], others[1]];
+    let s = resolve_stack(&cast(
+        &s,
+        P0,
+        &SERPENTINE_SPIKE,
+        targets,
+        Payment::from_pool(),
+    ));
+    assert_eq!(s.exile.len(), 2);
+    let s = resolve_stack(&cast(&s, P0, &MURDER, vec![cho], Payment::from_pool()));
+    assert!(s.find_in_graveyard(P1, &CHO_MANNO_REVOLUTIONARY).is_some());
+}
+
+/// Rules 120.3 / 614.9: the creature that's tapped is the one dealt the
+/// damage, when that isn't the target.
+#[test]
+fn pathway_arrows_taps_what_the_damage_was_dealt_to() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[GRIZZLY_BEARS, PATHWAY_ARROWS])
+        .battlefield(P1, &[NOMADS_EN_KOR, ORNITHOPTER])
+        .build();
+    let (bears, arrows) = (bf(&s, P0, &GRIZZLY_BEARS), bf(&s, P0, &PATHWAY_ARROWS));
+    let (nomads, thopter) = (bf(&s, P1, &NOMADS_EN_KOR), bf(&s, P1, &ORNITHOPTER));
+    let equip = ability_index(&s, arrows, "Equip");
+    let on = vec![Target::Object(bears)];
+    let s = resolve_top(&activate(&s, P0, arrows, equip, on, Payment::from_pool()).unwrap());
+    let shoot = queries::abilities_for(&s, bears, P0, None)[0].index;
+    let at = vec![Target::Object(nomads)];
+    let s = activate(&s, P0, bears, shoot, at, Payment::from_pool()).unwrap();
+    let s = act(&s, GameAction::pass(P0));
+    let to = vec![Target::Object(thopter)];
+    let s = resolve_stack(&activate(&s, P1, nomads, 0, to, Payment::default()).unwrap());
+    let is = |id| (s.object(id).unwrap().damage, s.object(id).unwrap().tapped);
+    assert_eq!((is(nomads), is(thopter)), ((0, false), (1, true)));
+}

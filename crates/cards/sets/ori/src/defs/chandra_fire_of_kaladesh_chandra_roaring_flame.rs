@@ -2,7 +2,7 @@ use crate::ids::CHANDRA_FIRE_OF_KALADESH_CHANDRA_ROARING_FLAME;
 use mtg_engine_core::ability::{Ability, Cost, Trigger};
 use mtg_engine_core::card::CardDefinition;
 use mtg_engine_core::effect::{Amount, Condition, DamageTo, Effect, Objects, PlayerRef};
-use mtg_engine_core::event::{EventFilter, EventKind, Window};
+use mtg_engine_core::event::{EventFilter, EventKind, EventPredicate, Window};
 use mtg_engine_core::mana::Color;
 use mtg_engine_core::target::{ObjectFilter, TargetSpec};
 
@@ -75,24 +75,14 @@ pub fn card() -> CardDefinition {
                 .with_text("−2: Chandra deals 2 damage to target creature."),
         )
         .with_ability(
-            // Two players: each opponent in turn, and an emblem (rule 114.2)
+            // Rule 114.2: and an emblem
             // for the one actually dealt damage (120.3).
             Ability::loyalty(
                 -7,
                 vec![],
-                Effect::ForEachPlayer {
-                    players: PlayerRef::EachOpponent,
-                    effect: Box::new(Effect::seq(vec![
-                        Effect::DealDamage {
-                            from: Objects::This,
-                            to: DamageTo::Players(PlayerRef::ThatPlayer),
-                            amount: Amount::Fixed(6),
-                        }.named("damaged"),
-                        Effect::when(
-                            Condition::AmountAtLeast {
-                                amount: Amount::named("damaged"),
-                                n: 1,
-                            },
+                Effect::seq(vec![Effect::DealDamage { from: Objects::This, to: DamageTo::Players(PlayerRef::EachOpponent), amount: Amount::Fixed(6) },
+ Effect::ForEachPlayer { players: PlayerRef::EachPlayer, effect: Box::new(Effect::when(
+ Condition::Happened { event: EventFilter::new(EventKind::DamageDealt).source(ObjectFilter::attached_self()).with(EventPredicate::PlayerIs(PlayerRef::ThatPlayer)), window: Window::ThisResolution },
                             Effect::CreateEmblem {
                                 abilities: vec![Ability::triggered(
                                     Trigger::your_upkeep(),
@@ -105,10 +95,8 @@ pub fn card() -> CardDefinition {
                                 )
                                 .with_text("At the beginning of your upkeep, this emblem deals 3 damage to you.")],
                                 player: PlayerRef::ThatPlayer,
-                            },
-                        ),
-                    ])),
-                },
+},
+)) }]),
             )
             .with_text("−7: Chandra deals 6 damage to each opponent. Each player dealt damage this way gets an emblem with \"At the beginning of your upkeep, this emblem deals 3 damage to you.\""),
         ),

@@ -736,3 +736,24 @@ fn where_ancients_tread_burns_for_big_creatures() {
     let s = run(&s, vec![Target::Player(P1)], true);
     assert_eq!(s.player(P1).life, 15);
 }
+
+/// Rules 120.3 / 614.9: the creature dealt the damage dies, which isn't the
+/// target.
+#[test]
+fn skeletonize_watches_what_the_damage_was_dealt_to() {
+    let s = plenty(plenty(Scenario::new(), P0), P1)
+        .hand(P0, &[SKELETONIZE])
+        .battlefield(P1, &[SHAMAN_EN_KOR, HILL_GIANT])
+        .build();
+    let shaman = bf(&s, P1, &SHAMAN_EN_KOR);
+    let at = Target::Object(bf(&s, P1, &HILL_GIANT));
+    let s = cast(&s, P0, &SKELETONIZE, vec![at], Payment::from_pool());
+    let s = act(&s, GameAction::pass(P0));
+    let spell = s.stack[0].source_object();
+    let i = ability_index(&s, shaman, "source of your choice");
+    let s = activate(&s, P1, shaman, i, vec![at], Payment::from_pool()).unwrap();
+    let s = choose(&resolve_top(&s), P1, vec![spell]);
+    let s = resolve_stack(&s);
+    assert!(s.object(shaman).is_none());
+    assert!(s.find_on_battlefield_named(P0, "Skeleton Token").is_some());
+}

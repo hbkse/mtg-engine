@@ -10,10 +10,11 @@ use mtg_engine_core::target::{ObjectFilter, TargetSpec};
 // Screaming Nemesis: Haste
 // Whenever this creature is dealt damage, it deals that much damage to any other target. If a player is dealt damage this way, they can't gain life for the rest of the game.
 pub fn card() -> CardDefinition {
-    // Rule 120.3: the player target was dealt damage by this resolution.
+    // Rule 120.3: this resolution dealt that player damage.
     let player_dealt_damage = Condition::Happened {
         event: EventFilter::new(EventKind::DamageDealt)
-            .with(EventPredicate::PlayerIs(PlayerRef::Target(0))),
+            .source(ObjectFilter::attached_self())
+            .with(EventPredicate::PlayerIs(PlayerRef::ThatPlayer)),
         window: Window::ThisResolution,
     };
     CardDefinition::creature(
@@ -36,16 +37,11 @@ pub fn card() -> CardDefinition {
                     amount: Amount::EventAmount,
                 },
                 // Rules 119.7 / 611.2a.
-                Effect::when(
-                    player_dealt_damage,
-                    Effect::ForAsLongAs {
-                        condition: ForAsLongAs::TheRestOfTheGame,
-                        effect: Box::new(Effect::player_gets(
-                            PlayerRef::Target(0),
-                            StaticAbility::cant_gain_life(Who::You),
-                        )),
-                    },
-                ),
+                Effect::ForEachPlayer { players: PlayerRef::EachPlayer, effect: Box::new(Effect::when(
+ player_dealt_damage, Effect::ForAsLongAs {
+ condition: ForAsLongAs::TheRestOfTheGame,
+ effect: Box::new(Effect::player_gets(PlayerRef::ThatPlayer, StaticAbility::cant_gain_life(Who::You))),
+ })) },
             ]),
         )
         .with_text("Whenever this creature is dealt damage, it deals that much damage to any other target. If a player is dealt damage this way, they can't gain life for the rest of the game."),

@@ -3356,3 +3356,26 @@ fn assemble_the_legion_musters_a_growing_army() {
         assert_eq!((s.power(id), s.toughness(id)), (Some(1), Some(1)));
     }
 }
+
+/// Rule 120.3: a player dealt damage meanwhile by something else (Vengeful
+/// Archon, as it prevents this damage) isn't dealt damage this way.
+#[test]
+fn aurelias_fury_looks_at_its_own_damage() {
+    let s = plenty(plenty(Scenario::new(), P0), P1)
+        .hand(P0, &[AURELIAS_FURY, SHOCK])
+        .battlefield(P1, &[VENGEFUL_ARCHON])
+        .build();
+    let archon = bf(&s, P1, &VENGEFUL_ARCHON);
+    let fury = s.find_in_hand(P0, &AURELIAS_FURY).unwrap();
+    let fury = GameAction::cast(P0, fury)
+        .x(2)
+        .targets(vec![Target::Player(P1); 2]);
+    let s = act(&s, fury.payment(Payment::from_pool()).build());
+    let s = act(&s, GameAction::pass(P0));
+    let shield = GameAction::activate(P1, archon, 1).x(2);
+    let shield = shield.targets(vec![Target::Player(P0)]);
+    let s = resolve_stack(&act(&s, shield.payment(Payment::from_pool()).build()));
+    assert_eq!((s.player(P0).life, s.player(P1).life), (18, 20));
+    let shock = s.find_in_hand(P0, &SHOCK).unwrap();
+    assert!(queries::can_cast(&s, shock, false, None));
+}

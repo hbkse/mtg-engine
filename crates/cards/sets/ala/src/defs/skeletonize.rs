@@ -1,8 +1,9 @@
 use crate::helpers::*;
 use crate::ids::SKELETONIZE;
 use crate::token_ids;
+use mtg_engine_core::ability::Trigger;
 use mtg_engine_core::card::CardDefinition;
-use mtg_engine_core::effect::{Condition, Effect, Objects};
+use mtg_engine_core::effect::{Effect, Objects};
 use mtg_engine_core::state::DelayedAt;
 use mtg_engine_core::target::{ObjectFilter, TargetSpec};
 
@@ -12,29 +13,18 @@ pub fn card() -> CardDefinition {
         vec![TargetSpec::creature()],
         Effect::seq(vec![
             Effect::damage(3, 0).named("damaged"),
-            // Rule 603.7b: a delayed trigger created only if the damage was
-            // dealt; it lasts this turn.
-            Effect::when(
-                Condition::Matches {
-                    what: Objects::Target(0),
-                    filter: ObjectFilter::creature().among(Objects::named("damaged")),
-                },
-                Effect::delayed(
-                    DelayedAt::LeavesBattlefield {
-                        target: Objects::Target(0),
-                        to_graveyard: true,
-                        to_exile: false,
-                        elsewhere: false,
-                    },
-                    Effect::create_tokens(
-                        token(
-                            "ala",
-                            token_ids::SKELETON_1_1_BLACK_B_REGENERATE_THIS_CREATURE,
-                        ),
-                        1,
+            // Rule 603.7b: a delayed trigger, for whatever it dealt damage.
+            Effect::delayed(
+                DelayedAt::WheneverThisTurn(Box::new(Trigger::dies(
+                    ObjectFilter::creature().among(Objects::named("damaged")),
+                ))),
+                Effect::create_tokens(
+                    token(
+                        "ala",
+                        token_ids::SKELETON_1_1_BLACK_B_REGENERATE_THIS_CREATURE,
                     ),
-                )
-                .this_turn(),
+                    1,
+                ),
             ),
         ]),
     )

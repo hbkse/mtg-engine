@@ -2019,3 +2019,25 @@ fn surtland_flinger_may_decline_and_cannot_sacrifice_itself() {
     assert!(s.pending.is_none());
     assert!(s.find_on_battlefield(P0, &SURTLAND_FLINGER).is_some());
 }
+
+/// Rules 120.3 / 614.9: the creature dealt the damage is the one that gets
+/// +5/+0, when that isn't the target.
+#[test]
+fn provoke_the_trolls_pumps_what_the_damage_was_dealt_to() {
+    let s = plenty(plenty(Scenario::new(), P0), P1)
+        .hand(P0, &[PROVOKE_THE_TROLLS])
+        .battlefield(P1, &[SHAMAN_EN_KOR, HILL_GIANT])
+        .counters(P1, &SHAMAN_EN_KOR, CounterKind::PlusOnePlusOne, 3)
+        .build();
+    let shaman = bf(&s, P1, &SHAMAN_EN_KOR);
+    let at = Target::Object(bf(&s, P1, &HILL_GIANT));
+    let s = cast(&s, P0, &PROVOKE_THE_TROLLS, vec![at], Payment::from_pool());
+    let s = act(&s, GameAction::pass(P0));
+    let spell = s.stack[0].source_object();
+    let i = ability_index(&s, shaman, "source of your choice");
+    let s = activate(&s, P1, shaman, i, vec![at], Payment::from_pool()).unwrap();
+    let s = choose(&resolve_top(&s), P1, vec![spell]);
+    let s = resolve_stack(&s);
+    let giant = bf(&s, P1, &HILL_GIANT);
+    assert_eq!((s.power(shaman), s.power(giant)), (Some(9), Some(3)));
+}

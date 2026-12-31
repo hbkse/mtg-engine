@@ -3497,3 +3497,21 @@ fn the_valeyard() {
     assert_eq!(lost(&twice), 2 * lost(&once));
     assert!(lost(&once) > 0);
 }
+
+/// Rules 120.3 / 615.6: a creature whose damage is all prevented (Cho-Manno)
+/// isn't dealt damage this way, so it dies as usual.
+#[test]
+fn the_war_doctor_leaves_a_creature_it_dealt_no_damage_alone() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[THE_WAR_DOCTOR])
+        .counters(P0, &THE_WAR_DOCTOR, CounterKind::time(), 4)
+        .hand(P0, &[MURDER])
+        .battlefield(P1, &[CHO_MANNO_REVOLUTIONARY])
+        .step(Step::DeclareAttackers)
+        .build();
+    let cho = Target::Object(bf(&s, P1, &CHO_MANNO_REVOLUTIONARY));
+    let s = attacking(&s, &THE_WAR_DOCTOR);
+    let s = resolve_stack(&choose_targets(&s, P0, vec![cho]));
+    let s = resolve_stack(&cast(&s, P0, &MURDER, vec![cho], Payment::from_pool()));
+    assert!(s.find_in_graveyard(P1, &CHO_MANNO_REVOLUTIONARY).is_some());
+}

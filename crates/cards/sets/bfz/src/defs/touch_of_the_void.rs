@@ -1,7 +1,6 @@
-use crate::helpers::*;
 use crate::ids::TOUCH_OF_THE_VOID;
 use mtg_engine_core::card::CardDefinition;
-use mtg_engine_core::effect::{Condition, Effect, Objects};
+use mtg_engine_core::effect::{Effect, Objects};
 use mtg_engine_core::target::{ObjectFilter, TargetSpec};
 
 // Touch of the Void: Devoid (This card has no color.)
@@ -12,14 +11,10 @@ pub fn card() -> CardDefinition {
         .spell(
             vec![TargetSpec::any_target()],
             Effect::seq(vec![
-                Effect::damage(3, 0),
-                Effect::when(
-                    Condition::Matches {
-                        what: Objects::Target(0),
-                        filter: ObjectFilter::creature(),
-                    },
-                    exile_instead_of_dying(0),
-                ),
+                Effect::damage(3, 0).named("damaged"),
+                Effect::exile_instead_of_dying(Objects::Matching(
+                    ObjectFilter::creature().among(Objects::named("damaged")),
+                )),
             ]),
         )
 }

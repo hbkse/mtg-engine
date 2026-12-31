@@ -2197,3 +2197,33 @@ fn overlord_of_the_boilerbilges_hits_players_on_entering_and_attacking() {
     let s = resolve_top(&s);
     assert_eq!(s.player(P1).life, 16);
 }
+
+/// Rules 120.3 / 614.9: the player dealt the damage is the one that can't gain
+/// life, when a creature was the target (Jade Monolith).
+#[test]
+fn screaming_nemesis_looks_at_who_the_damage_was_dealt_to() {
+    let s = plenty(plenty(Scenario::new(), P0), P1)
+        .battlefield(P0, &[SCREAMING_NEMESIS])
+        .hand(P0, &[SHOCK])
+        .battlefield(P1, &[JADE_MONOLITH, HILL_GIANT])
+        .hand(P1, &[HEALING_SALVE])
+        .build();
+    let nemesis = bf(&s, P0, &SCREAMING_NEMESIS);
+    let (monolith, giant) = (bf(&s, P1, &JADE_MONOLITH), bf(&s, P1, &HILL_GIANT));
+    let at = |id| vec![Target::Object(id)];
+    let s = resolve_top(&cast(&s, P0, &SHOCK, at(nemesis), Payment::from_pool()));
+    let s = act(&choose_targets(&s, P0, at(giant)), GameAction::pass(P0));
+    let s = activate(&s, P1, monolith, 0, at(giant), Payment::from_pool()).unwrap();
+    let s = resolve_stack(&choose(&resolve_top(&s), P1, vec![nemesis]));
+    assert_eq!(
+        (s.player(P1).life, s.object(giant).unwrap().damage),
+        (18, 0)
+    );
+    let s = act(&s, GameAction::pass(P0));
+    let me = vec![Target::Player(P1)];
+    let salve = GameAction::cast(P1, s.player(P1).hand[0])
+        .mode(Some(0))
+        .targets(me);
+    let s = resolve_stack(&act(&s, salve.payment(Payment::from_pool()).build()));
+    assert_eq!(s.player(P1).life, 18);
+}

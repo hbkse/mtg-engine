@@ -1,9 +1,8 @@
 use crate::ids::REDCAP_MELEE;
 use mtg_engine_core::card::{CardDefinition, CardType};
-use mtg_engine_core::effect::{Amount, Condition, Effect, PlayerRef};
-use mtg_engine_core::event::{EventFilter, EventKind, Window};
+use mtg_engine_core::effect::{Amount, Condition, Effect, Objects, PlayerRef};
 use mtg_engine_core::mana::Color;
-use mtg_engine_core::target::{FilterZone, ObjectFilter, Predicate, TargetSpec};
+use mtg_engine_core::target::{ObjectFilter, TargetSpec};
 
 // Redcap Melee: Redcap Melee deals 4 damage to target creature or planeswalker. If a nonred permanent is dealt damage this way, you sacrifice a land.
 pub fn card() -> CardDefinition {
@@ -12,19 +11,11 @@ pub fn card() -> CardDefinition {
             ObjectFilter::creature().with_type(CardType::Planeswalker),
         )],
         Effect::seq(vec![
-            Effect::damage(4, 0),
-            // Rule 120.3: only if damage was actually dealt to a nonred
-            // permanent by this spell (prevented damage isn't).
+            Effect::damage(4, 0).named("damaged"),
             Effect::when(
-                Condition::Happened {
-                    event: EventFilter::new(EventKind::DamageDealt)
-                        .source(ObjectFilter::attached_self())
-                        .object(
-                            ObjectFilter::in_zone(FilterZone::Any)
-                                .with(Predicate::IsTarget(0))
-                                .not_color(Color::Red),
-                        ),
-                    window: Window::ThisTurn,
+                Condition::Matches {
+                    what: Objects::named("damaged"),
+                    filter: ObjectFilter::permanent().not_color(Color::Red),
                 },
                 Effect::PlayerSacrifices {
                     player: PlayerRef::Controller,

@@ -732,3 +732,23 @@ fn splatter_thug_has_first_strike_and_unleashes() {
     assert_eq!(unleash_counters(&s, me), 0);
     assert!(unleashed_can_block(&s, me));
 }
+
+/// Rules 120.3 / 615.6: a creature whose damage is all prevented (Cho-Manno)
+/// isn't dealt damage this way, so it dies as usual.
+#[test]
+fn annihilating_fire_leaves_a_creature_it_dealt_no_damage_alone() {
+    let s = plenty(Scenario::new(), P0)
+        .hand(P0, &[ANNIHILATING_FIRE, MURDER])
+        .battlefield(P1, &[CHO_MANNO_REVOLUTIONARY])
+        .build();
+    let cho = Target::Object(bf(&s, P1, &CHO_MANNO_REVOLUTIONARY));
+    let s = resolve_stack(&cast(
+        &s,
+        P0,
+        &ANNIHILATING_FIRE,
+        vec![cho],
+        Payment::from_pool(),
+    ));
+    let s = resolve_stack(&cast(&s, P0, &MURDER, vec![cho], Payment::from_pool()));
+    assert!(s.find_in_graveyard(P1, &CHO_MANNO_REVOLUTIONARY).is_some());
+}

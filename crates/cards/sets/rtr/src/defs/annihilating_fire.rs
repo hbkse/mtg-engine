@@ -1,4 +1,3 @@
-use crate::helpers::*;
 use crate::ids::ANNIHILATING_FIRE;
 use mtg_engine_core::card::*;
 use mtg_engine_core::effect::*;
@@ -9,14 +8,10 @@ pub fn card() -> CardDefinition {
     CardDefinition::instant(ANNIHILATING_FIRE, "Annihilating Fire", "{1}{R}{R}").spell(
         vec![TargetSpec::any_target()],
         Effect::seq(vec![
-            Effect::damage(3, 0),
-            Effect::when(
-                Condition::Matches {
-                    what: Objects::Target(0),
-                    filter: ObjectFilter::creature(),
-                },
-                exile_instead_of_dying(0),
-            ),
+            Effect::damage(3, 0).named("damaged"),
+            Effect::exile_instead_of_dying(Objects::Matching(
+                ObjectFilter::creature().among(Objects::named("damaged")),
+            )),
         ]),
     )
 }

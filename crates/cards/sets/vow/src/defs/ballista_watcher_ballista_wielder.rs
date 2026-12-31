@@ -46,14 +46,7 @@ pub fn card() -> CardDefinition {
                 vec![mana("{2}{R}")],
                 vec![TargetSpec::any_target()],
                 Effect::seq(vec![
-                    Effect::damage(1, 0),
-                    Effect::when(
-                        Condition::Matches {
-                            what: Objects::Target(0),
-                            filter: ObjectFilter::creature(),
-                        },
-                        Effect::restrict(Objects::Target(0), Restriction::CantBlock),
-                    ),
+                    Effect::damage(1, 0).named("damaged"), Effect::restrict(Objects::Matching(ObjectFilter::creature().among(Objects::named("damaged"))), Restriction::CantBlock),
                 ]),
             )
             .with_text("{2}{R}: This creature deals 1 damage to any target. A creature dealt damage this way can't block this turn."),

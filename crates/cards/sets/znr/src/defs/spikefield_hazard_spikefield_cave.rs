@@ -1,4 +1,3 @@
-use crate::helpers::*;
 use crate::ids::SPIKEFIELD_HAZARD_SPIKEFIELD_CAVE;
 use mtg_engine_core::ability::*;
 use mtg_engine_core::card::*;
@@ -17,7 +16,10 @@ pub fn card() -> CardDefinition {
     )
     .spell(
         vec![TargetSpec::any_target()],
-        Effect::seq(vec![Effect::damage(1, 0), exile_instead_of_dying(0)]),
+        Effect::seq(vec![
+            Effect::damage(1, 0).named("damaged"),
+            Effect::exile_instead_of_dying(Objects::named("damaged")),
+        ]),
     )
     .with_modal_back_face(
         CardDefinition::land(SPIKEFIELD_HAZARD_SPIKEFIELD_CAVE, "Spikefield Cave")

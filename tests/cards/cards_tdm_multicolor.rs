@@ -4380,3 +4380,23 @@ fn ureni_divides_damage_equal_to_the_lands_you_control() {
         "1 damage to Garruk"
     );
 }
+
+/// Rule 120.3: a player dealt damage meanwhile by something else (Vengeful
+/// Archon, as it prevents this damage) isn't dealt damage this way.
+#[test]
+fn sonic_shrieker_looks_at_its_own_damage() {
+    let s = plenty(plenty(Scenario::new(), P0), P1)
+        .hand(P0, &[SONIC_SHRIEKER, FOREST])
+        .hand(P1, &[FOREST])
+        .battlefield(P1, &[VENGEFUL_ARCHON])
+        .build();
+    let archon = bf(&s, P1, &VENGEFUL_ARCHON);
+    let s = resolve_top(&cast(&s, P0, &SONIC_SHRIEKER, vec![], Payment::from_pool()));
+    let s = choose_targets(&s, P0, vec![Target::Player(P1)]);
+    let s = act(&s, GameAction::pass(P0));
+    let shield = GameAction::activate(P1, archon, 1).x(2);
+    let shield = shield.targets(vec![Target::Player(P0)]);
+    let s = resolve_stack(&act(&s, shield.payment(Payment::from_pool()).build()));
+    assert_eq!((s.player(P0).life, s.player(P1).life), (20, 20));
+    assert_eq!((s.player(P0).hand.len(), s.player(P1).hand.len()), (1, 1));
+}

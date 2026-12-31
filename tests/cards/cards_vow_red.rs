@@ -1652,3 +1652,31 @@ fn alchemists_gambit_loses_at_the_extra_turns_end_unless_cleaved() {
         }
     }
 }
+
+/// Rules 120.3 / 615.6: a creature whose damage is all prevented (Cho-Manno)
+/// isn't dealt damage this way, and can still block.
+#[test]
+fn ballista_wielder_lets_a_creature_it_dealt_no_damage_block() {
+    for (creature, blocks) in [(CHO_MANNO_REVOLUTIONARY, true), (HILL_GIANT, false)] {
+        let s = plenty(Scenario::new(), P0)
+            .battlefield_transformed(P0, &[BALLISTA_WATCHER_BALLISTA_WIELDER])
+            .battlefield(P1, std::slice::from_ref(&creature))
+            .build();
+        let wielder = bf(&s, P0, &BALLISTA_WATCHER_BALLISTA_WIELDER);
+        let target = bf(&s, P1, &creature);
+        let at = vec![Target::Object(target)];
+        let s = resolve_top(&activate(&s, P0, wielder, 0, at, Payment::from_pool()).unwrap());
+        let asked = |s: &GameState, attackers: bool| match &s.pending {
+            Some(Decision::DeclareAttackers { .. }) => attackers,
+            Some(Decision::DeclareBlockers { .. }) => !attackers,
+            _ => s.turn.step == Step::EndOfCombat,
+        };
+        let s = attack(&advance_until(&s, |s| asked(s, true)), P0, &[wielder], P1);
+        let s = advance_until(&s, |s| asked(s, false));
+        let options = queries::block_options(&s, P1);
+        let can = options
+            .iter()
+            .any(|o| o.blocker == target && !o.attackers.is_empty());
+        assert_eq!(can, blocks);
+    }
+}

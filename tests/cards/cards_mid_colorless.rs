@@ -361,3 +361,22 @@ fn the_celestus_toggle_is_sorcery_speed() {
     let i = ability_index(&s, c, "it becomes");
     assert!(activate(&s, P0, c, i, vec![], Payment::from_pool()).is_err());
 }
+
+/// Rules 120.3 / 614.9: a Werewolf dealt some of the damage in the target's
+/// place is destroyed, and the target isn't.
+#[test]
+fn silver_bolt_destroys_the_werewolf_the_damage_was_dealt_to() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[SILVER_BOLT])
+        .battlefield(P1, &[NOMADS_EN_KOR, BALLISTA_WATCHER_BALLISTA_WIELDER])
+        .build();
+    let bolt = bf(&s, P0, &SILVER_BOLT);
+    let nomads = bf(&s, P1, &NOMADS_EN_KOR);
+    let wolf = bf(&s, P1, &BALLISTA_WATCHER_BALLISTA_WIELDER);
+    let at = vec![Target::Object(nomads)];
+    let s = activate(&s, P0, bolt, 0, at, Payment::from_pool()).unwrap();
+    let s = act(&s, GameAction::pass(P0));
+    let to = vec![Target::Object(wolf)];
+    let s = resolve_stack(&activate(&s, P1, nomads, 0, to, Payment::default()).unwrap());
+    assert!(s.object(wolf).is_none());
+}

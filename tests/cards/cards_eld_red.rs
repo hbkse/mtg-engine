@@ -2075,3 +2075,23 @@ fn burning_yard_trainer_can_target_a_noncreature_knight() {
     assert!(s.has_keyword(core, Keyword::Trample));
     assert!(s.has_keyword(core, Keyword::Haste));
 }
+
+/// Rules 120.3 / 614.9: a red target, whose damage a white creature is dealt.
+#[test]
+fn redcap_melee_looks_at_what_the_damage_was_dealt_to() {
+    let s = plenty(plenty(Scenario::new(), P0), P1)
+        .hand(P0, &[REDCAP_MELEE])
+        .battlefield(P1, &[SHAMAN_EN_KOR, HILL_GIANT])
+        .battlefield(P0, &[MOUNTAIN])
+        .build();
+    let shaman = bf(&s, P1, &SHAMAN_EN_KOR);
+    let at = Target::Object(bf(&s, P1, &HILL_GIANT));
+    let s = cast(&s, P0, &REDCAP_MELEE, vec![at], Payment::from_pool());
+    let s = act(&s, GameAction::pass(P0));
+    let spell = s.stack[0].source_object();
+    let i = ability_index(&s, shaman, "source of your choice");
+    let s = activate(&s, P1, shaman, i, vec![at], Payment::from_pool()).unwrap();
+    let s = choose(&resolve_top(&s), P1, vec![spell]);
+    let s = resolve_stack(&s);
+    assert!(s.find_on_battlefield(P0, &MOUNTAIN).is_none());
+}
