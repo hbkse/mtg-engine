@@ -668,19 +668,24 @@ pub struct ManaTaken {
     /// The total cost of the spell it casts, if it got that far: before the
     /// spell's targets are checked, so also when those are still missing.
     pub casting: Option<CastingCost>,
+    /// The symbols of its cost that may be paid with life, if it got that
+    /// far: [`life_payable_symbols`].
+    pub life_payable: Option<Vec<ManaSymbol>>,
 }
 
 /// `try_it`, which applies one action, and what that told of the mana the
 /// action takes: enough to tell that no mana the player has would pay for it
 /// without trying each way to.
 pub fn mana_taken<R>(try_it: impl FnOnce() -> R) -> (R, ManaTaken) {
-    use crate::engine::casting::{casting_cost, with_from_pool};
+    use crate::engine::casting::{casting_cost, with_from_pool, with_life_payable};
     let (((tried, pool), short_of), casting) =
-        casting_cost(|| with_unpaid(vec![], || with_from_pool(try_it)));
+        casting_cost(|| with_unpaid(vec![], || with_from_pool(|| with_life_payable(try_it))));
+    let (tried, life_payable) = tried;
     let taken = ManaTaken {
         paid: pool.paid(),
         short_of,
         casting,
+        life_payable,
     };
     (tried, taken)
 }

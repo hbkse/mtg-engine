@@ -733,6 +733,10 @@ fn ninjutsu_is_a_hand_ability_returning_an_unblocked_attacker() {
         .map(|a| a.index)
         .expect("ninjutsu listed");
     let info = queries::cast_info(&s, kaito, false).unwrap();
+    // Asked about casting alone, it's the same but for those.
+    let mut alone = info.clone();
+    alone.hand_abilities.clear();
+    assert_eq!(queries::cast_info_alone(&s, kaito, false).unwrap(), alone);
     let hand = &info.hand_abilities[0];
     assert_eq!(hand.index, index);
     assert_eq!(hand.costs[0].kind, CostChoiceKind::Return);
@@ -762,6 +766,13 @@ fn a_hybrid_phyrexian_symbol_may_be_paid_with_life() {
     let GameAction::CastSpell { payment, .. } = &action else {
         panic!("{action:?}");
     };
+    // Trying the cast tells of it too, unpaid for or not.
+    let unpaid = GameAction::cast(P0, id).build();
+    let (tried, told) = queries::mana_taken(|| apply(&s, unpaid.clone(), &ApplyFlags::default()));
+    assert!(tried.is_err());
+    let payable = queries::life_payable_symbols(&s, &unpaid);
+    assert_eq!(payable.len(), 1);
+    assert_eq!(told.life_payable, Some(payable));
     assert_eq!(payment.phyrexian_life, 1);
     let next = apply(&s, action, &ApplyFlags::NONE).unwrap();
     assert_eq!(next.player(P0).life, 18);

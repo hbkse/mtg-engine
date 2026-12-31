@@ -149,8 +149,9 @@ pub(crate) fn became_attached(s: &mut GameState, what: ObjectId, to: ObjectId) {
     }
     let timestamp = s.next_timestamp;
     s.next_timestamp += 1;
+    let origin = s.resolving_origin();
     s.continuous_effects.push(ContinuousEffect {
-        origin: s.resolving_origin(),
+        origin,
         kind: ContinuousEffectKind::Characteristics(CharacteristicChanges {
             lose_types: vec![CardType::Creature],
             ..Default::default()

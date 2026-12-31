@@ -64,8 +64,9 @@ pub(crate) fn answer(s: &mut GameState, id: ObjectId, counter: bool) {
     }
     let timestamp = s.next_timestamp;
     s.next_timestamp += 1;
+    let origin = s.resolving_origin();
     s.continuous_effects.push(ContinuousEffect {
-        origin: s.resolving_origin(),
+        origin,
         kind: ContinuousEffectKind::GainAbility(Box::new(Ability::Keyword(Keyword::Haste))),
         affected: vec![id],
         duration: Duration::Permanent,

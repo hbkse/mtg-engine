@@ -2444,10 +2444,6 @@ pub struct HandAbility {
     pub costs: Vec<CostChoice>,
 }
 
-/// Casting options for the card `object` (in hand, graveyard, exile...),
-/// and for casting it as its Adventure if it has one (rule 716.3). With
-/// `back_face`, what casting a modal double-faced card's back face asks
-/// (rule 712.8c: only that face is evaluated).
 /// Rule 400.11b: `cast_info` for the card `player` owns outside the game at
 /// `index` of their sideboard, as it's brought in to be cast
 /// (`CardToPlay::Outside` in the cast).
@@ -2491,8 +2487,39 @@ pub fn cast_action_from_outside(
         .map(|a| super::naming_outside(a, id, index))
 }
 
+/// Casting options for the card `object` (in hand, graveyard, exile...),
+/// and for casting it as its Adventure if it has one (rule 716.3). With
+/// `back_face`, what casting a modal double-faced card's back face asks
+/// (rule 712.8c: only that face is evaluated).
 pub fn cast_info(state: &GameState, object: ObjectId, back_face: bool) -> Result<CastInfo, String> {
-    let mut info = cast_info_by(state, object, back_face)?;
+    cast_info_with(state, object, back_face, HandAbilities::Listed)
+}
+
+/// [`cast_info`] without the card's abilities that aren't about casting it
+/// (`CastInfo::hand_abilities`, left empty): whether each can be activated
+/// takes looking for a way to pay for it.
+pub fn cast_info_alone(
+    state: &GameState,
+    object: ObjectId,
+    back_face: bool,
+) -> Result<CastInfo, String> {
+    cast_info_with(state, object, back_face, HandAbilities::LeftOut)
+}
+
+/// Whether `CastInfo::hand_abilities` is worked out.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum HandAbilities {
+    Listed,
+    LeftOut,
+}
+
+fn cast_info_with(
+    state: &GameState,
+    object: ObjectId,
+    back_face: bool,
+    hand: HandAbilities,
+) -> Result<CastInfo, String> {
+    let mut info = cast_info_by(state, object, back_face, hand)?;
     // Rule 601.3: what it asks for by each permission there is to choose.
     let player = caster(state, object);
     info.permissions = super::permissions_to_name(state, player, object, back_face)
@@ -2503,7 +2530,7 @@ pub fn cast_info(state: &GameState, object: ObjectId, back_face: bool) -> Result
                 source,
                 label: super::view::object_name(&state, source),
                 castable: cast_action(&state, object, back_face, None).is_some(),
-                info: Box::new(cast_info_by(&state, object, back_face)?),
+                info: Box::new(cast_info_by(&state, object, back_face, hand)?),
             })
         })
         .collect::<Result<_, String>>()?;
@@ -2515,7 +2542,12 @@ pub fn cast_info(state: &GameState, object: ObjectId, back_face: bool) -> Result
 
 /// [`cast_info`] by the permission the state names, if any, else the one
 /// the engine picks.
-fn cast_info_by(state: &GameState, object: ObjectId, back_face: bool) -> Result<CastInfo, String> {
+fn cast_info_by(
+    state: &GameState,
+    object: ObjectId,
+    back_face: bool,
+    hand: HandAbilities,
+) -> Result<CastInfo, String> {
     let turned;
     let state = if back_face {
         turned = back_face_up(state, object)?;
@@ -2529,9 +2561,9 @@ fn cast_info_by(state: &GameState, object: ObjectId, back_face: bool) -> Result<
         state
     };
     let id = object;
-    let mut info = cast_info_of(state, id).ok_or_else(|| format!("no object {id}"))?;
+    let mut info = cast_info_of(state, id, hand).ok_or_else(|| format!("no object {id}"))?;
     if let Some(probe) = as_adventure(state, id)
-        && let Some(adventure) = cast_info_of(&probe, id)
+        && let Some(adventure) = cast_info_of(&probe, id, hand)
     {
         let card = &probe.object(id).expect("probed").card;
         info.adventure = Some(AdventureInfo {
@@ -2553,7 +2585,7 @@ fn cast_info_by(state: &GameState, object: ObjectId, back_face: bool) -> Result<
     // Rule 709.3: a split card (a Room) is cast as one of its halves.
     for half in SplitHalf::BOTH {
         if let Some(probe) = as_half(state, id, half)
-            && let Some(half_info) = cast_info_of(&probe, id)
+            && let Some(half_info) = cast_info_of(&probe, id, hand)
         {
             let card = &probe.object(id).expect("probed").card;
             info.halves.push(HalfInfo {
@@ -2579,7 +2611,7 @@ fn cast_info_by(state: &GameState, object: ObjectId, back_face: bool) -> Result<
     }
     // Rule 702.102a: both halves, fused, from its owner's hand.
     if let Some(probe) = super::as_fused(state, id)
-        && let Some(fused_info) = cast_info_of(&probe, id)
+        && let Some(fused_info) = cast_info_of(&probe, id, hand)
     {
         let cost = probe
             .object(id)
@@ -2643,7 +2675,7 @@ fn cast_info_by(state: &GameState, object: ObjectId, back_face: bool) -> Result<
     }
     // Rules 702.160a / 719.3: a prototype card may be cast prototyped.
     if let Some(probe) = as_prototyped(state, id)
-        && let Some(prototyped) = cast_info_of(&probe, id)
+        && let Some(prototyped) = cast_info_of(&probe, id, hand)
     {
         let card = &probe.object(id).expect("probed").card;
         info.prototype = Some(PrototypeInfo {
@@ -2761,7 +2793,7 @@ fn beyond_mana(costs: &[Cost]) -> Vec<Cost> {
         .collect()
 }
 
-fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
+fn cast_info_of(state: &GameState, id: ObjectId, hand: HandAbilities) -> Option<CastInfo> {
     let obj = state.object(id)?;
     let player = caster(state, id);
     let card = &obj.card;
@@ -3505,7 +3537,7 @@ fn cast_info_of(state: &GameState, id: ObjectId) -> Option<CastInfo> {
                 ),
         );
     }
-    if obj.zone == Zone::Hand(obj.owner) {
+    if hand == HandAbilities::Listed && obj.zone == Zone::Hand(obj.owner) {
         // Abilities that function only from the hand (cycling 702.29a,
         // ninjutsu 702.49a, a cost or effect moving the card out of it
         // 113.6j), as the engine activates them (keywords through
