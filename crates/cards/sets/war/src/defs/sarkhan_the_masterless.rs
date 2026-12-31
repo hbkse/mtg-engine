@@ -34,8 +34,9 @@ pub fn card() -> CardDefinition {
                 Effect::until_end_of_turn(
                     Objects::Matching(planeswalkers_you_control()),
                     ContinuousEffectKind::Characteristics(CharacteristicChanges {
-                        add_types: vec![CardType::Creature],
-                        add_subtypes: vec!["Dragon".into()],
+                        // Rule 205.1a: a creature, no longer a planeswalker.
+                        set_types: Some(vec![CardType::Creature]),
+                        set_subtypes: Some(vec!["Dragon".into()]),
                         set_colors: Some(vec![Color::Red]),
                         set_base_pt: Some((4, 4)),
                         add_abilities: vec![Ability::Keyword(Keyword::Flying)],

@@ -850,6 +850,9 @@ fn sarkhan_the_masterless_plus_one_makes_planeswalkers_dragons() {
     for id in [sar, mine] {
         assert_eq!((s.power(id), s.toughness(id)), (Some(4), Some(4)));
         assert!(s.has_keyword(id, Keyword::Flying));
+        let c = s.characteristics(id).unwrap();
+        assert_eq!(c.types, vec![CardType::Creature], "205.1a");
+        assert_eq!(c.subtypes, vec!["Dragon".to_string()]);
     }
     assert_eq!(s.power(theirs), None, "only yours");
 }

@@ -84,8 +84,9 @@ pub fn card() -> CardDefinition {
                 Effect::Continuous {
                     what: Objects::This,
                     kind: ContinuousEffectKind::Characteristics(CharacteristicChanges {
-                        add_types: vec![CardType::Creature],
-                        add_subtypes: vec!["Werewolf".into()],
+                        // Rule 205.1a: a creature, no longer a planeswalker.
+                        set_types: Some(vec![CardType::Creature]),
+                        set_subtypes: Some(vec!["Werewolf".into()]),
                         set_base_pt: Some((5, 5)),
                         add_abilities: vec![
                             Ability::Keyword(Keyword::Trample),

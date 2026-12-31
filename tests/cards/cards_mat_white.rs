@@ -318,3 +318,34 @@ fn metropolis_reformer_gives_hexproof_and_gains_life_when_dealt_damage() {
     let s = resolve_top(&s);
     assert_eq!(s.player(P0).life, life + 3, "gain that much life");
 }
+
+/// Spark Rupture: "Each planeswalker with one or more loyalty counters on it
+/// loses all abilities and is a creature with power and toughness each equal
+/// to the number of loyalty counters on it.": it's no longer a planeswalker
+/// (rule 205.1a), so damage removes none of its loyalty counters.
+#[test]
+fn spark_rupture_makes_planeswalkers_only_creatures() {
+    let s = Scenario::new()
+        .battlefield(P0, &[SPARK_RUPTURE])
+        .battlefield(P1, &[KAITO_CUNNING_INFILTRATOR])
+        .hand(P0, &[SHOCK])
+        .mana(P0, ManaType::Red, 1)
+        .build();
+    let kaito = s
+        .find_on_battlefield(P1, &KAITO_CUNNING_INFILTRATOR)
+        .unwrap();
+    let c = s.characteristics(kaito).unwrap();
+    assert_eq!(c.types, vec![CardType::Creature]);
+    assert!(c.subtypes.is_empty());
+    assert_eq!((s.power(kaito), s.toughness(kaito)), (Some(3), Some(3)));
+    assert!(s.abilities_of(kaito).is_empty());
+    let s = resolve_top(&cast(
+        &s,
+        P0,
+        &SHOCK,
+        vec![Target::Object(kaito)],
+        Payment::from_pool(),
+    ));
+    let o = s.object(kaito).unwrap();
+    assert_eq!((o.counter(&CounterKind::Loyalty), o.damage), (3, 2));
+}

@@ -1870,6 +1870,28 @@ fn arlinn_the_packs_hope_makes_wolves() {
     assert_eq!(s.object(a).unwrap().counter(&CounterKind::Loyalty), 1);
 }
 
+/// Arlinn, the Moon's Fury: "0: Until end of turn, Arlinn becomes a 5/5
+/// Werewolf creature with trample, indestructible, and haste.": not a
+/// planeswalker until then (rule 205.1a).
+#[test]
+fn arlinn_the_moons_fury_becomes_a_werewolf_and_no_planeswalker() {
+    let s = Scenario::new()
+        .battlefield(P0, &[ARLINN_THE_PACKS_HOPE_ARLINN_THE_MOONS_FURY])
+        .day_night(DayNight::Night)
+        .build();
+    let a = s
+        .find_on_battlefield(P0, &ARLINN_THE_PACKS_HOPE_ARLINN_THE_MOONS_FURY)
+        .unwrap();
+    assert_eq!(face_name(&s, a), "Arlinn, the Moon's Fury");
+    let i = ability_index(&s, a, "5/5 Werewolf");
+    let s = resolve_top(&activate(&s, P0, a, i, vec![], Payment::default()).unwrap());
+    assert_eq!((s.power(a), s.toughness(a)), (Some(5), Some(5)));
+    let c = s.characteristics(a).unwrap();
+    assert_eq!(c.types, vec![CardType::Creature]);
+    assert_eq!(c.subtypes, vec!["Werewolf".to_string()]);
+    assert!(s.has_keyword(a, Keyword::Indestructible));
+}
+
 #[test]
 fn arlinn_the_packs_hope_gives_flash_and_an_extra_counter() {
     let s = Scenario::new()

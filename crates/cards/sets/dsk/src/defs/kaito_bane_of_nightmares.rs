@@ -24,7 +24,7 @@ pub fn card() -> CardDefinition {
     .legendary()
     // Rule 702.49a; entering this way, he gets his loyalty (306.5b).
     .with_ability(Ability::ninjutsu("{1}{U}{B}"))
-    // Rule 205.1b: a creature in addition to a planeswalker.
+    // Rule 205.1a: a creature, and no longer a planeswalker while he is.
     .with_ability(Ability::as_long_as(
         Condition::All(vec![
             Condition::YourTurn,
@@ -36,8 +36,8 @@ pub fn card() -> CardDefinition {
         StaticAbility::SetCharacteristics {
             filter: ObjectFilter::attached_self(),
             changes: CharacteristicChanges {
-                add_types: vec![CardType::Creature],
-                add_subtypes: vec!["Ninja".into()],
+                set_types: Some(vec![CardType::Creature]),
+                set_subtypes: Some(vec!["Ninja".into()]),
                 add_abilities: vec![Ability::Keyword(Keyword::Hexproof)],
                 set_base_pt: Some((3, 4)),
                 ..Default::default()

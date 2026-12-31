@@ -10,7 +10,7 @@ use mtg_engine_core::target::{FilterZone, ObjectFilter};
 pub fn card() -> CardDefinition {
     CardDefinition::enchantment(OPAL_GUARDIAN, "Opal Guardian", "{W}{W}{W}").with_ability(
         // Rule 603.4: an intervening "if"; the change has no duration, and it
-        // is still an enchantment.
+        // is no longer an enchantment (205.1a).
         Ability::triggered_if(
             Trigger::casts(
                 Who::Opponent,
@@ -24,8 +24,8 @@ pub fn card() -> CardDefinition {
             Effect::Continuous {
                 what: Objects::This,
                 kind: ContinuousEffectKind::Characteristics(CharacteristicChanges {
-                    add_types: vec![CardType::Creature],
-                    add_subtypes: vec!["Gargoyle".into()],
+                    set_types: Some(vec![CardType::Creature]),
+                    set_subtypes: Some(vec!["Gargoyle".into()]),
                     set_base_pt: Some((3, 4)),
                     add_abilities: vec![
                         Ability::Keyword(Keyword::Flying),

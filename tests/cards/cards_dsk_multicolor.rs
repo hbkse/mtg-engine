@@ -1965,7 +1965,7 @@ fn kaito_bane_of_nightmares_ninjutsu() {
     assert!(o.tapped);
     assert_eq!(o.attacking, Some(AttackTarget::Player(P1)));
     let c = s.characteristics(kaito).unwrap();
-    assert!(c.is_creature() && c.has_type(CardType::Planeswalker));
+    assert_eq!(c.types, vec![CardType::Creature]);
     assert!(c.has_subtype("Ninja"));
     assert!(s.has_keyword(kaito, Keyword::Hexproof));
     assert_eq!(s.power(kaito), Some(3));
@@ -1974,9 +1974,9 @@ fn kaito_bane_of_nightmares_ninjutsu() {
     assert_eq!(s.player(P1).life, 17);
 }
 
-/// Kaito on the opponent's turn isn't a creature; on yours, damage dealt
-/// to him removes loyalty counters and is marked on him (rules 120.3c,
-/// 120.3e) while he's a 3/4.
+/// Kaito on the opponent's turn isn't a creature; on yours he's a 3/4 Ninja
+/// creature and not a planeswalker (rule 205.1a), so damage dealt to him is
+/// marked on him and removes no loyalty counters (120.3c, 120.3e).
 #[test]
 fn kaito_bane_of_nightmares_is_a_creature_only_on_your_turn() {
     let s = Scenario::new()
@@ -1996,7 +1996,9 @@ fn kaito_bane_of_nightmares_is_a_creature_only_on_your_turn() {
     let kaito = s
         .find_on_battlefield(P0, &KAITO_BANE_OF_NIGHTMARES)
         .unwrap();
-    assert!(s.characteristics(kaito).unwrap().is_creature());
+    let c = s.characteristics(kaito).unwrap();
+    assert_eq!(c.types, vec![CardType::Creature]);
+    assert_eq!(c.subtypes, vec!["Ninja".to_string()]);
     let s = cast(
         &s,
         P0,
@@ -2006,7 +2008,7 @@ fn kaito_bane_of_nightmares_is_a_creature_only_on_your_turn() {
     );
     let s = resolve_top(&s);
     let o = s.object(kaito).unwrap();
-    assert_eq!(o.counter(&CounterKind::Loyalty), 1);
+    assert_eq!(o.counter(&CounterKind::Loyalty), 4);
     assert_eq!(o.damage, 3);
     assert!(
         s.find_on_battlefield(P0, &KAITO_BANE_OF_NIGHTMARES)

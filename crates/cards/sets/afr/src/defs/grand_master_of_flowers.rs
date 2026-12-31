@@ -31,8 +31,9 @@ pub fn card() -> CardDefinition {
         StaticAbility::SetCharacteristics {
             filter: ObjectFilter::attached_self(),
             changes: CharacteristicChanges {
-                add_types: vec![CardType::Creature],
-                add_subtypes: vec!["Dragon".into(), "God".into()],
+                // Rule 205.1a: a creature, no longer a planeswalker.
+                set_types: Some(vec![CardType::Creature]),
+                set_subtypes: Some(vec!["Dragon".into(), "God".into()]),
                 add_abilities: vec![
                     Ability::Keyword(Keyword::Flying),
                     Ability::Keyword(Keyword::Indestructible),

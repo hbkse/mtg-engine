@@ -19,7 +19,8 @@ pub fn card() -> CardDefinition {
                 .with_counter(CounterKind::Loyalty),
             changes: mtg_engine_core::effect::CharacteristicChanges {
                 lose_all_abilities: true,
-                add_types: vec![mtg_engine_core::card::CardType::Creature],
+                // Rule 205.1a: creatures, no longer planeswalkers.
+                set_types: Some(vec![mtg_engine_core::card::CardType::Creature]),
                 base_pt_from_counters: Some(CounterKind::Loyalty),
                 ..Default::default()
             },

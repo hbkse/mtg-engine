@@ -1406,3 +1406,54 @@ fn a_creature_type_alone_is_any_permanent_of_it() {
     }
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }
+
+/// Rules 205.1a / 205.1b: what becomes a creature ("becomes a 4/4 red Dragon
+/// creature") is no longer whatever else it was, a planeswalker or an
+/// enchantment, unless the text says it keeps that: "it's still a land", "in
+/// addition to its other types", "becomes a 4/4 artifact creature".
+#[test]
+fn what_becomes_a_creature_keeps_its_types_only_if_the_text_says_so() {
+    use serde_json::Value;
+    /// The texts under which `v` adds the creature type and that don't say so:
+    /// the ability's own where it has one, else `text`.
+    fn unsaid(v: &Value, text: &str, found: &mut Vec<String>) {
+        /// The last ones are keywords that say it in their rules (702.122a,
+        /// 721.2b, 701.66a, 702.113a, 701.70a).
+        const KEEPS: [&str; 9] = [
+            "still",
+            "in addition to",
+            "artifact creature",
+            "also",
+            "crew ",
+            "station",
+            "earthbend",
+            "awaken",
+            "assimilate",
+        ];
+        match v {
+            Value::Object(m) => {
+                // A modal ability's text ends where its modes begin.
+                let own = m.get("text").and_then(Value::as_str);
+                let text = own.filter(|t| !t.ends_with('—')).unwrap_or(text);
+                if let Some(types) = m.get("add_types").and_then(Value::as_array)
+                    && types.iter().any(|t| t == "Creature")
+                    && !KEEPS.iter().any(|w| text.to_lowercase().contains(w))
+                {
+                    found.push(text.to_string());
+                }
+                m.values().for_each(|v| unsaid(v, text, found));
+            }
+            Value::Array(a) => a.iter().for_each(|v| unsaid(v, text, found)),
+            _ => {}
+        }
+    }
+    let texts = oracle_texts();
+    let mut wrong = vec![];
+    for (id, name) in cards::implemented() {
+        let def = crate::common::definition_json(&cards::card(&id).unwrap());
+        let mut found = vec![];
+        unsaid(&def, &texts[id.as_str()], &mut found);
+        wrong.extend(found.iter().map(|text| format!("{name}: {text}")));
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}

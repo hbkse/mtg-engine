@@ -466,6 +466,10 @@ fn grand_master_of_flowers_becomes_a_dragon_god() {
     let g = s.find_on_battlefield(P0, &GRAND_MASTER_OF_FLOWERS).unwrap();
     assert_eq!((s.power(g), s.toughness(g)), (Some(7), Some(7)));
     assert!(s.has_keyword(g, Keyword::Flying) && s.has_keyword(g, Keyword::Indestructible));
+    // Rule 205.1a: he isn't a planeswalker while he's a creature.
+    let c = s.characteristics(g).unwrap();
+    assert_eq!(c.types, vec![CardType::Creature]);
+    assert_eq!(c.subtypes, vec!["Dragon".to_string(), "God".to_string()]);
 }
 
 #[test]

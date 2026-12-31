@@ -956,8 +956,12 @@ fn opal_guardian_becomes_a_gargoyle_when_an_opponent_casts_a_creature() {
     assert_eq!(pt(&s, g), (Some(3), Some(4)));
     assert!(s.has_keyword(g, Keyword::Flying));
     let c = s.characteristics(g).unwrap();
-    assert!(c.is_creature() && c.has_subtype("Gargoyle"));
-    assert!(c.has_type(CardType::Enchantment), "still an enchantment");
+    assert!(c.has_subtype("Gargoyle"));
+    assert_eq!(
+        c.types,
+        vec![CardType::Creature],
+        "no longer an enchantment (205.1a)"
+    );
 }
 
 #[test]
