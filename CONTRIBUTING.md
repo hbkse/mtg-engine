@@ -59,6 +59,7 @@ Each one's header comment has its options.
 - `python3 scripts/scan_missing.py [set ...]`: what the missing cards say that no card in the store says yet.
 - `python3 scripts/coverage_gaps.py <export dir>`: which mechanics the missing cards need. `python3 scripts/card_lints.py <export dir>`: which definitions look wrong. The export is `cargo run --example export_cards -- <dir>`.
 - `cargo run --release -p mtg-engine-solver --features jemalloc --example random_games -- <seconds> <seed>`: random games with cards of every set, each state checked against rules that always hold (no card lost, no token in a graveyard, no creature left with lethal damage).
+- `cargo run --release -p mtg-engine-solver --features jemalloc --example positions -- <count> <first seed> <data/sets/xxx.json>... > <out>`: random two-player positions of a set's cards and moves from each, with every answer and the table after every move, for another rules engine to play the same. Where the two differ, the Comprehensive Rules say which is wrong.
 - `cargo run --release -p mtg-engine-solver --features jemalloc --example boards -- <boards/rules.json> > <out>`: plays the 305 rules boards of the open [MAS benchmark](https://github.com/wylieconlon/mas-benchmark), whose own `score/boards.py rules <out>` says which end as the rules have it: answers written by others, compared with other engines'. All those for two players without Commander rules must be right.
 
 ## CI and releases
