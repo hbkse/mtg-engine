@@ -13,7 +13,7 @@ pub fn card() -> CardDefinition {
             Effect::when(
                 Condition::Matches {
                     what: Objects::Target(0),
-                    filter: ObjectFilter::creature().subtype("Vampire"),
+                    filter: ObjectFilter::permanent().subtype("Vampire"),
                 },
                 Effect::gain_keyword(Objects::Target(0), Keyword::FirstStrike),
             ),

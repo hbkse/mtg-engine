@@ -14,7 +14,7 @@ pub fn card() -> CardDefinition {
         Effect::DealDamage {
             from: Objects::This,
             to: DamageTo::Target(0),
-            amount: count(ObjectFilter::creature().with(Predicate::Subtype(vec!["Wolf".into(), "Werewolf".into()])).you_control()),
+            amount: count(ObjectFilter::permanent().with(Predicate::Subtype(vec!["Wolf".into(), "Werewolf".into()])).you_control()),
         },
     )
     .with_text("{3}{R}, {T}: This creature deals damage equal to the number of Wolves and Werewolves you control to target opponent."))

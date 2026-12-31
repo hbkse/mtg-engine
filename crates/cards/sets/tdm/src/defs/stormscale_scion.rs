@@ -17,7 +17,7 @@ pub fn card() -> CardDefinition {
     )
     .with_keywords(&[Flying])
     .with_ability(Ability::anthem(
-        ObjectFilter::creature()
+        ObjectFilter::permanent()
             .subtype("Dragon")
             .you_control()
             .other(),

@@ -33,7 +33,7 @@ pub fn card() -> CardDefinition {
         // Rule 113.6k: it works from the graveyard; 603.4: an intervening
         // "if".
         Ability::triggered_from_graveyard(
-            Trigger::attack_with(Who::You, ObjectFilter::creature().subtype("Rat"), 1),
+            Trigger::attack_with(Who::You, ObjectFilter::permanent().subtype("Rat"), 1),
             Some(threshold()),
             vec![],
             Effect::PayOrElse {

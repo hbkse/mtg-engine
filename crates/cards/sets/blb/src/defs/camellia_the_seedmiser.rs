@@ -13,7 +13,7 @@ use mtg_engine_core::target::ObjectFilter;
 // {2}, Forage: Put a +1/+1 counter on each other Squirrel you control. (To forage, exile three cards from your graveyard or sacrifice a Food.)
 pub fn card() -> CardDefinition {
     let other_squirrels = || {
-        ObjectFilter::creature()
+        ObjectFilter::permanent()
             .subtype("Squirrel")
             .you_control()
             .other()

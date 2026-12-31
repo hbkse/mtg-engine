@@ -25,7 +25,7 @@ pub fn card() -> CardDefinition {
                 effect: Box::new(Effect::DealDamage {
                     from: Objects::This,
                     to: DamageTo::Target(0),
-                    amount: count(ObjectFilter::creature().you_control().subtype("Ally")),
+                    amount: count(ObjectFilter::permanent().you_control().subtype("Ally")),
                 }),
             },
         )

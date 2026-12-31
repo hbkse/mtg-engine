@@ -21,7 +21,7 @@ pub fn card() -> CardDefinition {
     )
     .with_ability(
         Ability::triggered(
-            Trigger::attack_with(Who::You, ObjectFilter::creature().subtype("Bird"), 1),
+            Trigger::attack_with(Who::You, ObjectFilter::permanent().subtype("Bird"), 1),
             vec![],
             Effect::scry(2),
         )

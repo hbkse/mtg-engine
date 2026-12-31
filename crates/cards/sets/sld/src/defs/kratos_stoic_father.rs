@@ -17,7 +17,7 @@ pub fn card() -> CardDefinition {
             // "A God": a permanent of that type, creature or not (109.2).
             Ability::triggered(
                 Trigger::AnyOf(vec![
-                    Trigger::attack_with(Who::You, ObjectFilter::creature().subtype("God"), 1),
+                    Trigger::attack_with(Who::You, ObjectFilter::permanent().subtype("God"), 1),
                     Trigger::dies(ObjectFilter::permanent().subtype("God")),
                 ]),
                 vec![],

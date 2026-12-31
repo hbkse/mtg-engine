@@ -20,7 +20,9 @@ pub fn card() -> CardDefinition {
     CardDefinition::instant(GLYPH_OF_REINCARNATION, "Glyph of Reincarnation", "{G}")
         .with_ability(Ability::CastOnly(after_combat))
         .spell(
-            vec![TargetSpec::object(ObjectFilter::creature().subtype("Wall"))],
+            vec![TargetSpec::object(
+                ObjectFilter::permanent().subtype("Wall"),
+            )],
             Effect::seq(vec![
                 Effect::destroy_no_regeneration(Objects::Matching(ObjectFilter::creature().with(
                     Predicate::BlockedByThisTurn(Box::new(

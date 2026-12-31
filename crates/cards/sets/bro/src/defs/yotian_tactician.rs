@@ -15,7 +15,7 @@ pub fn card() -> CardDefinition {
         4,
     )
     .with_ability(Ability::Static(StaticAbility::ModifyPowerToughness {
-        filter: ObjectFilter::creature()
+        filter: ObjectFilter::permanent()
             .subtype("Soldier")
             .you_control()
             .other(),

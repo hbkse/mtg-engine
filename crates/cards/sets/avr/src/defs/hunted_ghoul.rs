@@ -8,7 +8,9 @@ pub fn card() -> CardDefinition {
     CardDefinition::creature(HUNTED_GHOUL, "Hunted Ghoul", "{B}", &["Zombie"], 1, 2).with_ability(
         Ability::Static(StaticAbility::Restriction {
             filter: ObjectFilter::attached_self(),
-            restriction: Restriction::CantBlockCreatures(ObjectFilter::creature().subtype("Human")),
+            restriction: Restriction::CantBlockCreatures(
+                ObjectFilter::permanent().subtype("Human"),
+            ),
         }),
     )
 }

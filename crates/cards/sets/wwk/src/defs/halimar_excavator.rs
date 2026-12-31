@@ -13,7 +13,7 @@ pub fn card() -> CardDefinition {
             vec![TargetSpec::player()],
             Effect::Mill {
                 player: PlayerRef::Target(0),
-                count: count(ObjectFilter::creature().you_control().subtype("Ally")),
+                count: count(ObjectFilter::permanent().you_control().subtype("Ally")),
             },
         )
         .with_text("Whenever this creature or another Ally you control enters, target player mills X cards, where X is the number of Allies you control."),

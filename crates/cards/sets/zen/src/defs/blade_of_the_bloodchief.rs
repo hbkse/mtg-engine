@@ -18,7 +18,7 @@ pub fn card() -> CardDefinition {
                 Effect::if_else(
                     Condition::Matches {
                         what: equipped(),
-                        filter: ObjectFilter::creature().subtype("Vampire"),
+                        filter: ObjectFilter::permanent().subtype("Vampire"),
                     },
                     put_counters(equipped(), CounterKind::PlusOnePlusOne, 2),
                     put_counters(equipped(), CounterKind::PlusOnePlusOne, 1),

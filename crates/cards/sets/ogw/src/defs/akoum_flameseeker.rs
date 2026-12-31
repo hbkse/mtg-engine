@@ -19,7 +19,7 @@ pub fn card() -> CardDefinition {
         Ability::activated(
             vec![
                 Cost::Tap,
-                Cost::tap_matching(ObjectFilter::creature()
+                Cost::tap_matching(ObjectFilter::permanent()
                         .subtype("Ally")
                         .you_control()
                         .tapped(false)

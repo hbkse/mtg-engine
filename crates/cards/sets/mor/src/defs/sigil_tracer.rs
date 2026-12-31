@@ -20,7 +20,7 @@ pub fn card() -> CardDefinition {
             vec![
                 mana("{1}{U}"),
                 // Rule 302.6: no {T} symbol, so summoning sickness doesn't apply.
-                Cost::tap_matching(ObjectFilter::creature()
+                Cost::tap_matching(ObjectFilter::permanent()
                         .subtype("Wizard")
                         .you_control()
                         .tapped(false), 2),

@@ -16,7 +16,7 @@ pub fn card() -> CardDefinition {
                 Effect::if_else(
                     Condition::you_are_the_monarch(),
                     Effect::Pump {
-                        what: Objects::Matching(creatures_you_control().subtype("Sliver")),
+                        what: Objects::Matching(ObjectFilter::permanent().you_control().subtype("Sliver")),
                         power: Amount::Fixed(1),
                         toughness: Amount::Fixed(1),
                     },

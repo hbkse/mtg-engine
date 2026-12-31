@@ -10,7 +10,7 @@ use mtg_engine_core::target::ObjectFilter;
 // When this enchantment enters, create a 2/2 black Skeleton Pirate creature token.
 // At the beginning of your end step, if you descended this turn, you may pay 1 life. If you do, return this enchantment to its owner's hand. (You descended if a permanent card was put into your graveyard from anywhere.)
 pub fn card() -> CardDefinition {
-    let skeletons = || creatures_you_control().subtype("Skeleton");
+    let skeletons = || ObjectFilter::permanent().you_control().subtype("Skeleton");
     CardDefinition::enchantment(CORPSES_OF_THE_LOST, "Corpses of the Lost", "{2}{B}")
         .with_ability(Ability::anthem(skeletons(), 1, 0))
         .with_ability(Ability::grant(skeletons(), Keyword::Haste))

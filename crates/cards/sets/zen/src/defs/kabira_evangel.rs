@@ -23,7 +23,7 @@ pub fn card() -> CardDefinition {
                 effect: Box::new(Effect::seq(vec![
                     Effect::ChooseColor,
                     Effect::gain_ability(
-                        Objects::Matching(ObjectFilter::creature().you_control().subtype("Ally")),
+                        Objects::Matching(ObjectFilter::permanent().you_control().subtype("Ally")),
                         Ability::ProtectionFrom(
                             ObjectFilter::in_zone(FilterZone::Any).chosen_color(),
                         ),

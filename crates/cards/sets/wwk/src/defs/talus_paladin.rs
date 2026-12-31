@@ -22,7 +22,7 @@ pub fn card() -> CardDefinition {
             Effect::seq(vec![
                 Effect::Optional {
                     effect: Box::new(Effect::gain_keyword(
-                        Objects::Matching(ObjectFilter::creature().you_control().subtype("Ally")),
+                        Objects::Matching(ObjectFilter::permanent().you_control().subtype("Ally")),
                         Keyword::Lifelink,
                     )),
                 },

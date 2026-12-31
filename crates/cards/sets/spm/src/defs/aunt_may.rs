@@ -18,7 +18,7 @@ pub fn card() -> CardDefinition {
                     Effect::when(
                         Condition::Matches {
                             what: Objects::Triggering,
-                            filter: ObjectFilter::creature().subtype("Spider"),
+                            filter: ObjectFilter::permanent().subtype("Spider"),
                         },
                         plus_one_counter(Objects::Triggering),
                     ),

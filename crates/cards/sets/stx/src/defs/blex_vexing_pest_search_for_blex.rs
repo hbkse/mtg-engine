@@ -21,7 +21,8 @@ pub fn card() -> CardDefinition {
     )
     .legendary()
     .with_ability(Ability::Static(StaticAbility::ModifyPowerToughness {
-        filter: creatures_you_control()
+        filter: ObjectFilter::permanent()
+            .you_control()
             .subtype("Pest")
             .subtype("Bat")
             .subtype("Insect")

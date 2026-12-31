@@ -14,7 +14,7 @@ pub fn card() -> CardDefinition {
             Effect::when(
                 Condition::Matches {
                     what: Objects::Target(0),
-                    filter: ObjectFilter::creature().subtype("Spider"),
+                    filter: ObjectFilter::permanent().subtype("Spider"),
                 },
                 Effect::gain_life(2),
             ),

@@ -17,7 +17,7 @@ pub fn card() -> CardDefinition {
         filter: ObjectFilter::attached_self(),
         // "Eldrazi Scions": creatures with both subtypes.
         restriction: Restriction::CantBeBlockedBy(
-            ObjectFilter::creature()
+            ObjectFilter::permanent()
                 .subtype("Eldrazi")
                 .with(Predicate::Subtype(vec!["Scion".into()])),
         ),

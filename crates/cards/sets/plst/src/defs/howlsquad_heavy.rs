@@ -13,7 +13,7 @@ use mtg_engine_core::turn::Step;
 // At the beginning of combat on your turn, create a 1/1 red Goblin creature token. That token attacks this combat if able.
 // Max speed — {T}: Add {R} for each Goblin you control.
 pub fn card() -> CardDefinition {
-    let goblins = || ObjectFilter::creature().subtype("Goblin").you_control();
+    let goblins = || ObjectFilter::permanent().subtype("Goblin").you_control();
     CardDefinition::creature(
         HOWLSQUAD_HEAVY,
         "Howlsquad Heavy",

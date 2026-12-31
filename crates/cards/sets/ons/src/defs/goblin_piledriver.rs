@@ -24,7 +24,7 @@ pub fn card() -> CardDefinition {
             what: Objects::This,
             power: Amount::Scaled(
                 Box::new(count(
-                    ObjectFilter::creature()
+                    ObjectFilter::permanent()
                         .subtype("Goblin")
                         .attacking()
                         .other(),

@@ -33,7 +33,7 @@ pub fn card() -> CardDefinition {
             Ability::activated(
                 vec![mana("{1}"), Cost::Tap],
                 vec![TargetSpec::object(
-                    ObjectFilter::creature()
+                    ObjectFilter::permanent()
                         .subtype("Assembly-Worker")
                         .attacking(),
                 )],

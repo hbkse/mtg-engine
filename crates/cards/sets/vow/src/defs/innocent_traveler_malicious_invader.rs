@@ -46,7 +46,7 @@ pub fn card() -> CardDefinition {
         .with_color_indicator(&[Color::Black])
         .with_keywords(&[Keyword::Flying])
         .with_ability(Ability::as_long_as(
-            one_exists(ObjectFilter::creature().subtype("Human").opponent_controls()),
+            one_exists(ObjectFilter::permanent().subtype("Human").opponent_controls()),
             StaticAbility::ModifyPowerToughness {
                 filter: ObjectFilter::attached_self(),
                 power: Amount::Fixed(2),

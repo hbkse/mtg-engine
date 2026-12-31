@@ -37,7 +37,7 @@ pub fn card() -> CardDefinition {
         Ability::activated(
             vec![Cost::Tap],
             vec![TargetSpec::object(
-                ObjectFilter::creature()
+                ObjectFilter::permanent()
                     .attacking()
                     .subtype("Elf")
                     .you_control(),

@@ -3,6 +3,7 @@ use crate::ids::DWYNEN_GILT_LEAF_DAEN;
 use mtg_engine_core::ability::{Ability, Keyword::*};
 use mtg_engine_core::card::CardDefinition;
 use mtg_engine_core::effect::{Aggregate, Amount, Effect, Objects, PlayerRef};
+use mtg_engine_core::target::ObjectFilter;
 
 // Dwynen, Gilt-Leaf Daen: Reach. Other Elf creatures you control get +1/+1. Whenever Dwynen attacks, you gain 1 life for each attacking Elf you control.
 pub fn card() -> CardDefinition {
@@ -25,7 +26,12 @@ pub fn card() -> CardDefinition {
         Ability::when_attacks(Effect::GainLife {
             player: PlayerRef::Controller,
             amount: Amount::Aggregate {
-                over: Objects::Matching(creatures_you_control().subtype("Elf").attacking()),
+                over: Objects::Matching(
+                    ObjectFilter::permanent()
+                        .you_control()
+                        .subtype("Elf")
+                        .attacking(),
+                ),
                 what: Aggregate::Count,
             },
         })

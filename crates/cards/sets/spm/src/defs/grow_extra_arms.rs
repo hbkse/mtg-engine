@@ -13,7 +13,7 @@ pub fn card() -> CardDefinition {
             per: None,
             condition: Some(Condition::Matches {
                 what: Objects::Target(0),
-                filter: ObjectFilter::creature().subtype("Spider"),
+                filter: ObjectFilter::permanent().subtype("Spider"),
             }),
         })
         .spell(vec![TargetSpec::creature()], Effect::pump(0, 4, 4))

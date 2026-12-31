@@ -18,7 +18,7 @@ pub fn card() -> CardDefinition {
     )
     .with_ability(Ability::Static(StaticAbility::Restriction {
         filter: ObjectFilter::attached_self(),
-        restriction: Restriction::CantBeBlockedBy(ObjectFilter::creature().subtype("Glimmer")),
+        restriction: Restriction::CantBeBlockedBy(ObjectFilter::permanent().subtype("Glimmer")),
     }))
     .with_ability(survival(
         vec![],

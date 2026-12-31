@@ -11,7 +11,7 @@ pub fn card() -> CardDefinition {
     let that_giant = || ObjectFilter::permanent().with(Predicate::IsTarget(0));
     CardDefinition::sorcery(FIRE_GIANTS_FURY, "Fire Giant's Fury", "{1}{R}").spell(
         vec![TargetSpec::object(
-            ObjectFilter::creature().subtype("Giant").you_control(),
+            ObjectFilter::permanent().subtype("Giant").you_control(),
         )],
         Effect::seq(vec![
             pump_and_grant(0, 2, 2, Keyword::Trample),

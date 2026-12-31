@@ -29,7 +29,7 @@ fn cohort_cost() -> Vec<Cost> {
     vec![
         Cost::Tap,
         Cost::tap_matching(
-            ObjectFilter::creature()
+            ObjectFilter::permanent()
                 .subtype("Ally")
                 .you_control()
                 .tapped(false)

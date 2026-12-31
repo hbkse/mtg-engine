@@ -5,13 +5,14 @@ use mtg_engine_core::ability::{Ability, Keyword::*};
 use mtg_engine_core::card::CardDefinition;
 use mtg_engine_core::effect::{Amount, CardDestination, CharacteristicChanges, Effect, Objects};
 use mtg_engine_core::state::ContinuousEffectKind;
+use mtg_engine_core::target::ObjectFilter;
 
 // Down in the Valley: (As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)
 // I — Search your library for a basic land card, reveal it, put it into your hand, then shuffle.
 // II — This Saga gains "Landfall — Whenever a land you control enters, create a 1/1 green Elf creature token."
 // III, IV — Elves you control get +1/+0 and gain vigilance until end of turn.
 pub fn card() -> CardDefinition {
-    let elves = || creatures_you_control().subtype("Elf");
+    let elves = || ObjectFilter::permanent().you_control().subtype("Elf");
     CardDefinition::saga(DOWN_IN_THE_VALLEY, "Down in the Valley", "{2}{G}")
         .with_ability(
             Ability::chapter(&[1], vec![], search_basic_lands(1, CardDestination::Hand))

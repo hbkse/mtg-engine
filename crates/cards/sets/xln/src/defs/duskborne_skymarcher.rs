@@ -21,7 +21,7 @@ pub fn card() -> CardDefinition {
         Ability::activated(
             vec![mana("{W}"), Cost::Tap],
             vec![TargetSpec::object(
-                ObjectFilter::creature().attacking().subtype("Vampire"),
+                ObjectFilter::permanent().attacking().subtype("Vampire"),
             )],
             Effect::pump(0, 1, 1),
         )

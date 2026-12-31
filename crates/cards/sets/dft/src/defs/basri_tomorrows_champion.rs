@@ -10,7 +10,7 @@ use mtg_engine_core::target::ObjectFilter;
 // Cycling {2}{W} ({2}{W}, Discard this card: Draw a card.)
 // When you cycle this card, Cats you control gain hexproof and indestructible until end of turn.
 pub fn card() -> CardDefinition {
-    let cats = || Objects::Matching(ObjectFilter::creature().subtype("Cat").you_control());
+    let cats = || Objects::Matching(ObjectFilter::permanent().subtype("Cat").you_control());
     CardDefinition::creature(
         BASRI_TOMORROWS_CHAMPION,
         "Basri, Tomorrow's Champion",

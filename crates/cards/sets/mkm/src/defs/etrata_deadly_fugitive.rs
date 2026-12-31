@@ -62,7 +62,7 @@ less: 0,
     .with_ability(
         Ability::triggered(
             Trigger::deals_damage(
-                ObjectFilter::creature().subtype("Assassin").you_control(),
+                ObjectFilter::permanent().subtype("Assassin").you_control(),
                 Some(true),
                 DamageRecipient::Player(Who::Opponent),
             ),

@@ -4,6 +4,7 @@ use mtg_engine_core::ability::*;
 use mtg_engine_core::card::*;
 use mtg_engine_core::effect::*;
 use mtg_engine_core::mana::*;
+use mtg_engine_core::target::ObjectFilter;
 
 // Joraga Treespeaker: Level up {1}{G} ({1}{G}: Put a level counter on this. Level up only as a sorcery.)
 // LEVEL 1-4
@@ -37,7 +38,7 @@ pub fn card() -> CardDefinition {
         1,
         4,
         vec![Ability::Static(StaticAbility::GrantAbility {
-            filter: creatures_you_control().subtype("Elf"),
+            filter: ObjectFilter::permanent().you_control().subtype("Elf"),
             ability: Box::new(gg()),
         })],
     )

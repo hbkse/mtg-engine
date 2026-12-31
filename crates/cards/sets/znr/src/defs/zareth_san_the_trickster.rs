@@ -24,7 +24,7 @@ pub fn card() -> CardDefinition {
             vec![
                 mana("{2}{U}{B}"),
                 Cost::return_permanent(
-                    creatures_you_control()
+                    ObjectFilter::permanent().you_control()
                         .subtype("Rogue")
                         .attacking()
                         .unblocked(),

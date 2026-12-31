@@ -3,6 +3,7 @@ use crate::ids::VILLAGE_WATCH_VILLAGE_REAVERS;
 use mtg_engine_core::ability::{Ability, Keyword};
 use mtg_engine_core::card::CardDefinition;
 use mtg_engine_core::mana::Color;
+use mtg_engine_core::target::ObjectFilter;
 use mtg_engine_core::target::Predicate;
 
 // Village Watch: Haste
@@ -31,7 +32,9 @@ pub fn card() -> CardDefinition {
         )
         .with_color_indicator(&[Color::Red])
         .with_ability(Ability::grant(
-            creatures_you_control().with(Predicate::Subtype(strings(&["Wolf", "Werewolf"]))),
+            ObjectFilter::permanent()
+                .you_control()
+                .with(Predicate::Subtype(strings(&["Wolf", "Werewolf"]))),
             Keyword::Haste,
         ))
         .with_ability(Ability::nightbound()),

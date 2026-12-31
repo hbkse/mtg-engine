@@ -14,7 +14,9 @@ pub fn card() -> CardDefinition {
             .also_type(CardType::Artifact)
             .with_ability(Ability::Static(StaticAbility::Restriction {
                 filter: ObjectFilter::attached_self(),
-                restriction: Restriction::CantBeBlockedBy(ObjectFilter::creature().subtype("Wall")),
+                restriction: Restriction::CantBeBlockedBy(
+                    ObjectFilter::permanent().subtype("Wall"),
+                ),
             })),
         4,
         "four",

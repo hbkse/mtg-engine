@@ -9,7 +9,7 @@ use mtg_engine_core::target::ObjectFilter;
 pub fn card() -> CardDefinition {
     CardDefinition::creature(PACK_LEADER, "Pack Leader", "{1}{W}", &["Dog"], 2, 2)
         .with_ability(Ability::anthem(
-            ObjectFilter::creature().subtype("Dog").you_control().other(),
+            ObjectFilter::permanent().subtype("Dog").you_control().other(),
             1,
             1,
         ))

@@ -23,7 +23,9 @@ pub fn card() -> CardDefinition {
                 ),
                 (
                     vec![
-                        TargetSpec::object(creatures_you_control().subtype("Vampire")),
+                        TargetSpec::object(
+                            ObjectFilter::permanent().you_control().subtype("Vampire"),
+                        ),
                         TargetSpec::object(ObjectFilter::creature().other_than_target(0)),
                     ],
                     Effect::DealDamage {

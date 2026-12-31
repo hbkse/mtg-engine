@@ -39,7 +39,7 @@ pub fn card() -> CardDefinition {
         Ability::activated(
             vec![mana("{1}{B}")],
             vec![TargetSpec::object(
-                ObjectFilter::creature().subtype("Rat").you_control().attacking(),
+                ObjectFilter::permanent().subtype("Rat").you_control().attacking(),
             )],
             Effect::gain_keyword(Objects::Target(0), Deathtouch),
         )

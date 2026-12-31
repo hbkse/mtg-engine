@@ -10,7 +10,7 @@ use mtg_engine_core::target::ObjectFilter;
 // Delirium — As long as there are four or more card types among cards in your graveyard, Insects and Spiders you control get +1/+1 and have deathtouch.
 pub fn card() -> CardDefinition {
     let insects_and_spiders = || {
-        ObjectFilter::creature()
+        ObjectFilter::permanent()
             .subtype("Insect")
             .subtype("Spider")
             .you_control()

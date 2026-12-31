@@ -20,7 +20,7 @@ pub fn card() -> CardDefinition {
     .legendary()
     .with_ability(
         Ability::triggered(
-            Trigger::dies(ObjectFilter::creature().subtype("Saproling").you_control()),
+            Trigger::dies(ObjectFilter::permanent().subtype("Saproling").you_control()),
             vec![],
             Effect::seq(vec![
                 Effect::DealDamage {

@@ -18,7 +18,7 @@ pub fn card() -> CardDefinition {
     )
     .with_keywords(&[Keyword::Flying])
     .with_ability(graveyard_ability(
-        vec![Cost::tap_matching(ObjectFilter::creature()
+        vec![Cost::tap_matching(ObjectFilter::permanent()
                 .subtype("Vampire")
                 .you_control()
                 .tapped(false), 3)],

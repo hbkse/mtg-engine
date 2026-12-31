@@ -35,7 +35,7 @@ pub fn card() -> CardDefinition {
                 vec![mana("{1}"), Cost::SacrificeThis],
                 vec![TargetSpec::with_filter(TargetFilter::AnyOf(vec![
                     TargetFilter::PlayerOrPlaneswalker,
-                    TargetFilter::Object(ObjectFilter::creature().subtype("Sliver")),
+                    TargetFilter::Object(ObjectFilter::permanent().subtype("Sliver")),
                 ]))],
                 DamageShield::to(DamageTo::Target(0))
                     .next(Amount::Fixed(1))

@@ -36,7 +36,7 @@ pub fn card() -> CardDefinition {
         Ability::activated_sorcery(
             vec![mana("{W}{W}{W}"), Cost::Tap, Cost::ExileThis],
             vec![TargetSpec::object(
-                ObjectFilter::creature().subtype("Angel"),
+                ObjectFilter::permanent().subtype("Angel"),
             )],
             Effect::seq(vec![
                 put_counters(Objects::Target(0), named("enlightened"), 1),

@@ -4,6 +4,7 @@ use mtg_engine_core::ability::Ability;
 use mtg_engine_core::card::CardDefinition;
 use mtg_engine_core::effect::{Amount, Effect, ManaProduce};
 use mtg_engine_core::mana::ManaType;
+use mtg_engine_core::target::ObjectFilter;
 use mtg_engine_core::target::TargetSpec;
 
 // Chandra, Novice Pyromancer: +1: Elementals you control get +2/+0 until end of turn.
@@ -23,7 +24,7 @@ pub fn card() -> CardDefinition {
             1,
             vec![],
             pump_all(
-                creatures_you_control().subtype("Elemental"),
+                ObjectFilter::permanent().you_control().subtype("Elemental"),
                 Amount::Fixed(2),
             ),
         )

@@ -10,7 +10,7 @@ use mtg_engine_core::turn::Step;
 // Heroes you control get +2/+2.
 // At the beginning of each end step, if you attacked with a Hero this turn or a Hero entered the battlefield under your control this turn, draw a card.
 pub fn card() -> CardDefinition {
-    let hero = || ObjectFilter::creature().subtype("Hero");
+    let hero = || ObjectFilter::permanent().subtype("Hero");
     CardDefinition::enchantment(AVENGERS_ASSEMBLE, "Avengers Assemble!", "{4}{W}")
         .with_keywords(&[Keyword::Flash])
         .with_ability(Ability::anthem(hero().you_control(), 2, 2))

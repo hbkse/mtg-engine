@@ -6,7 +6,7 @@ use mtg_engine_core::target::{ControllerFilter, FilterZone, ObjectFilter};
 // Kopala, Warden of Waves: Spells your opponents cast that target a Merfolk you control cost {2} more to cast.
 // Abilities your opponents activate that target a Merfolk you control cost {2} more to activate.
 pub fn card() -> CardDefinition {
-    let merfolk = ObjectFilter::creature().subtype("Merfolk").you_control();
+    let merfolk = ObjectFilter::permanent().subtype("Merfolk").you_control();
     CardDefinition::creature(
         KOPALA_WARDEN_OF_WAVES,
         "Kopala, Warden of Waves",

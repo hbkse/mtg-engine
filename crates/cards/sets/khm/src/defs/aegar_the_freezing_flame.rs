@@ -32,8 +32,8 @@ pub fn card() -> CardDefinition {
                 filter: ObjectFilter::in_zone(FilterZone::Any).events_this_turn(
                     EventFilter::new(EventKind::DamageDealt)
                         .source(ObjectFilter::in_zone(FilterZone::Any).any_of(vec![
-                            ObjectFilter::creature().subtype("Giant"),
-                            ObjectFilter::creature().subtype("Wizard"),
+                            ObjectFilter::permanent().subtype("Giant"),
+                            ObjectFilter::permanent().subtype("Wizard"),
                             ObjectFilter::spell(),
                         ]))
                         .with(EventPredicate::SourceControlledThen(Who::You)),

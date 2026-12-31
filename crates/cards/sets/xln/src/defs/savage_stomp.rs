@@ -15,7 +15,7 @@ pub fn card() -> CardDefinition {
             per: None,
             condition: Some(Condition::Matches {
                 what: Objects::Target(0),
-                filter: creatures_you_control().subtype("Dinosaur"),
+                filter: ObjectFilter::permanent().you_control().subtype("Dinosaur"),
             }),
         })
         .spell(

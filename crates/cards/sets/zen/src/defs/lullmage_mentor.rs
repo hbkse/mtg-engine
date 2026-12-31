@@ -32,7 +32,7 @@ pub fn card() -> CardDefinition {
     )
     .with_ability(
         Ability::activated(
-            vec![Cost::tap_matching(ObjectFilter::creature().subtype("Merfolk").you_control(), 7)],
+            vec![Cost::tap_matching(ObjectFilter::permanent().subtype("Merfolk").you_control(), 7)],
             vec![mtg_engine_core::target::TargetSpec::spell()],
             Effect::counter(0),
         )

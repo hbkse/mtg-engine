@@ -3,13 +3,14 @@ use crate::ids::SOARING_THOUGHT_THIEF;
 use mtg_engine_core::ability::{Ability, Keyword::*, StaticAbility, Trigger, Who};
 use mtg_engine_core::card::CardDefinition;
 use mtg_engine_core::effect::{Amount, Effect, PlayerRef};
+use mtg_engine_core::target::ObjectFilter;
 
 // Soaring Thought-Thief: Flash
 // Flying
 // As long as an opponent has eight or more cards in their graveyard, Rogues you control get +1/+0.
 // Whenever one or more Rogues you control attack, each opponent mills two cards.
 pub fn card() -> CardDefinition {
-    let rogues = || creatures_you_control().subtype("Rogue");
+    let rogues = || ObjectFilter::permanent().you_control().subtype("Rogue");
     CardDefinition::creature(
         SOARING_THOUGHT_THIEF,
         "Soaring Thought-Thief",

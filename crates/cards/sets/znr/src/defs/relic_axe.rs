@@ -10,7 +10,7 @@ use mtg_engine_core::target::{ObjectFilter, TargetSpec};
 pub fn card() -> CardDefinition {
     let warrior = || Condition::Matches {
         what: Objects::Attached,
-        filter: ObjectFilter::creature().subtype("Warrior"),
+        filter: ObjectFilter::permanent().subtype("Warrior"),
     };
     let pt = |p: i32, t: i32| StaticAbility::ModifyPowerToughness {
         filter: ObjectFilter::attached(),

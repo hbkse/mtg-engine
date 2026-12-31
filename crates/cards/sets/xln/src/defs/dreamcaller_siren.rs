@@ -28,7 +28,7 @@ pub fn card() -> CardDefinition {
     .with_ability(
         Ability::triggered_if(
             Trigger::this_enters(),
-            you_control_one(ObjectFilter::creature().subtype("Pirate").other().you_control()),
+            you_control_one(ObjectFilter::permanent().subtype("Pirate").other().you_control()),
             vec![TargetSpec::object(nonland_permanent()).up_to(Amount::Fixed(2))],
             Effect::Tap(Objects::EachTarget),
         )

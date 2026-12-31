@@ -18,7 +18,7 @@ pub fn card() -> CardDefinition {
     .legendary()
     .with_ability(
         Ability::triggered(
-            Trigger::attack_with(Who::You, ObjectFilter::creature().subtype("Elf"), 1),
+            Trigger::attack_with(Who::You, ObjectFilter::permanent().subtype("Elf"), 1),
             vec![],
             Effect::scry(1),
         )

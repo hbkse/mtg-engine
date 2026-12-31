@@ -19,7 +19,7 @@ pub fn card() -> CardDefinition {
     .legendary()
     .with_ability(Ability::riot())
     .with_ability(Ability::Static(StaticAbility::GrantAbility {
-        filter: ObjectFilter::creature()
+        filter: ObjectFilter::permanent()
             .subtype("Spider")
             .you_control()
             .other(),

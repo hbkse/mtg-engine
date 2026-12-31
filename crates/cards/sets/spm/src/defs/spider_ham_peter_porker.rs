@@ -24,7 +24,7 @@ pub fn card() -> CardDefinition {
             .with_text("When Spider-Ham enters, create a Food token."),
     )
     .with_ability(Ability::anthem(
-        ObjectFilter::creature()
+        ObjectFilter::permanent()
             .you_control()
             .other()
             .with(Predicate::Subtype(strings(&[

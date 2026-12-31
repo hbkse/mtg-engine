@@ -3,6 +3,7 @@ use crate::ids::KRUGE_GENESIS_SEEKER;
 use mtg_engine_core::ability::{Ability, Trigger};
 use mtg_engine_core::card::CardDefinition;
 use mtg_engine_core::effect::{Effect, Objects};
+use mtg_engine_core::target::ObjectFilter;
 
 // Kruge, Genesis Seeker: Whenever Kruge attacks, attacking Klingons you control get +1/+1 until end of turn.
 pub fn card() -> CardDefinition {
@@ -20,7 +21,12 @@ pub fn card() -> CardDefinition {
             Trigger::this_attacks(),
             vec![],
             Effect::pump(
-                Objects::Matching(creatures_you_control().subtype("Klingon").attacking()),
+                Objects::Matching(
+                    ObjectFilter::permanent()
+                        .you_control()
+                        .subtype("Klingon")
+                        .attacking(),
+                ),
                 1,
                 1,
             ),

@@ -33,7 +33,7 @@ pub fn card() -> CardDefinition {
         .with_color_indicator(&[Color::Red])
         .with_keywords(&[Keyword::DoubleStrike])
         .with_ability(Ability::grant(
-            ObjectFilter::creature().you_control().subtype("Werewolf"),
+            ObjectFilter::permanent().you_control().subtype("Werewolf"),
             Keyword::Menace,
         ))
         .with_ability(werewolf_transform_back()),

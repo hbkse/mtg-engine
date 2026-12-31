@@ -20,7 +20,7 @@ pub fn card() -> CardDefinition {
         .with_ability(Ability::Static(StaticAbility::Restriction {
             filter: ObjectFilter::attached().attacking(),
             restriction: Restriction::MustBeBlockedByIfAble(
-                ObjectFilter::creature().subtype("Dalek"),
+                ObjectFilter::permanent().subtype("Dalek"),
             ),
         }))
         .with_ability(Ability::EquipQuality {

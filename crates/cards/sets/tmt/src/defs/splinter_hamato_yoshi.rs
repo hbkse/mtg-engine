@@ -2,6 +2,7 @@ use crate::helpers::*;
 use crate::ids::SPLINTER_HAMATO_YOSHI;
 use mtg_engine_core::ability::{Ability, Keyword};
 use mtg_engine_core::card::CardDefinition;
+use mtg_engine_core::target::ObjectFilter;
 
 // Splinter, Hamato Yoshi: Sneak {B} (You may cast this spell for {B} if you also return an unblocked attacker you control to hand during the declare blockers step. He enters tapped and attacking.)
 // Menace (This creature can't be blocked except by two or more creatures.)
@@ -19,7 +20,10 @@ pub fn card() -> CardDefinition {
     .with_ability(Ability::sneak("{B}"))
     .with_keywords(&[Keyword::Menace])
     .with_ability(Ability::anthem(
-        creatures_you_control().subtype("Ninja").other(),
+        ObjectFilter::permanent()
+            .you_control()
+            .subtype("Ninja")
+            .other(),
         1,
         1,
     ))

@@ -39,7 +39,7 @@ pub fn card() -> CardDefinition {
     )
     .with_ability(
         Ability::triggered(
-            Trigger::dies(goblin_orc_or_army(ObjectFilter::creature()).other()),
+            Trigger::dies(goblin_orc_or_army(ObjectFilter::permanent()).other()),
             vec![],
             may_play_top(1, None, PlayUntil::EndOfYourNextTurn),
         )

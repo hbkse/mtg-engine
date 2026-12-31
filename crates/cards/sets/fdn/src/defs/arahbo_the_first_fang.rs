@@ -18,7 +18,7 @@ pub fn card() -> CardDefinition {
     )
     .legendary()
     .with_ability(Ability::anthem(
-        ObjectFilter::creature()
+        ObjectFilter::permanent()
             .subtype("Cat")
             .you_control()
             .other(),

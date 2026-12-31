@@ -21,7 +21,7 @@ pub fn card() -> CardDefinition {
     .legendary()
     .with_ability(Ability::sneak("{W}{B}"))
     .with_ability(Ability::grant(
-        creatures_you_control().attacking().subtype("Ninja"),
+        ObjectFilter::permanent().you_control().attacking().subtype("Ninja"),
         Keyword::Deathtouch,
     ))
     .with_ability(

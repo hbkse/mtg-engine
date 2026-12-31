@@ -36,7 +36,7 @@ pub fn card() -> CardDefinition {
         Ability::triggered(
             landfall(),
             vec![TargetSpec::object(
-                creatures_you_control().subtype("Plant"),
+                ObjectFilter::permanent().you_control().subtype("Plant"),
             )],
             Effect::PutCounters {
                 on: Objects::Target(0),

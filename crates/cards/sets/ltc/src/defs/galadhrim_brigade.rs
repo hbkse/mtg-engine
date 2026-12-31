@@ -24,7 +24,7 @@ pub fn card() -> CardDefinition {
     )
     .squad("{1}{G}")
     .with_ability(Ability::anthem(
-        ObjectFilter::creature()
+        ObjectFilter::permanent()
             .subtype("Elf")
             .you_control()
             .other(),

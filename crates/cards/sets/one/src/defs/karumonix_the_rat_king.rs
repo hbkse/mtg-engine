@@ -20,7 +20,7 @@ pub fn card() -> CardDefinition {
     .legendary()
     .with_ability(Ability::toxic(1))
     .with_ability(Ability::Static(StaticAbility::GrantAbility {
-        filter: creatures_you_control().subtype("Rat").other(),
+        filter: ObjectFilter::permanent().you_control().subtype("Rat").other(),
         ability: Box::new(Ability::toxic(1)),
     }))
     .with_ability(

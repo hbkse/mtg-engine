@@ -10,7 +10,7 @@ use mtg_engine_core::target::*;
 // {2}{W}{B}: Exile target card from a graveyard. If it was a creature card, create a 1/1 white Human Soldier creature token.
 pub fn card() -> CardDefinition {
     CardDefinition::creature(GENERALS_ENFORCER, "General's Enforcer", "{W}{B}", &["Human", "Soldier"], 2, 3)
-    .with_ability(Ability::grant(creatures_you_control().subtype("Human").supertype(Supertype::Legendary), Keyword::Indestructible))
+    .with_ability(Ability::grant(ObjectFilter::permanent().you_control().subtype("Human").supertype(Supertype::Legendary), Keyword::Indestructible))
     .with_ability(Ability::activated(
         vec![mana("{2}{W}{B}")],
         vec![TargetSpec::object(ObjectFilter::card_in_graveyard().for_any_player())],

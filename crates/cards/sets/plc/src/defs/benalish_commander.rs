@@ -11,7 +11,7 @@ use mtg_engine_core::target::ObjectFilter;
 // Suspend X—{X}{W}{W}. X can't be 0.
 // Whenever a time counter is removed from this card while it's exiled, create a 1/1 white Soldier creature token.
 pub fn card() -> CardDefinition {
-    let soldiers = || count(creatures_you_control().subtype("Soldier"));
+    let soldiers = || count(ObjectFilter::permanent().you_control().subtype("Soldier"));
     CardDefinition::creature(
         BENALISH_COMMANDER,
         "Benalish Commander",

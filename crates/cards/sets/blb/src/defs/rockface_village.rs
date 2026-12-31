@@ -25,7 +25,7 @@ pub fn card() -> CardDefinition {
             Ability::activated_sorcery(
                 vec![mana("{R}"), Cost::Tap],
                 vec![TargetSpec::object(
-                    ObjectFilter::creature()
+                    ObjectFilter::permanent()
                         .you_control()
                         .subtype("Lizard")
                         .subtype("Mouse")

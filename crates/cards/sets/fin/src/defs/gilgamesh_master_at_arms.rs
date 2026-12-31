@@ -51,7 +51,7 @@ pub fn card() -> CardDefinition {
                             },
                             Effect::ChooseObjects {
                                 chooser: PlayerRef::Controller,
-                                filter: ObjectFilter::creature().you_control().subtype("Samurai"),
+                                filter: ObjectFilter::permanent().you_control().subtype("Samurai"),
                                 count: Amount::Fixed(1),
                                 add_to_chosen: true,
                                 per_type: false,
@@ -63,7 +63,7 @@ pub fn card() -> CardDefinition {
                                     ObjectFilter::permanent().subtype("Equipment").among(Objects::named("chosen")),
                                 ),
                                 to: Objects::Matching(
-                                    ObjectFilter::creature().subtype("Samurai").among(Objects::named("chosen")),
+                                    ObjectFilter::permanent().subtype("Samurai").among(Objects::named("chosen")),
                                 ),
                             },
                         ])),

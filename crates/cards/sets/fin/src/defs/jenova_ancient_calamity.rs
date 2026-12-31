@@ -4,6 +4,7 @@ use mtg_engine_core::ability::{Ability, Trigger, Who};
 use mtg_engine_core::card::CardDefinition;
 use mtg_engine_core::effect::{Amount, Condition, Effect, Objects, PlayerRef, Quantity};
 use mtg_engine_core::state::ContinuousEffectKind;
+use mtg_engine_core::target::ObjectFilter;
 use mtg_engine_core::target::TargetSpec;
 use mtg_engine_core::turn::Step;
 
@@ -49,7 +50,7 @@ pub fn card() -> CardDefinition {
     )
     .with_ability(
         Ability::triggered_if(
-            Trigger::dies(creatures_you_control().subtype("Mutant")),
+            Trigger::dies(ObjectFilter::permanent().you_control().subtype("Mutant")),
             Condition::YourTurn,
             vec![],
             Effect::DrawCards {

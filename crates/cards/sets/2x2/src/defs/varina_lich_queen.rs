@@ -18,7 +18,7 @@ pub fn card() -> CardDefinition {
                 // number of Zombies in it, fixed then (the ruling).
                 Trigger::OneOrMore(
                     EventFilter::new(EventKind::Attacked)
-                        .object(ObjectFilter::creature().subtype("Zombie").you_control()),
+                        .object(ObjectFilter::permanent().subtype("Zombie").you_control()),
                 ),
                 vec![],
                 Effect::seq(vec![

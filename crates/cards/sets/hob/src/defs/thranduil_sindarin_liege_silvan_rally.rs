@@ -20,7 +20,10 @@ pub fn card() -> CardDefinition {
     )
     .legendary()
     .with_ability(Ability::anthem(
-        creatures_you_control().subtype("Elf").other(),
+        ObjectFilter::permanent()
+            .you_control()
+            .subtype("Elf")
+            .other(),
         1,
         1,
     ))

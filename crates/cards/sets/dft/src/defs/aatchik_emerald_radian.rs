@@ -39,7 +39,7 @@ pub fn card() -> CardDefinition {
     )
     .with_ability(
         Ability::triggered(
-            Trigger::dies(ObjectFilter::creature().you_control().subtype("Insect").other()),
+            Trigger::dies(ObjectFilter::permanent().you_control().subtype("Insect").other()),
             vec![],
             Effect::seq(vec![
                 plus_one_counter_on(Objects::This),

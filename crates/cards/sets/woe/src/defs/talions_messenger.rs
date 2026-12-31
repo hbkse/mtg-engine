@@ -20,7 +20,7 @@ pub fn card() -> CardDefinition {
     .with_keywords(&[Flying])
     .with_ability(
         Ability::triggered(
-            Trigger::attack_with(Who::You, ObjectFilter::creature().subtype("Faerie"), 1),
+            Trigger::attack_with(Who::You, ObjectFilter::permanent().subtype("Faerie"), 1),
             vec![],
             Effect::seq(vec![
                 loot(),

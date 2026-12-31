@@ -28,7 +28,7 @@ pub fn card() -> CardDefinition {
     )
     .with_ability(
         Ability::triggered(
-            Trigger::dies(this_or(ObjectFilter::creature().subtype("Elemental").you_control())),
+            Trigger::dies(this_or(ObjectFilter::permanent().subtype("Elemental").you_control())),
             vec![TargetSpec::any_target()],
             Effect::damage(3, 0),
         )

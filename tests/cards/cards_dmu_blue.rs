@@ -1585,3 +1585,52 @@ fn vodalian_hexcatcher_pumps_merfolk_and_taxes_a_spell() {
         "noncreature spells only"
     );
 }
+
+/// Rule 109.2: "Sacrifice a Merfolk" is any Merfolk permanent, a kindred
+/// enchantment too.
+#[test]
+fn vodalian_hexcatcher_sacrifices_a_merfolk_that_is_not_a_creature() {
+    let s = Scenario::new()
+        .active_player(P1)
+        .battlefield(P0, &[VODALIAN_HEXCATCHER, MERROW_COMMERCE, GLORIOUS_ANTHEM])
+        .hand(P1, &[LIGHTNING_BOLT])
+        .mana(P1, ManaType::Red, 1)
+        .build();
+    let hexcatcher = on_bf(&s, P0, &VODALIAN_HEXCATCHER);
+    let s = cast(
+        &s,
+        P1,
+        &LIGHTNING_BOLT,
+        vec![Target::Player(P0)],
+        Payment::from_pool(),
+    );
+    let s = act(&s, GameAction::pass(P1));
+    let bolt = spell_at(&s, 0);
+    let index = ability_index(&s, hexcatcher, "Counter target noncreature spell");
+    let sacrificing = |what: &OracleId| {
+        let payment = Payment {
+            additional: vec![AdditionalCost::Sacrifice(on_bf(&s, P0, what))],
+            ..Payment::default()
+        };
+        activate(
+            &s,
+            P0,
+            hexcatcher,
+            index,
+            vec![Target::Object(bolt)],
+            payment,
+        )
+    };
+    assert!(
+        sacrificing(&GLORIOUS_ANTHEM).is_err(),
+        "an enchantment that isn't a Merfolk"
+    );
+    let s = pay(
+        &resolve_top(&sacrificing(&MERROW_COMMERCE).unwrap()),
+        P1,
+        None,
+    );
+    assert!(s.find_in_graveyard(P0, &MERROW_COMMERCE).is_some());
+    assert!(s.find_in_graveyard(P1, &LIGHTNING_BOLT).is_some());
+    assert_eq!(s.player(P0).life, 20);
+}

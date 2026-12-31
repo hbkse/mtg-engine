@@ -51,7 +51,7 @@ pub fn card() -> CardDefinition {
             Effect::CreateEmblem {
                 player: PlayerRef::Controller,
                 abilities: vec![Ability::anthem(
-                    ObjectFilter::creature().subtype("Ninja").you_control(),
+                    ObjectFilter::permanent().subtype("Ninja").you_control(),
                     1,
                     1,
                 )],

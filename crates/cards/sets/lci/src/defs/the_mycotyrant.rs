@@ -4,6 +4,7 @@ use crate::token_ids;
 use mtg_engine_core::ability::{Ability, Keyword, StaticAbility, Trigger};
 use mtg_engine_core::card::CardDefinition;
 use mtg_engine_core::effect::{Amount, Effect, PlayerRef};
+use mtg_engine_core::target::ObjectFilter;
 
 // The Mycotyrant: Trample
 // The Mycotyrant's power and toughness are each equal to the number of creatures you control that are Fungi and/or Saprolings.
@@ -11,7 +12,8 @@ use mtg_engine_core::effect::{Amount, Effect, PlayerRef};
 pub fn card() -> CardDefinition {
     let fungi = || {
         count(
-            creatures_you_control()
+            ObjectFilter::permanent()
+                .you_control()
                 .subtype("Fungus")
                 .subtype("Saproling"),
         )

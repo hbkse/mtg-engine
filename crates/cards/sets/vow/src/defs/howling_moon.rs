@@ -14,7 +14,7 @@ pub fn card() -> CardDefinition {
         .with_ability(
             Ability::triggered(
                 Trigger::step_begins(Step::BeginningOfCombat, Who::You),
-                vec![TargetSpec::object(ObjectFilter::creature().subtype("Wolf").subtype("Werewolf").you_control())],
+                vec![TargetSpec::object(ObjectFilter::permanent().subtype("Wolf").subtype("Werewolf").you_control())],
                 Effect::pump(0, 2, 2),
             )
             .with_text("At the beginning of combat on your turn, target Wolf or Werewolf you control gets +2/+2 until end of turn."),

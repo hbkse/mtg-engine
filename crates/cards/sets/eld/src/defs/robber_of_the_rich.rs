@@ -49,7 +49,7 @@ pub fn card() -> CardDefinition {
                         // Rule 601.3: only during a turn you attacked with a Rogue.
                         condition: Some(Condition::Happened {
                             event: EventFilter::new(EventKind::Attacked)
-                                .object(creatures_you_control().subtype("Rogue")),
+                                .object(ObjectFilter::permanent().you_control().subtype("Rogue")),
                             window: Window::ThisTurn,
                         }),
                         ..Default::default()

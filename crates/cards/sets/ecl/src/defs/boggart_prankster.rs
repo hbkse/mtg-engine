@@ -3,6 +3,7 @@ use crate::ids::BOGGART_PRANKSTER;
 use mtg_engine_core::ability::{Ability, Trigger, Who};
 use mtg_engine_core::card::CardDefinition;
 use mtg_engine_core::effect::Effect;
+use mtg_engine_core::target::ObjectFilter;
 use mtg_engine_core::target::TargetSpec;
 
 // Boggart Prankster: Whenever you attack, target attacking Goblin you control gets +1/+0 until end of turn.
@@ -19,7 +20,7 @@ pub fn card() -> CardDefinition {
         Ability::triggered(
             Trigger::attack(Who::You, 1),
             vec![TargetSpec::object(
-                creatures_you_control().subtype("Goblin").attacking(),
+                ObjectFilter::permanent().you_control().subtype("Goblin").attacking(),
             )],
             Effect::pump(0, 1, 0),
         )

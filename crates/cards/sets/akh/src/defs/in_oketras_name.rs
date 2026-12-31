@@ -10,7 +10,7 @@ pub fn card() -> CardDefinition {
         vec![],
         Effect::seq(vec![
             Effect::Pump {
-                what: Objects::Matching(ObjectFilter::creature().subtype("Zombie").you_control()),
+                what: Objects::Matching(ObjectFilter::permanent().subtype("Zombie").you_control()),
                 power: Amount::Fixed(2),
                 toughness: Amount::Fixed(1),
             },

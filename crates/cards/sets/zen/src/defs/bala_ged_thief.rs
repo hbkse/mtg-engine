@@ -25,7 +25,7 @@ pub fn card() -> CardDefinition {
                 Effect::ChooseObjects {
                     chooser: PlayerRef::Target(0),
                     filter: their_hand(),
-                    count: count(ObjectFilter::creature().you_control().subtype("Ally")),
+                    count: count(ObjectFilter::permanent().you_control().subtype("Ally")),
                     add_to_chosen: false,
                     per_type: false,
                     up_to: false,

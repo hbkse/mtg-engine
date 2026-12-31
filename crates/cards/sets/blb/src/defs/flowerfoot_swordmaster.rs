@@ -19,7 +19,7 @@ pub fn card() -> CardDefinition {
     .with_ability(valiant(
         vec![],
         pump_all(
-            ObjectFilter::creature().subtype("Mouse").you_control(),
+            ObjectFilter::permanent().subtype("Mouse").you_control(),
             Amount::Fixed(1),
         ),
         "Valiant — Whenever this creature becomes the target of a spell or ability you control for the first time each turn, Mice you control get +1/+0 until end of turn.",

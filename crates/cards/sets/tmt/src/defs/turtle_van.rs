@@ -24,7 +24,7 @@ pub fn card() -> CardDefinition {
                     Effect::when(
                         Condition::Matches {
                             what: Objects::Target(0),
-                            filter: ObjectFilter::creature()
+                            filter: ObjectFilter::permanent()
                                 .subtype("Mutant")
                                 .subtype("Ninja")
                                 .subtype("Turtle"),

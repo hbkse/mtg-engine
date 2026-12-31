@@ -19,7 +19,7 @@ pub fn card() -> CardDefinition {
     )
     .legendary()
     .with_ability(Ability::grant(
-        creatures_you_control().subtype("Ox"),
+        ObjectFilter::permanent().you_control().subtype("Ox"),
         DoubleStrike,
     ))
     .with_ability(

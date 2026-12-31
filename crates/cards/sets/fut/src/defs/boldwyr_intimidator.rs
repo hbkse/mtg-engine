@@ -30,7 +30,7 @@ pub fn card() -> CardDefinition {
     )
     .with_ability(Ability::Static(StaticAbility::Restriction {
         filter: ObjectFilter::creature().subtype("Coward"),
-        restriction: Restriction::CantBlockCreatures(ObjectFilter::creature().subtype("Warrior")),
+        restriction: Restriction::CantBlockCreatures(ObjectFilter::permanent().subtype("Warrior")),
     }))
     .with_ability(
         Ability::activated(

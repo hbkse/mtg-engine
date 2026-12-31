@@ -2,6 +2,7 @@ use crate::helpers::*;
 use crate::ids::KIRK_MAN_OF_ACTION;
 use mtg_engine_core::ability::Ability;
 use mtg_engine_core::card::CardDefinition;
+use mtg_engine_core::target::ObjectFilter;
 
 // Kirk, Man of Action: Other Officers, Artificers, Doctors, Pilots, Scientists, and Spacecraft creatures you control get +2/+2.
 pub fn card() -> CardDefinition {
@@ -15,7 +16,8 @@ pub fn card() -> CardDefinition {
     )
     .legendary()
     .with_ability(Ability::anthem(
-        creatures_you_control()
+        ObjectFilter::permanent()
+            .you_control()
             .other()
             .subtype("Officer")
             .subtype("Artificer")

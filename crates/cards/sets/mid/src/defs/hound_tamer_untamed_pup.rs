@@ -49,7 +49,8 @@ pub fn card() -> CardDefinition {
         .with_color_indicator(&[Color::Green])
         .with_keywords(&[Keyword::Trample])
         .with_ability(Ability::grant(
-            creatures_you_control()
+            ObjectFilter::permanent()
+                .you_control()
                 .with(Predicate::Subtype(vec!["Wolf".into(), "Werewolf".into()]))
                 .other(),
             Keyword::Trample,

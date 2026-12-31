@@ -22,7 +22,7 @@ pub fn card() -> CardDefinition {
     .with_ability(
         Ability::triggered(
             Trigger::deals_damage(
-                ObjectFilter::creature().subtype("Human"),
+                ObjectFilter::permanent().subtype("Human"),
                 None,
                 DamageRecipient::Player(Who::You),
             ),

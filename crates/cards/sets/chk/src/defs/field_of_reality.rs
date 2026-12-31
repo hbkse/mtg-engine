@@ -20,7 +20,7 @@ pub fn card() -> CardDefinition {
     )
     .with_ability(Ability::Static(StaticAbility::Restriction {
         filter: ObjectFilter::attached(),
-        restriction: Restriction::CantBeBlockedBy(ObjectFilter::creature().subtype("Spirit")),
+        restriction: Restriction::CantBeBlockedBy(ObjectFilter::permanent().subtype("Spirit")),
     }))
     .with_ability(
         Ability::activated(

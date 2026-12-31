@@ -15,7 +15,7 @@ pub fn card() -> CardDefinition {
             Ability::when_attacks(Effect::Pump {
                 what: Objects::This,
                 power: count(
-                    ObjectFilter::creature()
+                    ObjectFilter::permanent()
                         .subtype("Aurochs")
                         .attacking()
                         .other(),

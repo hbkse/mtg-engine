@@ -12,7 +12,7 @@ pub fn card() -> CardDefinition {
         GIANTS_GRASP,
         "Giant's Grasp",
         "{2}{U}{U}",
-        ObjectFilter::creature().subtype("Giant").you_control(),
+        ObjectFilter::permanent().subtype("Giant").you_control(),
     )
     .with_ability(
         Ability::triggered(

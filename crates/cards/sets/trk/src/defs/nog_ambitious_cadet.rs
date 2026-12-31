@@ -12,7 +12,7 @@ use mtg_engine_core::target::ObjectFilter;
 pub fn card() -> CardDefinition {
     let is = |subtype: &str| Condition::Matches {
         what: Objects::This,
-        filter: ObjectFilter::creature().subtype(subtype),
+        filter: ObjectFilter::permanent().subtype(subtype),
     };
     CardDefinition::creature(
         NOG_AMBITIOUS_CADET,

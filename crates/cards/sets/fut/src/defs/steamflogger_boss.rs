@@ -10,7 +10,7 @@ pub fn card() -> CardDefinition {
     // rules this engine plays (rule 701.45a), so only the first sentence is
     // written.
     let riggers = || {
-        ObjectFilter::creature()
+        ObjectFilter::permanent()
             .subtype("Rigger")
             .you_control()
             .other()

@@ -13,7 +13,7 @@ pub fn card() -> CardDefinition {
         .with_keywords(&[Flash])
         .with_ability(
             Ability::triggered(
-                Trigger::dies(ObjectFilter::creature().subtype("Villain").you_control()),
+                Trigger::dies(ObjectFilter::permanent().subtype("Villain").you_control()),
                 vec![],
                 Effect::seq(vec![
                     // Rule 611.2e: it's a Hero as it enters.

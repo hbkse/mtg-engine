@@ -19,7 +19,7 @@ pub fn card() -> CardDefinition {
         Ability::activated(
             vec![mana("{1}{B}")],
             vec![TargetSpec::object(
-                ObjectFilter::creature().subtype("Zombie").attacking(),
+                ObjectFilter::permanent().subtype("Zombie").attacking(),
             )],
             Effect::gain_keyword(Objects::Target(0), Keyword::Indestructible),
         )

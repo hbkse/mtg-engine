@@ -13,7 +13,7 @@ pub fn card() -> CardDefinition {
             Effect::Optional {
                 effect: Box::new(Effect::BecomeCopy {
                     what: Objects::Matching(
-                        ObjectFilter::creature()
+                        ObjectFilter::permanent()
                             .subtype("Shapeshifter")
                             .you_control(),
                     ),

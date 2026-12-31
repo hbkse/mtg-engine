@@ -17,7 +17,7 @@ pub fn card() -> CardDefinition {
                 Effect::when(
                     Condition::Matches {
                         what: Objects::Target(0),
-                        filter: ObjectFilter::creature().subtype("God"),
+                        filter: ObjectFilter::permanent().subtype("God"),
                     },
                     Effect::seq(vec![
                         Effect::Reveal(Objects::Matching(their_hand())),

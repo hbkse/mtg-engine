@@ -20,6 +20,6 @@ pub fn card() -> CardDefinition {
     // Rules 702.17b, 509.1b.
     .with_ability(Ability::Static(StaticAbility::Restriction {
         filter: ObjectFilter::attached_self(),
-        restriction: Restriction::BlockAsThoughReach(ObjectFilter::creature().subtype("Dragon")),
+        restriction: Restriction::BlockAsThoughReach(ObjectFilter::permanent().subtype("Dragon")),
     }))
 }

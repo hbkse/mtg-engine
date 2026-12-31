@@ -13,7 +13,7 @@ pub fn card() -> CardDefinition {
     // Pirates judged as they dealt the damage.
     let three_pirates = Amount::CountDistinct {
         event: EventFilter::player_dealt_damage(Who::Any, Some(true))
-            .source(ObjectFilter::creature().subtype("Pirate"))
+            .source(ObjectFilter::permanent().subtype("Pirate"))
             .with(EventPredicate::PlayerIs(PlayerRef::ItsController)),
         window: Window::ThisTurn,
         role: EventRole::Source,

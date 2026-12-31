@@ -641,13 +641,9 @@ fn check_face(def: &mtg_engine::CardDefinition, data: &serde_json::Value, name: 
     assert_eq!(def.toughness, pt("toughness"), "{name}: toughness");
 }
 
-/// Every triggered and activated (non-mana) ability of an implemented card
-/// carries its oracle text (`.with_text(..)` or a keyword builder), and that
-/// text really is the card's.
-#[test]
-fn abilities_carry_their_oracle_text() {
-    let files = set_files();
-    let oracle: BTreeMap<String, String> = files
+/// Every card's Oracle text, by `oracle_id`.
+fn oracle_texts() -> BTreeMap<String, String> {
+    set_files()
         .iter()
         .flat_map(|path| {
             let text = std::fs::read_to_string(path).unwrap();
@@ -665,11 +661,18 @@ fn abilities_carry_their_oracle_text() {
                         .collect::<Vec<_>>()
                         .join("\n"),
                     None => c["oracle_text"].as_str().unwrap_or("").to_string(),
-                }
-                .to_lowercase(),
+                },
             )
         })
-        .collect();
+        .collect()
+}
+
+/// Every triggered and activated (non-mana) ability of an implemented card
+/// carries its oracle text (`.with_text(..)` or a keyword builder), and that
+/// text really is the card's.
+#[test]
+fn abilities_carry_their_oracle_text() {
+    let oracle = oracle_texts();
     for (id, name) in &cards::implemented() {
         let def = cards::card(id).unwrap();
         // Rules 712.6 / 710.1b: a double-faced card's back face and a flip
@@ -692,7 +695,7 @@ fn abilities_carry_their_oracle_text() {
             // A keyword builder's text carries reminder text, which some
             // printings leave out ("Flying, prowess").
             let keyword = text.split(" (").next().unwrap_or(text);
-            let oracle = &oracle[id.as_str()];
+            let oracle = &oracle[id.as_str()].to_lowercase();
             assert!(
                 oracle.contains(&text.to_lowercase()) || oracle.contains(&keyword.to_lowercase()),
                 "{name}: ability {i}'s text isn't in its oracle text: {text:?}"
@@ -706,7 +709,7 @@ fn abilities_carry_their_oracle_text() {
         // Blitz's trigger (rule 702.152a) is its builder's, from reminder text.
         let mut nested = Vec::new();
         nested_ability_texts(&crate::common::definition_json(&def), &mut nested);
-        let oracle = &oracle[id.as_str()];
+        let oracle = &oracle[id.as_str()].to_lowercase();
         for text in nested {
             if text == "When this creature dies, draw a card." {
                 continue;
@@ -1315,6 +1318,91 @@ fn abilities_do_what_their_text_says() {
     for (id, name) in cards::implemented() {
         let def = crate::common::definition_json(&cards::card(&id).unwrap());
         walk(&def, &name, &mut wrong);
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+/// Rule 109.2: "Goblins you control" are the Goblin permanents you control,
+/// creatures or not (a kindred enchantment, a creature that stopped being
+/// one). Only "Goblin creature" asks for a creature, or what only a creature
+/// does: attack, block, be equipped.
+#[test]
+fn a_creature_type_alone_is_any_permanent_of_it() {
+    use serde_json::Value;
+    /// The creature types `v` asks for together with being a creature.
+    fn creatures_of(v: &Value, found: &mut Vec<String>) {
+        match v {
+            Value::Object(m) => {
+                if let Some(all) = m.get("all").and_then(Value::as_array)
+                    && all
+                        .iter()
+                        .any(|p| p["Type"] == serde_json::json!(["Creature"]))
+                {
+                    let types = all.iter().filter_map(|p| p["Subtype"].as_array());
+                    found.extend(
+                        types
+                            .flatten()
+                            .filter_map(|t| Some(t.as_str()?.to_string())),
+                    );
+                }
+                m.values().for_each(|v| creatures_of(v, found));
+            }
+            Value::Array(a) => a.iter().for_each(|v| creatures_of(v, found)),
+            _ => {}
+        }
+    }
+    let texts = oracle_texts();
+    let mut wrong = vec![];
+    for (id, name) in cards::implemented() {
+        let mut types = vec![];
+        let def = crate::common::definition_json(&cards::card(&id).unwrap());
+        creatures_of(&def, &mut types);
+        types.sort();
+        types.dedup();
+        // Without its name and its reminder text ("Assassins, ... are
+        // outlaws").
+        let text: String = texts[id.as_str()]
+            .replace(name.as_str(), "")
+            .split('(')
+            .enumerate()
+            .map(|(i, part)| match part.split_once(')') {
+                Some((_, after)) if i > 0 => after,
+                _ => part,
+            })
+            .collect();
+        for subtype in types {
+            // Rule 701.47a: amass asks for an Army creature.
+            if subtype == "Army" && text.to_lowercase().contains("amass") {
+                continue;
+            }
+            let plural = match subtype.as_str() {
+                "Mouse" => "Mice".to_string(),
+                "Ox" => "Oxen".to_string(),
+                t => match t.strip_suffix('f') {
+                    Some(stem) => format!("{stem}ves"),
+                    None => format!("{t}s"),
+                },
+            };
+            let mut said = text
+                .split(['.', '\n', '"', '•'])
+                .filter(|sentence| {
+                    sentence
+                        .split(|c: char| !c.is_alphanumeric() && c != '-')
+                        .map(|word| word.strip_prefix("non-").unwrap_or(word))
+                        .any(|word| word == subtype || word == plural)
+                })
+                .peekable();
+            if said.peek().is_some()
+                && said.all(|sentence| {
+                    let sentence = sentence.to_lowercase();
+                    !["creature", "attack", "block", "equip"]
+                        .iter()
+                        .any(|w| sentence.contains(w))
+                })
+            {
+                wrong.push(format!("{name}: {subtype}"));
+            }
+        }
     }
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }

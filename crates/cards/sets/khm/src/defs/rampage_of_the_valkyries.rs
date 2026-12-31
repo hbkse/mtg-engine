@@ -23,7 +23,7 @@ pub fn card() -> CardDefinition {
     )
     .with_ability(
         Ability::triggered(
-            Trigger::dies(creatures_you_control().subtype("Angel")),
+            Trigger::dies(ObjectFilter::permanent().you_control().subtype("Angel")),
             vec![],
             Effect::PlayerSacrifices {
                 player: PlayerRef::EachOpponent,

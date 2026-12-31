@@ -18,7 +18,7 @@ pub fn card() -> CardDefinition {
         3,
     )
     .with_ability(Ability::anthem(
-        ObjectFilter::creature().subtype("Zombie").you_control(),
+        ObjectFilter::permanent().subtype("Zombie").you_control(),
         1,
         0,
     ))

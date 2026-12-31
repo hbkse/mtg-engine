@@ -12,7 +12,7 @@ pub fn card() -> CardDefinition {
     CardDefinition::creature(BATTERING_RAM, "Battering Ram", "{2}", &["Construct"], 1, 1).also_type(CardType::Artifact).with_ability(Ability::triggered(Trigger::step_begins(Step::BeginningOfCombat, Who::You), vec![],
  Effect::UntilEndOfCombat(Box::new(Effect::gain_keyword(Objects::This, Keyword::Banding))))
  .with_text("At the beginning of combat on your turn, this creature gains banding until end of combat."))
-.with_ability(Ability::triggered(Trigger::BecomesBlocked { what: ObjectFilter::attached_self(), each_creature: true, by: Some(ObjectFilter::creature().subtype("Wall")) }, vec![],
+.with_ability(Ability::triggered(Trigger::BecomesBlocked { what: ObjectFilter::attached_self(), each_creature: true, by: Some(ObjectFilter::permanent().subtype("Wall")) }, vec![],
  Effect::delayed(DelayedAt::EndOfCombat, Effect::Destroy(Objects::Triggering)))
  .with_text("Whenever this creature becomes blocked by a Wall, destroy that Wall at end of combat."))
 }

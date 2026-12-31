@@ -16,7 +16,7 @@ pub fn card() -> CardDefinition {
         .with_ability(
             Ability::activated_sorcery(
                 vec![mana("{3}"), Cost::Tap],
-                vec![TargetSpec::object(ObjectFilter::creature().subtype("Detective").you_control())],
+                vec![TargetSpec::object(ObjectFilter::permanent().subtype("Detective").you_control())],
                 Effect::seq(vec![
                     Effect::pump(0, 2, 0),
                     Effect::gain_keyword(Objects::Target(0), Keyword::Vigilance),

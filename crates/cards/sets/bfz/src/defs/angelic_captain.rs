@@ -9,7 +9,7 @@ use mtg_engine_core::target::ObjectFilter;
 pub fn card() -> CardDefinition {
     let others = || Amount::Aggregate {
         over: Objects::Matching(
-            ObjectFilter::creature()
+            ObjectFilter::permanent()
                 .subtype("Ally")
                 .attacking()
                 .you_control()

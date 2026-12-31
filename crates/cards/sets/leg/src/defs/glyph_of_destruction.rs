@@ -8,7 +8,7 @@ use mtg_engine_core::target::{ObjectFilter, TargetSpec};
 pub fn card() -> CardDefinition {
     CardDefinition::instant(GLYPH_OF_DESTRUCTION, "Glyph of Destruction", "{R}").spell(
         vec![TargetSpec::object(
-            ObjectFilter::creature()
+            ObjectFilter::permanent()
                 .subtype("Wall")
                 .is_blocking()
                 .you_control(),

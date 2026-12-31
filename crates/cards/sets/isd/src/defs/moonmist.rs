@@ -9,7 +9,9 @@ pub fn card() -> CardDefinition {
     CardDefinition::instant(MOONMIST, "Moonmist", "{1}{G}").spell(
         vec![],
         Effect::seq(vec![
-            Effect::Transform(Objects::Matching(ObjectFilter::creature().subtype("Human"))),
+            Effect::Transform(Objects::Matching(
+                ObjectFilter::permanent().subtype("Human"),
+            )),
             // Rules 615.1a / 611.2c: creatures that arrive later too.
             Effect::grant_player_abilities(vec![Ability::Static(StaticAbility::Prevent {
                 combat: Some(true),

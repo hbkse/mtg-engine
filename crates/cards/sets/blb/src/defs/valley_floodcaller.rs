@@ -10,7 +10,7 @@ use mtg_engine_core::target::ObjectFilter;
 // Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them.
 pub fn card() -> CardDefinition {
     let group = || {
-        ObjectFilter::creature()
+        ObjectFilter::permanent()
             .subtype("Bird")
             .subtype("Frog")
             .subtype("Otter")

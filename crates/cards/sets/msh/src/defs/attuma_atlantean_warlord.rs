@@ -8,7 +8,7 @@ use mtg_engine_core::target::{ControllerFilter, ObjectFilter};
 // Attuma, Atlantean Warlord: Other Merfolk you control get +1/+1.
 // Whenever one or more Merfolk you control attack a player, draw a card.
 pub fn card() -> CardDefinition {
-    let merfolk = || ObjectFilter::creature().subtype("Merfolk").you_control();
+    let merfolk = || ObjectFilter::permanent().subtype("Merfolk").you_control();
     CardDefinition::creature(
         ATTUMA_ATLANTEAN_WARLORD,
         "Attuma, Atlantean Warlord",

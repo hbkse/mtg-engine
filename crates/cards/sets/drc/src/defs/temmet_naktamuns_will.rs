@@ -28,7 +28,7 @@ pub fn card() -> CardDefinition {
             Trigger::draws(Who::You, None),
             vec![],
             Effect::Pump {
-                what: Objects::Matching(ObjectFilter::creature().subtype("Zombie").you_control()),
+                what: Objects::Matching(ObjectFilter::permanent().subtype("Zombie").you_control()),
                 power: Amount::Fixed(1),
                 toughness: Amount::Fixed(1),
             },

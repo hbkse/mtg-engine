@@ -26,7 +26,7 @@ pub fn card() -> CardDefinition {
         Ability::triggered(
             Trigger::AnyOf(vec![
                 Trigger::this_enters(),
-                Trigger::dies(creatures_you_control().subtype("Human").token(false).other()),
+                Trigger::dies(ObjectFilter::permanent().you_control().subtype("Human").token(false).other()),
             ]),
             vec![],
             Effect::seq(vec![
@@ -42,7 +42,7 @@ pub fn card() -> CardDefinition {
     .with_ability(
         Ability::activated(
             vec![mana("{2}")],
-            vec![TargetSpec::object(creatures_you_control().subtype("Human"))],
+            vec![TargetSpec::object(ObjectFilter::permanent().you_control().subtype("Human"))],
             Effect::gain_keyword(Objects::Target(0), Keyword::Lifelink),
         )
         .with_text("{2}: Target Human you control gains lifelink until end of turn."),

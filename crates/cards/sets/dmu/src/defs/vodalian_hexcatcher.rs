@@ -19,7 +19,10 @@ pub fn card() -> CardDefinition {
     )
     .with_keywords(&[Flash])
     .with_ability(Ability::anthem(
-        creatures_you_control().subtype("Merfolk").other(),
+        ObjectFilter::permanent()
+            .you_control()
+            .subtype("Merfolk")
+            .other(),
         1,
         1,
     ))

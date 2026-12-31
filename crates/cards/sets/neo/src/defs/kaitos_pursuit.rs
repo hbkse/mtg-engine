@@ -13,7 +13,7 @@ pub fn card() -> CardDefinition {
             discard_for(2, PlayerRef::Target(0)),
             Effect::gain_keyword(
                 Objects::Matching(
-                    ObjectFilter::creature()
+                    ObjectFilter::permanent()
                         .subtype("Ninja")
                         .subtype("Rogue")
                         .you_control(),

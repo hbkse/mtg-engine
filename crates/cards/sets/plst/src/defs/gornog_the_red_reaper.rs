@@ -12,7 +12,7 @@ use mtg_engine_core::target::{ControllerFilter, ObjectFilter, TargetSpec};
 // Whenever one or more Warriors you control attack a player, target creature that player controls becomes a Coward.
 // Attacking Warriors you control get +X/+0, where X is the number of Cowards your opponents control.
 pub fn card() -> CardDefinition {
-    let warriors = || creatures_you_control().subtype("Warrior");
+    let warriors = || ObjectFilter::permanent().you_control().subtype("Warrior");
     CardDefinition::creature(
         GORNOG_THE_RED_REAPER,
         "Gornog, the Red Reaper",
@@ -25,7 +25,7 @@ pub fn card() -> CardDefinition {
     .with_keywords(&[Keyword::Haste])
     .with_ability(Ability::Static(StaticAbility::Restriction {
         filter: ObjectFilter::creature().subtype("Coward"),
-        restriction: Restriction::CantBlockCreatures(ObjectFilter::creature().subtype("Warrior")),
+        restriction: Restriction::CantBlockCreatures(ObjectFilter::permanent().subtype("Warrior")),
     }))
     .with_ability(
         Ability::triggered(

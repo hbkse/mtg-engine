@@ -13,7 +13,7 @@ pub fn card() -> CardDefinition {
         .with_subtypes(&["Vehicle"])
         .with_pt(3, 3)
         .with_ability(Ability::anthem(
-            ObjectFilter::creature().subtype("Pirate").you_control(),
+            ObjectFilter::permanent().subtype("Pirate").you_control(),
             1,
             0,
         ))

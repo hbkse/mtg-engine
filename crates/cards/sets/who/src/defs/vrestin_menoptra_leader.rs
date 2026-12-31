@@ -36,7 +36,7 @@ pub fn card() -> CardDefinition {
                 // the attacking Insects.
                 Trigger::OneOrMore(
                     EventFilter::new(EventKind::Attacked)
-                        .object(creatures_you_control().subtype("Insect")),
+                        .object(ObjectFilter::permanent().you_control().subtype("Insect")),
                 ),
                 vec![],
                 plus_one(Objects::named("them"), 1),

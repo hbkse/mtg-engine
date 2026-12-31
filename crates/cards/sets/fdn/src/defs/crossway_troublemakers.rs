@@ -4,6 +4,7 @@ use mtg_engine_core::ability::{Ability, Keyword::*, Trigger};
 use mtg_engine_core::card::CardDefinition;
 use mtg_engine_core::effect::{Effect, PlayerRef, ResolutionCost};
 use mtg_engine_core::mana::ManaCost;
+use mtg_engine_core::target::ObjectFilter;
 
 // Crossway Troublemakers: Attacking Vampires you control have deathtouch and lifelink. Whenever a Vampire you control dies, you may pay 2 life. If you do, draw a card.
 pub fn card() -> CardDefinition {
@@ -16,16 +17,22 @@ pub fn card() -> CardDefinition {
         5,
     )
     .with_ability(Ability::grant(
-        creatures_you_control().subtype("Vampire").attacking(),
+        ObjectFilter::permanent()
+            .you_control()
+            .subtype("Vampire")
+            .attacking(),
         Deathtouch,
     ))
     .with_ability(Ability::grant(
-        creatures_you_control().subtype("Vampire").attacking(),
+        ObjectFilter::permanent()
+            .you_control()
+            .subtype("Vampire")
+            .attacking(),
         Lifelink,
     ))
     .with_ability(
         Ability::triggered(
-            Trigger::dies(creatures_you_control().subtype("Vampire")),
+            Trigger::dies(ObjectFilter::permanent().you_control().subtype("Vampire")),
             vec![],
             Effect::PayOrElse {
                 payer: PlayerRef::Controller,

@@ -11,7 +11,7 @@ pub fn card() -> CardDefinition {
         Effect::seq(vec![
             Effect::restrict(Objects::EachTarget, Restriction::CantBlock),
             Effect::Destroy(Objects::Matching(
-                ObjectFilter::creature().subtype("Wall").among_targets(),
+                ObjectFilter::permanent().subtype("Wall").among_targets(),
             )),
         ]),
     )

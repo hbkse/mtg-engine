@@ -90,7 +90,7 @@ pub fn card() -> CardDefinition {
                         count: Amount::IfElse {
                             condition: Box::new(Condition::Matches {
                                 what: Objects::Target(0),
-                                filter: ObjectFilter::creature()
+                                filter: ObjectFilter::permanent()
                                     .subtype("Kraken")
                                     .subtype("Leviathan")
                                     .subtype("Octopus")

@@ -11,7 +11,7 @@ pub fn card() -> CardDefinition {
         Effect::if_else(
             Condition::Matches {
                 what: Objects::Target(0),
-                filter: ObjectFilter::creature().subtype("Human"),
+                filter: ObjectFilter::permanent().subtype("Human"),
             },
             Effect::seq(vec![
                 Effect::pump(0, 3, 3),

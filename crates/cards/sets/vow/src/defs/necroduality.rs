@@ -10,7 +10,7 @@ pub fn card() -> CardDefinition {
     CardDefinition::enchantment(NECRODUALITY, "Necroduality", "{3}{U}").with_ability(
         Ability::triggered(
             Trigger::enters(
-                ObjectFilter::creature()
+                ObjectFilter::permanent()
                     .subtype("Zombie")
                     .token(false)
                     .you_control(),

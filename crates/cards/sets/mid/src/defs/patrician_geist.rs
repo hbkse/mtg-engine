@@ -19,7 +19,10 @@ pub fn card() -> CardDefinition {
     )
     .with_keywords(&[Keyword::Flying])
     .with_ability(Ability::Static(StaticAbility::ModifyPowerToughness {
-        filter: creatures_you_control().subtype("Spirit").other(),
+        filter: ObjectFilter::permanent()
+            .you_control()
+            .subtype("Spirit")
+            .other(),
         power: Amount::Fixed(1),
         toughness: Amount::Fixed(1),
     }))

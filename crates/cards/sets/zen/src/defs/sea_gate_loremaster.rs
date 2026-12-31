@@ -21,7 +21,7 @@ pub fn card() -> CardDefinition {
             vec![],
             Effect::DrawCards {
                 player: PlayerRef::Controller,
-                count: count(ObjectFilter::creature().you_control().subtype("Ally")),
+                count: count(ObjectFilter::permanent().you_control().subtype("Ally")),
             },
         )
         .with_text("{T}: Draw a card for each Ally you control."),

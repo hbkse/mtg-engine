@@ -30,7 +30,7 @@ pub fn card() -> CardDefinition {
     }))
     .with_ability(Ability::Static(StaticAbility::Restriction {
         filter: juggernauts(),
-        restriction: Restriction::CantBeBlockedBy(ObjectFilter::creature().subtype("Wall")),
+        restriction: Restriction::CantBeBlockedBy(ObjectFilter::permanent().subtype("Wall")),
     }))
     .with_ability(Ability::Static(StaticAbility::SetCharacteristics {
         filter: creatures_you_control().other(),

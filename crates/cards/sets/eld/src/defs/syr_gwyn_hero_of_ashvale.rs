@@ -31,7 +31,7 @@ pub fn card() -> CardDefinition {
         filter: ObjectFilter::permanent().subtype("Equipment").you_control(),
         ability: Box::new(Ability::EquipQuality {
             cost: cost("{0}"),
-            filter: ObjectFilter::creature().subtype("Knight"),
+            filter: ObjectFilter::permanent().subtype("Knight"),
         }),
     }))
 }

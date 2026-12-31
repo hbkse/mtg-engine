@@ -17,7 +17,7 @@ pub fn card() -> CardDefinition {
     )
     .with_ability(mtg_engine_core::ability::Ability::as_long_as(
         Condition::Not(Box::new(control_at_least(
-            ObjectFilter::creature().subtype("Ally").other(),
+            ObjectFilter::permanent().subtype("Ally").other(),
             1,
         ))),
         StaticAbility::Restriction {

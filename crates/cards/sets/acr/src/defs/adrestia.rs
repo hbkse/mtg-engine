@@ -23,7 +23,7 @@ pub fn card() -> CardDefinition {
             // Each creature is judged as it was when it was tapped to crew.
             Ability::triggered_if(
                 Trigger::this_attacks(),
-                Condition::crewed_this_turn_by(ObjectFilter::creature().subtype("Assassin")),
+                Condition::crewed_this_turn_by(ObjectFilter::permanent().subtype("Assassin")),
                 vec![],
                 Effect::seq(vec![
                     Effect::draw(1),

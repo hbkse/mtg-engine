@@ -22,7 +22,7 @@ pub fn card() -> CardDefinition {
             Effect::Optional {
                 effect: Box::new(Effect::GainLife {
                     player: PlayerRef::Controller,
-                    amount: count(ObjectFilter::creature().you_control().subtype("Ally")),
+                    amount: count(ObjectFilter::permanent().you_control().subtype("Ally")),
                 }),
             },
         )

@@ -5,6 +5,7 @@ use mtg_engine_core::ability::{Ability, Keyword, Trigger};
 use mtg_engine_core::card::CardDefinition;
 use mtg_engine_core::effect::{Aggregate, Amount, Effect, Objects, PlayUntil, PlayerRef};
 use mtg_engine_core::event::{EventFilter, EventKind};
+use mtg_engine_core::target::ObjectFilter;
 
 // Witch-king, Sky Scourge: Flying
 // Whenever you attack with one or more Wraiths, exile the top X cards of your library, where X is their total power. You may play those cards this turn.
@@ -25,7 +26,7 @@ pub fn card() -> CardDefinition {
         Ability::triggered(
             Trigger::OneOrMore(
                 EventFilter::new(EventKind::Attacked)
-                    .object(creatures_you_control().subtype("Wraith")),
+                    .object(ObjectFilter::permanent().you_control().subtype("Wraith")),
             ),
             vec![],
             Effect::seq(vec![

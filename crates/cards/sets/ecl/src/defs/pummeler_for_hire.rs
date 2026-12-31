@@ -3,6 +3,7 @@ use crate::ids::PUMMELER_FOR_HIRE;
 use mtg_engine_core::ability::{Ability, Keyword};
 use mtg_engine_core::card::CardDefinition;
 use mtg_engine_core::effect::{Aggregate, Amount, Effect, Objects, PlayerRef};
+use mtg_engine_core::target::ObjectFilter;
 
 // Pummeler for Hire: Reach, vigilance
 // Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
@@ -22,7 +23,7 @@ pub fn card() -> CardDefinition {
         Ability::when_enters(Effect::GainLife {
             player: PlayerRef::Controller,
             amount: Amount::Aggregate {
-                over: Objects::Matching(creatures_you_control().subtype("Giant")),
+                over: Objects::Matching(ObjectFilter::permanent().you_control().subtype("Giant")),
                 what: Aggregate::GreatestPower,
             },
         })

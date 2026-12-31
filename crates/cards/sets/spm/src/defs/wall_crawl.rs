@@ -9,7 +9,7 @@ use mtg_engine_core::target::ObjectFilter;
 // Wall Crawl: When this enchantment enters, create a 2/1 green Spider creature token with reach, then you gain 1 life for each Spider you control.
 // Spiders you control get +1/+1 and can't be blocked by creatures with defender.
 pub fn card() -> CardDefinition {
-    let spiders = || ObjectFilter::creature().subtype("Spider").you_control();
+    let spiders = || ObjectFilter::permanent().subtype("Spider").you_control();
     CardDefinition::enchantment(WALL_CRAWL, "Wall Crawl", "{3}{G}")
         .with_ability(
             Ability::when_enters(Effect::seq(vec![

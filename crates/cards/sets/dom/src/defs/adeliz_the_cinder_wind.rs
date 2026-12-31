@@ -24,7 +24,7 @@ pub fn card() -> CardDefinition {
             vec![],
             // Only the Wizards there as it resolves (611.2c).
             Effect::Pump {
-                what: Objects::Matching(ObjectFilter::creature().subtype("Wizard").you_control()),
+                what: Objects::Matching(ObjectFilter::permanent().subtype("Wizard").you_control()),
                 power: Amount::Fixed(1),
                 toughness: Amount::Fixed(1),
             },

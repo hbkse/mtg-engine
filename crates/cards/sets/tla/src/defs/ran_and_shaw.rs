@@ -48,7 +48,7 @@ pub fn card() -> CardDefinition {
                 vec![mana("{3}{R}")],
                 vec![],
                 pump_all(
-                    ObjectFilter::creature().subtype("Dragon").you_control(),
+                    ObjectFilter::permanent().subtype("Dragon").you_control(),
                     Amount::Fixed(2),
                 ),
             )

@@ -29,7 +29,7 @@ pub fn card() -> CardDefinition {
         // graveyard.
         Ability::triggered_from_graveyard(
             Trigger::deals_damage(
-                ObjectFilter::creature()
+                ObjectFilter::permanent()
                     .subtype("Goblin")
                     .subtype("Rogue")
                     .you_control(),

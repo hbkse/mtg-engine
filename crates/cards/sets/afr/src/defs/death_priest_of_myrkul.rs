@@ -12,10 +12,10 @@ use mtg_engine_core::turn::Step;
 pub fn card() -> CardDefinition {
     CardDefinition::creature(DEATH_PRIEST_OF_MYRKUL, "Death-Priest of Myrkul", "{2}{B}{B}", &["Tiefling", "Cleric"], 2, 2)
         .with_ability(Ability::anthem(
-            ObjectFilter::creature().any_of(vec![
-                ObjectFilter::creature().subtype("Skeleton").you_control(),
-                ObjectFilter::creature().subtype("Vampire").you_control(),
-                ObjectFilter::creature().subtype("Zombie").you_control(),
+            ObjectFilter::permanent().any_of(vec![
+                ObjectFilter::permanent().subtype("Skeleton").you_control(),
+                ObjectFilter::permanent().subtype("Vampire").you_control(),
+                ObjectFilter::permanent().subtype("Zombie").you_control(),
             ]),
             1,
             1,

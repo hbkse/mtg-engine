@@ -21,7 +21,9 @@ pub fn card() -> CardDefinition {
                 tapped: true,
                 counters: vec![],
             },
-            Effect::Destroy(Objects::Matching(ObjectFilter::creature().subtype("Human"))),
+            Effect::Destroy(Objects::Matching(
+                ObjectFilter::permanent().subtype("Human"),
+            )),
         ]),
     )
 }

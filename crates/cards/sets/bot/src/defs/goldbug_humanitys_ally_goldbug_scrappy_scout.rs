@@ -13,7 +13,7 @@ use mtg_engine_core::target::ObjectFilter;
 // Human spells you control can't be countered.
 // Whenever Goldbug and at least one Human attack, draw a card and convert Goldbug.
 pub fn card() -> CardDefinition {
-    let human = || ObjectFilter::creature().subtype("Human");
+    let human = || ObjectFilter::permanent().subtype("Human");
     CardDefinition::creature(
         GOLDBUG_HUMANITYS_ALLY_GOLDBUG_SCRAPPY_SCOUT,
         "Goldbug, Humanity's Ally",

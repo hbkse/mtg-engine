@@ -8,7 +8,7 @@ use mtg_engine_core::target::ObjectFilter;
 pub fn card() -> CardDefinition {
     // The Raccoons you control as the ability resolves (611.2c does not
     // apply: a one-shot effect on a fixed set).
-    let raccoons = || Objects::Matching(ObjectFilter::creature().subtype("Raccoon").you_control());
+    let raccoons = || Objects::Matching(ObjectFilter::permanent().subtype("Raccoon").you_control());
     CardDefinition::creature(
         BRAMBLEGUARD_VETERAN,
         "Brambleguard Veteran",

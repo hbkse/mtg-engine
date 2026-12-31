@@ -29,7 +29,7 @@ pub fn card() -> CardDefinition {
     .with_ability(Ability::grant(fish(), Keyword::Haste))
     .with_ability(Ability::Static(StaticAbility::Restriction {
         filter: fish(),
-        restriction: Restriction::CantBeBlockedBy(ObjectFilter::creature().subtype("Human")),
+        restriction: Restriction::CantBeBlockedBy(ObjectFilter::permanent().subtype("Human")),
     }))
     .with_ability(Ability::foretell("{3}{U}{R}"))
 }

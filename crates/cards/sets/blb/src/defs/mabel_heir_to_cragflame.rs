@@ -19,7 +19,7 @@ pub fn card() -> CardDefinition {
     )
     .legendary()
     .with_ability(Ability::anthem(
-        ObjectFilter::creature().subtype("Mouse").you_control().other(),
+        ObjectFilter::permanent().subtype("Mouse").you_control().other(),
         1,
         1,
     ))

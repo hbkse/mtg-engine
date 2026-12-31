@@ -23,7 +23,7 @@ pub fn card() -> CardDefinition {
     )
     .legendary()
     .with_ability(Ability::triggered(
-        Trigger::deals_damage(creatures_you_control().with(Predicate::Subtype(vec!["Wolf".into(), "Werewolf".into()])), Some(true), DamageRecipient::Player(Who::Any)),
+        Trigger::deals_damage(ObjectFilter::permanent().you_control().with(Predicate::Subtype(vec!["Wolf".into(), "Werewolf".into()])), Some(true), DamageRecipient::Player(Who::Any)),
         vec![],
         Effect::draw(1),
     )
@@ -65,7 +65,7 @@ pub fn card() -> CardDefinition {
         .legendary()
         .with_color_indicator(&[Color::Red, Color::Green])
         .with_ability(Ability::triggered(
-        Trigger::deals_damage(creatures_you_control().with(Predicate::Subtype(vec!["Wolf".into(), "Werewolf".into()])), Some(true), DamageRecipient::Player(Who::Any)),
+        Trigger::deals_damage(ObjectFilter::permanent().you_control().with(Predicate::Subtype(vec!["Wolf".into(), "Werewolf".into()])), Some(true), DamageRecipient::Player(Who::Any)),
         vec![],
         Effect::draw(1),
     )

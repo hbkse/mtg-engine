@@ -16,7 +16,7 @@ pub fn card() -> CardDefinition {
     .with_ability(Ability::Static(StaticAbility::Restriction {
         filter: ObjectFilter::attached_self(),
         restriction: Restriction::CantBeBlockedBy(
-            ObjectFilter::creature().subtype("Knight").subtype("Wall"),
+            ObjectFilter::permanent().subtype("Knight").subtype("Wall"),
         ),
     }))
 }

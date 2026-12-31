@@ -7,7 +7,7 @@ use mtg_engine_core::target::ObjectFilter;
 // Moonstone Harbinger: Flying, deathtouch
 // Whenever you gain or lose life during your turn, Bats you control get +1/+0 and gain deathtouch until end of turn. This ability triggers only once each turn.
 pub fn card() -> CardDefinition {
-    let bats = || Objects::Matching(ObjectFilter::creature().subtype("Bat").you_control());
+    let bats = || Objects::Matching(ObjectFilter::permanent().subtype("Bat").you_control());
     CardDefinition::creature(
         MOONSTONE_HARBINGER,
         "Moonstone Harbinger",

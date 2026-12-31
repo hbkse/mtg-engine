@@ -12,7 +12,7 @@ pub fn card() -> CardDefinition {
             vec![TargetSpec::creature()],
             Effect::restrict(
                 Objects::Target(0),
-                Restriction::CantBeBlockedBy(ObjectFilter::creature().subtype("Wall")),
+                Restriction::CantBeBlockedBy(ObjectFilter::permanent().subtype("Wall")),
             ),
         )
         .with_text("{T}: Target creature can't be blocked by Walls this turn."),

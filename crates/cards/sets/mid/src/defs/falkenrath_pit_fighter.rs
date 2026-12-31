@@ -20,7 +20,7 @@ pub fn card() -> CardDefinition {
             vec![
                 mana("{1}{R}"),
                 Cost::DiscardCard,
-                Cost::SacrificeMatching(ObjectFilter::creature().subtype("Vampire").you_control()),
+                Cost::SacrificeMatching(ObjectFilter::permanent().subtype("Vampire").you_control()),
             ],
             vec![],
             Effect::draw(2),

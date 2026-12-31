@@ -18,7 +18,7 @@ pub fn card() -> CardDefinition {
     )
     .also_type(CardType::Artifact)
     .with_ability(Ability::anthem(
-        ObjectFilter::creature().subtype("Thopter").you_control(),
+        ObjectFilter::permanent().subtype("Thopter").you_control(),
         1,
         1,
     ))

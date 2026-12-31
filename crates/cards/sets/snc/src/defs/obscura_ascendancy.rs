@@ -41,7 +41,7 @@ pub fn card() -> CardDefinition {
                 n: 5,
             },
             StaticAbility::ModifyPowerToughness {
-                filter: ObjectFilter::creature().subtype("Spirit").you_control(),
+                filter: ObjectFilter::permanent().subtype("Spirit").you_control(),
                 power: Amount::Fixed(3),
                 toughness: Amount::Fixed(3),
             },

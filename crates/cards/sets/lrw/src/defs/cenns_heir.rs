@@ -9,7 +9,7 @@ use mtg_engine_core::target::*;
 pub fn card() -> CardDefinition {
     let others = || {
         count(
-            ObjectFilter::creature()
+            ObjectFilter::permanent()
                 .subtype("Kithkin")
                 .attacking()
                 .other(),

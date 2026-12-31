@@ -42,7 +42,7 @@ pub fn card() -> CardDefinition {
                 Effect::when(
                     Condition::Matches {
                         what: Objects::Triggering,
-                        filter: ObjectFilter::creature().subtype("Cleric"),
+                        filter: ObjectFilter::permanent().subtype("Cleric"),
                     },
                     may_draw_then_lose_one(),
                 ),

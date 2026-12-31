@@ -11,7 +11,7 @@ use mtg_engine_core::target::ObjectFilter;
 // Ward {2}
 pub fn card() -> CardDefinition {
     let sea = || {
-        ObjectFilter::creature()
+        ObjectFilter::permanent()
             .subtype("Kraken")
             .subtype("Leviathan")
             .subtype("Merfolk")

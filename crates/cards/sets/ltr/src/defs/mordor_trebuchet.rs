@@ -24,7 +24,7 @@ pub fn card() -> CardDefinition {
         Ability::triggered(
             Trigger::attack_with(
                 Who::You,
-                ObjectFilter::creature().subtype("Goblin").subtype("Orc"),
+                ObjectFilter::permanent().subtype("Goblin").subtype("Orc"),
                 1,
             ),
             vec![],

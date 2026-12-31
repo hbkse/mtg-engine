@@ -29,7 +29,7 @@ pub fn card() -> CardDefinition {
                         Effect::DealDamage {
                             from: Objects::This,
                             to: DamageTo::Players(PlayerRef::ControllerOfTarget(0)),
-                            amount: count(ObjectFilter::creature().you_control().subtype("Ally")),
+                            amount: count(ObjectFilter::permanent().you_control().subtype("Ally")),
                         },
                     ),
                 ])),

@@ -22,7 +22,7 @@ pub fn card() -> CardDefinition {
         to_player: Some(Who::Any),
         from: Some(ObjectFilter::in_zone(FilterZone::Any)),
         amount: PreventionAmount::N(count(
-            ObjectFilter::creature().you_control().subtype("Cleric"),
+            ObjectFilter::permanent().you_control().subtype("Cleric"),
         ))
         .optional(),
         then: None,

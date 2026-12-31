@@ -4,6 +4,7 @@ use crate::token_ids;
 use mtg_engine_core::ability::{Ability, Keyword, Trigger, Who};
 use mtg_engine_core::card::CardDefinition;
 use mtg_engine_core::effect::Effect;
+use mtg_engine_core::target::ObjectFilter;
 
 // Worf, Son of Mogh: Menace
 // Other Officers you control get +1/+1.
@@ -20,7 +21,7 @@ pub fn card() -> CardDefinition {
     .legendary()
     .with_keywords(&[Keyword::Menace])
     .with_ability(Ability::anthem(
-        creatures_you_control().subtype("Officer").other(),
+        ObjectFilter::permanent().you_control().subtype("Officer").other(),
         1,
         1,
     ))

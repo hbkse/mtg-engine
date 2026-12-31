@@ -23,7 +23,7 @@ pub fn card() -> CardDefinition {
         Ability::triggered(
             Trigger::enters(ObjectFilter::permanent().any_of(vec![
                 ObjectFilter::attached_self(),
-                creatures_you_control().subtype("Cat").other(),
+                ObjectFilter::permanent().you_control().subtype("Cat").other(),
             ])),
             vec![TargetSpec::object(
                 ObjectFilter::permanent().subtype("Equipment").you_control(),

@@ -20,7 +20,7 @@ pub fn card() -> CardDefinition {
         Ability::activated(
             vec![
                 mana("{U}{U}"),
-                Cost::SacrificeMatching(ObjectFilter::creature().subtype("Wizard").you_control()),
+                Cost::SacrificeMatching(ObjectFilter::permanent().subtype("Wizard").you_control()),
             ],
             vec![TargetSpec::spell()],
             Effect::counter(0),

@@ -13,6 +13,6 @@ pub fn card() -> CardDefinition {
             restriction: Restriction::CantBlock,
         }))
         .with_ability(Ability::CastFromGraveyardIf(you_control_one(
-            ObjectFilter::creature().subtype("Zombie"),
+            ObjectFilter::permanent().subtype("Zombie"),
         )))
 }

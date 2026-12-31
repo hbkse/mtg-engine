@@ -3,6 +3,7 @@ use crate::ids::DIREGRAF_CAPTAIN;
 use mtg_engine_core::ability::{Ability, Keyword, Trigger};
 use mtg_engine_core::card::CardDefinition;
 use mtg_engine_core::effect::{Amount, Effect, PlayerRef};
+use mtg_engine_core::target::ObjectFilter;
 use mtg_engine_core::target::TargetSpec;
 
 // Diregraf Captain: Deathtouch
@@ -25,7 +26,12 @@ pub fn card() -> CardDefinition {
     ))
     .with_ability(
         Ability::triggered(
-            Trigger::dies(creatures_you_control().other().subtype("Zombie")),
+            Trigger::dies(
+                ObjectFilter::permanent()
+                    .you_control()
+                    .other()
+                    .subtype("Zombie"),
+            ),
             vec![TargetSpec::opponent()],
             Effect::LoseLife {
                 player: PlayerRef::Target(0),

@@ -23,7 +23,7 @@ pub fn card() -> CardDefinition {
     )
     .with_ability(Ability::ward("{1}", 0))
     .with_ability(Ability::Static(StaticAbility::GrantAbility {
-        filter: ObjectFilter::creature()
+        filter: ObjectFilter::permanent()
             .subtype("Frog")
             .you_control()
             .other(),

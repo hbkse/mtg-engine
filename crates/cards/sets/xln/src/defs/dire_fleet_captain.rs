@@ -9,7 +9,7 @@ use mtg_engine_core::target::*;
 pub fn card() -> CardDefinition {
     let pirates = || {
         count(
-            ObjectFilter::creature()
+            ObjectFilter::permanent()
                 .attacking()
                 .subtype("Pirate")
                 .other(),

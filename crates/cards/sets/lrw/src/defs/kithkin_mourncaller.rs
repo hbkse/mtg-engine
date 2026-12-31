@@ -18,7 +18,7 @@ pub fn card() -> CardDefinition {
         Ability::triggered(
             // Judged as it last existed (603.10a); "your graveyard" is its owner's.
             Trigger::dies(
-                ObjectFilter::creature()
+                ObjectFilter::permanent()
                     .attacking()
                     .subtype("Kithkin")
                     .subtype("Elf")

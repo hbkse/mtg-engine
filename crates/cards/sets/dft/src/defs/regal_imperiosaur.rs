@@ -14,7 +14,7 @@ pub fn card() -> CardDefinition {
         4,
     )
     .with_ability(Ability::anthem(
-        ObjectFilter::creature()
+        ObjectFilter::permanent()
             .subtype("Dinosaur")
             .you_control()
             .other(),

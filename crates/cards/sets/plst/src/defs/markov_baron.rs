@@ -2,6 +2,7 @@ use crate::helpers::*;
 use crate::ids::MARKOV_BARON;
 use mtg_engine_core::ability::{Ability, Keyword::*};
 use mtg_engine_core::card::CardDefinition;
+use mtg_engine_core::target::ObjectFilter;
 
 // Markov Baron: Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
 // Lifelink
@@ -18,7 +19,10 @@ pub fn card() -> CardDefinition {
     )
     .with_keywords(&[Convoke, Lifelink])
     .with_ability(Ability::anthem(
-        creatures_you_control().other().subtype("Vampire"),
+        ObjectFilter::permanent()
+            .you_control()
+            .other()
+            .subtype("Vampire"),
         1,
         1,
     ))

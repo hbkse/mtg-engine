@@ -3721,7 +3721,7 @@ pub fn deceiver(effect: Effect, text: &str) -> Ability {
 /// "The number of Zubera that died this turn".
 pub fn zubera_died() -> Amount {
     Amount::count_this_turn(EventFilter::dies(
-        ObjectFilter::creature().subtype("Zubera"),
+        ObjectFilter::permanent().subtype("Zubera"),
     ))
 }
 

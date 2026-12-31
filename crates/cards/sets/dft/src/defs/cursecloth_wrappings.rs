@@ -10,7 +10,7 @@ use mtg_engine_core::target::{ObjectFilter, TargetSpec};
 pub fn card() -> CardDefinition {
     CardDefinition::artifact(CURSECLOTH_WRAPPINGS, "Cursecloth Wrappings", "{2}{B}{B}")
         .with_ability(Ability::anthem(
-            ObjectFilter::creature().subtype("Zombie").you_control(),
+            ObjectFilter::permanent().subtype("Zombie").you_control(),
             1,
             1,
         ))

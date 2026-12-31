@@ -25,7 +25,7 @@ pub fn card() -> CardDefinition {
         exile: true,
     }))
     .with_ability(Ability::Static(StaticAbility::ModifyPowerToughness {
-        filter: creatures_you_control().subtype("Kithkin").other(),
+        filter: ObjectFilter::permanent().you_control().subtype("Kithkin").other(),
         power: Amount::Fixed(1),
         toughness: Amount::Fixed(1),
     }))

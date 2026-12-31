@@ -14,7 +14,7 @@ pub fn card() -> CardDefinition {
             Effect::gain_keyword(Objects::Target(0), Keyword::Haste),
             Effect::restrict(
                 Objects::Target(0),
-                Restriction::CantBeBlockedBy(ObjectFilter::creature().subtype("Wall")),
+                Restriction::CantBeBlockedBy(ObjectFilter::permanent().subtype("Wall")),
             ),
             Effect::venture(),
         ]),

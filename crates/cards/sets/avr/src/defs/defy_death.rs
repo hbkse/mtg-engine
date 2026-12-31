@@ -14,7 +14,7 @@ pub fn card() -> CardDefinition {
             Effect::when(
                 Condition::Matches {
                     what: Objects::named("entered"),
-                    filter: ObjectFilter::creature().subtype("Angel"),
+                    filter: ObjectFilter::permanent().subtype("Angel"),
                 },
                 Effect::PutCounters {
                     on: Objects::named("entered"),

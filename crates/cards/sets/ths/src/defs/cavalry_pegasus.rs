@@ -21,7 +21,7 @@ pub fn card() -> CardDefinition {
             Trigger::this_attacks(),
             vec![],
             Effect::gain_keyword(
-                Objects::Matching(ObjectFilter::creature().subtype("Human").attacking()),
+                Objects::Matching(ObjectFilter::permanent().subtype("Human").attacking()),
                 Keyword::Flying,
             ),
         )

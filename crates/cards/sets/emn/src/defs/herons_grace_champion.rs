@@ -10,7 +10,7 @@ use mtg_engine_core::target::*;
 pub fn card() -> CardDefinition {
     let other_humans = || {
         Objects::Matching(
-            ObjectFilter::creature()
+            ObjectFilter::permanent()
                 .subtype("Human")
                 .you_control()
                 .other(),

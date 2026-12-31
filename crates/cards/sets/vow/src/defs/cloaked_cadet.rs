@@ -5,6 +5,7 @@ use mtg_engine_core::card::CardDefinition;
 use mtg_engine_core::effect::Effect;
 use mtg_engine_core::event::{EventFilter, EventKind, EventPredicate};
 use mtg_engine_core::object::CounterKind;
+use mtg_engine_core::target::ObjectFilter;
 
 // Cloaked Cadet: Training (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)
 // Whenever one or more +1/+1 counters are put on one or more Humans you control, draw a card. This ability triggers only once each turn.
@@ -16,7 +17,7 @@ pub fn card() -> CardDefinition {
                 Trigger::OneOrMore(
                     EventFilter::new(EventKind::CountersPut)
                         .by(Who::Any)
-                        .object(creatures_you_control().subtype("Human"))
+                        .object(ObjectFilter::permanent().you_control().subtype("Human"))
                         .with(EventPredicate::Counter(CounterKind::PlusOnePlusOne)),
                 ),
                 vec![],

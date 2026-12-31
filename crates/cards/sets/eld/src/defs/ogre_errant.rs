@@ -11,7 +11,7 @@ pub fn card() -> CardDefinition {
             Ability::triggered(
                 Trigger::this_attacks(),
                 vec![TargetSpec::object(
-                    ObjectFilter::creature()
+                    ObjectFilter::permanent()
                         .subtype("Knight")
                         .attacking()
                         .other(),

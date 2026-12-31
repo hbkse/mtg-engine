@@ -21,7 +21,7 @@ pub fn card() -> CardDefinition {
         activated(
             vec![Cost::sacrifice_permanents(
                 // "Eldrazi Scions": both subtypes.
-                ObjectFilter::creature()
+                ObjectFilter::permanent()
                     .subtype("Eldrazi")
                     .with(Predicate::Subtype(vec!["Scion".into()]))
                     .you_control(),

@@ -35,7 +35,7 @@ pub fn card() -> CardDefinition {
                 &[2, 3],
                 vec![],
                 pump_all(
-                    ObjectFilter::creature().you_control().subtype("Wizard"),
+                    ObjectFilter::permanent().you_control().subtype("Wizard"),
                     Amount::Fixed(1),
                 ),
             )

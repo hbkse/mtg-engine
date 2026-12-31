@@ -25,7 +25,7 @@ pub fn card() -> CardDefinition {
     // Rule 509.1b: a restriction on blocking.
     .with_ability(Ability::Static(StaticAbility::Restriction {
         filter: ObjectFilter::creature().subtype("Coward"),
-        restriction: Restriction::CantBlockCreatures(ObjectFilter::creature().subtype("Warrior")),
+        restriction: Restriction::CantBlockCreatures(ObjectFilter::permanent().subtype("Warrior")),
     }))
     // Rule 700.2: a mode can't be chosen twice in a turn.
     .with_ability(
@@ -46,7 +46,7 @@ pub fn card() -> CardDefinition {
                     ),
                 ),
                 SpellMode::new(
-                    vec![TargetSpec::object(ObjectFilter::creature().subtype("Warrior"))],
+                    vec![TargetSpec::object(ObjectFilter::permanent().subtype("Warrior"))],
                     Effect::gain_keyword(Objects::Target(0), Keyword::Trample),
                 ),
             ],

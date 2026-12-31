@@ -20,7 +20,7 @@ pub fn card() -> CardDefinition {
             vec![
                 Cost::Tap,
                 Cost::tap_matching(
-                    ObjectFilter::creature()
+                    ObjectFilter::permanent()
                         .you_control()
                         .subtype("Human")
                         .other(),

@@ -23,7 +23,7 @@ pub fn card() -> CardDefinition {
             Trigger::While {
                 trigger: Box::new(Trigger::attack(Who::You, 1)),
                 condition: control_at_least(
-                    ObjectFilter::creature().subtype("Spider").attacking(),
+                    ObjectFilter::permanent().subtype("Spider").attacking(),
                     2,
                 ),
             },

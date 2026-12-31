@@ -9,7 +9,7 @@ use mtg_engine_core::target::{ObjectFilter, TargetSpec};
 pub fn card() -> CardDefinition {
     CardDefinition::instant(SCALES_OF_SHALE, "Scales of Shale", "{2}{B}")
         .with_ability(Ability::Affinity(
-            ObjectFilter::creature().subtype("Lizard").you_control(),
+            ObjectFilter::permanent().subtype("Lizard").you_control(),
         ))
         .spell(
             vec![TargetSpec::creature()],

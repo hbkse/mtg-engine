@@ -22,7 +22,7 @@ pub fn card() -> CardDefinition {
             Trigger::this_attacks(),
             vec![],
             Effect::pump(
-                Objects::Matching(ObjectFilter::creature().subtype("Warrior").attacking()),
+                Objects::Matching(ObjectFilter::permanent().subtype("Warrior").attacking()),
                 1,
                 1,
             ),

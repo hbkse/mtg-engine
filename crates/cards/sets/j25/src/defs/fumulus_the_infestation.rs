@@ -31,7 +31,7 @@ pub fn card() -> CardDefinition {
     .with_ability(
         Ability::triggered(
             Trigger::attacks(
-                ObjectFilter::creature()
+                ObjectFilter::permanent()
                     .subtype("Insect")
                     .subtype("Leech")
                     .subtype("Slug")

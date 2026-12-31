@@ -19,7 +19,7 @@ pub fn card() -> CardDefinition {
             vec![Cost::Tap],
             vec![],
             Effect::Pump {
-                what: Objects::Matching(ObjectFilter::creature().subtype("Spirit").attacking()),
+                what: Objects::Matching(ObjectFilter::permanent().subtype("Spirit").attacking()),
                 power: Amount::Fixed(1),
                 toughness: Amount::Fixed(0),
             },

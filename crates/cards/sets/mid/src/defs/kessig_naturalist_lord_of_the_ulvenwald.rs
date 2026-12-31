@@ -31,7 +31,7 @@ pub fn card() -> CardDefinition {
     .with_back_face(
         CardDefinition::creature(KESSIG_NATURALIST_LORD_OF_THE_ULVENWALD, "Lord of the Ulvenwald", "", &["Werewolf"], 3, 3)
         .with_color_indicator(&[Color::Red, Color::Green])
-        .with_ability(Ability::anthem(creatures_you_control().with(Predicate::Subtype(vec!["Wolf".into(), "Werewolf".into()])).other(), 1, 1))
+        .with_ability(Ability::anthem(ObjectFilter::permanent().you_control().with(Predicate::Subtype(vec!["Wolf".into(), "Werewolf".into()])).other(), 1, 1))
         .with_ability(Ability::triggered(
         Trigger::this_attacks(),
         vec![],

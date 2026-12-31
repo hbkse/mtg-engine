@@ -8,7 +8,7 @@ use mtg_engine_core::target::{FilterZone, ObjectFilter};
 // Hofri Ghostforge: Spirits you control get +1/+1 and have trample and haste.
 // Whenever another nontoken creature you control dies, exile it. If you do, create a token that's a copy of that creature, except it's a Spirit in addition to its other types and it has "When this token leaves the battlefield, return the exiled card to its owner's graveyard."
 pub fn card() -> CardDefinition {
-    let spirits = || creatures_you_control().subtype("Spirit");
+    let spirits = || ObjectFilter::permanent().you_control().subtype("Spirit");
     CardDefinition::creature(
         HOFRI_GHOSTFORGE,
         "Hofri Ghostforge",

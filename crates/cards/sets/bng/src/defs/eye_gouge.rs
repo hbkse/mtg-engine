@@ -12,7 +12,7 @@ pub fn card() -> CardDefinition {
             Effect::when(
                 Condition::Matches {
                     what: Objects::Target(0),
-                    filter: ObjectFilter::creature().subtype("Cyclops"),
+                    filter: ObjectFilter::permanent().subtype("Cyclops"),
                 },
                 Effect::Destroy(Objects::Target(0)),
             ),

@@ -19,7 +19,7 @@ pub fn card() -> CardDefinition {
         1,
     )
     .with_ability(Ability::anthem(
-        ObjectFilter::creature().subtype("Saproling"),
+        ObjectFilter::permanent().subtype("Saproling"),
         1,
         1,
     ))

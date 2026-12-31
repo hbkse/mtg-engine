@@ -20,7 +20,7 @@ pub fn card() -> CardDefinition {
         Ability::triggered(
             Trigger::attack(Who::You, 1),
             vec![TargetSpec::object(
-                ObjectFilter::creature()
+                ObjectFilter::permanent()
                     .attacking()
                     .subtype("Cleric")
                     .subtype("Rogue")

@@ -33,7 +33,7 @@ pub fn card() -> CardDefinition {
         }))
         .with_ability(
             Ability::triggered(
-                Trigger::enters(ObjectFilter::creature().subtype("Ninja").you_control()),
+                Trigger::enters(ObjectFilter::permanent().subtype("Ninja").you_control()),
                 vec![],
                 Effect::Optional {
                     effect: Box::new(Effect::Attach {

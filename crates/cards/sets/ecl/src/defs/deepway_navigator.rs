@@ -29,7 +29,7 @@ pub fn card() -> CardDefinition {
             amount: Amount::CountEvents {
                 event: EventFilter::new(EventKind::Attacked)
                     .by(Who::You)
-                    .object(creatures_you_control().subtype("Merfolk")),
+                    .object(ObjectFilter::permanent().you_control().subtype("Merfolk")),
                 window: Window::ThisTurn,
             },
             n: 3,

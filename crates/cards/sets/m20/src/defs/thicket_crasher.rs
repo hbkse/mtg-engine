@@ -16,7 +16,7 @@ pub fn card() -> CardDefinition {
     )
     .with_keywords(&[Trample])
     .with_ability(Ability::grant(
-        ObjectFilter::creature()
+        ObjectFilter::permanent()
             .subtype("Elemental")
             .other()
             .you_control(),

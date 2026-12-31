@@ -36,7 +36,7 @@ pub fn card() -> CardDefinition {
                 Ability::anthem(ObjectFilter::attached(), 2, 0),
                 Ability::EquipQuality {
                     cost: cost("{1}"),
-                    filter: ObjectFilter::creature().subtype("Pirate"),
+                    filter: ObjectFilter::permanent().subtype("Pirate"),
                 },
                 Ability::equip("{3}"),
             ],

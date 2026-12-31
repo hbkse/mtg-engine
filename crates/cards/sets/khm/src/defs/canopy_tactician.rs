@@ -5,6 +5,7 @@ use mtg_engine_core::ability::Cost;
 use mtg_engine_core::card::CardDefinition;
 use mtg_engine_core::effect::{Effect, ManaProduce};
 use mtg_engine_core::mana::ManaType;
+use mtg_engine_core::target::ObjectFilter;
 
 // Canopy Tactician: Other Elves you control get +1/+1.
 // {T}: Add {G}{G}{G}.
@@ -18,7 +19,10 @@ pub fn card() -> CardDefinition {
         3,
     )
     .with_ability(Ability::anthem(
-        creatures_you_control().subtype("Elf").other(),
+        ObjectFilter::permanent()
+            .you_control()
+            .subtype("Elf")
+            .other(),
         1,
         1,
     ))

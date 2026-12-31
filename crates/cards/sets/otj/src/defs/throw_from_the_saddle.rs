@@ -15,7 +15,7 @@ pub fn card() -> CardDefinition {
             Effect::if_else(
                 Condition::Matches {
                     what: Objects::Target(0),
-                    filter: ObjectFilter::creature().subtype("Mount"),
+                    filter: ObjectFilter::permanent().subtype("Mount"),
                 },
                 plus_counter(0),
                 Effect::pump(0, 1, 1),

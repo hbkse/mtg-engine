@@ -22,7 +22,7 @@ pub fn card() -> CardDefinition {
     .with_keywords(&[Keyword::Vigilance])
     .with_ability(Ability::ward("{2}", 0))
     .with_ability(Ability::Static(StaticAbility::GrantAbility {
-        filter: ObjectFilter::creature()
+        filter: ObjectFilter::permanent()
             .subtype("Zombie")
             .you_control()
             .other(),

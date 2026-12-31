@@ -21,7 +21,7 @@ pub fn card() -> CardDefinition {
                     amount: Amount::Scaled(
                         Box::new(Amount::Quantity {
                             of: Objects::This,
-                            what: Quantity::Devoured(ObjectFilter::creature().subtype("Goblin")),
+                            what: Quantity::Devoured(ObjectFilter::permanent().subtype("Goblin")),
                         }),
                         2,
                     ),

@@ -29,7 +29,7 @@ pub fn card() -> CardDefinition {
             vec![mana("{1}{B}"), Cost::Tap],
             vec![],
             Effect::gain_keyword(
-                Objects::Matching(ObjectFilter::creature().subtype("Zombie")),
+                Objects::Matching(ObjectFilter::permanent().subtype("Zombie")),
                 Keyword::Menace,
             ),
         )
