@@ -44,9 +44,10 @@ Bugs are found test-first: write the test, see it fail, fix the engine. Run what
 - **The engine:** `cargo test --test engine`, `cargo clippy --all-targets --workspace -- -D warnings`, `scripts/ci/rules-coverage.sh`, `cargo run --example engine_fixtures -- --check`: what CI runs. Then, when it applies:
   - a serialized type changed: `UPDATE_SCHEMA=1 cargo test --test engine -- schema::`, plus a test in `serialization.rs` that older saves still load;
   - an enum gained a variant or a query changed: `cargo build --target wasm32-unknown-unknown` in `wasm/`, and its tests, `cargo test --target x86_64-unknown-linux-gnu`, and the same with `--no-default-features` (the build without the cards, which a client loads: `wasm/src/catalog.rs`);
+  - a query, a decision or its words changed: every card played once, `cargo test --config scripts/ci/card-suite.toml --test cards_checks -- smoke_all_cards:: card_data::` (a few minutes; CI runs it over every card the change reaches);
   - cards changed too: the card line above for their sets.
 - `cargo fmt --all` before committing.
-- Never run every card's sweeps by hand (hours): a release does.
+- Never run `queries_agreement` over every card by hand (hours): a release does.
 - A new test goes in an existing test binary. An engine test is a module of `crates/testing/tests/engine/`, by rule topic (`rules_<topic>.rs`). A card test goes in `tests/cards/cards_<set>_<colour>.rs`, registered by `python3 scripts/card_test_groups.py sync`.
 - An engine test naming a card the fixtures lack: `cargo run --example engine_fixtures`, and commit what it writes.
 

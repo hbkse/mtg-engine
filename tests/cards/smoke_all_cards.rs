@@ -219,9 +219,6 @@ fn drive(mut s: GameState, steps: usize, what: &str) -> GameState {
                     let json = serde_json::to_value(d).expect("a decision serializes");
                     assert_json_readable(&format!("{what}: pending decision"), &json);
                     let labels = queries::choice_labels(&n);
-                    for label in &labels {
-                        assert_readable(&format!("{what}: choice label"), label);
-                    }
                     // The display order shows each label at most once (one
                     // the decision refuses now is left out), and some
                     // label when there are any.

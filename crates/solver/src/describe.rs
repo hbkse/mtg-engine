@@ -274,7 +274,7 @@ pub fn describe(s: &GameState, a: &GameAction) -> Option<String> {
         GameAction::ChooseTargets { targets: ts, .. } => format!("targets → {}", targets(s, ts)),
         GameAction::ChooseOption { option, .. } => {
             let labels = mtg_engine_core::queries::choice_labels(s);
-            match labels.get(*option) {
+            match labels.get(*option).filter(|l| !l.is_empty()) {
                 Some(l) => format!("choose \"{l}\""),
                 None => format!("choose option {option}"),
             }
