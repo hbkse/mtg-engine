@@ -12,7 +12,8 @@ pub fn card() -> CardDefinition {
         vec![TargetSpec::creature().exactly(Amount::X)],
         Effect::seq(vec![
             Effect::exile(Objects::EachTarget),
-            // Rule 701.8a: exiled, whoever controlled it as it was.
+            // Rule 608.2h: a creature, and whoever controlled it, as it left
+            // the battlefield.
             Effect::ForEachPlayer {
                 players: PlayerRef::EachPlayer,
                 effect: Box::new(Effect::create_tokens_for(
@@ -20,6 +21,7 @@ pub fn card() -> CardDefinition {
                     token("ths", token_ids::BOAR_2_2_GREEN),
                     Amount::CountEvents {
                         event: EventFilter::new(EventKind::ZoneChange)
+                            .from(FilterZone::Battlefield)
                             .to(FilterZone::Exile)
                             .object(
                                 ObjectFilter::in_zone(FilterZone::Any)

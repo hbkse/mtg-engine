@@ -306,6 +306,25 @@ fn curse_of_the_swine_exiles_x_creatures_and_their_controllers_get_boars() {
     assert!(s.find_on_battlefield(P1, &ALPINE_GRIZZLY).is_some());
 }
 
+/// Rule 608.2h: a creature is judged as it was when it was exiled (a land
+/// that was one until end of turn).
+#[test]
+fn curse_of_the_swine_counts_a_land_that_was_a_creature() {
+    let s = Scenario::new()
+        .battlefield(P0, &[MUTAVAULT])
+        .hand(P0, &[CURSE_OF_THE_SWINE])
+        .mana(P0, ManaType::Blue, 4)
+        .build();
+    let vault = bf(&s, P0, &MUTAVAULT);
+    let animate = ability_index(&s, vault, "2/2 creature");
+    let s = settle(&activate(&s, P0, vault, animate, vec![], Payment::from_pool()).unwrap());
+    let curse = &CURSE_OF_THE_SWINE;
+    let s = cast_x(&s, P0, curse, vec![obj(vault)], 1, Payment::from_pool());
+    let s = settle(&s);
+    assert!(s.find_on_battlefield(P0, &MUTAVAULT).is_none());
+    assert_eq!(count_named(&s, P0, "Boar Token"), 1);
+}
+
 // ----- Counterspells: Dissolve, Gainsay, Stymied Hopes, Swan Song -----
 
 fn p1_casts_p0_counters(
