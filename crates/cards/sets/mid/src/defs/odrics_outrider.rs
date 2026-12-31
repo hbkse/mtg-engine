@@ -18,7 +18,7 @@ pub fn card() -> CardDefinition {
     .with_ability(
         Ability::triggered(
             // "This creature or another creature you control": any creature you control.
-            Trigger::dies(creatures_you_control()),
+            Trigger::dies(this_or(creatures_you_control())),
             vec![TargetSpec::creature().you_control()],
             plus_one_counter_on(Objects::Target(0)),
         )

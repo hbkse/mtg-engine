@@ -1195,13 +1195,10 @@ fn damage_of_one_sentence_is_dealt_at_once() {
     assert!(wrong.is_empty(), "{wrong:?}");
 }
 
-/// Rule 603.4: an ability's condition is checked again as it resolves only
-/// where its text says "[trigger event], if [condition]"; "attacks a
-/// player", "while ..." and the like are the trigger event's own
-/// (`Trigger::While`, 603.2), checked as it triggers and never again.
-#[test]
-fn a_condition_checked_again_is_an_if_in_the_text() {
-    use serde_json::Value;
+/// What a triggered or activated ability's text says where its definition
+/// says something else, of what's easily written wrong because it plays the
+/// same nearly always.
+fn says_otherwise(kind: &str, text: &str, ability: &serde_json::Value) -> Option<&'static str> {
     /// What's the same as the ability resolves, whoever does what before.
     const UNCHANGING: [&str; 8] = [
         "\"YourTurn\"",
@@ -1213,27 +1210,100 @@ fn a_condition_checked_again_is_an_if_in_the_text() {
         "\"SamePlayer\"",
         "\"StepBegan\"",
     ];
-    /// The text without what it quotes.
-    fn unquoted(text: &str) -> String {
-        text.split('"').step_by(2).collect()
+    /// `v` as JSON has one of these in it.
+    fn has(v: &serde_json::Value, any: &[&str]) -> bool {
+        let v = v.to_string();
+        any.iter().any(|w| v.contains(w))
     }
+    // The text without what it quotes and its ability word.
+    let text: String = text.split('"').step_by(2).collect();
+    let text = text.split(" — ").last().unwrap_or(&text);
+    // Rule 603.4: a condition is checked again as the ability resolves only
+    // where the text says "[trigger event], if [condition]"; "attacks a
+    // player", "while ..." and the like are the trigger event's own
+    // (`Trigger::While`, 603.2), checked as it triggers and never again.
+    if kind == "Triggered"
+        && !ability["condition"].is_null()
+        && ["When", "At "].iter().any(|w| text.starts_with(w))
+        && !text
+            .replace("triggers only if", "triggers only")
+            .contains(" if ")
+        && !has(&ability["condition"], &UNCHANGING)
+    {
+        return Some("its condition isn't an \"if\" (603.4)");
+    }
+    // Rule 603.2: "[this] or another [Vampire]" is this one whatever it is
+    // by then (`this_or`).
+    let event = text.split(',').next().unwrap_or(text);
+    if kind == "Triggered"
+        && event.contains(" or another ")
+        && has(&ability["trigger"], &["\"Type\"", "\"Subtype\""])
+        && !has(
+            &ability["trigger"],
+            &["\"Itself\"", "\"EnchantedOrEquipped\""],
+        )
+    {
+        return Some("\"this or another\" asks what this one is");
+    }
+    // Rule 701.23: who may search and doesn't has no library to shuffle.
+    if text.contains("you may search your library for")
+        && has(&ability["effect"], &["\"Search\""])
+        && !has(
+            &ability["effect"],
+            &["\"Optional\"", "\"PayOrElse\"", "\"ChoiceOf\""],
+        )
+    {
+        return Some("the search isn't a choice");
+    }
+    // "Each opponent loses 1 life and you gain 1 life": 1, however much was
+    // lost.
+    let gains_a_number = text.match_indices("you gain ").any(|(at, gain)| {
+        let rest = &text[at + gain.len()..];
+        rest.starts_with(|c: char| c.is_ascii_digit()) && !rest.contains(" for each ")
+    });
+    if gains_a_number
+        && !text.to_lowercase().contains("for each ")
+        && has(
+            &ability["effect"],
+            &["\"GainLife\":{\"amount\":{\"Called\""],
+        )
+    {
+        return Some("the life gained is what was lost");
+    }
+    None
+}
+
+#[test]
+fn abilities_do_what_their_text_says() {
+    use serde_json::Value;
+    /// "Artifact, creature, enchantment, land, or planeswalker".
+    const NAME_EACH_TYPE: [&str; 2] = ["Braids, Arisen Nightmare", "Vessel of Nascency"];
     fn walk(v: &Value, name: &str, wrong: &mut Vec<String>) {
         match v {
             Value::Object(m) => {
-                if let Some(t) = m.get("Triggered")
-                    && let Some(text) = t["text"].as_str().map(unquoted)
-                    && !t["condition"].is_null()
-                {
-                    let words = text.split(" — ").last().unwrap_or(&text);
-                    let words = words.replace("triggers only if", "triggers only");
-                    let condition = t["condition"].to_string();
-                    let written_out = ["When", "At "].iter().any(|w| words.starts_with(w));
-                    if written_out
-                        && !words.contains(" if ")
-                        && !UNCHANGING.iter().any(|c| condition.contains(c))
+                for kind in ["Triggered", "Activated"] {
+                    if let Some(ability) = m.get(kind)
+                        && let Some(text) = ability["text"].as_str()
+                        && let Some(what) = says_otherwise(kind, text, ability)
                     {
-                        wrong.push(format!("{name}: {text}"));
+                        wrong.push(format!("{name}: {what}: {text}"));
                     }
+                }
+                // Rule 110.4a: a battle card is a permanent card too.
+                if let Some(types) = m.get("Type").and_then(Value::as_array)
+                    && [
+                        "Creature",
+                        "Land",
+                        "Planeswalker",
+                        "Enchantment",
+                        "Artifact",
+                    ]
+                    .iter()
+                    .all(|t| types.iter().any(|x| x == t))
+                    && !types.iter().any(|x| x == "Battle")
+                    && !NAME_EACH_TYPE.contains(&name)
+                {
+                    wrong.push(format!("{name}: every permanent type but battles"));
                 }
                 m.values().for_each(|v| walk(v, name, wrong));
             }

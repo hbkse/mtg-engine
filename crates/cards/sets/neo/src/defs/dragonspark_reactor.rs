@@ -11,11 +11,9 @@ pub fn card() -> CardDefinition {
     CardDefinition::artifact(DRAGONSPARK_REACTOR, "Dragonspark Reactor", "{1}{R}")
         .with_ability(
             Ability::triggered(
-                Trigger::enters(
-                    ObjectFilter::permanent()
+                Trigger::enters(this_or(ObjectFilter::permanent()
                         .with_type(CardType::Artifact)
-                        .you_control(),
-                ),
+                        .you_control())),
                 vec![],
                 put_counters(Objects::This, named("charge"), 1),
             )

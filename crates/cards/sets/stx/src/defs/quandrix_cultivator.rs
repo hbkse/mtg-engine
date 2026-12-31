@@ -8,13 +8,13 @@ use mtg_engine_core::target::ObjectFilter;
 pub fn card() -> CardDefinition {
     CardDefinition::creature(QUANDRIX_CULTIVATOR, "Quandrix Cultivator", "{1}{G}{G/U}{U}", &["Turtle", "Druid"], 3, 4)
         .with_ability(
-            Ability::when_enters(Effect::search_library(
+            Ability::when_enters(Effect::Optional { effect: Box::new(Effect::search_library(
                 ObjectFilter::basic_land_card_in_library()
                     .subtype("Forest")
                     .subtype("Island"),
                 1,
                 CardDestination::Battlefield,
-            ))
+            )) })
             .with_text("When this creature enters, you may search your library for a basic Forest or Island card, put it onto the battlefield, then shuffle."),
         )
 }

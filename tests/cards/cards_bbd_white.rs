@@ -474,3 +474,24 @@ fn skystreamer_gives_a_player_life() {
     let s = resolve_top(&choose_targets(&s, P0, vec![Target::Player(P1)]));
     assert_eq!(s.player(P1).life, 24);
 }
+
+/// Together Forever: "support 2" on a permanent is up to two other target
+/// creatures (rule 701.41a), also for an enchantment that's a creature.
+#[test]
+fn together_forever_never_supports_itself() {
+    let s = Scenario::new()
+        .hand(P0, &[TOGETHER_FOREVER])
+        .mana(P0, ManaType::White, 2)
+        .battlefield(P0, &[OPALESCENCE, GRIZZLY_BEARS])
+        .build();
+    let bears = s.find_on_battlefield(P0, &GRIZZLY_BEARS).unwrap();
+    let s = play(&s, P0, &TOGETHER_FOREVER, vec![]);
+    let forever = s.find_on_battlefield(P0, &TOGETHER_FOREVER).unwrap();
+    assert!(s.is_creature(forever));
+    let targets = |ids: &[ObjectId]| GameAction::ChooseTargets {
+        player: P0,
+        targets: ids.iter().map(|id| Target::Object(*id)).collect(),
+    };
+    assert!(apply(&s, targets(&[bears, forever]), &ApplyFlags::NONE).is_err());
+    assert!(apply(&s, targets(&[bears]), &ApplyFlags::NONE).is_ok());
+}

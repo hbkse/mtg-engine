@@ -9,7 +9,7 @@ pub fn card() -> CardDefinition {
     CardDefinition::creature(PROCTOR_OF_POTENTIAL, "Proctor of Potential", "{W}{U}", &["Human", "Cleric"], 3, 1)
         .with_ability(
             Ability::triggered(
-                Trigger::enters(creatures_you_control()),
+                Trigger::enters(this_or(creatures_you_control())),
                 vec![],
                 Effect::surveil(1),
             )

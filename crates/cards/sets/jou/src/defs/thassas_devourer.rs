@@ -18,7 +18,7 @@ pub fn card() -> CardDefinition {
     .also_type(CardType::Enchantment)
     .with_ability(
         Ability::triggered(
-            constellation(),
+            constellation_with_this(),
             vec![TargetSpec::player()],
             Effect::Mill {
                 player: PlayerRef::Target(0),

@@ -27,7 +27,7 @@ pub fn card() -> CardDefinition {
             Effect::ChooseCards {
                 chooser: PlayerRef::Controller,
                 from: CardSource::TopOfLibraryAmount(x()),
-                filter: ObjectFilter::card_in_library().any_type(&PERMANENT_TYPES),
+                filter: ObjectFilter::card_in_library().any_type(&CardType::PERMANENT_TYPES),
                 min: u32::MAX,
                 max: u32::MAX,
                 destination: CardDestination::BattlefieldTapped,

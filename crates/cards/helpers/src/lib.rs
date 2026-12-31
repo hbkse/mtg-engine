@@ -142,15 +142,6 @@ pub fn charge_counters() -> Amount {
 /// "One mana of any color" (rule 105.1).
 pub const ANY_COLOR: [ManaType; 5] = [White, Blue, Black, Red, Green];
 
-/// The permanent types (rule 110.4).
-pub const PERMANENT_TYPES: [CardType; 5] = [
-    CardType::Creature,
-    CardType::Artifact,
-    CardType::Enchantment,
-    CardType::Land,
-    CardType::Planeswalker,
-];
-
 pub fn activated(
     costs: Vec<Cost>,
     targets: Vec<TargetSpec>,
@@ -2252,6 +2243,22 @@ pub fn eerie() -> Trigger {
         ),
         Trigger::fully_unlocks(ObjectFilter::permanent().subtype("Room").you_control()),
     ])
+}
+
+/// "[This] or another [object]", for a trigger event: this one counts
+/// whatever it is by then (a Vampire that dies as no Vampire).
+pub fn this_or(another: ObjectFilter) -> ObjectFilter {
+    ObjectFilter::permanent().any_of(vec![ObjectFilter::attached_self(), another])
+}
+
+/// Constellation: "Whenever [this] or another enchantment you control
+/// enters".
+pub fn constellation_with_this() -> Trigger {
+    Trigger::enters(this_or(
+        ObjectFilter::permanent()
+            .with_type(CardType::Enchantment)
+            .you_control(),
+    ))
 }
 
 /// Constellation (an ability word, rule 207.2c): "Whenever an enchantment

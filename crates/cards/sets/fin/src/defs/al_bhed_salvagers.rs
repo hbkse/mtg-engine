@@ -19,7 +19,7 @@ pub fn card() -> CardDefinition {
         // Rule 603.10a: judged as it last existed, so the Salvagers
         // themselves (a creature you control) are covered.
         Ability::triggered(
-            Trigger::dies(artifact_or_creature().you_control()),
+            Trigger::dies(this_or(artifact_or_creature().you_control())),
             vec![TargetSpec::opponent()],
             Effect::seq(vec![
                 Effect::LoseLife {

@@ -1,3 +1,4 @@
+use crate::helpers::this_or;
 use crate::ids::BLOOMVINE_REGENT_CLAIM_TERRITORY;
 use mtg_engine_core::ability::Keyword::Flying;
 use mtg_engine_core::ability::{Ability, Trigger};
@@ -23,7 +24,9 @@ pub fn card() -> CardDefinition {
     .with_keywords(&[Flying])
     .with_ability(
         Ability::triggered(
-            Trigger::enters(ObjectFilter::permanent().subtype("Dragon").you_control()),
+            Trigger::enters(this_or(
+                ObjectFilter::permanent().subtype("Dragon").you_control(),
+            )),
             vec![],
             Effect::gain_life(3),
         )

@@ -9,11 +9,9 @@ pub fn card() -> CardDefinition {
     CardDefinition::artifact(VEIL_OF_ASSIMILATION, "Veil of Assimilation", "{1}{W}")
         .with_ability(
             Ability::triggered(
-                Trigger::enters(
-                    ObjectFilter::permanent()
+                Trigger::enters(this_or(ObjectFilter::permanent()
                         .with_type(CardType::Artifact)
-                        .you_control(),
-                ),
+                        .you_control())),
                 vec![TargetSpec::creature().you_control()],
                 pump_and_grant(0, 1, 1, Keyword::Vigilance),
             )

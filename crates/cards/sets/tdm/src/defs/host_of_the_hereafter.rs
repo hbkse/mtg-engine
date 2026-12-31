@@ -27,7 +27,7 @@ pub fn card() -> CardDefinition {
     // last existed.
     .with_ability(
         Ability::triggered_if(
-            Trigger::dies(creatures_you_control()),
+            Trigger::dies(this_or(creatures_you_control())),
             Condition::Matches {
                 what: Objects::Triggering,
                 filter: ObjectFilter::in_zone(FilterZone::Any).with_any_counter(),

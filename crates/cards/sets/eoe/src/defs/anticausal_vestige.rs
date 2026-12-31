@@ -26,7 +26,7 @@ pub fn card() -> CardDefinition {
                     chooser: PlayerRef::Controller,
                     from: CardSource::HandOf(PlayerRef::Controller),
                     filter: ObjectFilter::card_in_hand()
-                        .any_type(&PERMANENT_TYPES)
+                        .any_type(&CardType::PERMANENT_TYPES)
                         .max_mana_value_amount(count(
                             ObjectFilter::permanent()
                                 .with_type(CardType::Land)

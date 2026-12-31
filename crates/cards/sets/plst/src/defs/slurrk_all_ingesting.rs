@@ -31,7 +31,9 @@ pub fn card() -> CardDefinition {
         // Rule 603.10a: judged as the creature last existed on the
         // battlefield, counters included.
         Ability::triggered(
-            Trigger::dies(with_counter()),
+            Trigger::dies(
+                this_or(creatures_you_control()).with_counter(CounterKind::PlusOnePlusOne),
+            ),
             vec![],
             plus_one_counter(Objects::Matching(with_counter())),
         )

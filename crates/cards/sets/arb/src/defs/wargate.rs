@@ -10,7 +10,7 @@ pub fn card() -> CardDefinition {
         vec![],
         Effect::search_library(
             ObjectFilter::card_in_library()
-                .any_type(&PERMANENT_TYPES)
+                .any_type(&CardType::PERMANENT_TYPES)
                 .max_mana_value_amount(Amount::X),
             1,
             CardDestination::Battlefield,

@@ -1105,3 +1105,27 @@ fn living_lore_is_as_big_as_the_card_it_exiled() {
     let lore = s.find_on_battlefield(P0, &LIVING_LORE).unwrap();
     assert_eq!((s.power(lore), s.toughness(lore)), (Some(3), Some(3)));
 }
+
+/// Icefall Regent: "for as long as you control this creature" goes on while
+/// it's yours, though it's a land by then.
+#[test]
+fn icefall_regent_holds_the_creature_as_a_land() {
+    let s = Scenario::new()
+        .hand(P0, &[ICEFALL_REGENT, SONG_OF_THE_DRYADS])
+        .mana(P0, ManaType::Blue, 5)
+        .mana(P0, ManaType::Green, 3)
+        .battlefield(P1, &[HILL_GIANT])
+        .unknown_library(P0, 5)
+        .unknown_library(P1, 5)
+        .build();
+    let giant = bf(&s, P1, &HILL_GIANT);
+    let s = play(&s, P0, &ICEFALL_REGENT, vec![]);
+    let s = resolve_top(&choose_targets(&s, P0, vec![Target::Object(giant)]));
+    let regent = bf(&s, P0, &ICEFALL_REGENT);
+    let s = play(&s, P0, &SONG_OF_THE_DRYADS, vec![Target::Object(regent)]);
+    assert!(!s.is_creature(regent));
+    let s = advance_until(&s, |s| {
+        s.turn.active_player == P1 && s.turn.step == Step::PrecombatMain
+    });
+    assert!(s.object(giant).unwrap().tapped);
+}

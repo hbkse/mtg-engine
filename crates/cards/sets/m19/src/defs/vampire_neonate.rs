@@ -14,7 +14,7 @@ pub fn card() -> CardDefinition {
         3,
     )
     .with_ability(
-        Ability::activated(vec![mana("{2}"), Cost::Tap], vec![], drain_that_much(1))
+        Ability::activated(vec![mana("{2}"), Cost::Tap], vec![], drain(1))
             .with_text("{2}, {T}: Each opponent loses 1 life and you gain 1 life."),
     )
 }

@@ -68,6 +68,15 @@ fn courier_of_comestibles_finds_a_food_or_makes_one() {
         Payment::from_pool(),
     ));
     let s = resolve_top(&s);
+    let unsearched = option(&s, P0, 0);
+    assert_eq!(
+        unsearched.player(P0).library,
+        s.player(P0).library,
+        "not searched, not shuffled"
+    );
+    assert_eq!(tokens(&unsearched, "Food Token").len(), 1);
+
+    let s = option(&s, P0, 1);
     let pizza = s.player(P0).library[1];
     assert_eq!(offered_cards(&s), vec![pizza]);
 
@@ -95,7 +104,7 @@ fn courier_of_comestibles_makes_a_food_when_none_is_found() {
         vec![],
         Payment::from_pool(),
     ));
-    let mut s = resolve_top(&s);
+    let mut s = option(&resolve_top(&s), P0, 1);
     if s.pending.is_some() {
         s = choose(&s, P0, vec![]);
     }

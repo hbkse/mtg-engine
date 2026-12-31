@@ -21,7 +21,7 @@ pub fn card() -> CardDefinition {
     .with_keywords(&[Keyword::Vigilance])
     .with_ability(
         Ability::triggered(
-            constellation(),
+            constellation_with_this(),
             vec![TargetSpec::object(creatures_you_control())],
             Effect::seq(vec![
                 Effect::until_end_of_turn(

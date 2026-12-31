@@ -1,3 +1,4 @@
+use crate::helpers::this_or;
 use crate::ids::GIOTT_KING_OF_THE_DWARVES;
 use mtg_engine_core::ability::{Ability, Keyword::*, Trigger};
 use mtg_engine_core::card::CardDefinition;
@@ -21,7 +22,7 @@ pub fn card() -> CardDefinition {
         Ability::triggered(
             Trigger::AnyOf(vec![
                 // Giott is a Dwarf, so "Giott or another Dwarf you control".
-                Trigger::enters(ObjectFilter::permanent().subtype("Dwarf").you_control()),
+                Trigger::enters(this_or(ObjectFilter::permanent().subtype("Dwarf").you_control())),
                 Trigger::enters(ObjectFilter::permanent().subtype("Equipment").you_control()),
             ]),
             vec![],

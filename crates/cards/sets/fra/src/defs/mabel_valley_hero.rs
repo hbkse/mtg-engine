@@ -19,7 +19,7 @@ pub fn card() -> CardDefinition {
     .legendary()
     .with_ability(
         Ability::triggered(
-            Trigger::enters(creatures_you_control()),
+            Trigger::enters(this_or(creatures_you_control())),
             vec![TargetSpec::object(ObjectFilter::creature().entered_zone_this_turn())],
             put_counters(Objects::Target(0), CounterKind::PlusOnePlusOne, 1),
         )

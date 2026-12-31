@@ -9,7 +9,7 @@ use mtg_engine_core::target::{ObjectFilter, TargetSpec};
 pub fn card() -> CardDefinition {
     CardDefinition::creature(BLOOD_ARTIST, "Blood Artist", "{1}{B}", &["Vampire"], 0, 1).with_ability(
         Ability::triggered(
-            Trigger::dies(ObjectFilter::creature()),
+            Trigger::dies(this_or(ObjectFilter::creature())),
             vec![TargetSpec::player()],
             Effect::seq(vec![lose(1, PlayerRef::Target(0)), Effect::gain_life(1)]),
         )

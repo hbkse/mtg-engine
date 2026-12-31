@@ -13,9 +13,7 @@ pub fn card() -> CardDefinition {
         .with_ability(
             Ability::triggered(
                 Trigger::sacrificed(
-                    ObjectFilter::permanent()
-                        .with_type(CardType::Artifact)
-                        .you_control(),
+                    this_or(ObjectFilter::permanent().with_type(CardType::Artifact)).you_control(),
                 ),
                 vec![],
                 Effect::PayOrElse {

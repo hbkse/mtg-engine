@@ -13,7 +13,7 @@ pub fn card() -> CardDefinition {
         .with_ability(
             Ability::triggered(
                 Trigger::this_enters(),
-                TargetSpec::support(2, false),
+                TargetSpec::support(2, true),
                 Effect::support(2),
             )
             .with_text("When this enchantment enters, support 2."),

@@ -19,7 +19,7 @@ pub fn card() -> CardDefinition {
     // "this creature or another artifact".
     .with_ability(
         Ability::triggered(
-            Trigger::enters(ObjectFilter::permanent().with_type(CardType::Artifact).you_control()),
+            Trigger::enters(this_or(ObjectFilter::permanent().with_type(CardType::Artifact).you_control())),
             vec![],
             drain(1),
         )

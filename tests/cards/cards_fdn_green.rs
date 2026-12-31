@@ -1506,3 +1506,18 @@ fn wildwood_scourge_enters_with_x_counters_and_grows() {
     assert_eq!(counters(&s, hydra), 3);
     assert!(s.stack.is_empty());
 }
+
+/// Elvish Regrower: a battle card is a permanent card (rule 110.4a).
+#[test]
+fn elvish_regrower_returns_a_battle() {
+    let siege = INVASION_OF_ZENDIKAR_AWAKENED_SKYCLAVE;
+    let s = Scenario::new()
+        .hand(P0, &[ELVISH_REGROWER])
+        .mana(P0, ManaType::Green, 4)
+        .graveyard(P0, std::slice::from_ref(&siege))
+        .build();
+    let card = s.find_in_graveyard(P0, &siege).unwrap();
+    let s = play(&s, P0, &ELVISH_REGROWER, vec![]);
+    let s = resolve_top(&choose_targets(&s, P0, vec![Target::Object(card)]));
+    assert!(s.find_in_hand(P0, &siege).is_some());
+}

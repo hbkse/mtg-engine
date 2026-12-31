@@ -20,7 +20,7 @@ pub fn card() -> CardDefinition {
                 Effect::doesnt_untap_for_as_long_as(
                     Objects::Target(0),
                     Objects::This,
-                    ObjectFilter::creature().you_control(),
+                    ObjectFilter::permanent().you_control(),
                 ),
             ]),
         )

@@ -42,12 +42,12 @@ pub fn card() -> CardDefinition {
         .with_color_indicator(&[Color::Green])
         .with_ability(
             Ability::triggered(
-                Trigger::dies(
+                Trigger::dies(this_or(
                     ObjectFilter::permanent()
                         .you_control()
                         .subtype("Wolf")
                         .subtype("Werewolf"),
-                ),
+                )),
                 vec![],
                 Effect::draw(1),
             )

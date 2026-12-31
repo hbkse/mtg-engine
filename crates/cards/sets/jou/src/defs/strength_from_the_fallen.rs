@@ -14,7 +14,7 @@ pub fn card() -> CardDefinition {
     )
     .with_ability(
         Ability::triggered(
-            constellation(),
+            constellation_with_this(),
             vec![TargetSpec::creature()],
             Effect::Pump {
                 what: Objects::Target(0),

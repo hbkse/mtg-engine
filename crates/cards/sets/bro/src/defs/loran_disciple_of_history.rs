@@ -1,3 +1,4 @@
+use crate::helpers::this_or;
 use crate::ids::LORAN_DISCIPLE_OF_HISTORY;
 use mtg_engine_core::ability::{Ability, Trigger};
 use mtg_engine_core::card::{CardDefinition, CardType, Supertype};
@@ -18,11 +19,9 @@ pub fn card() -> CardDefinition {
     .with_ability(
         Ability::triggered(
             // Loran is itself a legendary creature you control.
-            Trigger::enters(
-                ObjectFilter::creature()
+            Trigger::enters(this_or(ObjectFilter::creature()
                     .supertype(Supertype::Legendary)
-                    .you_control(),
-            ),
+                    .you_control())),
             vec![TargetSpec::object(
                 ObjectFilter::card_in_graveyard()
                     .you_own()

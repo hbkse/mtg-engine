@@ -919,6 +919,7 @@ fn vizier_of_the_anointed_stocks_the_graveyard_and_draws() {
         vec![],
         Payment::from_pool(),
     )));
+    let s = option(&s, P0, 1);
     let bears = find_in_library(&s, P0, &GRIZZLY_BEARS).unwrap();
     assert!(
         apply(

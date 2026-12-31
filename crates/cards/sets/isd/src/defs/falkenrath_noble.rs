@@ -12,7 +12,7 @@ pub fn card() -> CardDefinition {
         .with_keywords(&[Keyword::Flying])
         .with_ability(
             Ability::triggered(
-                Trigger::dies(ObjectFilter::creature()),
+                Trigger::dies(this_or(ObjectFilter::creature())),
                 vec![TargetSpec::player()],
                 Effect::seq(vec![lose(1, PlayerRef::Target(0)), Effect::gain_life(1)]),
             )

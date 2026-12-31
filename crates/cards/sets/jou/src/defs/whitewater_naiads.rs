@@ -18,7 +18,7 @@ pub fn card() -> CardDefinition {
     .also_type(CardType::Enchantment)
     .with_ability(
         Ability::triggered(
-            constellation(),
+            constellation_with_this(),
             vec![TargetSpec::creature()],
             Effect::restrict(Objects::Target(0), Restriction::CantBeBlocked),
         )

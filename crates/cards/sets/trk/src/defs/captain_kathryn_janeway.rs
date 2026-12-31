@@ -20,7 +20,7 @@ pub fn card() -> CardDefinition {
     .with_ability(Ability::Static(StaticAbility::AdditionalLand))
     .with_ability(
         Ability::triggered(
-            Trigger::enters(creatures_you_control()),
+            Trigger::enters(this_or(creatures_you_control())),
             vec![],
             Effect::explores(Objects::Triggering),
         )

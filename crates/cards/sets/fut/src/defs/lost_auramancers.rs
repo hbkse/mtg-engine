@@ -26,11 +26,11 @@ pub fn card() -> CardDefinition {
                 filter: ObjectFilter::in_zone(FilterZone::Any).with_counter(CounterKind::time()),
             })),
             vec![],
-            Effect::search_library(
+            Effect::Optional { effect: Box::new(Effect::search_library(
                 ObjectFilter::card_in_library().with_type(CardType::Enchantment),
                 1,
                 CardDestination::Battlefield,
-            ),
+            )) },
         )
         .with_text("When this creature dies, if it had no time counters on it, you may search your library for an enchantment card, put it onto the battlefield, then shuffle."),
     )

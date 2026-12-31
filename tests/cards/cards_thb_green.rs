@@ -513,7 +513,7 @@ fn omen_of_the_hunt_fetches_a_land_and_scries() {
         vec![],
         Payment::from_pool(),
     ));
-    let s = settle(&choose(&s, P0, vec![forest]));
+    let s = settle(&choose(&option(&s, P0, 1), P0, vec![forest]));
     let forest = s.find_on_battlefield(P0, &FOREST).unwrap();
     assert!(s.object(forest).unwrap().tapped);
     let omen = s.find_on_battlefield(P0, &OMEN_OF_THE_HUNT).unwrap();
@@ -1186,4 +1186,19 @@ fn skola_grovedancer_ignores_tokens() {
     ));
     assert!(s.object(token).is_none(), "it died");
     assert!(s.stack.is_empty() && s.pending.is_none());
+}
+
+/// Omen of the Hunt: "you may search": who doesn't doesn't shuffle either.
+#[test]
+fn omen_of_the_hunt_declined_leaves_the_library_alone() {
+    let s = Scenario::new()
+        .hand(P0, &[OMEN_OF_THE_HUNT])
+        .mana(P0, ManaType::Green, 3)
+        .library(P0, &[FOREST, SHOCK, ISLAND, GRIZZLY_BEARS, SWAMP, PLAINS])
+        .build();
+    let library = s.player(P0).library.clone();
+    let s = resolve_top(&play(&s, P0, &OMEN_OF_THE_HUNT, vec![]));
+    let s = option(&s, P0, 0);
+    assert!(s.pending.is_none() && s.stack.is_empty());
+    assert_eq!(s.player(P0).library, library);
 }

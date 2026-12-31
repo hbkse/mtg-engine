@@ -10,7 +10,7 @@ pub fn card() -> CardDefinition {
     CardDefinition::creature(AMBUSCADE_SHAMAN, "Ambuscade Shaman", "{2}{B}", &["Orc", "Shaman"], 2, 2)
         .with_ability(
             Ability::triggered(
-                Trigger::enters(creatures_you_control()),
+                Trigger::enters(this_or(creatures_you_control())),
                 vec![],
                 Effect::pump(Objects::Triggering, 2, 2),
             )

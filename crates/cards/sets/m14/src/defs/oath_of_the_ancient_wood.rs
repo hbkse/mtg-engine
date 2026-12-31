@@ -14,11 +14,9 @@ pub fn card() -> CardDefinition {
     )
     .with_ability(
         Ability::triggered(
-            Trigger::enters(
-                ObjectFilter::permanent()
+            Trigger::enters(this_or(ObjectFilter::permanent()
                     .with_type(CardType::Enchantment)
-                    .you_control(),
-            ),
+                    .you_control())),
             vec![TargetSpec::creature()],
             Effect::Optional {
                 effect: Box::new(plus_one_counter(Objects::Target(0))),

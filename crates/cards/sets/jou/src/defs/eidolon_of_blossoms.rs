@@ -16,7 +16,7 @@ pub fn card() -> CardDefinition {
     )
     .also_type(CardType::Enchantment)
     .with_ability(
-        Ability::triggered(constellation(), vec![], Effect::draw(1)).with_text(
+        Ability::triggered(constellation_with_this(), vec![], Effect::draw(1)).with_text(
             "Constellation — Whenever this creature or another enchantment you control enters, draw a card.",
         ),
     )

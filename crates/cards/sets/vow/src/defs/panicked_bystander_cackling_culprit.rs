@@ -12,7 +12,7 @@ use mtg_engine_core::mana::Color;
 pub fn card() -> CardDefinition {
     let dies = || {
         Ability::triggered(
-            Trigger::dies(creatures_you_control()),
+            Trigger::dies(this_or(creatures_you_control())),
             vec![],
             Effect::gain_life(1),
         )

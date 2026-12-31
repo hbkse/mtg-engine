@@ -22,7 +22,7 @@ pub fn card() -> CardDefinition {
         .with_ability(
             // Rule 603.4: an intervening "if".
             Ability::triggered_if(
-                Trigger::enters(lands()),
+                Trigger::enters(this_or(lands())),
                 Condition::AmountAtLeast {
                     amount: Amount::Aggregate {
                         over: Objects::Matching(lands()),

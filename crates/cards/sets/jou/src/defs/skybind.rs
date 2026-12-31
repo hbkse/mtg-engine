@@ -9,7 +9,7 @@ use mtg_engine_core::target::{ObjectFilter, TargetSpec};
 pub fn card() -> CardDefinition {
     CardDefinition::enchantment(SKYBIND, "Skybind", "{3}{W}{W}").with_ability(
         Ability::triggered(
-            constellation(),
+            constellation_with_this(),
             vec![TargetSpec::object(
                 ObjectFilter::permanent().not_type(CardType::Enchantment),
             )],

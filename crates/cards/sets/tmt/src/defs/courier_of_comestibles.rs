@@ -23,13 +23,13 @@ pub fn card() -> CardDefinition {
             Effect::seq(vec![
                 // Rule 701.23a: searching for up to one Food card (none is
                 // "you don't").
-                Effect::Search {
+                Effect::Optional { effect: Box::new(Effect::Search {
                     shuffle: true,
                     filter: ObjectFilter::card_in_library().subtype("Food"),
                     max: Amount::Fixed(1),
                     together: vec![],
                     destination: CardDestination::Hand,
-                }.named("found"),
+                }) }.named("found"),
                 Effect::when(
                     Condition::AmountEquals {
                         amount: Amount::named("found"),

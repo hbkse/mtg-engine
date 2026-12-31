@@ -406,6 +406,7 @@ fn quandrix_cultivator_fetches_a_forest_or_island() {
         vec![],
         Payment::from_pool(),
     )));
+    let s = option(&s, P0, 1);
     assert!(
         apply(
             &s,

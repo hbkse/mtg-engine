@@ -1,3 +1,4 @@
+use crate::helpers::this_or;
 use crate::ids::ARCHGHOUL_OF_THRABEN;
 use mtg_engine_core::ability::{Ability, Trigger};
 use mtg_engine_core::card::CardDefinition;
@@ -18,7 +19,7 @@ pub fn card() -> CardDefinition {
     )
     .with_ability(
         Ability::triggered(
-            Trigger::dies(ObjectFilter::permanent().you_control().subtype("Zombie")),
+            Trigger::dies(this_or(ObjectFilter::permanent().you_control().subtype("Zombie"))),
             vec![],
             Effect::seq(vec![
                 Effect::ChooseCards {

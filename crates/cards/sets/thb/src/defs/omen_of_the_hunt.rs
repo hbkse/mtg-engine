@@ -12,11 +12,11 @@ pub fn card() -> CardDefinition {
     CardDefinition::enchantment(OMEN_OF_THE_HUNT, "Omen of the Hunt", "{2}{G}")
         .with_keywords(&[Keyword::Flash])
         .with_ability(
-            Ability::when_enters(Effect::search_library(
+            Ability::when_enters(Effect::Optional { effect: Box::new(Effect::search_library(
                 ObjectFilter::basic_land_card_in_library(),
                 1,
                 CardDestination::BattlefieldTapped,
-            ))
+            )) })
             .with_text("When this enchantment enters, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle."),
         )
         .with_ability(omen_scry("{2}{G}"))

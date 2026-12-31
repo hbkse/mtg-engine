@@ -1,6 +1,6 @@
 use crate::helpers::*;
 use crate::ids::GENESIS_WAVE;
-use mtg_engine_core::card::CardDefinition;
+use mtg_engine_core::card::{CardDefinition, CardType};
 use mtg_engine_core::effect::{
     Amount, CardDestination, CardSource, Effect, PlayerRef, RestDestination,
 };
@@ -16,7 +16,7 @@ pub fn card() -> CardDefinition {
                 chooser: PlayerRef::Controller,
                 from: CardSource::TopOfLibraryAmount(Amount::X),
                 filter: ObjectFilter::card_in_library()
-                    .any_type(&PERMANENT_TYPES)
+                    .any_type(&CardType::PERMANENT_TYPES)
                     .max_mana_value_amount(Amount::X),
                 min: 0,
                 max: 999,

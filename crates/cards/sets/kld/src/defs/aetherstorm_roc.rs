@@ -15,7 +15,7 @@ pub fn card() -> CardDefinition {
             // "This creature or another creature you control" is every
             // creature you control.
             Ability::triggered(
-                Trigger::enters(creatures_you_control()),
+                Trigger::enters(this_or(creatures_you_control())),
                 vec![],
                 Effect::energy(PlayerRef::Controller, 1),
             )

@@ -1438,3 +1438,16 @@ fn zombify() {
     let s = resolve_top(&cast0(&s, &ZOMBIFY, vec![obj(angel)]));
     assert!(s.find_on_battlefield(P0, &SERRA_ANGEL).is_some());
 }
+
+/// Sanguine Syphoner: "each opponent loses 1 life and you gain 1 life": you
+/// gain 1, though Bloodletter of Aclazotz makes them lose 2.
+#[test]
+fn sanguine_syphoner_gains_one_however_much_is_lost() {
+    let s = Scenario::new()
+        .battlefield(P0, &[SANGUINE_SYPHONER, BLOODLETTER_OF_ACLAZOTZ])
+        .build();
+    let syphoner = bf(&s, P0, &SANGUINE_SYPHONER);
+    let s = attack(&to_declare_attackers(&s), P0, &[syphoner], P1);
+    let s = resolve_top(&s);
+    assert_eq!((s.player(P0).life, s.player(P1).life), (21, 18));
+}

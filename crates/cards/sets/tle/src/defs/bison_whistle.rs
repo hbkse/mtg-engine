@@ -37,7 +37,7 @@ pub fn card() -> CardDefinition {
                 may_put(
                     ObjectFilter::card_in_library()
                         .subtype("Bison")
-                        .any_type(&PERMANENT_TYPES),
+                        .any_type(&CardType::PERMANENT_TYPES),
                     CardDestination::Battlefield,
                 )
                 .named("put"),

@@ -28,7 +28,7 @@ pub fn card() -> CardDefinition {
                 Effect::exile(Objects::Target(0)),
                 Effect::exile(Objects::Target(1)),
             ];
-            let with_drain = Effect::seq([exile_both.clone(), vec![drain_that_much(2)]].concat());
+            let with_drain = Effect::seq([exile_both.clone(), vec![drain(2)]].concat());
             Effect::if_else(
                 Condition::Matches {
                     what: Objects::Target(0),

@@ -1,6 +1,6 @@
 use crate::helpers::*;
 use crate::ids::BOND_OF_FLOURISHING;
-use mtg_engine_core::card::CardDefinition;
+use mtg_engine_core::card::{CardDefinition, CardType};
 use mtg_engine_core::effect::{CardDestination, CardSource, Effect, PlayerRef, RestDestination};
 use mtg_engine_core::target::ObjectFilter;
 
@@ -12,7 +12,7 @@ pub fn card() -> CardDefinition {
             Effect::ChooseCards {
                 chooser: PlayerRef::Controller,
                 from: CardSource::TopOfLibrary(3),
-                filter: ObjectFilter::card_in_library().any_type(&PERMANENT_TYPES),
+                filter: ObjectFilter::card_in_library().any_type(&CardType::PERMANENT_TYPES),
                 min: 0,
                 max: 1,
                 destination: CardDestination::Hand,

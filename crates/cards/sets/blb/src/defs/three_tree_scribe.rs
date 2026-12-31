@@ -19,7 +19,7 @@ pub fn card() -> CardDefinition {
         Ability::triggered(
             // Rules 700.4 / 603.10a: this creature's own departure too,
             // looking back.
-            Trigger::leaves_battlefield_without_dying(creatures_you_control()),
+            Trigger::leaves_battlefield_without_dying(this_or(creatures_you_control())),
             vec![TargetSpec::object(creatures_you_control())],
             plus_one_counter_on(Objects::Target(0)),
         )

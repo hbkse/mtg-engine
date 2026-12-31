@@ -14,7 +14,7 @@ pub fn card() -> CardDefinition {
         1,
     )
     .with_ability(
-        Ability::triggered(Trigger::dies(creatures_you_control()), vec![], drain(1))
+        Ability::triggered(Trigger::dies(this_or(creatures_you_control())), vec![], drain(1))
             .with_text("Whenever this creature or another creature you control dies, each opponent loses 1 life and you gain 1 life."),
     )
 }

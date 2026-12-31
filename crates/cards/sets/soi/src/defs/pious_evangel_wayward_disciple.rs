@@ -20,7 +20,7 @@ pub fn card() -> CardDefinition {
     )
     .with_ability(
         Ability::triggered(
-            Trigger::enters(creatures_you_control()),
+            Trigger::enters(this_or(creatures_you_control())),
             vec![],
             Effect::gain_life(1),
         )
@@ -50,7 +50,7 @@ pub fn card() -> CardDefinition {
         .with_color_indicator(&[Color::Black])
         .with_ability(
             Ability::triggered(
-                Trigger::dies(creatures_you_control()),
+                Trigger::dies(this_or(creatures_you_control())),
                 vec![TargetSpec::opponent()],
                 Effect::seq(vec![
                     lose(1, PlayerRef::Target(0)),

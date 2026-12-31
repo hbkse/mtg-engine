@@ -17,7 +17,7 @@ pub fn card() -> CardDefinition {
         2,
     )
     .with_ability(Ability::triggered(
-        Trigger::dies(ObjectFilter::permanent().you_control().subtype("Vampire")),
+        Trigger::dies(this_or(ObjectFilter::permanent().you_control().subtype("Vampire"))),
         vec![TargetSpec::player()],
         Effect::PayOrElse {
             payer: PlayerRef::Controller,

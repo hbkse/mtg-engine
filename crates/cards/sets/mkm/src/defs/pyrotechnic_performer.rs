@@ -1,3 +1,4 @@
+use crate::helpers::this_or;
 use crate::ids::PYROTECHNIC_PERFORMER;
 use mtg_engine_core::ability::{Ability, Trigger};
 use mtg_engine_core::card::CardDefinition;
@@ -21,7 +22,7 @@ pub fn card() -> CardDefinition {
         Ability::triggered(
             Trigger::On(
                 EventFilter::new(EventKind::TurnedFaceUp)
-                    .object(ObjectFilter::creature().you_control()),
+                    .object(this_or(ObjectFilter::creature().you_control())),
             ),
             vec![],
             Effect::DealDamage {

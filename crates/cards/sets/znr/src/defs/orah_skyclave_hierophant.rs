@@ -1,3 +1,4 @@
+use crate::helpers::this_or;
 use crate::ids::ORAH_SKYCLAVE_HIEROPHANT;
 use mtg_engine_core::ability::{Ability, Keyword::*, Trigger};
 use mtg_engine_core::card::CardDefinition;
@@ -20,7 +21,7 @@ pub fn card() -> CardDefinition {
     .with_keywords(&[Lifelink])
     .with_ability(
         Ability::triggered(
-            Trigger::dies(ObjectFilter::permanent().you_control().subtype("Cleric")),
+            Trigger::dies(this_or(ObjectFilter::permanent().you_control().subtype("Cleric"))),
             vec![TargetSpec::object(
                 ObjectFilter::card_in_graveyard().you_control()
                     .subtype("Cleric")

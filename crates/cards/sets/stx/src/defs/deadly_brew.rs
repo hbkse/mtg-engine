@@ -1,6 +1,6 @@
 use crate::helpers::*;
 use crate::ids::DEADLY_BREW;
-use mtg_engine_core::card::{CardDefinition, CardType::*};
+use mtg_engine_core::card::{CardDefinition, CardType, CardType::*};
 use mtg_engine_core::effect::{
     CardDestination, CardSource, Condition, Effect, Objects, PlayerRef, RestDestination,
 };
@@ -38,5 +38,5 @@ pub fn card() -> CardDefinition {
 fn permanent_card_in_your_graveyard() -> ObjectFilter {
     ObjectFilter::card_in_graveyard()
         .you_control()
-        .any_type(&PERMANENT_TYPES)
+        .any_type(&CardType::PERMANENT_TYPES)
 }

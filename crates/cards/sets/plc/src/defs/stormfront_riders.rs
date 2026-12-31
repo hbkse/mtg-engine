@@ -34,7 +34,7 @@ pub fn card() -> CardDefinition {
                 EventFilter::new(EventKind::ZoneChange)
                     .from(FilterZone::Battlefield)
                     .to(FilterZone::Hand)
-                    .object(ObjectFilter::creature().you_own()),
+                    .object(this_or(ObjectFilter::creature().you_own())),
             ),
             vec![],
             Effect::create_tokens(token("plc", token_ids::SOLDIER_1_1_WHITE), 1),

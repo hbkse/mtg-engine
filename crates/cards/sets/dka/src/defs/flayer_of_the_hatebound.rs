@@ -1,3 +1,4 @@
+use crate::helpers::this_or;
 use crate::ids::FLAYER_OF_THE_HATEBOUND;
 use mtg_engine_core::ability::{Ability, Trigger};
 use mtg_engine_core::card::CardDefinition;
@@ -13,7 +14,7 @@ pub fn card() -> CardDefinition {
         .with_ability(
             Ability::triggered(
                 Trigger::On(
-                    EventFilter::enters(ObjectFilter::creature().you_own())
+                    EventFilter::enters(this_or(ObjectFilter::creature().you_own()))
                         .with(EventPredicate::From(FilterZone::Graveyard)),
                 ),
                 vec![TargetSpec::any_target()],

@@ -13,7 +13,7 @@ pub fn card() -> CardDefinition {
         1,
         3,
     )
-    .with_ability(Ability::when_attacks(drain_that_much(1)).with_text(
+    .with_ability(Ability::when_attacks(drain(1)).with_text(
         "Whenever this creature attacks, each opponent loses 1 life and you gain 1 life.",
     ))
 }

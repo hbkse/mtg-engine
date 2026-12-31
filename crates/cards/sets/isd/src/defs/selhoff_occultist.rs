@@ -1,3 +1,4 @@
+use crate::helpers::this_or;
 use crate::ids::SELHOFF_OCCULTIST;
 use mtg_engine_core::ability::Ability;
 use mtg_engine_core::ability::Trigger;
@@ -18,7 +19,7 @@ pub fn card() -> CardDefinition {
     )
     .with_ability(
         Ability::triggered(
-            Trigger::dies(ObjectFilter::creature()),
+            Trigger::dies(this_or(ObjectFilter::creature())),
             vec![TargetSpec::player()],
             Effect::Mill {
                 player: PlayerRef::Target(0),

@@ -13,7 +13,7 @@ pub fn card() -> CardDefinition {
         .legendary()
         .with_keywords(&[Keyword::Haste])
         .with_ability(Ability::triggered(
-            Trigger::enters(creatures_you_control()),
+            Trigger::enters(this_or(creatures_you_control())),
             vec![],
             Effect::pump(Objects::Triggering, 2, 0),
         ).with_text("Whenever Ardoz or another creature you control enters, that creature gets +2/+0 until end of turn."))

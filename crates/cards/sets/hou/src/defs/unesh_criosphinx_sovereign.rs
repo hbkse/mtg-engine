@@ -1,3 +1,4 @@
+use crate::helpers::this_or;
 use crate::ids::UNESH_CRIOSPHINX_SOVEREIGN;
 use mtg_engine_core::ability::*;
 use mtg_engine_core::card::*;
@@ -16,7 +17,7 @@ pub fn card() -> CardDefinition {
     }))
     .with_ability(
         Ability::triggered(
-            Trigger::enters(ObjectFilter::permanent().subtype("Sphinx").you_control()),
+            Trigger::enters(this_or(ObjectFilter::permanent().subtype("Sphinx").you_control())),
             vec![],
             Effect::ChosenBy {
                 chooser: PlayerRef::EachOpponent,

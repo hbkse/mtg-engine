@@ -11,7 +11,7 @@ use mtg_engine_core::effect::Objects;
 // {3}, {T}, Remove a charge counter from this artifact: Draw a card.
 pub fn card() -> CardDefinition {
     CardDefinition::artifact(SERUM_TANK, "Serum Tank", "{3}")
-.with_ability(Ability::triggered(Trigger::enters(artifact()), vec![], put_counters(Objects::This, named("charge"), 1)).with_text("Whenever this artifact or another artifact enters, put a charge counter on this artifact."))
+.with_ability(Ability::triggered(Trigger::enters(this_or(artifact())), vec![], put_counters(Objects::This, named("charge"), 1)).with_text("Whenever this artifact or another artifact enters, put a charge counter on this artifact."))
 .with_ability(
             Ability::activated(
                 vec![

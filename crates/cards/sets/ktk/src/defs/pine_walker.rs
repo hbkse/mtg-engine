@@ -12,7 +12,7 @@ pub fn card() -> CardDefinition {
     .with_ability(Ability::morph("{4}{G}"))
     .with_ability(
         Ability::triggered(
-            Trigger::On(EventFilter::new(EventKind::TurnedFaceUp).object(creatures_you_control())),
+            Trigger::On(EventFilter::new(EventKind::TurnedFaceUp).object(this_or(creatures_you_control()))),
             vec![],
             Effect::Untap(Objects::Triggering),
         )

@@ -17,7 +17,7 @@ pub fn card() -> CardDefinition {
                 Trigger::enters(ObjectFilter::permanent().you_control().subtype("Villain")),
                 vec![],
                 Effect::seq(vec![
-                    drain_that_much(1),
+                    drain(1),
                     Effect::PutCounters {
                         on: Objects::This,
                         counter: plan(),

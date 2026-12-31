@@ -22,7 +22,7 @@ pub fn card() -> CardDefinition {
     .with_keywords(&[Keyword::Vigilance])
     .with_ability(
         Ability::triggered(
-            Trigger::enters(creatures_you_control()),
+            Trigger::enters(this_or(creatures_you_control())),
             // Rule 603.3d.
             vec![TargetSpec::object(creatures_you_control().max_mana_value_amount(
                 Amount::Minus(

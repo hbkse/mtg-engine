@@ -11,7 +11,7 @@ pub fn card() -> CardDefinition {
         .also_type(CardType::Enchantment)
         .with_ability(
             Ability::triggered(
-                constellation(),
+                constellation_with_this(),
                 vec![TargetSpec::creature()],
                 // Rules 701.10a-b: +X/+Y, X and Y its power and toughness.
                 Effect::double_power_toughness(Objects::Target(0)),

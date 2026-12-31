@@ -11,7 +11,7 @@ pub fn card() -> CardDefinition {
         .also_type(CardType::Enchantment)
         .with_ability(
             Ability::triggered(
-                constellation(),
+                constellation_with_this(),
                 vec![TargetSpec::player()],
                 Effect::exile(Objects::Matching(
                     ObjectFilter::card_in_graveyard().controlled_by_target(0),

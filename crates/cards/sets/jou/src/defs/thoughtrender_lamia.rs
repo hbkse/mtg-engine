@@ -17,7 +17,7 @@ pub fn card() -> CardDefinition {
     .also_type(CardType::Enchantment)
     .with_ability(
         Ability::triggered(
-            constellation(),
+            constellation_with_this(),
             vec![],
             discard_for(1, PlayerRef::EachOpponent),
         )

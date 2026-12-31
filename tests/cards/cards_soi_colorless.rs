@@ -530,3 +530,20 @@ fn wild_field_scarecrow_defends_and_fetches_two_basic_lands() {
     assert_eq!(s.player(P0).hand.len(), 2);
     assert!(in_gy(&s, P0, &WILD_FIELD_SCARECROW));
 }
+
+/// Runaway Carriage: "attacks or blocks" is one trigger for blocking,
+/// however many creatures it blocks (rule 509.3a).
+#[test]
+fn runaway_carriage_triggers_once_for_two_blocked_creatures() {
+    let s = Scenario::new()
+        .battlefield(P0, &[GRIZZLY_BEARS, HILL_GIANT])
+        .battlefield(P1, &[RUNAWAY_CARRIAGE, HIGH_GROUND])
+        .build();
+    let (bears, giant) = (bf(&s, P0, &GRIZZLY_BEARS), bf(&s, P0, &HILL_GIANT));
+    let blocker = bf(&s, P1, &RUNAWAY_CARRIAGE);
+    let s = attack(&to_declare_attackers(&s), P0, &[bears, giant], P1);
+    let blocks = [bears, giant].map(|attacker| BlockDeclaration { blocker, attacker });
+    let blocks = GameAction::declare_blockers(P1, blocks.to_vec()).build();
+    let s = act(&to_declare_blockers(&s), blocks);
+    assert_eq!(s.stack.len(), 1);
+}

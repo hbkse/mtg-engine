@@ -11,7 +11,7 @@ pub fn card() -> CardDefinition {
         .with_ability(
             Ability::triggered(
                 // This creature is itself a creature you control entering.
-                Trigger::enters(creatures_you_control()),
+                Trigger::enters(this_or(creatures_you_control())),
                 vec![TargetSpec::object(opponents_creature())],
                 Effect::Fight {
                     a: Objects::Triggering,

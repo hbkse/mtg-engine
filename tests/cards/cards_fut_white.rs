@@ -39,7 +39,7 @@ fn bf(s: &GameState, p: PlayerId, card: &OracleId) -> ObjectId {
 }
 
 /// Runs P0's next upkeep, resolving every trigger (declining free casts and
-/// payments).
+/// payments, taking every other "you may").
 fn upkeep(s: &GameState) -> GameState {
     let turn = s.turn.number;
     let mut s = advance_until(s, |s| {
@@ -60,6 +60,10 @@ fn upkeep(s: &GameState) -> GameState {
                 choice: EffectChoice::ChooseCards { candidates, .. },
                 ..
             }) => choose(&s, P0, candidates.clone()),
+            Some(Decision::EffectChoice {
+                choice: EffectChoice::Optional { .. },
+                ..
+            }) => option(&s, P0, 1),
             Some(_) => keep_all(&s),
             None if !s.stack.is_empty() => resolve_top(&s),
             None => break,

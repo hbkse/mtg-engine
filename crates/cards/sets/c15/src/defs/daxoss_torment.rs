@@ -9,7 +9,7 @@ use mtg_engine_core::state::ContinuousEffectKind;
 pub fn card() -> CardDefinition {
     CardDefinition::enchantment(DAXOSS_TORMENT, "Daxos's Torment", "{3}{B}").with_ability(
         Ability::triggered(
-            constellation(),
+            constellation_with_this(),
             vec![],
             Effect::until_end_of_turn(
                 Objects::This,

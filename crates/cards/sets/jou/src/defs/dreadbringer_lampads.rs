@@ -18,7 +18,7 @@ pub fn card() -> CardDefinition {
     .also_type(CardType::Enchantment)
     .with_ability(
         Ability::triggered(
-            constellation(),
+            constellation_with_this(),
             vec![TargetSpec::creature()],
             Effect::gain_keyword(Objects::Target(0), Keyword::Intimidate),
         )

@@ -12,7 +12,7 @@ pub fn card() -> CardDefinition {
         .with_keywords(&[Trample])
         .with_ability(
             Ability::triggered(
-                Trigger::enters(creatures_you_control()),
+                Trigger::enters(this_or(creatures_you_control())),
                 vec![TargetSpec::object(opponents_creature()).optional()],
                 Effect::Fight {
                     a: Objects::This,

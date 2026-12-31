@@ -907,3 +907,20 @@ fn dead_reckoning_uses_the_power_in_the_graveyard() {
     let t = option(&t, P0, 1);
     assert!(t.find_in_graveyard(P1, &HILL_GIANT).is_some(), "3 damage");
 }
+
+/// Kalastria Highborn: "this creature or another Vampire": it counts though
+/// Nameless Inversion took its creature types as it dies.
+#[test]
+fn kalastria_highborn_dies_as_no_vampire() {
+    let s = Scenario::new()
+        .battlefield(P0, &[KALASTRIA_HIGHBORN])
+        .hand(P1, &[NAMELESS_INVERSION])
+        .mana(P1, ManaType::Black, 2)
+        .active_player(P1)
+        .build();
+    let highborn = s.find_on_battlefield(P0, &KALASTRIA_HIGHBORN).unwrap();
+    let s = play(&s, P1, &NAMELESS_INVERSION, vec![Target::Object(highborn)]);
+    assert!(s.find_in_graveyard(P0, &KALASTRIA_HIGHBORN).is_some());
+    let s = choose_targets(&s, P0, vec![Target::Player(P1)]);
+    assert_eq!(s.stack.len(), 1);
+}

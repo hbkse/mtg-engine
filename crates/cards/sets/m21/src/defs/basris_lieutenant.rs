@@ -35,7 +35,9 @@ pub fn card() -> CardDefinition {
         // Rule 603.10a: judged as the creature last existed on the
         // battlefield, counters included.
         Ability::triggered(
-            Trigger::dies(creatures_you_control().with_counter(CounterKind::PlusOnePlusOne)),
+            Trigger::dies(
+                this_or(creatures_you_control()).with_counter(CounterKind::PlusOnePlusOne),
+            ),
             vec![],
             Effect::create_tokens(token("m21", token_ids::KNIGHT_2_2_WHITE_VIGILANCE), 1),
         )

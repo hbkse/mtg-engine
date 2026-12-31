@@ -19,7 +19,7 @@ pub fn card() -> CardDefinition {
         Ability::triggered(
             Trigger::this_enters(),
             vec![],
-            Effect::Search {
+            Effect::Optional { effect: Box::new(Effect::Search {
                 shuffle: true,
                 filter: ObjectFilter::card_in_library()
                     .with_type(CardType::Creature)
@@ -32,7 +32,7 @@ pub fn card() -> CardDefinition {
                 max: Amount::Fixed(1),
                 together: vec![],
                 destination: CardDestination::Graveyard,
-            },
+            }) },
         )
         .with_text("When this creature enters, you may search your library for a creature card with eternalize or embalm, put that card into your graveyard, then shuffle."),
     )

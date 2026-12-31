@@ -1,7 +1,7 @@
 use crate::helpers::*;
 use crate::ids::PYXIS_OF_PANDEMONIUM;
 use mtg_engine_core::ability::{Ability, Cost};
-use mtg_engine_core::card::CardDefinition;
+use mtg_engine_core::card::{CardDefinition, CardType};
 use mtg_engine_core::effect::{Amount, Effect, Objects, PlayerRef};
 use mtg_engine_core::target::{ObjectFilter, Predicate};
 
@@ -34,7 +34,7 @@ pub fn card() -> CardDefinition {
                 Effect::seq(vec![
                     // Rule 608.2c: each player puts their own.
 Effect::performed_by(PlayerRef::EachPlayer, Effect::PutOntoBattlefield {
-                        what: Objects::Matching(mine().with(Predicate::TypeFaceUp(PERMANENT_TYPES.to_vec()))),
+                        what: Objects::Matching(mine().with(Predicate::TypeFaceUp(CardType::PERMANENT_TYPES.to_vec()))),
                         owner_controls: true,
                         tapped: false,
                         counters: vec![],

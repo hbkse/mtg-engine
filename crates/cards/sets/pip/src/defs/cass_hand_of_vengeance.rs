@@ -16,9 +16,9 @@ pub fn card() -> CardDefinition {
         .with_ability(
             Ability::triggered(
                 // Rule 603.10a: judged as it last existed.
-                Trigger::dies(creatures_you_control().any_of(vec![
-                    ObjectFilter::creature().enchanted(true),
-                    ObjectFilter::creature().equipped(true),
+                Trigger::dies(this_or(creatures_you_control()).any_of(vec![
+                    ObjectFilter::permanent().enchanted(true),
+                    ObjectFilter::permanent().equipped(true),
                 ])),
                 vec![TargetSpec::creature()],
                 Effect::seq(vec![

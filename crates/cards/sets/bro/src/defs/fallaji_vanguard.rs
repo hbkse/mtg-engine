@@ -19,7 +19,7 @@ pub fn card() -> CardDefinition {
     .with_keywords(&[Keyword::FirstStrike])
     .with_ability(
         Ability::triggered(
-            Trigger::enters(creatures_you_control()),
+            Trigger::enters(this_or(creatures_you_control())),
             vec![TargetSpec::creature()],
             Effect::pump(0, 2, 0),
         )

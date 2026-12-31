@@ -23,7 +23,7 @@ pub fn card() -> CardDefinition {
                 Trigger::attacks(ObjectFilter::attached_self()),
                 Trigger::Blocks {
                     what: ObjectFilter::attached_self(),
-                    each_creature: true,
+                    each_creature: false,
                     blocked: None,
                 },
             ]),

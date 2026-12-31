@@ -1,7 +1,7 @@
 use crate::helpers::*;
 use crate::ids::PLANEWIDE_CELEBRATION;
 use crate::token_ids;
-use mtg_engine_core::card::CardDefinition;
+use mtg_engine_core::card::{CardDefinition, CardType};
 use mtg_engine_core::effect::{Effect, Objects};
 use mtg_engine_core::target::{ObjectFilter, TargetSpec};
 
@@ -26,7 +26,7 @@ pub fn card() -> CardDefinition {
                 (
                     vec![TargetSpec::object(
                         ObjectFilter::card_in_graveyard()
-                            .any_type(&PERMANENT_TYPES)
+                            .any_type(&CardType::PERMANENT_TYPES)
                             .you_control(),
                     )],
                     Effect::ReturnToHand(Objects::Target(0)),
