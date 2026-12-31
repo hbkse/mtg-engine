@@ -854,7 +854,7 @@ fn activated_abilities_name_what_paid_for_them() {
     for (id, _) in cards::implemented() {
         let card = cards::card(&id).unwrap();
         let mut abilities = vec![];
-        activated(&serde_json::to_value(&card).unwrap(), &mut abilities);
+        activated(&crate::common::definition_json(&card), &mut abilities);
         for register in ["DiscardedForCost", "SacrificedForCost", "ReturnedForCost"] {
             if abilities.iter().any(|a| a.contains(register)) {
                 wrong.push(format!("{} reads {register}", card.name));
