@@ -2830,8 +2830,8 @@ fn a_countered_spell_cast_with_an_entering_change_leaves_nothing_behind() {
     let cub = s.find_in_graveyard(P0, &BEAR_CUB).unwrap();
     let s = resolve_top(&activate(&s, P0, door, 0, vec![], Payment::default()).unwrap());
     let s = cast_from(&s, P0, cub, vec![], Payment::from_pool()).unwrap();
-    assert_eq!(s.entering_with.len(), 1, "waiting for the spell to enter");
     let spell = spell_at(&s, 0);
+    assert!(s.characteristics(spell).unwrap().has_subtype("Vampire"));
     let s = act(&s, GameAction::pass(P0));
     let s = cast(
         &s,
@@ -2841,8 +2841,8 @@ fn a_countered_spell_cast_with_an_entering_change_leaves_nothing_behind() {
         Payment::from_pool(),
     );
     let s = resolve_top(&s);
-    assert!(s.find_in_graveyard(P0, &BEAR_CUB).is_some(), "countered");
-    assert!(s.entering_with.is_empty());
+    let cub = s.find_in_graveyard(P0, &BEAR_CUB).expect("countered");
+    assert!(!s.characteristics(cub).unwrap().has_subtype("Vampire"));
 }
 
 /// Rule 601.3: "you may play up to two of those cards until the end of your

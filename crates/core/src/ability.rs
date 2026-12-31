@@ -1346,12 +1346,15 @@ pub enum Trigger {
     /// `TappedForMana` (kept apart so states saved with that variant still
     /// load).
     TappedForManaOfType { what: ObjectFilter, mana: ManaType },
-    /// "Whenever [filter]'s ability causes you to add one or more mana of
-    /// the chosen color" (rules 605.1b, 607.2d: the color chosen as this
-    /// permanent entered): any ability of it, whoever controls it and tapped
-    /// or not, that has this object's controller add mana; nothing triggers
-    /// while no color was chosen.
+    /// "Whenever [filter] is tapped for mana of the chosen color" (rules
+    /// 106.12a, 607.2d: the color chosen as this permanent entered), whoever
+    /// taps it; nothing triggers while no color was chosen.
     TappedForManaOfChosenColor(ObjectFilter),
+    /// "Whenever [filter]'s ability causes you to add one or more mana of
+    /// the chosen color" (rules 605.1b, 607.2d): any ability of it, whoever
+    /// controls it and tapped or not, that has this object's controller add
+    /// mana; nothing triggers while no color was chosen.
+    CausesYouToAddManaOfChosenColor(ObjectFilter),
     /// "Whenever [a creature] attacks a player alone" (rule 506.6: it's
     /// the only creature declared as an attacker attacking that player):
     /// the attacker is the extra object, the player the extra player.
@@ -2919,6 +2922,7 @@ pub enum StaticAbility {
     /// permanent it becomes (400.7a); a land has them as it enters (rules
     /// 611.2e, 614.1c), so 614.12 sees them. For as long as it stays there
     /// (400.7).
+    #[serde(alias = "PlayedThisWayEntersAs")]
     PlayedThisWayIs(crate::effect::CharacteristicChanges),
     /// "Spells you cast this way cost {N} less to cast" on a permission this
     /// object's `MayPlay` gives (rules 601.2f, 118.7a): only a spell cast by
@@ -6103,7 +6107,10 @@ impl Trigger {
         match self {
             Trigger::TappedForMana(what) => Some(tapped(what, None)),
             Trigger::TappedForManaOfType { what, mana } => Some(tapped(what, Some(*mana))),
-            Trigger::TappedForManaOfChosenColor(what) => chosen_color.map(|c| TappedForMana {
+            Trigger::TappedForManaOfChosenColor(what) => {
+                chosen_color.map(|c| tapped(what, Some(ManaType::from_color(c))))
+            }
+            Trigger::CausesYouToAddManaOfChosenColor(what) => chosen_color.map(|c| TappedForMana {
                 by_any_ability: true,
                 ..tapped(what, Some(ManaType::from_color(c)))
             }),

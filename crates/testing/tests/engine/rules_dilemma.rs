@@ -133,7 +133,7 @@ fn rule_700_17_casting_a_modal_spell_faces_one_dilemma() {
             .payment(Payment::from_pool())
             .build(),
     );
-    assert_eq!(dilemmas(&s), vec![(P0, spell_at(&s, 0))], "one dilemma");
+    assert_eq!(dilemmas(&s), vec![(P0, charm)], "one dilemma");
     assert_eq!(s.stack.len(), 2, "the trigger is above the spell");
     let s = advance_until(&s, |s| s.stack.is_empty());
     assert_eq!(s.player(P0).life, 20 + 1 + 2 + 3);
@@ -156,7 +156,7 @@ fn rule_700_17_an_opponents_modal_spell_isnt_your_dilemma() {
             .payment(Payment::from_pool())
             .build(),
     );
-    assert_eq!(dilemmas(&s), vec![(P0, spell_at(&s, 0))]);
+    assert_eq!(dilemmas(&s), vec![(P0, charm)]);
     assert_eq!(s.stack.len(), 1, "their watcher doesn't trigger");
 }
 

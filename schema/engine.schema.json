@@ -10887,7 +10887,7 @@
           "description": "Rules 702.51a, 702.66a, 702.126a, 702.132a: something pays for one of\nits mana, generic or of one of these colors."
         }
       ],
-      "description": "What changes a cost once its payer has chosen a half of each of its hybrid\nsymbols (rules 107.4e, 601.2b): only then is the total cost determined\n(601.2f), and part of it paid other than with their mana (702.51b)."
+      "description": "What changes a cost once its payer has chosen a half of each of its hybrid\nsymbols, and its X (rules 107.3a, 107.4e, 601.2b): only then is the total cost determined\n(601.2f), and part of it paid other than with their mana (702.51b)."
     },
     "CostChoice": {
       "type": "object",
@@ -21981,6 +21981,48 @@
           "type": "string",
           "const": "CastCopyOfNotedCard",
           "description": "\"You may create a copy of the card with the noted name. You may cast\nthe copy without paying its mana cost\" (rule 707.13): the name noted\nfor the source as it was put onto the battlefield\n(`FaceDown::NotedSpell`), as it last existed (608.2h); none noted,\nnothing happens."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "CastCopyInExile": {
+              "$ref": "#/$defs/Objects"
+            }
+          },
+          "required": [
+            "CastCopyInExile"
+          ],
+          "additionalProperties": false,
+          "description": "\"Create a copy of this object in exile. You may cast the copy without\npaying its mana cost\" (rules 702.192a, 707.12), of the spell named: as\nit is, or as it last existed, wherever its card is now."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "OneByOne": {
+              "type": "object",
+              "properties": {
+                "what": {
+                  "$ref": "#/$defs/Objects"
+                },
+                "doing": {
+                  "$ref": "#/$defs/Effect"
+                },
+                "chosen": {
+                  "description": "Which one is next has been chosen.",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "what",
+                "doing"
+              ]
+            }
+          },
+          "required": [
+            "OneByOne"
+          ],
+          "additionalProperties": false,
+          "description": "`doing` with each of these objects (`Objects::LastChosen` in it), one\nat a time in the order the controller chooses (rule 607.3: an\ninstruction about \"the exiled card\" is followed for each, if there are\nseveral)."
         },
         {
           "type": "object",
@@ -33372,7 +33414,7 @@
             "ModesChosen"
           ],
           "additionalProperties": false,
-          "description": "Rule 700.17: `player` chose one or more modes for a spell or\nability — they \"faced a dilemma\": as the spell was cast (601.2b,\n`source` the spell), as the ability was activated (602.2b) or as the\ntriggered or reflexive ability was put on the stack (603.3c),\n`source` then the ability's source. Once per spell or ability,\nhowever many modes (spree and tiered spells included); never for no\nmode, modes chosen at random, or a copy's copied modes (707.10).\nUnder 700.2e the chooser may be an opponent of the spell's\ncontroller: the event is about whoever chose. Rides along: the\nplayer."
+          "description": "Rule 700.17: `player` chose one or more modes for a spell or\nability — they \"faced a dilemma\": as the spell was cast (601.2b,\n`source` the card being cast, by its id before its costs were paid),\nas the ability was activated (602.2b) or as the triggered or reflexive\nability was put on the stack (603.3c), `source` then the ability's\nsource. Once per spell or ability, however many modes (spree and\ntiered spells included); never for no mode or a copy's copied modes\n(707.10). Under 700.2e the chooser may be an opponent of the spell's\ncontroller: the event is about whoever chose. Rides along: the\nplayer."
         },
         {
           "type": "object",
@@ -34210,6 +34252,10 @@
           "description": "Face down: a card exiled face down (rule 406.3: it has no\ncharacteristics, 406.3a), or, with `face_down_as`, a face-down spell\nor permanent (708).",
           "default": false
         },
+        "turned_up_to_play": {
+          "type": "boolean",
+          "description": "Rule 406.3a: a card exiled face down that was turned face up just\nbefore a player announced they were playing it\n(`mechanics::face_down::turn_up_to_play`): it's still one that only\nwhat lets them look at it and play it lets them play (406.3b)."
+        },
         "face_down_as": {
           "anyOf": [
             {
@@ -34464,6 +34510,10 @@
         "was_foretold": {
           "type": "boolean",
           "description": "Rule 702.143c: this spell was a foretold card before it was cast\n(\"if this spell was foretold\"), however it was cast; carried to the\npermanent it becomes (400.7d)."
+        },
+        "exiled_by_madness": {
+          "type": "boolean",
+          "description": "Rule 702.35a: this card in exile was discarded and exiled by madness."
         },
         "foretell_cost": {
           "anyOf": [
@@ -38064,7 +38114,7 @@
           "items": {
             "$ref": "#/$defs/CostChange"
           },
-          "description": "What changes it once the halves of its hybrid symbols are chosen, in\norder. Only a cost being paid has any, and only where that choice\nmatters to them."
+          "description": "What changes it once the halves of its hybrid symbols and its X are\nchosen, in order. Only a cost being paid has any, and only where that choice\nmatters to them."
         }
       },
       "required": [
@@ -45116,6 +45166,11 @@
         },
         {
           "type": "string",
+          "const": "SpellsItsCasterCastBeforeItThisGame",
+          "description": "How many spells its caster had cast this game before it (\"if this\nspell is the first spell you've cast this game\"); 0 for one that\nwasn't cast."
+        },
+        {
+          "type": "string",
           "const": "TotalCounters",
           "description": "The number of counters on it, of all kinds together (rule 122.1:\n\"that many\" for \"a creature with one or more counters on it\")."
         },
@@ -49572,6 +49627,56 @@
         {
           "type": "object",
           "properties": {
+            "EntersWithCountersOfKinds": {
+              "type": "object",
+              "properties": {
+                "filter": {
+                  "$ref": "#/$defs/ObjectFilter"
+                },
+                "counters": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "$ref": "#/$defs/CounterKind"
+                      },
+                      {
+                        "type": "integer",
+                        "format": "uint32",
+                        "minimum": 0
+                      }
+                    ],
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "condition": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Condition"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "filter",
+                "counters"
+              ]
+            }
+          },
+          "required": [
+            "EntersWithCountersOfKinds"
+          ],
+          "additionalProperties": false,
+          "description": "\"[Filter permanents] enter with [two +1/+1 counters and a lifelink\ncounter] [if condition]\" (rules 614.1c, 122.6a): one replacement\neffect for counters of several kinds, so that an effect that changes\nhow many counters are put on it sees them all (614.5, 614.16)."
+        },
+        {
+          "type": "object",
+          "properties": {
             "EntersWithEachKindOfCounter": {
               "type": "object",
               "properties": {
@@ -51434,15 +51539,15 @@
         {
           "type": "object",
           "properties": {
-            "PlayedThisWayEntersAs": {
+            "PlayedThisWayIs": {
               "$ref": "#/$defs/CharacteristicChanges"
             }
           },
           "required": [
-            "PlayedThisWayEntersAs"
+            "PlayedThisWayIs"
           ],
           "additionalProperties": false,
-          "description": "\"If you do, it [enters ... and] is [characteristics]\" on a\npermission this object's `MayPlay` gives: the permanent the card\nplayed this way becomes has these changes as it enters the\nbattlefield (rules 611.2e, 614.1c: they apply simultaneously with\nits entering, so 614.12 sees them, rather than after it's there),\nfor as long as it stays there (400.7). The spell it is on the stack\ndoesn't have them."
+          "description": "\"If you do, it [enters ... and] is [characteristics]\" on a\npermission this object's `MayPlay` gives: the spell the card is cast\nas has these changes (The Tomb of Aclazotz's ruling), and so the\npermanent it becomes (400.7a); a land has them as it enters (rules\n611.2e, 614.1c), so 614.12 sees them. For as long as it stays there\n(400.7)."
         },
         {
           "type": "object",
@@ -55562,7 +55667,20 @@
             "TappedForManaOfChosenColor"
           ],
           "additionalProperties": false,
-          "description": "\"Whenever [filter]'s ability causes you to add one or more mana of\nthe chosen color\" (rules 106.12a, 607.2d: the color chosen as this\npermanent entered): as `TappedForManaOfType` with this object's\nchosen color; nothing triggers while no color was chosen."
+          "description": "\"Whenever [filter] is tapped for mana of the chosen color\" (rules\n106.12a, 607.2d: the color chosen as this permanent entered), whoever\ntaps it; nothing triggers while no color was chosen."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "CausesYouToAddManaOfChosenColor": {
+              "$ref": "#/$defs/ObjectFilter"
+            }
+          },
+          "required": [
+            "CausesYouToAddManaOfChosenColor"
+          ],
+          "additionalProperties": false,
+          "description": "\"Whenever [filter]'s ability causes you to add one or more mana of\nthe chosen color\" (rules 605.1b, 607.2d): any ability of it, whoever\ncontrols it and tapped or not, that has this object's controller add\nmana; nothing triggers while no color was chosen."
         },
         {
           "type": "object",
@@ -56919,6 +57037,10 @@
         "one_of_each": {
           "type": "boolean",
           "description": "\"No more than one mana of each color may be spent this way.\""
+        },
+        "or_any": {
+          "type": "boolean",
+          "description": "Rules 601.2f / 118.7a: a reduction cut other generic mana that it\ncould have cut this one instead of: any mana may pay it, the other\nbeing the one left."
         }
       },
       "required": [

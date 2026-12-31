@@ -1137,12 +1137,12 @@ pub enum GameEvent {
     CommittedCrime { player: PlayerId, by: ObjectId },
     /// Rule 700.17: `player` chose one or more modes for a spell or
     /// ability — they "faced a dilemma": as the spell was cast (601.2b,
-    /// `source` the spell), as the ability was activated (602.2b) or as the
-    /// triggered or reflexive ability was put on the stack (603.3c),
-    /// `source` then the ability's source. Once per spell or ability,
-    /// however many modes (spree and tiered spells included); never for no
-    /// mode, modes chosen at random, or a copy's copied modes (707.10).
-    /// Under 700.2e the chooser may be an opponent of the spell's
+    /// `source` the card being cast, by its id before its costs were paid),
+    /// as the ability was activated (602.2b) or as the triggered or reflexive
+    /// ability was put on the stack (603.3c), `source` then the ability's
+    /// source. Once per spell or ability, however many modes (spree and
+    /// tiered spells included); never for no mode or a copy's copied modes
+    /// (707.10). Under 700.2e the chooser may be an opponent of the spell's
     /// controller: the event is about whoever chose. Rides along: the
     /// player.
     ModesChosen { player: PlayerId, source: ObjectId },

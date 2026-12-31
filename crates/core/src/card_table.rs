@@ -497,7 +497,8 @@ impl Walk {
         // that pay for something: it's a spell, or it uses the stack
         // (605.1b, 605.5a, 605.5b).
         let itself = matches!(variant, "ColoredManaAdded" | "ManaAbilityResolved")
-            || variant.starts_with("TappedForMana");
+            || variant.starts_with("TappedForMana")
+            || variant == "CausesYouToAddManaOfChosenColor";
         self.adds_to_mana_itself |= itself;
         self.adds_to_mana |= itself || variant == "TapsForManaThisTurn";
         self.produces_mana |= variant == "ProduceMana";

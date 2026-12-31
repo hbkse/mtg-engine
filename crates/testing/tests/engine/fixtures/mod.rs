@@ -428,6 +428,9 @@ pub mod ids {
     pub const HALLOW: OracleId = OracleId::from_static("60b6a31f-043e-4de3-ad37-67eec02114f8");
     pub const HALLOWED_MOONLIGHT: OracleId = OracleId::from_static("e9541db2-2874-4307-b896-c403f6d82e68");
     pub const HALL_OF_THE_BANDIT_LORD: OracleId = OracleId::from_static("32fe7ac4-86f5-44af-9f73-ee8f6a9ce2ba");
+    pub const HANWEIR_BATTLEMENTS: OracleId = OracleId::from_static("0e735ba6-7fd1-4d12-b20c-21525dc1e2b5");
+    pub const HANWEIR_GARRISON: OracleId = OracleId::from_static("7cb29569-48e1-4782-9906-fad155ebfafe");
+    pub const HANWEIR_THE_WRITHING_TOWNSHIP: OracleId = OracleId::from_static("f4905c40-003e-4992-b8d7-3f07ba09c686");
     pub const HARDENED_SCALES: OracleId = OracleId::from_static("a1f3da21-af6d-450e-bf0b-985d158418e6");
     pub const HARMLESS_OFFERING: OracleId = OracleId::from_static("f5d32e5f-066b-42cf-8dd1-072a96275313");
     pub const HARMONIZE: OracleId = OracleId::from_static("7eff84f1-f772-497a-b350-bbc93d0230f7");
@@ -1134,6 +1137,7 @@ pub mod token_ids {
     pub const DRAGON_2_2_RED: OracleId = OracleId::from_static("ec6df381-5ea7-4c68-8416-093b107f0784");
     pub const DRAGON_5_5_RED: OracleId = OracleId::from_static("60fe4897-6760-4c5a-8074-c92bd64df52b");
     pub const DUNGEON_OF_THE_MAD_MAGE: OracleId = OracleId::from_static("30d0398c-bf5a-4b30-936f-afdb5a109b4b");
+    pub const ELDRAZI_HORROR: OracleId = OracleId::from_static("294116b1-58c6-40bb-8997-0deda327c522");
     pub const ELEMENTAL_0_1_RED: OracleId = OracleId::from_static("e0cb29c7-8689-4174-a65a-4b21f21dee03");
     pub const ELEMENTAL_3_3_BLUE_RED: OracleId = OracleId::from_static("ed8ed87e-7c33-4201-81a6-1331b21a93bf");
     pub const ELEPHANT_3_3_GREEN: OracleId = OracleId::from_static("079c46cc-feb0-4998-8593-c8b739afdb82");
@@ -1148,6 +1152,7 @@ pub mod token_ids {
     pub const GOBLIN_ARMY: OracleId = OracleId::from_static("50592393-8998-4929-b6fb-eaaa6294d0a9");
     pub const HEARTWOOD: OracleId = OracleId::from_static("ed1d8118-b182-413b-99ba-52844d35a35b");
     pub const HERO_1_1_COLORLESS: OracleId = OracleId::from_static("fcf819ef-28e4-46be-a28d-5865ff90e15a");
+    pub const HUMAN_1_1_RED: OracleId = OracleId::from_static("44a4a06e-762a-41ab-a38f-56ed0f0bc21e");
     pub const HUMAN_1_1_WHITE: OracleId = OracleId::from_static("30272edf-097c-4918-84d2-9fa6c42dbe0a");
     pub const HUMAN_SOLDIER_1_1_WHITE: OracleId = OracleId::from_static("a4095286-d51b-4527-b6ce-23aa539fc23a");
     pub const ILLUSION_0_2_BLUE: OracleId = OracleId::from_static("349852d6-1697-48cf-86a4-c20a2aabf0fc");
@@ -1264,6 +1269,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("0caeb396-e574-4e80-a1f6-79988fe9ba19", include_str!("cards/rufus_shinra.json")),
     ("0d787c6b-ab82-42c5-b840-8f3a09af30ac", include_str!("cards/fasting.json")),
     ("0e13c283-f462-441f-a8a5-0c75a59ff1d9", include_str!("cards/infernal_vessel.json")),
+    ("0e735ba6-7fd1-4d12-b20c-21525dc1e2b5", include_str!("cards/hanweir_battlements.json")),
     ("0ee28549-5909-4372-8376-34010b7b6654", include_str!("cards/fear_of_isolation.json")),
     ("0ef80a38-f464-4d1f-9e81-d4087d6ecc9b", include_str!("cards/violent_urge.json")),
     ("0f222f3d-f02b-42b9-aedf-fb7ed92d4889", include_str!("cards/two_headed_hunter_twice_the_rage.json")),
@@ -1732,6 +1738,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("7bff8d4a-1c7d-48b8-b3e3-737dd6f01823", include_str!("cards/quick_study.json")),
     ("7c340a39-4ee0-4ba1-bb66-6674f8020fda", include_str!("cards/gratuitous_violence.json")),
     ("7c779721-cd1b-4696-9ae9-68ccc284ed2a", include_str!("cards/aetherize.json")),
+    ("7cb29569-48e1-4782-9906-fad155ebfafe", include_str!("cards/hanweir_garrison.json")),
     ("7d00fb28-ea6c-49a9-b4af-ffb38860a9a7", include_str!("cards/cancel.json")),
     ("7d079c78-b2a9-444f-ab54-c61c041baa6d", include_str!("cards/selfless_squire.json")),
     ("7d404420-e3de-47a8-a159-2f634a73f2c9", include_str!("cards/servant_of_the_scale.json")),
@@ -2240,6 +2247,7 @@ pub const CARDS: &[(&str, &str)] = &[
     ("f34b9bc4-7bfe-47fd-ba23-4eeeb46026eb", include_str!("cards/lightning_strike.json")),
     ("f34be4b8-126d-4b5c-8ebb-23b5e5370012", include_str!("cards/rekindling_phoenix.json")),
     ("f3fad295-1af2-4ecc-8546-b121ad6be27b", include_str!("cards/soul_warden.json")),
+    ("f4905c40-003e-4992-b8d7-3f07ba09c686", include_str!("cards/hanweir_the_writhing_township.json")),
     ("f4c57454-d36f-4f38-b7ac-76477a516c3e", include_str!("cards/decorum_dissertation.json")),
     ("f4da7a43-e9d5-47ea-b2f0-3cf55a156f4a", include_str!("cards/chandra_nalaar.json")),
     ("f4e32fc1-1b8d-441e-8e76-71f19f98e925", include_str!("cards/leyline_of_the_void.json")),
@@ -2319,6 +2327,7 @@ pub const TOKENS: &[(&str, &str)] = &[
     ("2589ab29-8c24-4e8e-80a6-b697df27d350", include_str!("tokens/ninja_2_1_blue.json")),
     ("27a141bd-611c-4127-83c7-fbd7682c1427", include_str!("tokens/wizard_0_1_black.json")),
     ("286918f6-550f-50ca-9203-3f5f05f6382f", include_str!("tokens/wicked.json")),
+    ("294116b1-58c6-40bb-8997-0deda327c522", include_str!("tokens/eldrazi_horror.json")),
     ("2b7dba01-b08c-4218-9fc1-da55559d9155", include_str!("tokens/saproling.json")),
     ("2c6d6eff-ecb2-4b98-8e1f-c5a5cdf95ac5", include_str!("tokens/spirit_2_2_blue.json")),
     ("30272edf-097c-4918-84d2-9fa6c42dbe0a", include_str!("tokens/human_1_1_white.json")),
@@ -2331,6 +2340,7 @@ pub const TOKENS: &[(&str, &str)] = &[
     ("3c549374-6c37-42e0-8d88-a8555d46732d", include_str!("tokens/treasure.json")),
     ("3e8443aa-7c50-4776-8e8c-eea82c7da0f1", include_str!("tokens/komas_coil.json")),
     ("4465eff4-5851-4721-a248-866c686c2ab8", include_str!("tokens/goblin_1_1_red.json")),
+    ("44a4a06e-762a-41ab-a38f-56ed0f0bc21e", include_str!("tokens/human_1_1_red.json")),
     ("496e1083-c792-40a4-adf4-fec1d559cd5e", include_str!("tokens/clue.json")),
     ("4998e2fe-1537-40bb-a4d7-f668a5b8975f", include_str!("tokens/merfolk_1_1_blue.json")),
     ("50592393-8998-4929-b6fb-eaaa6294d0a9", include_str!("tokens/goblin_army.json")),
@@ -2878,6 +2888,9 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Hall of the Bandit Lord", "32fe7ac4-86f5-44af-9f73-ee8f6a9ce2ba"),
     ("Hallow", "60b6a31f-043e-4de3-ad37-67eec02114f8"),
     ("Hallowed Moonlight", "e9541db2-2874-4307-b896-c403f6d82e68"),
+    ("Hanweir Battlements", "0e735ba6-7fd1-4d12-b20c-21525dc1e2b5"),
+    ("Hanweir Garrison", "7cb29569-48e1-4782-9906-fad155ebfafe"),
+    ("Hanweir, the Writhing Township", "f4905c40-003e-4992-b8d7-3f07ba09c686"),
     ("Hardened Scales", "a1f3da21-af6d-450e-bf0b-985d158418e6"),
     ("Harmless Offering", "f5d32e5f-066b-42cf-8dd1-072a96275313"),
     ("Harmonize", "7eff84f1-f772-497a-b350-bbc93d0230f7"),
@@ -3699,6 +3712,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("0d787c6b-ab82-42c5-b840-8f3a09af30ac", "At the beginning of your upkeep, put a hunger counter on this enchantment. Then destroy this enchantment if it has five or more hunger counters on it.\nIf you would begin your draw step, you may skip that step instead. If you do, you gain 2 life.\nWhen you draw a card, destroy this enchantment."),
     ("0e13c283-f462-441f-a8a5-0c75a59ff1d9", "When this creature dies, if it wasn't a Demon, return it to the battlefield under its owner's control with two +1/+1 counters on it. It's a Demon in addition to its other types."),
     ("0e3afe6f-c2a1-4a06-b7f7-5bcbf57c3d2c", ""),
+    ("0e735ba6-7fd1-4d12-b20c-21525dc1e2b5", "{T}: Add {C}.\n{R}, {T}: Target creature gains haste until end of turn.\n{3}{R}{R}, {T}: If you both own and control this land and a creature named Hanweir Garrison, exile them, then meld them into Hanweir, the Writhing Township."),
     ("0ee28549-5909-4372-8376-34010b7b6654", "As an additional cost to cast this spell, return a permanent you control to its owner's hand.\nFlying"),
     ("0ef80a38-f464-4d1f-9e81-d4087d6ecc9b", "Target creature gets +1/+0 and gains first strike until end of turn.\nDelirium — If there are four or more card types among cards in your graveyard, that creature gains double strike until end of turn."),
     ("0f222f3d-f02b-42b9-aedf-fb7ed92d4889", "Menace (This creature can't be blocked except by two or more creatures.)\n//\nTarget creature gains double strike until end of turn. (Then exile this card. You may cast the creature later from exile.)"),
@@ -3818,6 +3832,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("28fa9211-96bb-4fef-81bf-8f58114a8df7", "Flying, protection from each color"),
     ("290faa28-450e-4797-9a8f-642d8af3f82a", "Choose two target creatures controlled by different players. Return those creatures to their owners' hands."),
     ("291c7abf-9d64-4ba0-ae21-e3459edc9a95", "Defender (This creature can't attack.)\nYou have hexproof. (You can't be the target of spells or abilities your opponents control.)\nPrevent all noncombat damage that would be dealt to other creatures you control."),
+    ("294116b1-58c6-40bb-8997-0deda327c522", ""),
     ("295a831c-490e-42ba-afc1-dab3524a4f0c", "As this enchantment enters, choose Temur or Sultai.\n• Temur — Whenever you cast an instant or sorcery spell, target player mills four cards.\n• Sultai — You may play lands from your graveyard."),
     ("29b3cb3e-aeb1-43eb-8095-9f7881aa34bd", "{T}: This creature deals 1 damage to any target."),
     ("29fede1b-e379-46d4-93e9-a589c896add6", "Enchant land\nEnchanted land has \"{1}{G}, {T}: Create a Tarmogoyf token.\" (It's a {1}{G} Lhurgoyf creature with \"Tarmogoyf's power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1.\")"),
@@ -3942,6 +3957,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("43ccc568-2509-49b6-99d7-c56900d1565a", "Deathtouch\nWhen this creature enters, you may mill two cards. (You may put the top two cards of your library into your graveyard.)"),
     ("4457ed35-7c10-48c8-9776-456485fdf070", "Lightning Bolt deals 3 damage to any target."),
     ("4465eff4-5851-4721-a248-866c686c2ab8", ""),
+    ("44a4a06e-762a-41ab-a38f-56ed0f0bc21e", ""),
     ("44c7c6bb-2592-4d7c-8485-1815093e70be", "Creatures you control gain indestructible until end of turn. Untap each creature you control.\nFuse (You may cast one or both halves of this card from your hand.)\n//\nCreatures you control gain deathtouch and lifelink until end of turn.\nFuse (You may cast one or both halves of this card from your hand.)"),
     ("45900b2f-f6a9-4c42-9642-008f3c1cf6dd", "Tarmogoyf's power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1."),
     ("45f1e957-09f0-4d46-8e32-238f26060a87", "Choose two —\n• Return target creature card from your graveyard to your hand.\n• Target player discards a card.\n• Destroy target artifact.\n• Kolaghan's Command deals 2 damage to any target."),
@@ -4211,6 +4227,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("7c340a39-4ee0-4ba1-bb66-6674f8020fda", "If a creature you control would deal damage to a permanent or player, it deals double that damage instead."),
     ("7c753b68-b519-43ba-9c58-4902f4850626", ""),
     ("7c779721-cd1b-4696-9ae9-68ccc284ed2a", "Return all attacking creatures to their owner's hand."),
+    ("7cb29569-48e1-4782-9906-fad155ebfafe", "Whenever this creature attacks, create two 1/1 red Human creature tokens that are tapped and attacking.\n(Melds with Hanweir Battlements.)"),
     ("7d00fb28-ea6c-49a9-b4af-ffb38860a9a7", "Counter target spell."),
     ("7d079c78-b2a9-444f-ab54-c61c041baa6d", "Flash\nWhen this creature enters, prevent all damage that would be dealt to you this turn.\nWhenever damage that would be dealt to you is prevented, put that many +1/+1 counters on this creature."),
     ("7d404420-e3de-47a8-a159-2f634a73f2c9", "This creature enters with a +1/+1 counter on it.\nWhen this creature dies, put X +1/+1 counters on target creature you control, where X is the number of +1/+1 counters on this creature."),
@@ -4761,6 +4778,7 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("f34b9bc4-7bfe-47fd-ba23-4eeeb46026eb", "Lightning Strike deals 3 damage to any target."),
     ("f34be4b8-126d-4b5c-8ebb-23b5e5370012", "Flying\nWhen this creature dies, create a 0/1 red Elemental creature token with \"At the beginning of your upkeep, sacrifice this token and return target card named Rekindling Phoenix from your graveyard to the battlefield. It gains haste until end of turn.\""),
     ("f3fad295-1af2-4ecc-8546-b121ad6be27b", "Whenever another creature enters, you gain 1 life."),
+    ("f4905c40-003e-4992-b8d7-3f07ba09c686", "Trample, haste\nWhenever Hanweir attacks, create two 3/2 colorless Eldrazi Horror creature tokens that are tapped and attacking."),
     ("f4c57454-d36f-4f38-b7ac-76477a516c3e", "Target player draws two cards and loses 2 life.\nParadigm (Then exile this spell. After you first resolve a spell with this name, you may cast a copy of it from exile without paying its mana cost at the beginning of each of your first main phases.)"),
     ("f4da7a43-e9d5-47ea-b2f0-3cf55a156f4a", "+1: Chandra Nalaar deals 1 damage to target player or planeswalker.\n−X: Chandra Nalaar deals X damage to target creature.\n−8: Chandra Nalaar deals 10 damage to target player or planeswalker and each creature that player or that planeswalker's controller controls."),
     ("f4e32fc1-1b8d-441e-8e76-71f19f98e925", "If this card is in your opening hand, you may begin the game with it on the battlefield.\nIf a card would be put into an opponent's graveyard from anywhere, exile it instead."),
@@ -5001,6 +5019,7 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("0caeb396-e574-4e80-a1f6-79988fe9ba19", "fin", "238"),
     ("0d787c6b-ab82-42c5-b840-8f3a09af30ac", "drk", "7"),
     ("0e13c283-f462-441f-a8a5-0c75a59ff1d9", "fdn", "63"),
+    ("0e735ba6-7fd1-4d12-b20c-21525dc1e2b5", "emn", "204"),
     ("0ee28549-5909-4372-8376-34010b7b6654", "dsk", "58"),
     ("0ef80a38-f464-4d1f-9e81-d4087d6ecc9b", "dsk", "164"),
     ("0f222f3d-f02b-42b9-aedf-fb7ed92d4889", "woe", "155"),
@@ -6865,6 +6884,7 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("7c779721-cd1b-4696-9ae9-68ccc284ed2a", "lcc", "142"),
     ("7c779721-cd1b-4696-9ae9-68ccc284ed2a", "sld", "1667"),
     ("7c779721-cd1b-4696-9ae9-68ccc284ed2a", "znc", "23"),
+    ("7cb29569-48e1-4782-9906-fad155ebfafe", "emn", "130"),
     ("7d00fb28-ea6c-49a9-b4af-ffb38860a9a7", "10e", "71"),
     ("7d00fb28-ea6c-49a9-b4af-ffb38860a9a7", "akh", "44"),
     ("7d00fb28-ea6c-49a9-b4af-ffb38860a9a7", "ala", "33"),
@@ -9295,6 +9315,7 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("f3fad295-1af2-4ecc-8546-b121ad6be27b", "exo", "21"),
     ("f3fad295-1af2-4ecc-8546-b121ad6be27b", "m10", "34"),
     ("f3fad295-1af2-4ecc-8546-b121ad6be27b", "sld", "7146"),
+    ("f4905c40-003e-4992-b8d7-3f07ba09c686", "emn", "130b"),
     ("f4c57454-d36f-4f38-b7ac-76477a516c3e", "sos", "78"),
     ("f4da7a43-e9d5-47ea-b2f0-3cf55a156f4a", "lrw", "159"),
     ("f4da7a43-e9d5-47ea-b2f0-3cf55a156f4a", "m10", "132"),

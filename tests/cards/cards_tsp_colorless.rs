@@ -324,7 +324,7 @@ fn foriysian_totem_blocks_two_when_animated() {
 
 /// Gauntlet of Power: choose a color; creatures of that color get +1/+1; a
 /// basic land tapped for mana of that color gives its controller an extra
-/// mana of it.
+/// mana of it, whoever that is.
 #[test]
 fn gauntlet_of_power_boosts_the_chosen_color() {
     let s = Scenario::new()
@@ -332,6 +332,7 @@ fn gauntlet_of_power_boosts_the_chosen_color() {
         .battlefield(P0, &[MOUNTAIN, FOREST, HILL_GIANT])
         .battlefield(P1, &[GRIZZLY_BEARS, MOUNTAIN])
         .mana(P0, ManaType::Colorless, 5)
+        .unknown_library(P1, 5)
         .build();
     let giant = bf(&s, P0, &HILL_GIANT);
     let s = settle(&cast(
@@ -359,6 +360,13 @@ fn gauntlet_of_power_boosts_the_chosen_color() {
         2,
         "plus one more"
     );
+    let s = advance_until(&s, |s| {
+        s.turn.active_player == P1 && s.turn.step == Step::PrecombatMain
+    });
+    let theirs = bf(&s, P1, &MOUNTAIN);
+    let s = activate(&s, P1, theirs, mi, vec![], Payment::default()).unwrap();
+    assert_eq!(s.player(P1).mana_pool.get(ManaType::Red), 2, "theirs too");
+    assert_eq!(s.player(P0).mana_pool.get(ManaType::Red), 0);
 }
 
 /// Hivestone: creatures you control are Slivers in addition to their other

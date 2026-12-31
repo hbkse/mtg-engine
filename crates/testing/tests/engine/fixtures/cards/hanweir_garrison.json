@@ -1,0 +1,119 @@
+{
+  "oracle_id": "7cb29569-48e1-4782-9906-fad155ebfafe",
+  "name": "Hanweir Garrison",
+  "mana_cost": {
+    "symbols": [
+      {
+        "Generic": 2
+      },
+      {
+        "Colored": "Red"
+      }
+    ]
+  },
+  "colors": [
+    "Red"
+  ],
+  "supertypes": [],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Human",
+    "Soldier"
+  ],
+  "power": 2,
+  "toughness": 3,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Attacked",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Sequence": [
+                "StartNaming",
+                {
+                  "CreateTokens": {
+                    "player": "Controller",
+                    "token": {
+                      "oracle_id": "44a4a06e-762a-41ab-a38f-56ed0f0bc21e",
+                      "name": "Human Token",
+                      "mana_cost": null,
+                      "colors": [
+                        "Red"
+                      ],
+                      "supertypes": [],
+                      "types": [
+                        "Creature"
+                      ],
+                      "subtypes": [
+                        "Human"
+                      ],
+                      "power": 1,
+                      "toughness": 1,
+                      "loyalty": null,
+                      "abilities": [],
+                      "is_token": true,
+                      "unknown": false,
+                      "printing": {
+                        "set": "temn",
+                        "collector_number": "7"
+                      }
+                    },
+                    "count": {
+                      "Fixed": 2
+                    },
+                    "tapped": true
+                  }
+                },
+                {
+                  "Name": "created"
+                }
+              ]
+            },
+            {
+              "PutIntoCombatAttacking": {
+                "Called": "created"
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever this creature attacks, create two 1/1 red Human creature tokens that are tapped and attacking.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "meld": {
+    "Front": {
+      "partner": "0e735ba6-7fd1-4d12-b20c-21525dc1e2b5",
+      "melds_into": "f4905c40-003e-4992-b8d7-3f07ba09c686"
+    }
+  }
+}

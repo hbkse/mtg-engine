@@ -3497,7 +3497,8 @@ pub(crate) fn is_mana_ability(t: &TriggeredAbility) -> bool {
         match trigger {
             Trigger::TappedForMana(_)
             | Trigger::TappedForManaOfType { .. }
-            | Trigger::TappedForManaOfChosenColor(_) => true,
+            | Trigger::TappedForManaOfChosenColor(_)
+            | Trigger::CausesYouToAddManaOfChosenColor(_) => true,
             Trigger::On(f) => f.kind == EventKind::ManaAbilityResolved,
             Trigger::While { trigger, .. } | Trigger::During { trigger, .. } => from_mana(trigger),
             Trigger::AnyOf(list) => !list.is_empty() && list.iter().all(from_mana),

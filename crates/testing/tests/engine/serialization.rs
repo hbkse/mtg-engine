@@ -109,8 +109,8 @@ fn states_with_new_decisions_round_trip_through_json() {
 #[test]
 fn a_spell_waiting_to_enter_as_a_vampire_round_trips_through_json() {
     // The Tomb of Aclazotz's permission (kept on a command-zone object with
-    // `StaticAbility::PlayedThisWayIs`), then a creature cast with it:
-    // the change waits in `entering_with` for the spell to enter.
+    // `StaticAbility::PlayedThisWayIs`), then a creature cast with it: the
+    // spell is a Vampire, and so is the permanent it becomes.
     let s = Scenario::new()
         .battlefield_transformed(P0, &[TARRIANS_JOURNAL_THE_TOMB_OF_ACLAZOTZ])
         .graveyard(P0, &[BEAR_CUB])
@@ -125,7 +125,8 @@ fn a_spell_waiting_to_enter_as_a_vampire_round_trips_through_json() {
     let json = serde_json::to_string(&s).unwrap();
     assert_eq!(serde_json::from_str::<GameState>(&json).unwrap(), s);
     let s = cast_from(&s, P0, cub, vec![], Payment::from_pool()).unwrap();
-    assert_eq!(s.entering_with.len(), 1);
+    let spell = s.stack.last().unwrap().source_object();
+    assert!(s.characteristics(spell).unwrap().has_subtype("Vampire"));
     let json = serde_json::to_string(&s).unwrap();
     let back: GameState = serde_json::from_str(&json).unwrap();
     assert_eq!(back, s);
@@ -6323,4 +6324,20 @@ fn what_created_or_asks_is_saved_only_when_there_is_one() {
     let old = r#"{"origin":{"source":1,"name":"Some Card"},"when":"Reflexive"}"#;
     let by: mtg_engine::state::CreatedBy = serde_json::from_str(old).expect("loads");
     assert_eq!(queries::created_ability_text(&by, false), None);
+}
+
+/// "It is [characteristics]" on a permission, saved when it was only what the
+/// permanent entered as.
+#[test]
+fn a_saved_permissions_entering_change_still_loads() {
+    use mtg_engine::effect::CharacteristicChanges;
+    let now = StaticAbility::PlayedThisWayIs(CharacteristicChanges {
+        add_subtypes: vec!["Vampire".into()],
+        ..Default::default()
+    });
+    let json = serde_json::to_string(&now).unwrap();
+    let old = json.replace("PlayedThisWayIs", "PlayedThisWayEntersAs");
+    assert_ne!(old, json);
+    let loaded: StaticAbility = serde_json::from_str(&old).expect("loads");
+    assert_eq!(loaded, now);
 }

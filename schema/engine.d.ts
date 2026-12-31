@@ -1957,7 +1957,7 @@ type Cost =
   | { OneOf: Cost[] }  // A cost with several options, of which the payer pays one ("sacrifice a creature, discard a card, or pay 4 life"; rules 118.8, 601.2b, 602.2b: the choice is made as the costs are determined).
   | { UntapMatching: { filter: ObjectFilter, count: usize } }  // "Untap N tapped [filter]" (rules 602.2b, 701.26b): N different tapped permanents matching the filter, which says whose they are ("creatures you control", "a tapped land an opponent controls"), named in the payment (`AdditionalCost::Untap`), become untapped; they're `Objects::PermanentsPaidForCost`.
 
-/** What changes a cost once its payer has chosen a half of each of its hybrid symbols (rules 107.4e, 601.2b): only then is the total cost determined (601.2f), and part of it paid other than with their mana (702.51b). */
+/** What changes a cost once its payer has chosen a half of each of its hybrid symbols, and its X (rules 107.3a, 107.4e, 601.2b): only then is the total cost determined (601.2f), and part of it paid other than with their mana (702.51b). */
 type CostChange =
   | { LessGeneric: u32 }  // Rule 118.7a: it's this much generic mana less.
   | { Less: { types: ManaType[], generic: u32 } }  // Rules 118.7b-f: it's one mana of one of these types less, or this much generic mana when it has none of them.
@@ -2904,6 +2904,8 @@ type Effect =
   | { CastCopyOf: { what: Objects, free: boolean, less?: u32, cost?: OfferedCost | null } }  // "You may copy [the card].
   | { CastCopyOfCardNotYetChosen: { among: OracleId[] } }  // "Choose a card name that hasn't been chosen from among [these].
   | "CastCopyOfNotedCard"  // "You may create a copy of the card with the noted name.
+  | { CastCopyInExile: Objects }  // "Create a copy of this object in exile.
+  | { OneByOne: { what: Objects, doing: Effect, chosen?: boolean } }  // `doing` with each of these objects (`Objects::LastChosen` in it), one at a time in the order the controller chooses (rule 607.3: an instruction about "the exiled card" is followed for each, if there are several).
   | { CastCopyOfCard: { card: OracleId } }  // "Create a copy of the card named [name].
   | { CastCopiesWithTotalManaValue: { what: Objects, max_total: Amount } }  // "Copy [these cards].
   | { CastCopiesUpTo: { what: Objects, max: u32, paying_costs?: boolean } }  // "Copy [these cards].
@@ -3876,7 +3878,7 @@ type GameEvent =
   | { CollectedEvidence: { player: PlayerId } }  // Rule 701.59a: `player` collected evidence (exiled cards with the total mana value asked for from their graveyard, as a cost or as an effect told them to; collect evidence 0 too), for "whenever you collect evidence".
   | { GaveGift: { player: PlayerId } }  // Rule 702.174c: `player` gave a gift: an instant or sorcery spell they controlled whose gift cost was paid resolved, or the gift triggered ability of a permanent they controlled resolved.
   | { CommittedCrime: { player: PlayerId, by: ObjectId } }  // Rule 700.13: `player` committed a crime: they cast the spell, or activated or put on the stack the ability, `by`, which targets at least one opponent, permanent, spell or ability an opponent controls, or card in an opponent's graveyard (judged as its targets were chosen; once for the spell or ability, however many of its targets do).
-  | { ModesChosen: { player: PlayerId, source: ObjectId } }  // Rule 700.17: `player` chose one or more modes for a spell or ability — they "faced a dilemma": as the spell was cast (601.2b, `source` the spell), as the ability was activated (602.2b) or as the triggered or reflexive ability was put on the stack (603.3c), `source` then the ability's source.
+  | { ModesChosen: { player: PlayerId, source: ObjectId } }  // Rule 700.17: `player` chose one or more modes for a spell or ability — they "faced a dilemma": as the spell was cast (601.2b, `source` the card being cast, by its id before its costs were paid), as the ability was activated (602.2b) or as the triggered or reflexive ability was put on the stack (603.3c), `source` then the ability's source.
   | { ChoseAtRandom: { player: PlayerId, what: RandomChoice } }  // `player`'s spell, ability or cost had something chosen at random where the player would choose (rules 701.9b, 115.1, 700.2b): the cards they discarded, a target of their spell or ability, or its mode.
   | { GuessedOrMadePiles: { player: PlayerId, source: ObjectId } }  // Rules 700.3 / 608.2d: a spell or ability with this `source` caused `player` (the first of them, if several) to guess, or to group cards or permanents into a pile: once for each spell or ability, however many guesses and piles.
   | { TurnBegan: { player: PlayerId, extra?: boolean } }  // Rules 500.1 / 500.7: `player`'s turn began; `extra`: it was an extra turn.
@@ -4059,6 +4061,8 @@ type GameObject = {
   crewed_by?: ObjectId[];
   /** Face down: a card exiled face down (rule 406.3: it has no characteristics, 406.3a), or, with `face_down_as`, a face-down spell or permanent (708). */
   face_down?: boolean;
+  /** Rule 406.3a: a card exiled face down that was turned face up just before a player announced they were playing it (`mechanics::face_down::turn_up_to_play`): it's still one that only what lets them look at it and play it lets them play (406.3b). */
+  turned_up_to_play?: boolean;
   /** Rules 708.2 / 708.6: for a face-down spell or permanent (or a card being turned face down to become one), which ability or rule made it face down: that decides its face-down characteristics and how it may be turned face up (`crate::mechanics::face_down`). */
   face_down_as?: FaceDown | null;
   /** Rules 110.5 / 710.4: this permanent's flipped status, which it keeps for as long as it's on the battlefield, whatever it's a copy of (110.5c). */
@@ -4117,6 +4121,8 @@ type GameObject = {
   foretold_turn?: u32 | null;
   /** Rule 702.143c: this spell was a foretold card before it was cast ("if this spell was foretold"), however it was cast; carried to the permanent it becomes (400.7d). */
   was_foretold?: boolean;
+  /** Rule 702.35a: this card in exile was discarded and exiled by madness. */
+  exiled_by_madness?: boolean;
   /** Rules 702.143d-e: the foretell cost this card had as it was foretold (granted ones included); a foretold card keeps it in exile after the effect granting it ends. */
   foretell_cost?: KeywordCost | null;
   /** Rule 120.1: this permanent has dealt combat damage since it entered the battlefield (a new object after a zone change, 400.7). */
@@ -5466,6 +5472,7 @@ type Quantity =
   | "ValueOfX"  // The value chosen for X as it was cast (rule 107.3), "the value of X" of a spell, or of the permanent it became (107.3m).
   | "ModesChosen"  // Rule 700.2d: "the number of times you chose a mode for that spell" (a mode chosen more than once counts each time): of a spell on the stack; 0 for one that isn't modal.
   | "SpellsCastBeforeItThisTurn"  // How many spells were cast this turn before this spell was (rule 702.40a, storm: "each other spell that was cast before it this turn"), by any player; 0 for an object that wasn't cast.
+  | "SpellsItsCasterCastBeforeItThisGame"  // How many spells its caster had cast this game before it ("if this spell is the first spell you've cast this game"); 0 for one that wasn't cast.
   | "TotalCounters"  // The number of counters on it, of all kinds together (rule 122.1: "that many" for "a creature with one or more counters on it").
   | "Level"  // Its level (rule 717.2b: a designation any permanent can have; 717.2d: 1 if it has none).
   | { ManaSymbols: Color }  // The number of mana symbols of this color in its mana cost (rules 107.4, 202.1): a hybrid symbol with that color counts (107.4e), as does a Phyrexian one (107.4f) — "one or more blue mana symbols in its mana cost ...
@@ -6113,6 +6120,7 @@ type StaticAbility =
   | { BeholdOrEntersTapped: { filter: ObjectFilter } }  // "As this enters, you may behold a [quality].
   | { MayEnterTapped: { then: Effect } }  // "You may have this enter tapped.
   | { EntersWithCounters: { filter: ObjectFilter, counter: CounterKind, count: Amount, condition?: Condition | null } }  // "[Filter permanents] enter with N [kind] counters [if condition]" (rules 614.1c, 122.6a: put there by its controller), N computed for the source's controller.
+  | { EntersWithCountersOfKinds: { filter: ObjectFilter, counters: ([CounterKind, u32])[], condition?: Condition | null } }  // "[Filter permanents] enter with [two +1/+1 counters and a lifelink counter] [if condition]" (rules 614.1c, 122.6a): one replacement effect for counters of several kinds, so that an effect that changes how many counters are put on it sees them all (614.5, 614.16).
   | { EntersWithEachKindOfCounter: { filter: ObjectFilter } }  // "For each kind of counter on [this], [filter permanents] enter with a counter of that kind on them" (rules 614.1c, 122.6a).
   | { EntersAs: { filter: ObjectFilter, changes: CharacteristicChanges } }  // "[Filter permanents] enter as [a Mutant in addition to their other types]" (rules 614.1c, 611.2e): a replacement effect modifying how they enter; the changes apply from the moment each enters (so its "enters" triggers and 614.12 see them) for as long as it stays on the battlefield.
   | { ModifyPowerToughness: { filter: ObjectFilter, power: Amount, toughness: Amount } }  // "[Filter] get +X/+Y" (layer 7c, rule 613.4c), X and Y computed for the source's controller with the source as "this".
@@ -6274,7 +6282,7 @@ type StaticAbility =
   | "MonarchControlsAttached"  // "The monarch controls enchanted permanent" (layer 2, rules 613.1b, 726.1): nobody new while there's no monarch.
   | { MayBeginGameOnBattlefield: { not_starting_player?: boolean, counters?: ([CounterKind, u32])[], exile_from_hand?: u32 } }  // "If this card is in your opening hand, you may begin the game with it on the battlefield" (rule 103.6a), with the terms some cards add: "if you're not the starting player", "with a luck counter on it", "if you do, exile a card from your hand" (asked with `Decision::OpeningHand::exiling_for`).
   | { GrantToPlayedThisWay: Ability }  // "[A card played with this object's `MayPlay`] gains [ability]" (rules 611.3d / 400.7b: an ability that functions on the battlefield, given with the permission, stays with the permanent the card becomes for as long as the effect says; with no duration, for the rest of the game).
-  | { PlayedThisWayEntersAs: CharacteristicChanges }  // "If you do, it [enters ...
+  | { PlayedThisWayIs: CharacteristicChanges }  // "If you do, it [enters ...
   | { PlayedThisWayCostsLess: u32 }  // "Spells you cast this way cost {N} less to cast" on a permission this object's `MayPlay` gives (rules 601.2f, 118.7a): only a spell cast by that permission.
   | "CastThisWayAsThoughFlash"  // "If you cast a spell this way, you may cast it as though it had flash" (rules 601.3, 702.8a), of a spell cast with a permission this object's `MayPlay` gives, and only with that one: a spell cast by another permission, on its own terms (a life payment, 118.9), can't be.
   | { AsEntersChooseObject: {
@@ -6641,7 +6649,8 @@ type Trigger =
   | { BecomesBlocked: { what: ObjectFilter, each_creature: boolean, by?: ObjectFilter | null } }  // "Whenever [filter] becomes blocked" (rule 509.3c: once, when an unblocked attacker becomes blocked; the attacker is the extra object) or, with `each_creature`, "whenever [filter] becomes blocked by a creature" (509.3d: once for each creature blocking it, that blocker is the extra object, and the attacker the one after it).
   | { TappedForMana: ObjectFilter }  // "Whenever [filter] is tapped for mana" (rule 106.12): with an effect that adds mana, a triggered mana ability (605.1b), which resolves at once without the stack (605.4a).
   | { TappedForManaOfType: { what: ObjectFilter, mana: ManaType } }  // "Whenever [filter] is tapped for [type of] mana" (rule 106.12a: it triggers when such a mana ability resolves and produces that type of mana): "whenever you tap a land for {C}".
-  | { TappedForManaOfChosenColor: ObjectFilter }  // "Whenever [filter]'s ability causes you to add one or more mana of the chosen color" (rules 106.12a, 607.2d: the color chosen as this permanent entered): as `TappedForManaOfType` with this object's chosen color; nothing triggers while no color was chosen.
+  | { TappedForManaOfChosenColor: ObjectFilter }  // "Whenever [filter] is tapped for mana of the chosen color" (rules 106.12a, 607.2d: the color chosen as this permanent entered), whoever taps it; nothing triggers while no color was chosen.
+  | { CausesYouToAddManaOfChosenColor: ObjectFilter }  // "Whenever [filter]'s ability causes you to add one or more mana of the chosen color" (rules 605.1b, 607.2d): any ability of it, whoever controls it and tapped or not, that has this object's controller add mana; nothing triggers while no color was chosen.
   | { AttacksPlayerAlone: ObjectFilter }  // "Whenever [a creature] attacks a player alone" (rule 506.6: it's the only creature declared as an attacker attacking that player): the attacker is the extra object, the player the extra player.
   | { AttacksPlayer: { attacker: Who, defender: Who } }  // "Whenever [attacker] attack(s) [defender]" (rule 508.3e: creatures the first player controls are declared as attackers attacking the second; with `attacker: Who::Any`, "whenever [defender] is attacked", 508.3b): once for each player attacked, who is the extra player.
   | { BlocksAtLeast: { what: ObjectFilter, n: u32 } }  // "Whenever [filter] blocks N or more creatures" (rule 509.3e: counted as blockers are declared): the blocker is the extra object.
@@ -6848,7 +6857,7 @@ type Window =
   | "ThisGame"  // This game, up to now (rule 500.7: "if you haven't begun an extra turn this game").
 
 /** Rules 107.3 / 601.2h: which mana may be spent on X: "spend only black and/or red mana on X". */
-type XMana = { colors: boolean[], one_of_each?: boolean };
+type XMana = { colors: boolean[], one_of_each?: boolean, or_any?: boolean };
 
 type Zone =
   | "Battlefield" | "Stack" | "Exile" | "Command"

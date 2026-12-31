@@ -1,0 +1,254 @@
+{
+  "oracle_id": "0e735ba6-7fd1-4d12-b20c-21525dc1e2b5",
+  "name": "Hanweir Battlements",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [],
+  "types": [
+    "Land"
+  ],
+  "subtypes": [],
+  "power": null,
+  "toughness": null,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Activated": {
+        "costs": [
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "ProduceMana": {
+            "mana": {
+              "Fixed": [
+                "Colorless"
+              ]
+            },
+            "restriction": null,
+            "rider": null,
+            "persistent": false
+          }
+        },
+        "mana_ability": true,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": null,
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Colored": "Red"
+                }
+              ]
+            }
+          },
+          "Tap"
+        ],
+        "targets": [
+          {
+            "filter": {
+              "Object": {
+                "zone": "Battlefield",
+                "all": [
+                  {
+                    "Type": [
+                      "Creature"
+                    ]
+                  }
+                ]
+              }
+            },
+            "optional": false,
+            "different_controller_from": null,
+            "any_number": false,
+            "separate_word": false,
+            "same_zone_as": null,
+            "attached_to_target": null,
+            "distinct_controllers": false,
+            "one_per_card_type": false
+          }
+        ],
+        "effect": {
+          "Continuous": {
+            "what": {
+              "Target": 0
+            },
+            "kind": {
+              "GainAbility": {
+                "Keyword": "Haste"
+              }
+            },
+            "until_end_of_turn": true
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{R}, {T}: Target creature gains haste until end of turn.",
+        "once_ever": false
+      }
+    },
+    {
+      "Activated": {
+        "costs": [
+          {
+            "Mana": {
+              "symbols": [
+                {
+                  "Generic": 3
+                },
+                {
+                  "Colored": "Red"
+                },
+                {
+                  "Colored": "Red"
+                }
+              ]
+            }
+          },
+          "Tap"
+        ],
+        "targets": [],
+        "effect": {
+          "If": {
+            "condition": {
+              "All": [
+                {
+                  "AmountAtLeast": {
+                    "amount": {
+                      "Aggregate": {
+                        "over": {
+                          "Matching": {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Source": "Itself"
+                              },
+                              {
+                                "Owner": "You"
+                              },
+                              {
+                                "Controller": "You"
+                              }
+                            ]
+                          }
+                        },
+                        "what": "Count"
+                      }
+                    },
+                    "n": 1
+                  }
+                },
+                {
+                  "AmountAtLeast": {
+                    "amount": {
+                      "Aggregate": {
+                        "over": {
+                          "Matching": {
+                            "zone": "Battlefield",
+                            "all": [
+                              {
+                                "Type": [
+                                  "Creature"
+                                ]
+                              },
+                              {
+                                "Name": "Hanweir Garrison"
+                              },
+                              {
+                                "Owner": "You"
+                              },
+                              {
+                                "Controller": "You"
+                              }
+                            ]
+                          }
+                        },
+                        "what": "Count"
+                      }
+                    },
+                    "n": 1
+                  }
+                }
+              ]
+            },
+            "then": {
+              "Sequence": [
+                {
+                  "Sequence": [
+                    "StartNaming",
+                    {
+                      "ChooseObjects": {
+                        "chooser": "Controller",
+                        "filter": {
+                          "zone": "Battlefield",
+                          "all": [
+                            {
+                              "Type": [
+                                "Creature"
+                              ]
+                            },
+                            {
+                              "Name": "Hanweir Garrison"
+                            },
+                            {
+                              "Owner": "You"
+                            },
+                            {
+                              "Controller": "You"
+                            }
+                          ]
+                        },
+                        "count": {
+                          "Fixed": 1
+                        },
+                        "per_type": false
+                      }
+                    },
+                    {
+                      "Name": "chosen"
+                    }
+                  ]
+                },
+                {
+                  "Meld": {
+                    "partner": {
+                      "Called": "chosen"
+                    }
+                  }
+                }
+              ]
+            },
+            "otherwise": null
+          }
+        },
+        "mana_ability": false,
+        "sorcery_speed": false,
+        "once_per_turn": false,
+        "from_graveyard": false,
+        "condition": null,
+        "text": "{3}{R}{R}, {T}: If you both own and control this land and a creature named Hanweir Garrison, exile them, then meld them into Hanweir, the Writhing Township.",
+        "once_ever": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "meld": {
+    "Front": {
+      "partner": "7cb29569-48e1-4782-9906-fad155ebfafe",
+      "melds_into": "f4905c40-003e-4992-b8d7-3f07ba09c686"
+    }
+  }
+}

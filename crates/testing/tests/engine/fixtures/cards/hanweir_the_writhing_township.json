@@ -1,0 +1,117 @@
+{
+  "oracle_id": "f4905c40-003e-4992-b8d7-3f07ba09c686",
+  "name": "Hanweir, the Writhing Township",
+  "mana_cost": null,
+  "colors": [],
+  "supertypes": [
+    "Legendary"
+  ],
+  "types": [
+    "Creature"
+  ],
+  "subtypes": [
+    "Eldrazi",
+    "Ooze"
+  ],
+  "power": 7,
+  "toughness": 4,
+  "loyalty": null,
+  "abilities": [
+    {
+      "Keyword": "Trample"
+    },
+    {
+      "Keyword": "Haste"
+    },
+    {
+      "Triggered": {
+        "trigger": {
+          "On": {
+            "kind": "Attacked",
+            "when": [
+              {
+                "Object": {
+                  "zone": "Battlefield",
+                  "all": [
+                    {
+                      "Source": "Itself"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "condition": null,
+        "targets": [],
+        "effect": {
+          "Sequence": [
+            {
+              "Sequence": [
+                "StartNaming",
+                {
+                  "CreateTokens": {
+                    "player": "Controller",
+                    "token": {
+                      "oracle_id": "294116b1-58c6-40bb-8997-0deda327c522",
+                      "name": "Eldrazi Horror Token",
+                      "mana_cost": null,
+                      "colors": [],
+                      "supertypes": [],
+                      "types": [
+                        "Creature"
+                      ],
+                      "subtypes": [
+                        "Eldrazi",
+                        "Horror"
+                      ],
+                      "power": 3,
+                      "toughness": 2,
+                      "loyalty": null,
+                      "abilities": [],
+                      "is_token": true,
+                      "unknown": false,
+                      "printing": {
+                        "set": "temn",
+                        "collector_number": "1"
+                      }
+                    },
+                    "count": {
+                      "Fixed": 2
+                    },
+                    "tapped": true
+                  }
+                },
+                {
+                  "Name": "created"
+                }
+              ]
+            },
+            {
+              "PutIntoCombatAttacking": {
+                "Called": "created"
+              }
+            }
+          ]
+        },
+        "modes": [],
+        "once_per_turn": false,
+        "modes_once": false,
+        "choose": 0,
+        "text": "Whenever Hanweir attacks, create two 3/2 colorless Eldrazi Horror creature tokens that are tapped and attacking.",
+        "do_only_once_each_turn": false,
+        "choose_up_to": false
+      }
+    }
+  ],
+  "is_token": false,
+  "unknown": false,
+  "meld": {
+    "BackFace": {
+      "fronts": [
+        "7cb29569-48e1-4782-9906-fad155ebfafe",
+        "0e735ba6-7fd1-4d12-b20c-21525dc1e2b5"
+      ]
+    }
+  }
+}
