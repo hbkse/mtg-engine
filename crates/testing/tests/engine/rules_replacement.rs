@@ -3453,6 +3453,47 @@ fn a_spell_isnt_exiled_by_the_permanent_it_removed() {
     assert_eq!(graveyard(&s), 1);
 }
 
+/// Rule 113.6: "if a card would be put into a graveyard from anywhere,
+/// exile it instead" functions only on the battlefield, so the enchantment
+/// that says it isn't exiled itself as it's milled or discarded. "If this
+/// card would be put into a graveyard from anywhere" is about the card, and
+/// works wherever it is.
+#[test]
+fn a_card_that_replaces_others_moves_doesnt_replace_its_own_off_the_battlefield() {
+    let (player, one) = (PlayerRef::Controller, Amount::Fixed(1));
+    let mill = Effect::Mill {
+        player,
+        count: one.clone(),
+    };
+    let discard = Effect::Discard {
+        player,
+        count: Some(one),
+    };
+    let after = |card: &OracleId, milled: bool| {
+        let effect = if milled { &mill } else { &discard };
+        let spell = CardDefinition::sorcery(OracleId::new("test-lose"), "Test Lose", "{0}")
+            .spell(vec![], effect.clone());
+        let s = Scenario::new();
+        let s = match milled {
+            true => s.library(P0, std::slice::from_ref(card)),
+            false => s.hand(P0, std::slice::from_ref(card)),
+        };
+        let s = s.card_in_hand(P0, spell).build();
+        let spell = s.find_in_hand_named(P0, "Test Lose").unwrap();
+        let s = resolve_top(&cast_from(&s, P0, spell, vec![], Payment::default()).unwrap());
+        assert_eq!(s.pending, None);
+        s
+    };
+    for milled in [true, false] {
+        let s = after(&REST_IN_PEACE, milled);
+        assert!(s.exile.is_empty(), "nothing exiles it");
+        assert!(s.find_in_graveyard(P0, &REST_IN_PEACE).is_some());
+        let s = after(&PROGENITUS, milled);
+        assert!(s.find_in_graveyard(P0, &PROGENITUS).is_none());
+        assert_eq!(s.player(P0).library.len(), 1, "shuffled in");
+    }
+}
+
 /// Rules 614.12 / 614.1a: "if this creature would enter and it wasn't cast,
 /// exile it instead" is the entering permanent's own: it never enters, from
 /// any zone, and a token with it never exists on the battlefield; cast, it

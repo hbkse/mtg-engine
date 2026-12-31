@@ -767,8 +767,16 @@ fn static_effects_asked<'a>(
         .filter(|o| own.is_none_or(|own| own.id != o.id))
         .map(|o| (o, s.ability_list(o.id), true))
         .filter(|(_, abilities, _)| abilities.iter().any(says_graveyard));
+    // Rule 113.6: off the battlefield, only what it says of itself ("if this
+    // card would be put into a graveyard from anywhere"), not of a group
+    // that happens to include it.
+    let own = own.into_iter().flat_map(|src| {
+        let abilities = s.ability_list(src.id);
+        statics_at_work(|| s, src, &abilities, |_| true, wanted)
+            .into_iter()
+            .filter(|(_, _, st)| about_itself(st))
+    });
     s.static_sources()
-        .chain(own)
         .map(|src| (src, s.ability_list(src.id), false))
         .chain(in_graveyards)
         .chain(
@@ -780,7 +788,19 @@ fn static_effects_asked<'a>(
             let may = |a: &Ability| !graveyard_only || says_graveyard(a);
             statics_at_work(|| s, src, &abilities, may, wanted)
         })
+        .chain(own)
         .collect()
+}
+
+/// Whether a replacement of an object's move is about its own source alone.
+fn about_itself(st: &StaticAbility) -> bool {
+    match st {
+        StaticAbility::Replace {
+            event: ProposedEvent::PutIntoGraveyard { what } | ProposedEvent::Discarded { what, .. },
+            ..
+        } => what.is_only_itself(),
+        _ => true,
+    }
 }
 
 /// The [`static_effects`] that replace an `event` like this.
