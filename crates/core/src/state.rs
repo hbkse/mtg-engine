@@ -6336,6 +6336,11 @@ impl GameState {
     /// `mana_ability`, of a mana ability
     /// (`StaticAbility::PlayersCantPayForCosts`).
     pub fn players_cant_pay_life_for_costs(&self, mana_ability: bool) -> bool {
+        if !self.could_have_static(
+            |st| matches!(st, StaticAbility::PlayersCantPayForCosts { life, .. } if *life),
+        ) {
+            return false;
+        }
         let _layers = self.layer_session();
         self.static_sources().any(|o| {
             self.active_statics(o).iter().any(|st| match st {
@@ -6357,8 +6362,19 @@ impl GameState {
         &self,
         mana_ability: bool,
     ) -> Vec<(crate::target::ObjectFilter, PlayerId, ObjectId)> {
-        let _layers = self.layer_session();
         let mut out = vec![];
+        if !self.could_have_static(|st| {
+            matches!(
+                st,
+                StaticAbility::PlayersCantPayForCosts {
+                    sacrifice: Some(_),
+                    ..
+                }
+            )
+        }) {
+            return out;
+        }
+        let _layers = self.layer_session();
         for o in self.static_sources() {
             for st in self.active_statics(o) {
                 if let StaticAbility::PlayersCantPayForCosts {

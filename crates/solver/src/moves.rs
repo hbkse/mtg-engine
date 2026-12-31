@@ -1131,7 +1131,11 @@ impl<'a> Gen<'a> {
             (true, you) => you.hand.iter().map(|c| mana_value(s, *c)).max(),
             _ => None,
         };
-        let x_bound = self.mana_bound().max(from_cards.unwrap_or(0));
+        // Working it out taps every source once.
+        let x_bound = match has_x {
+            true => self.mana_bound().max(from_cards.unwrap_or(0)),
+            false => 0,
+        };
         let x_values: Vec<u32> = if *has_x {
             (0..=x_bound + X_SLACK).collect()
         } else {

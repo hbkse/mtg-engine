@@ -106,8 +106,9 @@ fn wrong(s: &GameState) -> Vec<String> {
         };
         let has_a_list =
             in_a_players.is_some() || matches!(o.zone, Zone::Battlefield | Zone::Exile);
-        // Rule 707.12: a copy waiting to be cast is in no list.
-        if has_a_list && !o.is_copy && !listed.contains(&o.id) {
+        // Rule 707.12: a copy waiting to be cast is in no list. Rule 111.7:
+        // nor is a token among the cards of a library, until it ceases to exist.
+        if has_a_list && !o.is_copy && !o.card.is_token && !listed.contains(&o.id) {
             out.push(format!("{name} in {:?}, which doesn't list it", o.zone));
         }
         if let Some(p) = in_a_players {
