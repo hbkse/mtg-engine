@@ -358,23 +358,37 @@ fn containment_construct_finds_a_card_not_cast_for_madness() {
         ..Payment::default()
     };
     let source = s.find_on_battlefield_named(P0, "Discarder").unwrap();
-    let mut s = activate(&s, P0, source, 0, vec![], discard).unwrap();
-    // Madness's trigger is resolved first: the Construct's waits under it.
-    while s.find_in_graveyard(P0, &FIERY_TEMPER).is_none() {
-        s = match &s.pending {
-            Some(Decision::EffectChoice {
-                choice: EffectChoice::CastIfAble { .. },
-                ..
-            }) => option(&s, P0, 0),
-            _ => resolve_top(&s),
+    let discarded = activate(&s, P0, source, 0, vec![], discard).unwrap();
+    // The player orders the two triggers (603.3b); every question but the
+    // offer to cast it for madness is answered with "yes".
+    let playable_after = |madness_first: bool| {
+        let mut s = discarded.clone();
+        let n = s.stack.len();
+        let is_madness = |s: &GameState| {
+            let stack = queries::stack::stack_view(s, None);
+            stack[n - 1].source_name.as_deref() == Some("Fiery Temper")
         };
-    }
-    while !s.stack.is_empty() || s.pending.is_some() {
-        s = match s.pending {
-            Some(_) => option(&s, P0, 1),
-            None => resolve_top(&s),
-        };
-    }
-    let temper = exiled(&s, &FIERY_TEMPER);
-    assert!(queries::can_cast(&s, temper, false, None));
+        if is_madness(&s) != madness_first {
+            s.stack.swap(n - 1, n - 2);
+        }
+        while !s.stack.is_empty() || s.pending.is_some() {
+            s = match &s.pending {
+                Some(Decision::EffectChoice {
+                    choice: EffectChoice::CastIfAble { .. },
+                    ..
+                }) => option(&s, P0, 0),
+                Some(_) => option(&s, P0, 1),
+                None => resolve_top(&s),
+            };
+        }
+        let temper = s
+            .objects
+            .values()
+            .find(|o| o.card.name == "Fiery Temper")
+            .unwrap()
+            .id;
+        queries::can_cast(&s, temper, false, None)
+    };
+    assert!(playable_after(true));
+    assert!(!playable_after(false), "it was in exile, not the graveyard");
 }

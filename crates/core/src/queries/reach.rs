@@ -280,6 +280,7 @@ fn helps_no_cost(ability: &StaticAbility) -> bool {
         StaticAbility::GrantAbility { filter, .. } => filter.zone == FilterZone::Battlefield,
         StaticAbility::EntersTapped { .. }
         | StaticAbility::EntersWithCounters { .. }
+        | StaticAbility::EntersWithCountersOfKinds { .. }
         | StaticAbility::ModifyPowerToughness { .. }
         | StaticAbility::CharacteristicPowerToughness { .. }
         | StaticAbility::Restriction { .. }

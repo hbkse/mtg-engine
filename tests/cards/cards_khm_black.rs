@@ -2060,3 +2060,48 @@ fn dream_devourer_reduces_an_x_cost_once_x_is_chosen() {
     assert_eq!(foretell(3, 1).unwrap(), (Some(3), Some(3)));
     assert_eq!(foretell(4, 2).unwrap(), (Some(4), Some(4)));
 }
+
+/// Dream Devourer: a foretold split card costs, for the half cast, that
+/// half's mana cost less {2}, its X too.
+#[test]
+fn dream_devourers_foretell_cost_is_the_half_cast() {
+    let s = Scenario::new()
+        .battlefield(P0, &[DREAM_DEVOURER, ISLAND, ISLAND, MOUNTAIN, MOUNTAIN])
+        .hand(P0, &[EXPANSION_EXPLOSION])
+        .unknown_library(P0, 9)
+        .unknown_library(P1, 9)
+        .build();
+    let card = s.find_in_hand(P0, &EXPANSION_EXPLOSION).unwrap();
+    let lands = s.find_all_on_battlefield(P0, &ISLAND);
+    let foretell = GameAction::Foretell {
+        player: P0,
+        card,
+        payment: Payment::tap(&lands),
+    };
+    let mut g = Game {
+        s: settle(&act(&s, foretell)),
+    };
+    g.advance_to(3, Step::PrecombatMain);
+    let s = g.s;
+    let card = exiled(&s, &EXPANSION_EXPLOSION);
+    let lands: Vec<ObjectId> = [&ISLAND, &MOUNTAIN]
+        .into_iter()
+        .flat_map(|land| s.find_all_on_battlefield(P0, land))
+        .collect();
+    // {X}{U}{U}{R}{R} less {2}: X = 2 for the four lands, not 3.
+    let cast = |x: u32| {
+        let payment = Payment {
+            alternative: Some(AlternativeCost::Foretell),
+            ..Payment::tap(&lands)
+        };
+        let explosion = GameAction::cast(P0, card)
+            .half(SplitHalf::Right)
+            .targets(vec![Target::Player(P1), Target::Player(P0)])
+            .x(x)
+            .payment(payment);
+        apply(&s, explosion.build(), &ApplyFlags::NONE)
+    };
+    assert!(cast(3).is_err());
+    let s = resolve_stack(&cast(2).unwrap());
+    assert_eq!(s.player(P1).life, 18);
+}

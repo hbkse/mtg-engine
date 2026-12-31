@@ -296,6 +296,7 @@ pub(crate) fn static_reads(st: &StaticAbility) -> Parts {
         | S::BeholdOrEntersTapped { .. }
         | S::MayEnterTapped { .. }
         | S::EntersWithCounters { .. }
+        | S::EntersWithCountersOfKinds { .. }
         | S::EntersWithEachKindOfCounter { .. }
         | S::EntersAs { .. }
         | S::CharacteristicSubtypes(..)

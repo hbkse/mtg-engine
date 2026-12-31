@@ -3515,3 +3515,51 @@ fn the_war_doctor_leaves_a_creature_it_dealt_no_damage_alone() {
     let s = resolve_stack(&cast(&s, P0, &MURDER, vec![cho], Payment::from_pool()));
     assert!(s.find_in_graveyard(P1, &CHO_MANNO_REVOLUTIONARY).is_some());
 }
+
+/// Rassilon's conspire on a foretold card: the spell was cast from exile,
+/// the copy conspire makes wasn't cast at all (707.10).
+#[test]
+fn rassilon_gives_a_foretold_fireball_conspire() {
+    let s = Scenario::new()
+        .battlefield(P0, &[MOUNTAIN; 8])
+        .battlefield(
+            P0,
+            &[
+                RASSILON_THE_WAR_PRESIDENT,
+                CRIMSON_KOBOLDS,
+                CROOKSHANK_KOBOLDS,
+            ],
+        )
+        .hand(P0, &[DELAYED_BLAST_FIREBALL])
+        .unknown_library(P0, 9)
+        .unknown_library(P1, 9)
+        .build();
+    let kobolds = vec![
+        s.find_on_battlefield(P0, &CRIMSON_KOBOLDS).unwrap(),
+        s.find_on_battlefield(P0, &CROOKSHANK_KOBOLDS).unwrap(),
+    ];
+    let mountains = s.find_all_on_battlefield(P0, &MOUNTAIN);
+    let foretell = GameAction::Foretell {
+        player: P0,
+        card: s.find_in_hand(P0, &DELAYED_BLAST_FIREBALL).unwrap(),
+        payment: Payment::tap(&mountains[..2]),
+    };
+    let mut g = Game {
+        s: resolve_stack(&act(&s, foretell)),
+    };
+    g.advance_to(2, Step::PrecombatMain);
+    let s = g.s;
+    let card = s
+        .exile
+        .iter()
+        .copied()
+        .find(|id| s.object(*id).unwrap().card.oracle_id.as_ref() == Some(&DELAYED_BLAST_FIREBALL))
+        .unwrap();
+    let payment = Payment {
+        alternative: Some(AlternativeCost::Foretell),
+        additional: vec![AdditionalCost::Conspire(kobolds)],
+        ..Payment::tap(&mountains[2..])
+    };
+    let s = resolve_stack(&cast_from(&s, P0, card, vec![], payment).unwrap());
+    assert_eq!(s.player(P1).life, 20 - 5 - 2);
+}

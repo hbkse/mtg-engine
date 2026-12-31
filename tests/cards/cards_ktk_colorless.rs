@@ -4,6 +4,7 @@
 
 use crate::common::*;
 use mtg_engine::cards::ids::*;
+use mtg_engine::queries;
 use mtg_engine::*;
 
 /// Rules 614.10, 500.7: extra turns are skipped; and if it would be put
@@ -258,6 +259,14 @@ fn ghostfire_blade_equips_cheaply_to_colorless_creatures() {
     assert!(
         activate(&s, P0, blade, i, vec![obj(bears)], Payment::from_pool()).is_err(),
         "{{3}} for a green creature"
+    );
+    assert_eq!(
+        queries::describe::describe_ability(&s.abilities_of(blade)[i]),
+        "Equip {3}"
+    );
+    assert!(
+        queries::can_activate(&s, P0, blade, i),
+        "with a target it can pay for"
     );
     let s =
         resolve_top(&activate(&s, P0, blade, i, vec![obj(witness)], Payment::from_pool()).unwrap());

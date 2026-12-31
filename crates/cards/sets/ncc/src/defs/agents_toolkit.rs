@@ -10,20 +10,18 @@ use mtg_engine_core::target::*;
 // Whenever a creature you control enters, you may move a counter from this artifact onto that creature.
 // {2}, Sacrifice this artifact: Draw a card.
 pub fn card() -> CardDefinition {
-    let enters_with = |counter: CounterKind| {
-        Ability::Static(StaticAbility::EntersWithCounters {
-            filter: ObjectFilter::attached_self(),
-            counter,
-            count: Amount::Fixed(1),
-            condition: None,
-        })
-    };
     CardDefinition::artifact(AGENTS_TOOLKIT, "Agent's Toolkit", "{1}{G}{U}")
         .with_subtypes(&["Clue"])
-        .with_ability(enters_with(CounterKind::PlusOnePlusOne))
-        .with_ability(enters_with(named("flying")))
-        .with_ability(enters_with(named("deathtouch")))
-        .with_ability(enters_with(CounterKind::shield()))
+        .with_ability(Ability::Static(StaticAbility::EntersWithCountersOfKinds {
+            filter: ObjectFilter::attached_self(),
+            counters: vec![
+                (CounterKind::PlusOnePlusOne, 1),
+                (named("flying"), 1),
+                (named("deathtouch"), 1),
+                (CounterKind::shield(), 1),
+            ],
+            condition: None,
+        }))
         .with_ability(
             Ability::triggered(
                 Trigger::enters(creatures_you_control()),

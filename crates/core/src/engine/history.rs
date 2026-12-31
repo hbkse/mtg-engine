@@ -839,6 +839,19 @@ fn hits(
     {
         return vec![];
     }
+    // Rules 603.2 / 602.2b: an ability is activated once its costs are paid;
+    // a permanent sacrificed to pay them is no longer the enchanted or
+    // equipped one (Illusionist's Bracers' ruling).
+    if live
+        && let E::AbilityActivated { source, .. } = event
+        && !s.object(*source).is_some_and(|o| o.is_on_battlefield())
+        && filter.when.iter().any(|p| match p {
+            P::Source(f) | P::Object(f) => f.is_attached_to_by_source(),
+            _ => false,
+        })
+    {
+        return vec![];
+    }
     let mut object_filter = None;
     let mut nth = None;
     let mut first_group = false;

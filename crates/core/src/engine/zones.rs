@@ -2331,6 +2331,7 @@ fn modifies_entering_of(st: &StaticAbility) -> Option<&ObjectFilter> {
         | StaticAbility::EntersPrepared { filter }
         | StaticAbility::EntersTappedAndAttacking { filter }
         | StaticAbility::EntersWithCounters { filter, .. }
+        | StaticAbility::EntersWithCountersOfKinds { filter, .. }
         | StaticAbility::EntersWithEachKindOfCounter { filter }
         | StaticAbility::EntersAs { filter, .. }
         | StaticAbility::Replace {
@@ -2435,6 +2436,11 @@ fn enters_modifiers(
         (n > 0).then(|| EnterModifier::Counters(vec![(kind, n as u32)]))
     };
     for (src, index, st) in entry.changed_by(modifies_entering_of) {
+        let holds = |condition: Option<&crate::Condition>| {
+            condition.is_none_or(|c| {
+                condition_holds(entry.before(), c, src.controller, Some(src.id), src.kicked)
+            })
+        };
         let kind = match st {
             StaticAbility::EntersTapped { .. } => Some(EnterModifier::Tapped),
             // Rule 614.1c: "[filter] enter untapped".
@@ -2454,13 +2460,14 @@ fn enters_modifiers(
                 count,
                 condition,
                 ..
-            } => condition
-                .as_ref()
-                .is_none_or(|c| {
-                    condition_holds(entry.before(), c, src.controller, Some(src.id), src.kicked)
-                })
+            } => holds(condition.as_ref())
                 .then(|| counters(counter, &count, src))
                 .flatten(),
+            StaticAbility::EntersWithCountersOfKinds {
+                counters,
+                condition,
+                ..
+            } => holds(condition.as_ref()).then_some(EnterModifier::Counters(counters)),
             // Rule 614.1c: "for each kind of counter on this, [filter] enter
             // with a counter of that kind".
             StaticAbility::EntersWithEachKindOfCounter { .. } => {

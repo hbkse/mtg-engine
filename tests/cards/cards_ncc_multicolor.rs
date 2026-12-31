@@ -94,6 +94,26 @@ fn agents_toolkit_hands_out_its_counters() {
     assert!(s.find_in_graveyard(P0, &AGENTS_TOOLKIT).is_some());
 }
 
+/// Rules 614.5 / 614.16: Agent's Toolkit enters with its four counters by one
+/// replacement effect, so Doubling Season doubles every kind.
+#[test]
+fn agents_toolkit_enters_with_twice_each_counter_beside_doubling_season() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[DOUBLING_SEASON])
+        .hand(P0, &[AGENTS_TOOLKIT])
+        .build();
+    let s = play(&s, P0, &AGENTS_TOOLKIT, vec![]);
+    let toolkit = bf(&s, P0, &AGENTS_TOOLKIT);
+    for k in [
+        CounterKind::PlusOnePlusOne,
+        kind("flying"),
+        kind("deathtouch"),
+        CounterKind::shield(),
+    ] {
+        assert_eq!(counters(&s, toolkit, &k), 2, "{k:?}");
+    }
+}
+
 /// Anhelo, the Painter: only the first instant or sorcery spell each turn
 /// has casualty 2, whatever else was cast before it.
 #[test]

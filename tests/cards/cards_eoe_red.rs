@@ -1439,6 +1439,7 @@ fn kav_landseeker_keeps_the_lander_when_the_next_turn_has_no_end_step() {
         .map(|o| o.id)
         .collect();
     let s = resolve_top(&cast(&s, P0, &TIME_STOP, vec![], Payment::tap(&islands)));
-    let s = through_end_step(&next(&s));
+    // The turn ended: the next is the opponent's.
+    let s = through_end_step(&to_next_turn(&s));
     assert_eq!((s.turn.active_player, landers(&s)), (P0, 1));
 }

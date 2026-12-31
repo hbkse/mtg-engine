@@ -92,8 +92,10 @@ fn artifact_possession_watches_the_enchanted_artifact_only() {
     assert_eq!(resolve_stack(&s).player(P1).life, 18);
 }
 
+/// Once the costs are paid (602.2b) it's no longer the enchanted artifact, as
+/// Illusionist's Bracers' ruling says of the equipped creature.
 #[test]
-fn artifact_possession_watches_an_artifact_sacrificed_for_its_ability() {
+fn artifact_possession_misses_an_artifact_sacrificed_for_its_ability() {
     let s = Scenario::new()
         .active_player(P1)
         .battlefield(P1, &[BOTTLE_GNOMES])
@@ -101,8 +103,8 @@ fn artifact_possession_watches_an_artifact_sacrificed_for_its_ability() {
         .build();
     let g = s.find_on_battlefield(P1, &BOTTLE_GNOMES).unwrap();
     let s = activate(&s, P1, g, 0, vec![], Payment::default()).unwrap();
-    assert_eq!(s.stack.len(), 2);
-    assert_eq!(resolve_stack(&s).player(P1).life, 21);
+    assert_eq!(s.stack.len(), 1);
+    assert_eq!(resolve_stack(&s).player(P1).life, 23);
 }
 
 #[test]

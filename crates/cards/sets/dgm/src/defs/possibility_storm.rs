@@ -8,11 +8,12 @@ use mtg_engine_core::target::{FilterZone, ObjectFilter, Predicate, SharedQuality
 pub fn card() -> CardDefinition {
     // Rules 608.2h / 113.7a: "shares a card type with it": the spell as it
     // last existed on the stack once it's been exiled (by this ability or
-    // another Possibility Storm's).
+    // another Possibility Storm's), not the card it became (a land card cast
+    // face down was a creature spell).
     let shares = || {
         ObjectFilter::in_zone(FilterZone::Any).shares(
             SharedQuality::CardType,
-            ObjectFilter::in_zone(FilterZone::Any).with(Predicate::Is(Objects::Triggering)),
+            ObjectFilter::in_zone(FilterZone::Any).with(Predicate::Is(Objects::named("spell"))),
         )
     };
     let exiled_with_this = || ObjectFilter::card_in_exile().exiled_with_source();
@@ -21,6 +22,7 @@ pub fn card() -> CardDefinition {
             Trigger::casts(Who::Any, ObjectFilter::spell().cast_from_hand()),
             vec![],
             Effect::seq(vec![
+                Effect::call("spell", Objects::Triggering),
                 // Rule 607.2a: exiled with this enchantment.
                 Effect::exile(Objects::Triggering).named("exiled"),
                 Effect::exiled_with(Objects::named("exiled"), Objects::This),

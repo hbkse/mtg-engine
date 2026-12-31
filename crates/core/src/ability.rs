@@ -2179,6 +2179,15 @@ pub enum StaticAbility {
         count: Amount,
         condition: Option<Condition>,
     },
+    /// "[Filter permanents] enter with [two +1/+1 counters and a lifelink
+    /// counter] [if condition]" (rules 614.1c, 122.6a): one replacement
+    /// effect for counters of several kinds, so that an effect that changes
+    /// how many counters are put on it sees them all (614.5, 614.16).
+    EntersWithCountersOfKinds {
+        filter: ObjectFilter,
+        counters: Vec<(CounterKind, u32)>,
+        condition: Option<Condition>,
+    },
     /// "For each kind of counter on [this], [filter permanents] enter with a
     /// counter of that kind on them" (rules 614.1c, 122.6a).
     EntersWithEachKindOfCounter { filter: ObjectFilter },

@@ -2054,7 +2054,9 @@ pub fn describe_ability(a: &Ability) -> String {
             cost = c.cost.to_string()
         ),
         Ability::Suspend(None) => tr!("ability-suspend-gained"),
-        Ability::Equip(c) => tr!("ability-equip", cost = c.to_string()),
+        Ability::Equip(c) | Ability::EquipCostsLess { cost: c, .. } => {
+            tr!("ability-equip", cost = c.to_string())
+        }
         Ability::EquipPlaneswalker(c) => tr!("ability-equip-planeswalker", cost = c.to_string()),
         Ability::EquipWith(x) => match &x.text {
             Some(text) => i18n::card_text(text),
@@ -2196,7 +2198,6 @@ pub fn describe_ability(a: &Ability) -> String {
         Ability::CastOnly(_) => tr!("ability-cast-only"),
         Ability::Plot(_) => tr!("ability-plot"),
         Ability::CastFromGraveyardUsing(_) => tr!("ability-cast-from-graveyard-using"),
-        Ability::EquipCostsLess { .. } => tr!("ability-equip-costs-less"),
         Ability::Casualty(_) => tr!("ability-casualty"),
         Ability::CasualtyX { .. } => tr!("ability-casualty-x"),
         Ability::Conspire => tr!("ability-conspire"),
@@ -2210,8 +2211,7 @@ pub fn describe_ability(a: &Ability) -> String {
         Ability::Gift { .. } => tr!("ability-gift"),
         Ability::Evoke(_) => tr!("ability-evoke"),
         Ability::Morph { .. } => tr!("ability-morph"),
-        Ability::Disguise(_) => tr!("ability-disguise"),
-        Ability::DisguiseCostsLess { .. } => tr!("ability-disguise-costs-less"),
+        Ability::Disguise(_) | Ability::DisguiseCostsLess { .. } => tr!("ability-disguise"),
     }
 }
 

@@ -1466,6 +1466,13 @@ impl ObjectFilter {
         Self::permanent().with(Predicate::Source(SourceRelation::EnchantedOrEquipped))
     }
 
+    /// Whether it asks for the permanent the source is attached to
+    /// ("enchanted creature", `attached`).
+    pub(crate) fn is_attached_to_by_source(&self) -> bool {
+        self.all
+            .contains(&Predicate::Source(SourceRelation::EnchantedOrEquipped))
+    }
+
     // ----- Characteristics
 
     /// Has this type; several calls (or `any_type`) mean "at least one of".

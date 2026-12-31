@@ -1065,7 +1065,6 @@ ability-flash-if = Flash
 ability-cast-only = Cast only
 ability-plot = Plot
 ability-cast-from-graveyard-using = Cast from your graveyard
-ability-equip-costs-less = Equip costs less
 ability-casualty = Casualty
 ability-casualty-x = Casualty X
 ability-conspire = Conspire
@@ -1076,7 +1075,6 @@ ability-gift = Gift
 ability-evoke = Evoke
 ability-morph = Morph
 ability-disguise = Disguise
-ability-disguise-costs-less = Disguise costs less
 
 ## Mana (rule 106).
 
