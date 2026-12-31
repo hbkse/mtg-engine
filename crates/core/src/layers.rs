@@ -357,7 +357,15 @@ fn influences_others(o: &GameObject) -> bool {
         // Rule 113.11 (`banned_keywords`); rule 612.1: it changes the text of
         // every permanent and spell.
         || o.card.abilities.iter().any(|a| {
-            could_ban_keywords(a) || *a == Ability::Static(StaticAbility::ColorWordsBecomeChosen)
+            could_ban_keywords(a)
+                || matches!(
+                    a,
+                    Ability::Static(
+                        StaticAbility::ColorWordsBecomeChosen
+                            // Rule 612.6: whatever text it has.
+                            | StaticAbility::HasFullTextOfTopGraveyardCard { .. }
+                    )
+                )
         })
 }
 
@@ -1848,6 +1856,8 @@ fn could_grant_layer_static(s: &GameState) -> bool {
                 Ability::Static(StaticAbility::SetCharacteristics { changes, .. }) => {
                     changes.add_abilities.iter().any(grants_layer_static)
                 }
+                // Rule 612.6: whatever text it has.
+                Ability::Static(StaticAbility::HasFullTextOfTopGraveyardCard { .. }) => true,
                 _ => false,
             })
     })

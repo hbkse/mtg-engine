@@ -361,3 +361,50 @@ fn windbrisk_heights_counts_each_attacker_once() {
         );
     }
 }
+
+/// Windbrisk Heights with its hideaway ability triggered twice: "the exiled
+/// card" is each card exiled (607.3), so both may be played.
+#[test]
+fn windbrisk_heights_plays_each_card_it_hid() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(
+            P0,
+            &[ELESH_NORN_MOTHER_OF_MACHINES, GRIZZLY_BEARS, GRIZZLY_BEARS],
+        )
+        .battlefield(P0, &[PLAINS])
+        .hand(P0, &[WINDBRISK_HEIGHTS])
+        .library(P0, &[LLANOWAR_ELVES; 4])
+        .library(P0, &[MEMNITE; 4])
+        .unknown_library(P0, 9)
+        .unknown_library(P1, 9)
+        .build();
+    let mut s = play_land(&s, P0, &WINDBRISK_HEIGHTS);
+    while !s.stack.is_empty() || s.pending.is_some() {
+        s = match &s.pending {
+            Some(_) => choose(&s, P0, vec![s.player(P0).library[0]]),
+            None => resolve_top(&s),
+        };
+    }
+    assert_eq!(s.exile.len(), 2);
+    let s = to_next_turn(&to_next_turn(&s));
+    let attackers: Vec<ObjectId> = s
+        .permanents_controlled_by(P0)
+        .into_iter()
+        .filter(|id| s.power(*id).is_some())
+        .collect();
+    let s = attack(&to_declare_attackers(&s), P0, &attackers, P1);
+    let heights = bf(&s, P0, &WINDBRISK_HEIGHTS);
+    let i = ability_index(&s, heights, "play the exiled card");
+    let plains = Payment::tap(&[bf(&s, P0, &PLAINS)]);
+    let mut s = resolve_top(&activate(&s, P0, heights, i, vec![], plains).unwrap());
+    s = choose(&s, P0, vec![exiled(&s, &LLANOWAR_ELVES)]);
+    for card in [&LLANOWAR_ELVES, &MEMNITE] {
+        let free = Payment {
+            alternative: Some(AlternativeCost::WithoutPayingManaCost),
+            ..Payment::default()
+        };
+        s = cast_from(&s, P0, exiled(&s, card), vec![], free).unwrap();
+    }
+    let s = resolve_stack(&s);
+    assert!(s.exile.is_empty());
+}

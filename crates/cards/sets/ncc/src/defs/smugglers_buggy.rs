@@ -17,8 +17,8 @@ pub fn card() -> CardDefinition {
             Ability::triggered(
                 Trigger::this_deals_combat_damage_to_player(),
                 vec![],
-                Effect::seq(vec![
-                    Effect::may_cast(Objects::ExiledWithThis, true).named("cast"),
+                Effect::one_by_one(Objects::ExiledWithThis, Effect::seq(vec![
+                    Effect::may_cast(Objects::LastChosen, true).named("cast"),
                     Effect::when(
                         Condition::AmountAtLeast {
                             amount: Amount::named("cast"),
@@ -26,7 +26,7 @@ pub fn card() -> CardDefinition {
                         },
                         Effect::ReturnToHand(Objects::Matching(ObjectFilter::attached_self())),
                     ),
-                ]),
+                ])),
             )
             .with_text("Whenever this Vehicle deals combat damage to a player, you may cast the exiled card without paying its mana cost. If you do, return this Vehicle to its owner's hand."),
         )

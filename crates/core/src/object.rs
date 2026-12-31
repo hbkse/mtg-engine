@@ -983,6 +983,9 @@ pub struct GameObject {
     /// permanent it becomes (400.7d).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub was_foretold: bool,
+    /// Rule 702.35a: this card in exile was discarded and exiled by madness.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub exiled_by_madness: bool,
     /// Rules 702.143d-e: the foretell cost this card had as it was foretold
     /// (granted ones included); a foretold card keeps it in exile after
     /// the effect granting it ends.

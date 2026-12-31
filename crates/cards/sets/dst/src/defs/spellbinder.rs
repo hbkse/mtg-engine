@@ -29,5 +29,6 @@ pub fn card() -> CardDefinition {
             rest: RestDestination::Stay,
             together: vec![],
         }).with_text("Imprint — When this Equipment enters, you may exile an instant card from your hand."))
-.with_ability(Ability::triggered(equipped_hits_player(), vec![], Effect::Optional { effect: Box::new(Effect::cast_copy_of(Objects::ExiledWithThis, true)) }).with_text("Whenever equipped creature deals combat damage to a player, you may copy the exiled card. If you do, you may cast the copy without paying its mana cost."))
+.with_ability(Ability::triggered(equipped_hits_player(), vec![],
+Effect::may_cast_a_copy_of_the_exiled_card()).with_text("Whenever equipped creature deals combat damage to a player, you may copy the exiled card. If you do, you may cast the copy without paying its mana cost."))
 }

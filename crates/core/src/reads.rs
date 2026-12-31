@@ -372,7 +372,7 @@ pub(crate) fn static_reads(st: &StaticAbility) -> Parts {
         | S::MonarchControlsAttached
         | S::MayBeginGameOnBattlefield { .. }
         | S::GrantToPlayedThisWay(..)
-        | S::PlayedThisWayEntersAs(..)
+        | S::PlayedThisWayIs(..)
         | S::PlayedThisWayCostsLess(..)
         | S::CastThisWayAsThoughFlash
         | S::AsEntersChooseObject { .. }
@@ -929,6 +929,7 @@ fn quantity_reads(what: &Quantity) -> Parts {
         | Q::ManaOfTypeSpentToCast(_)
         | Q::ManaFromSourcesSpentToCast(_)
         | Q::SpellsCastBeforeItThisTurn
+        | Q::SpellsItsCasterCastBeforeItThisGame
         | Q::StationAmount
         | Q::TotalBushido => Parts::ANY,
     }
@@ -1381,6 +1382,7 @@ pub(crate) fn object_changes(a: &GameObject, b: &GameObject) -> Parts {
         is_remembered_spell,
         foretold_turn,
         was_foretold,
+        exiled_by_madness,
         foretell_cost,
         dealt_combat_damage,
         dealt_damage,
@@ -1551,6 +1553,7 @@ pub(crate) fn object_changes(a: &GameObject, b: &GameObject) -> Parts {
         && *is_remembered_spell == b.is_remembered_spell
         && *foretold_turn == b.foretold_turn
         && *was_foretold == b.was_foretold
+        && *exiled_by_madness == b.exiled_by_madness
         && *foretell_cost == b.foretell_cost
         && *suspected == b.suspected
         && *sector == b.sector

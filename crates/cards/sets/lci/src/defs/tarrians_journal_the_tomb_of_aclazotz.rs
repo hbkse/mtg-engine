@@ -74,8 +74,8 @@ pub fn card() -> CardDefinition {
                                     condition: None,
                                 }),
                             ))),
-                            // Rule 611.2e: a Vampire as it enters.
-                            Ability::Static(StaticAbility::PlayedThisWayEntersAs(
+                            // A Vampire on the stack too.
+                            Ability::Static(StaticAbility::PlayedThisWayIs(
                                 CharacteristicChanges {
                                     add_subtypes: vec!["Vampire".into()],
                                     ..Default::default()

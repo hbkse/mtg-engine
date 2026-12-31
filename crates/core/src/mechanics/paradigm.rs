@@ -10,11 +10,11 @@
 //! through the extension point `mechanics::spell_resolution_instructions`):
 //! "exile this spell" (`Effect::Exile` of the spell), then, the first time,
 //! a delayed triggered ability for the rest of the game
-//! (`DelayedAt::WheneverForRestOfGame`, rule 603.7b) about the card in
-//! exile (603.7c), whose effect is `Effect::CastCopyOf` (rule 707.12: the
-//! copy is created in the card's zone, exile, and may be cast; one not cast
-//! ceases to exist, 704.5e). If the card has left exile, the ability finds
-//! nothing and does nothing (603.7c). Whether a spell with the name has
+//! (`DelayedAt::WheneverForRestOfGame`, rule 603.7b) about the spell itself,
+//! whose effect is `Effect::CastCopyInExile` (rule 707.12: the copy may be
+//! cast; one not cast ceases to exist, 704.5e). The spell is copied as it
+//! last existed (608.2h): what became of its card doesn't matter (the cards'
+//! rulings), nor that it had none (a copy of a paradigm spell). Whether a spell with the name has
 //! resolved before is `Player::resolved_spell_names`, recorded as each
 //! spell resolves.
 //!
@@ -23,16 +23,18 @@
 use crate::ability::{Keyword, Trigger, Who};
 use crate::card::CardDefinition;
 use crate::effect::{Effect, Objects};
-use crate::ids::PlayerId;
-use crate::state::{DelayedAt, GameState};
+use crate::ids::{ObjectId, PlayerId};
+use crate::name::Name;
+use crate::state::{DelayedAt, GameState, Outcome};
 use crate::turn::Step;
 
-/// The instructions paradigm adds after the spell's own as `card`, a spell
-/// `controller` controls, resolves (rule 702.192a). Asked before this
+/// The instructions paradigm adds after the spell's own as `spell`, `card`,
+/// which `controller` controls, resolves (rule 702.192a). Asked before this
 /// resolution is recorded, so "the first time" means no spell with its
 /// name resolved for `controller` before.
 pub(crate) fn instructions_after(
     s: &GameState,
+    spell: ObjectId,
     card: &CardDefinition,
     controller: PlayerId,
 ) -> Vec<Effect> {
@@ -52,17 +54,17 @@ pub(crate) fn instructions_after(
     if !first {
         return vec![exile];
     }
-    // The delayed ability is about the card now in exile: the object the
-    // previous instruction moved, alone (the spell's targets are left out).
+    // The delayed ability is about the spell alone (its targets are left out).
     vec![
-        exile.named("exiled"),
+        Effect::Known(vec![(Name::new("this spell"), Outcome::of(vec![spell]))]),
+        exile,
         Effect::TargetWindow(Some((0, 0))),
         Effect::Delayed {
             at: DelayedAt::WheneverForRestOfGame(Box::new(Trigger::step_begins(
                 Step::PrecombatMain,
                 Who::You,
             ))),
-            effect: Box::new(Effect::cast_copy_of(Objects::named("exiled"), true)),
+            effect: Box::new(Effect::CastCopyInExile(Objects::named("this spell"))),
             targets: vec![],
             this_turn: false,
         },

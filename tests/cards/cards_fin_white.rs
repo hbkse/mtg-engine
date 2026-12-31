@@ -2282,3 +2282,17 @@ fn restoration_magic_curaga_protects_every_permanent_you_control() {
     assert_eq!(s.player(P0).life, 26);
     assert_eq!(s.player(P0).mana_pool.total(), 0);
 }
+
+/// Cloud, equipped with Skullclamp, dies of it: Skullclamp's ability
+/// triggers an additional time (603.10a, both as they last existed).
+#[test]
+fn cloud_midgar_mercenary_dying_with_skullclamp_draws_four() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[CLOUD_MIDGAR_MERCENARY, SKULLCLAMP])
+        .unknown_library(P0, 9)
+        .build();
+    let cloud = Target::Object(bf(&s, P0, &CLOUD_MIDGAR_MERCENARY));
+    let s = resolve_stack(&use_ability(&s, P0, &SKULLCLAMP, "Equip", vec![cloud]).unwrap());
+    assert!(s.find_on_battlefield(P0, &CLOUD_MIDGAR_MERCENARY).is_none());
+    assert_eq!(s.player(P0).hand.len(), 4);
+}

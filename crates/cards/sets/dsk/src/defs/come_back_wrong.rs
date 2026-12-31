@@ -1,7 +1,7 @@
 use crate::ids::COME_BACK_WRONG;
 use mtg_engine_core::ability::Trigger;
-use mtg_engine_core::card::CardDefinition;
-use mtg_engine_core::effect::{Condition, Effect, Objects};
+use mtg_engine_core::card::{CardDefinition, CardType};
+use mtg_engine_core::effect::{Effect, Objects};
 use mtg_engine_core::state::DelayedAt;
 use mtg_engine_core::target::{FilterZone, ObjectFilter, TargetSpec};
 
@@ -11,34 +11,29 @@ pub fn card() -> CardDefinition {
         vec![TargetSpec::creature()],
         Effect::seq(vec![
             Effect::Destroy(Objects::Target(0)).named("destroyed"),
-            // Rule 608.2c: only if a creature card actually went to a graveyard.
-            Effect::when(
-                Condition::Matches {
-                    what: Objects::named("destroyed"),
-                    filter: ObjectFilter::in_zone(FilterZone::Graveyard).with(
-                        mtg_engine_core::target::Predicate::Type(vec![
-                            mtg_engine_core::card::CardType::Creature,
-                        ]),
+            // Rule 608.2c: only a creature card that actually went to a
+            // graveyard (731.3c: of each card it was).
+            Effect::seq(vec![
+                Effect::PutOntoBattlefield {
+                    what: Objects::Matching(
+                        ObjectFilter::in_zone(FilterZone::Graveyard)
+                            .among(Objects::named("destroyed"))
+                            .with_type(CardType::Creature),
                     ),
-                },
-                Effect::seq(vec![
-                    Effect::PutOntoBattlefield {
-                        what: Objects::named("destroyed"),
-                        owner_controls: false,
-                        under: None,
-                        attached_to: None,
-                        tapped: false,
-                        counters: vec![],
-                    }
-                    .named("entered"),
-                    // Rule 603.7c: the delayed trigger follows the returned
-                    // permanent, after the spell's one target.
-                    Effect::delayed(
-                        DelayedAt::NextTime(Box::new(Trigger::your_end_step())),
-                        Effect::sacrifice(Objects::named("entered")),
-                    ),
-                ]),
-            ),
+                    owner_controls: false,
+                    under: None,
+                    attached_to: None,
+                    tapped: false,
+                    counters: vec![],
+                }
+                .named("entered"),
+                // Rule 603.7c: the delayed trigger follows the returned
+                // permanent, after the spell's one target.
+                Effect::delayed(
+                    DelayedAt::NextTime(Box::new(Trigger::your_end_step())),
+                    Effect::sacrifice(Objects::named("entered")),
+                ),
+            ]),
         ]),
     )
 }

@@ -4027,3 +4027,26 @@ fn impromptu_raid_puts_only_the_revealed_card_into_the_graveyard() {
     let s = settle_all(&activate(&s, P0, raid, i, vec![], Payment::from_pool()).unwrap());
     assert_eq!(s.player(P0).graveyard.len(), 1);
 }
+
+/// Wheel of Sun and Moon: a permanent sacrificed goes to the library, where
+/// "put that card onto the battlefield" can't find it (400.7e: only in a
+/// public zone).
+#[test]
+fn wheel_of_sun_and_moon_hides_what_is_sacrificed() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[IT_THAT_BETRAYS])
+        .battlefield(P1, &[EVOLVING_WILDS])
+        .hand(P0, &[WHEEL_OF_SUN_AND_MOON])
+        .library(P1, &[GRIZZLY_BEARS])
+        .build();
+    let taken = |s: &GameState| {
+        let wilds = bf(s, P1, &EVOLVING_WILDS);
+        let s = act(s, GameAction::pass(P0));
+        let s = activate(&s, P1, wilds, 0, vec![], Payment::default()).unwrap();
+        // It That Betrays's ability, over the search.
+        resolve_top(&s).find_on_battlefield(P0, &EVOLVING_WILDS)
+    };
+    assert!(taken(&s).is_some());
+    let s = play(&s, P0, &WHEEL_OF_SUN_AND_MOON, vec![Target::Player(P1)]);
+    assert!(taken(&s).is_none());
+}

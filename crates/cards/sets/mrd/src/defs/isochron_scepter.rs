@@ -30,11 +30,8 @@ pub fn card() -> CardDefinition {
             Ability::activated(
                 vec![Cost::Mana(ManaCost::parse("{2}").unwrap()), Cost::Tap],
                 vec![],
-                // Rules 707.12 / 112.1b: the copy is cast as this
-                // resolves (declining the cast is declining the copy).
-                Effect::Optional {
-                    effect: Box::new(Effect::cast_copy_of(Objects::ExiledWithThis, true)),
-                },
+
+Effect::may_cast_a_copy_of_the_exiled_card(),
             )
             .with_text("{2}, {T}: You may copy the exiled card. If you do, you may cast the copy without paying its mana cost."),
         )

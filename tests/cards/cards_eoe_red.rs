@@ -1409,3 +1409,36 @@ fn zookeeper_mechan_adds_red_and_pumps() {
     );
     assert_eq!(s.power(bear), Some(6));
 }
+
+/// Kav Landseeker: "At the beginning of the end step on your next turn,
+/// sacrifice that token.": never, if that turn ends without an end step
+/// (Time Stop, rule 723.1).
+#[test]
+fn kav_landseeker_keeps_the_lander_when_the_next_turn_has_no_end_step() {
+    let s = plenty(Scenario::new(), P0)
+        .hand(P0, &[KAV_LANDSEEKER, TIME_STOP])
+        .battlefield(P0, &[ISLAND; 6])
+        .unknown_library(P0, 9)
+        .unknown_library(P1, 9)
+        .build();
+    let s = resolve_stack(&play(&s, P0, &KAV_LANDSEEKER, vec![]));
+    let landers = |s: &GameState| {
+        s.permanents()
+            .filter(|o| o.card.name.starts_with("Lander"))
+            .count()
+    };
+    let next = |s: &GameState| to_next_turn(&to_next_turn(s));
+    // Its end step sacrifices it.
+    assert_eq!(landers(&s), 1);
+    assert_eq!(landers(&through_end_step(&next(&s))), 0);
+    let s = next(&s);
+    assert_eq!((s.turn.active_player, landers(&s)), (P0, 1));
+    let islands: Vec<ObjectId> = s
+        .permanents()
+        .filter(|o| o.card.name == "Island")
+        .map(|o| o.id)
+        .collect();
+    let s = resolve_top(&cast(&s, P0, &TIME_STOP, vec![], Payment::tap(&islands)));
+    let s = through_end_step(&next(&s));
+    assert_eq!((s.turn.active_player, landers(&s)), (P0, 1));
+}

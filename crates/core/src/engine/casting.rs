@@ -1451,7 +1451,7 @@ pub(crate) fn play_land(
         .and_then(|p| p.permanent_types.first().copied());
     let permitted_by = by_static.as_ref().and_then(|p| p.source);
     let mut played = use_play_permission(s, player, card, by_static.as_ref(), group, land_type);
-    played.enters_as(s, card);
+    played.land_enters_as(s, card);
     // Rule 305.9: playing a land doesn't use the stack.
     let land = zones::play_land_onto_battlefield(s, card, player);
     if let Some(land) = land {
@@ -1526,7 +1526,7 @@ pub(crate) fn permission_sources(s: &GameState, player: PlayerId, card: ObjectId
 fn uses_matter(s: &GameState, source: ObjectId) -> bool {
     s.ability_list(source).iter().any(|a| match a {
         Ability::Static(
-            StaticAbility::GrantToPlayedThisWay(_) | StaticAbility::PlayedThisWayEntersAs(_),
+            StaticAbility::GrantToPlayedThisWay(_) | StaticAbility::PlayedThisWayIs(_),
         ) => true,
         Ability::Triggered(t) => t.trigger.is_own_permission_used(),
         _ => false,
@@ -1616,8 +1616,8 @@ fn use_play_permission(
         for st in s.active_statics(o) {
             match st {
                 StaticAbility::GrantToPlayedThisWay(a) => played.grants.push(*a),
-                // Rule 611.2e: what it is as it enters.
-                StaticAbility::PlayedThisWayEntersAs(changes) => played.enters_as.push(changes),
+                // Rule 611.2e: what it is.
+                StaticAbility::PlayedThisWayIs(changes) => played.is.push(changes),
                 _ => {}
             }
         }
@@ -1635,21 +1635,19 @@ fn use_play_permission(
 }
 
 /// What the effect that let a card be played gives it: abilities for the
-/// rest of the game (rules 611.3d, 400.7b) and characteristic changes the
-/// permanent it becomes has as it enters (611.2e).
+/// rest of the game (rules 611.3d, 400.7b) and characteristic changes (611.2e).
 #[derive(Default)]
 struct PlayedThisWay {
     grants: Vec<Ability>,
-    enters_as: Vec<crate::effect::CharacteristicChanges>,
+    is: Vec<crate::effect::CharacteristicChanges>,
 }
 
 impl PlayedThisWay {
-    /// Rule 611.2e: the changes wait for `object` (the spell, or the card
-    /// a land is played from) to enter the battlefield
-    /// (`GameState::entering_with`).
-    fn enters_as(&mut self, s: &mut GameState, object: ObjectId) {
-        for changes in self.enters_as.drain(..) {
-            s.entering_with.push((object, changes));
+    /// Rule 611.2e: the changes wait for the land `card` becomes to enter the
+    /// battlefield (`GameState::entering_with`).
+    fn land_enters_as(&mut self, s: &mut GameState, card: ObjectId) {
+        for changes in self.is.drain(..) {
+            s.entering_with.push((card, changes));
         }
     }
 }
@@ -1658,17 +1656,23 @@ impl PlayedThisWay {
 /// gains these abilities for the rest of the game.
 pub(crate) fn grant_for_the_game(s: &mut GameState, object: ObjectId, abilities: Vec<Ability>) {
     for a in abilities {
-        let timestamp = s.next_timestamp;
-        s.next_timestamp += 1;
-        s.continuous_effects.push(crate::state::ContinuousEffect {
-            origin: s.resolving_origin(),
-            kind: crate::state::ContinuousEffectKind::GainAbility(Box::new(a)),
-            affected: vec![object],
-            duration: crate::state::Duration::Permanent,
-            timestamp,
-            key: None,
-        });
+        let gains = crate::state::ContinuousEffectKind::GainAbility(Box::new(a));
+        for_the_game(s, object, gains);
     }
+}
+
+/// Rule 611.2a: a continuous effect on `object` with no duration.
+fn for_the_game(s: &mut GameState, object: ObjectId, kind: crate::state::ContinuousEffectKind) {
+    let timestamp = s.next_timestamp;
+    s.next_timestamp += 1;
+    s.continuous_effects.push(crate::state::ContinuousEffect {
+        origin: s.resolving_origin(),
+        kind,
+        affected: vec![object],
+        duration: crate::state::Duration::Permanent,
+        timestamp,
+        key: None,
+    });
 }
 
 /// Rules 602.2 / 602.1b: whether the ability lets `player` activate an
@@ -4282,6 +4286,17 @@ fn total_cost(
             cost
         }
     };
+    // Rules 107.3b / 118.7a: a keyword's cost that is "its mana cost reduced
+    // by {N}" has its {X} cut once that's chosen, and before anything adds to
+    // the cost (601.2f).
+    let x_reduced = total.x_count() > 0 && !total.then.is_empty();
+    if x_reduced
+        && !abilities
+            .iter()
+            .any(|a| matches!(a, Ability::SpendOnlyColorOnX(_)))
+    {
+        total = total.with_x(x).settled();
+    }
     // Rules 118.8 / 702.33f: keywords' optional additional costs (kicker),
     // and which kicker costs are paid.
     let (kicked, kicker_costs) =
@@ -4544,7 +4559,7 @@ fn total_cost(
     }
     // Rule 107.3a: whether the cost being paid has an X (before a reduction
     // counts it as the generic mana it was chosen to be).
-    let has_x = total.x_count() > 0;
+    let has_x = x_reduced || total.x_count() > 0;
     // Rules 107.3 / 601.2h: "spend only [color] mana on X", of whichever of
     // the costs added so far has the X (a kicker's too). It's still generic
     // mana that a reduction may cut, after the rest.
@@ -6171,6 +6186,24 @@ pub(crate) fn cast_spell(
     // Rule 601.2a: the spell is on the stack as its costs are paid; rule
     // 601.2g: mana abilities are activated before the costs are paid.
     zones::begin_to_pay_for(s, card);
+    // Rule 700.17: choosing one or more modes for it (601.2b) is facing a
+    // dilemma, before its costs are paid — by its caster, or under 700.2e by the opponent who chose.
+    let dilemma = (mode.is_some() || !modes.is_empty())
+        .then(|| def.spell_ability().map(|sp| sp.modes_chosen_by_opponent))
+        .flatten()
+        .map(|by_opponent| {
+            if by_opponent {
+                s.apnap_order()
+                    .into_iter()
+                    .find(|p| *p != player && s.player(*p).in_game())
+                    .unwrap_or(player)
+            } else {
+                player
+            }
+        });
+    if let Some(chooser) = dilemma {
+        crate::mechanics::dilemma::face(s, chooser, card);
+    }
     activate_mana_sources_on_stack(s, player, payment)?;
     tap_to_pay::check_named_objects(s, player, payment)?;
     crate::mechanics::declared_costs(s, player, card, &as_cast, payment, x)?;
@@ -6336,8 +6369,14 @@ pub(crate) fn cast_spell(
     zones::end_effects_where(s, |e| e.duration == crate::state::Duration::UntilCast(card));
     // Rules 611.3d / 400.7b: carried over to the permanent it becomes.
     grant_for_the_game(s, spell, std::mem::take(&mut played.grants));
-    // Rule 611.2e: and is what the permission says as it enters.
-    played.enters_as(s, spell);
+    // Rules 611.2e / 400.7a: and is what the permission says, from now on.
+    for changes in std::mem::take(&mut played.is) {
+        for_the_game(
+            s,
+            spell,
+            crate::state::ContinuousEffectKind::Characteristics(changes),
+        );
+    }
     if enters_tapped && let Some(o) = s.object_mut(spell) {
         o.played_enters_tapped = true;
     }
@@ -6511,21 +6550,6 @@ pub(crate) fn cast_spell(
         obj.kicked = kicked > 0;
         obj.kicked_with = kicked;
     }
-    // Rule 700.17: choosing one or more modes for it (601.2b) is facing a
-    // dilemma — by its caster, or under 700.2e by the opponent who chose.
-    let dilemma = (mode.is_some() || !modes.is_empty())
-        .then(|| def.spell_ability().map(|sp| sp.modes_chosen_by_opponent))
-        .flatten()
-        .map(|by_opponent| {
-            if by_opponent {
-                s.apnap_order()
-                    .into_iter()
-                    .find(|p| *p != player && s.player(*p).in_game())
-                    .unwrap_or(player)
-            } else {
-                player
-            }
-        });
     s.stack.push(StackEntry {
         source_transformations: None,
         source_found: None,
@@ -6614,9 +6638,6 @@ pub(crate) fn cast_spell(
     // Rule 700.13: casting a spell that targets an opponent or what they
     // control is a crime.
     crate::mechanics::crime::commit(s, player, spell, &targets);
-    if let Some(chooser) = dilemma {
-        crate::mechanics::dilemma::face(s, chooser, spell);
-    }
     s.log(if kicked > 0 {
         msg!(
             "log-casts-kicked",
@@ -7168,7 +7189,6 @@ fn activate_ability_through(
         ability.targets = chosen.targets;
         ability.effect = chosen.effect;
     }
-    // Rule 700.17: choosing its mode (602.2b) is facing a dilemma.
     let dilemma = !ability.modes.is_empty();
     // Rule 107.3c: X defined by the text is that value; its controller
     // doesn't choose it.
@@ -7507,6 +7527,11 @@ fn activate_ability_through(
     if crafting {
         s.crafting = Some(player);
     }
+    // Rule 700.17: choosing its mode (602.2b) is facing a dilemma, before its
+    // costs are paid.
+    if dilemma {
+        crate::mechanics::dilemma::face(s, player, source);
+    }
     // Rule 602.2a: an ability that isn't a mana ability is on the stack as
     // its costs are paid.
     activate_mana_sources_paying(s, player, payment, ability.exhaust, !ability.mana_ability)?;
@@ -7748,9 +7773,6 @@ fn activate_ability_through(
                 mana_rider_triggers(s, player, unit, ability_id, (**effect).clone());
             }
         }
-    }
-    if dilemma {
-        crate::mechanics::dilemma::face(s, player, source);
     }
     // Rules 602.2b / 601.2i: abilities that trigger when an ability is
     // activated trigger once it's activated (a mana ability's, above, as

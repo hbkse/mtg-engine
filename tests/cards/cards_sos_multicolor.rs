@@ -2735,3 +2735,40 @@ fn moment_of_reckoning_returns_only_nonland_permanent_cards() {
     let s = resolve_top(&cast(cub).unwrap());
     assert!(s.find_on_battlefield(P0, &BEAR_CUB).is_some());
 }
+
+/// Lorehold, the Historian's miracle {2} on a split card with fuse: cast
+/// from the hand, it may be fused, for one miracle cost (702.102a, 702.94a).
+#[test]
+fn lorehold_the_historian_casts_a_fused_spell_for_miracle() {
+    let s = Scenario::new()
+        .turn(3)
+        .step(Step::Upkeep)
+        .battlefield(P0, &[LOREHOLD_THE_HISTORIAN, FOREST, FOREST])
+        .battlefield(P1, &[SOL_RING, GLORIOUS_ANTHEM])
+        .library(P0, &[WEAR_TEAR])
+        .unknown_library(P0, 5)
+        .unknown_library(P1, 5)
+        .build();
+    let s = advance_until(&s, |s| s.pending.is_some());
+    let mut s = s;
+    // Its first-upkeep ability may ask; the miracle's reveal is the answer 1.
+    while !matches!(s.pending, Some(Decision::Miracle { .. })) {
+        s = match s.pending {
+            Some(_) => option(&s, P0, 0),
+            None => advance_until(&s, |s| s.pending.is_some()),
+        };
+    }
+    let s = resolve_top(&option(&s, P0, 1));
+    let split = s.find_in_hand(P0, &WEAR_TEAR).unwrap();
+    let targets = [bf(&s, P1, &SOL_RING), bf(&s, P1, &GLORIOUS_ANTHEM)];
+    let miracle = Payment {
+        alternative: Some(AlternativeCost::Miracle),
+        ..Payment::tap(&s.find_all_on_battlefield(P0, &FOREST))
+    };
+    let cast = GameAction::cast(P0, split)
+        .fused()
+        .targets(targets.map(Target::Object).to_vec())
+        .payment(miracle);
+    let s = resolve_stack(&act(&s, cast.build()));
+    assert!(s.permanents_controlled_by(P1).is_empty());
+}

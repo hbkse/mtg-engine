@@ -1230,3 +1230,29 @@ fn worst_fears_controls_a_turn_and_is_exiled() {
     });
     assert_eq!(s.decides_for(P1), P0);
 }
+
+/// Bloodcrazed Hoplite: "Whenever a +1/+1 counter is put on this creature,
+/// remove a +1/+1 counter from target creature an opponent controls.": once
+/// for each counter (603.2c), so three times with heroic's and the two of
+/// Dragonscale Boon.
+#[test]
+fn bloodcrazed_hoplite_triggers_for_each_counter() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[BLOODCRAZED_HOPLITE])
+        .battlefield(P1, &[GRIZZLY_BEARS])
+        .counters(P1, &GRIZZLY_BEARS, CounterKind::PlusOnePlusOne, 5)
+        .hand(P0, &[DRAGONSCALE_BOON])
+        .build();
+    let hoplite = Target::Object(bf(&s, P0, &BLOODCRAZED_HOPLITE));
+    let bear = bf(&s, P1, &GRIZZLY_BEARS);
+    let boon = Payment::from_pool();
+    let mut s = cast(&s, P0, &DRAGONSCALE_BOON, vec![hoplite], boon);
+    while !s.stack.is_empty() || s.pending.is_some() {
+        s = match s.pending {
+            Some(_) => choose_targets(&s, P0, vec![Target::Object(bear)]),
+            None => resolve_top(&s),
+        };
+    }
+    assert_eq!(pt(&s, bf(&s, P0, &BLOODCRAZED_HOPLITE)), (5, 4));
+    assert_eq!(pt(&s, bear), (4, 4));
+}

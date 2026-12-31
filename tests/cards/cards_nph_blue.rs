@@ -932,3 +932,26 @@ fn xenograft_adds_the_chosen_type_to_your_creatures() {
     assert!(!c.characteristics(giant).unwrap().has_subtype("Pirate"));
     assert!(!c.characteristics(lions).unwrap().has_subtype("Pirate"));
 }
+
+/// Phyrexian Ingester, its ability triggering twice (Panharmonicon): X and Y
+/// are the sums over both exiled cards (607.3).
+#[test]
+fn phyrexian_ingester_adds_up_two_exiled_cards() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[PANHARMONICON])
+        .battlefield(P1, &[GRIZZLY_BEARS, HILL_GIANT])
+        .hand(P0, &[PHYREXIAN_INGESTER])
+        .build();
+    let targets = [bf(&s, P1, &GRIZZLY_BEARS), bf(&s, P1, &HILL_GIANT)];
+    let mut s = play(&s, P0, &PHYREXIAN_INGESTER, vec![]);
+    for t in targets {
+        s = choose_targets(&s, P0, vec![Target::Object(t)]);
+    }
+    while !s.stack.is_empty() || s.pending.is_some() {
+        s = match s.pending {
+            Some(_) => option(&s, P0, 1),
+            None => resolve_top(&s),
+        };
+    }
+    assert_eq!(pt(&s, bf(&s, P0, &PHYREXIAN_INGESTER)), (8, 8));
+}

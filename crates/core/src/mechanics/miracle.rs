@@ -43,12 +43,15 @@ impl Ability {
     }
 }
 
-/// The miracle cost among `abilities`, if one of them is miracle.
-fn miracle_cost(abilities: &[Ability]) -> Option<KeywordCost> {
-    abilities.iter().find_map(|a| match a {
-        Ability::Miracle(cost) => Some(cost.clone()),
-        _ => None,
-    })
+/// The costs of the miracle abilities among `abilities`.
+fn miracle_costs(abilities: &[Ability]) -> Vec<KeywordCost> {
+    abilities
+        .iter()
+        .filter_map(|a| match a {
+            Ability::Miracle(cost) => Some(cost.clone()),
+            _ => None,
+        })
+        .collect()
 }
 
 /// What `card` may be cast for with this miracle cost: one derived from its
@@ -92,9 +95,16 @@ pub(crate) fn drawn(s: &mut GameState, player: PlayerId, card: ObjectId) {
     if s.object(card).map(|o| o.zone) != Some(Zone::Hand(player)) {
         return;
     }
-    let Some(cost) = miracle_cost(&s.ability_list(card)) else {
-        return;
-    };
+    // Rules 113.2c / 702.94a: each miracle ability it has lets them reveal
+    // it, and triggers when they do.
+    for cost in miracle_costs(&s.ability_list(card)) {
+        may_reveal(s, player, card, cost);
+    }
+}
+
+/// Rule 702.94a: `player` may reveal `card`, just drawn, for one of its
+/// miracle abilities.
+fn may_reveal(s: &mut GameState, player: PlayerId, card: ObjectId, cost: KeywordCost) {
     // Rule 118.6: with a cost that can't be paid there's nothing to cast it
     // for, so revealing it would do nothing.
     let mut costs = costs_by_face(s, card, &cost).into_iter();

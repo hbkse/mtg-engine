@@ -19,7 +19,8 @@ pub fn card() -> CardDefinition {
     .with_ability(Ability::evolve())
     .with_ability(
         Ability::triggered(
-            Trigger::counters_put(
+            // Rule 603.2c: once for each counter put on it.
+            Trigger::a_counter_put(
                 ObjectFilter::attached_self(),
                 CounterKind::PlusOnePlusOne,
                 Who::Any,

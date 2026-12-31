@@ -160,6 +160,7 @@ pub(crate) fn phase(s: &mut GameState, back: &[ObjectId], out: &[ObjectId], hold
             });
         }
         s.log(msg!("log-phases-out", card = name));
+        super::prepare::phased_out(s, id);
     }
     let mut came_back = vec![];
     for id in back {
@@ -171,6 +172,7 @@ pub(crate) fn phase(s: &mut GameState, back: &[ObjectId], out: &[ObjectId], hold
     // control-changing effect may have ended while a permanent was out.
     crate::engine::control::settle(s);
     for id in came_back {
+        super::prepare::phased_in(s, id);
         triggers::fire(s, GameEvent::PhasedIn { object: id });
     }
 }

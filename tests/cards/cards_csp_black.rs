@@ -743,3 +743,24 @@ fn void_maw_exiles_dying_creatures_and_pumps_by_returning_them() {
     assert_eq!((s.power(maw), s.toughness(maw)), (Some(6), Some(7)));
     assert!(s.find_in_graveyard(P0, &GRIZZLY_BEARS).is_some());
 }
+
+/// Adarkar Valkyrie's delayed ability returns whichever cards of a melded
+/// creature are still in the graveyard (731.3c).
+#[test]
+fn adarkar_valkyrie_returns_the_card_left_of_a_melded_creature() {
+    let (s, melded) = with_hanweir_melded(
+        Scenario::new()
+            .battlefield(P0, &[ADARKAR_VALKYRIE])
+            .hand(P0, &[MURDER, CREMATE])
+            .unknown_library(P0, 3),
+    );
+    let on = vec![Target::Object(melded)];
+    let s =
+        resolve_top(&use_ability(&s, P0, &ADARKAR_VALKYRIE, "dies this turn", on.clone()).unwrap());
+    let s = play(&s, P0, &MURDER, on);
+    let garrison = s.find_in_graveyard(P0, &HANWEIR_GARRISON).unwrap();
+    let s = play(&s, P0, &CREMATE, vec![Target::Object(garrison)]);
+    let s = resolve_stack(&s);
+    assert!(s.find_on_battlefield(P0, &HANWEIR_BATTLEMENTS).is_some());
+    assert!(s.find_on_battlefield(P0, &HANWEIR_GARRISON).is_none());
+}

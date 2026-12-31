@@ -1929,3 +1929,23 @@ fn confirm_suspicions_counters_and_makes_three_clues() {
     assert_eq!(clue_count(&s, P0), 3);
     assert!(s.find_in_graveyard(P0, &LIGHTNING_BOLT).is_some());
 }
+
+/// Essence Flux on a merged creature: its cards return apart (731.3c), and
+/// each that's a Spirit gets a counter.
+#[test]
+fn essence_flux_on_a_merged_creature() {
+    let (s, pile) = mutate_onto_bear(
+        Scenario::new().hand(P0, &[ESSENCE_FLUX]),
+        &GEMRAZER,
+        &SPECTRAL_SAILOR,
+        true,
+    );
+    let mut s = s;
+    while s.pending.is_some() {
+        s = choose_targets(&s, P0, vec![]);
+    }
+    let s = resolve_stack(&s);
+    let s = play(&s, P0, &ESSENCE_FLUX, vec![Target::Object(pile)]);
+    assert_eq!(pt(&s, bf(&s, P0, &SPECTRAL_SAILOR)), (2, 2));
+    assert_eq!(pt(&s, bf(&s, P0, &GEMRAZER)), (4, 4));
+}

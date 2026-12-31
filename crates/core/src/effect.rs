@@ -434,6 +434,10 @@ pub enum Quantity {
     /// was saved before `Amount::spells_cast_this_turn_before`, which it is
     /// now built with; still loads, and counts the same.
     SpellsCastBeforeItThisTurn,
+    /// How many spells its caster had cast this game before it ("if this
+    /// spell is the first spell you've cast this game"); 0 for one that
+    /// wasn't cast.
+    SpellsItsCasterCastBeforeItThisGame,
     /// The number of counters on it, of all kinds together (rule 122.1:
     /// "that many" for "a creature with one or more counters on it").
     TotalCounters,
@@ -5335,6 +5339,21 @@ pub enum Effect {
     /// (`FaceDown::NotedSpell`), as it last existed (608.2h); none noted,
     /// nothing happens.
     CastCopyOfNotedCard,
+    /// "Create a copy of this object in exile. You may cast the copy without
+    /// paying its mana cost" (rules 702.192a, 707.12), of the spell named: as
+    /// it is, or as it last existed, wherever its card is now.
+    CastCopyInExile(Objects),
+    /// `doing` with each of these objects (`Objects::LastChosen` in it), one
+    /// at a time in the order the controller chooses (rule 607.3: an
+    /// instruction about "the exiled card" is followed for each, if there are
+    /// several).
+    OneByOne {
+        what: Objects,
+        doing: Box<Effect>,
+        /// Which one is next has been chosen.
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        chosen: bool,
+    },
     /// "Create a copy of the card named [name]. You may cast the copy" (rule
     /// 707.13): created outside the game from the card's Oracle text, and
     /// cast, if at all, as this resolves (608.2g), for its costs. The card is
@@ -8553,6 +8572,48 @@ impl Effect {
             spells: None,
         }
     }
+    /// [`Effect::OneByOne`]: `doing` with each of `what`.
+    pub fn one_by_one(what: Objects, doing: Effect) -> Effect {
+        Effect::OneByOne {
+            what,
+            doing: Box::new(doing),
+            chosen: false,
+        }
+    }
+
+    /// "You may play the exiled card without paying its mana cost" (each of
+    /// them, rule 607.3): a land is played as the land play, if able, and
+    /// anything else cast (406.3a, 305.9).
+    pub fn may_play_the_exiled_card() -> Effect {
+        let card = || Objects::LastChosen;
+        Effect::one_by_one(
+            Objects::ExiledWithThis,
+            Effect::if_else(
+                Condition::Matches {
+                    what: card(),
+                    filter: ObjectFilter::in_zone(FilterZone::Exile)
+                        .with(Predicate::TypeFaceUp(vec![CardType::Land])),
+                },
+                Effect::Optional {
+                    effect: Box::new(Effect::PlayLand(card())),
+                },
+                Effect::may_cast(card(), true),
+            ),
+        )
+    }
+
+    /// "You may copy the exiled card. If you do, you may cast the copy
+    /// without paying its mana cost" (each of them, rule 607.3; 707.12):
+    /// declining the cast is declining the copy.
+    pub fn may_cast_a_copy_of_the_exiled_card() -> Effect {
+        Effect::one_by_one(
+            Objects::ExiledWithThis,
+            Effect::Optional {
+                effect: Box::new(Effect::cast_copy_of(Objects::LastChosen, true)),
+            },
+        )
+    }
+
     /// "Pay its suspend cost rather than its mana cost" (rules 118.9,
     /// 702.62a), on a `CastIfAble`: cards without one aren't offered.
     /// Anything else is unchanged.

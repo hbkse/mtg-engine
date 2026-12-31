@@ -2,7 +2,8 @@ use crate::helpers::*;
 use crate::ids::FIRST_CONTACT;
 use mtg_engine_core::card::CardDefinition;
 use mtg_engine_core::effect::{
-    Amount, CardDestination, CardSource, Condition, Effect, Objects, PlayerRef, RestDestination,
+    Amount, CardDestination, CardSource, Condition, Effect, Objects, PlayerRef, Quantity,
+    RestDestination,
 };
 use mtg_engine_core::target::FilterZone;
 
@@ -27,14 +28,16 @@ pub fn card() -> CardDefinition {
                 rest: RestDestination::Stay,
                 together: vec![],
             },
-            // Rule 601.2i: this spell counts among the spells cast this game
-            // once you cast it; you didn't cast a copy.
+            // Rule 601.2i: whatever you cast after it; you didn't cast a copy.
             Effect::when(
                 Condition::All(vec![
                     Condition::YouCastIt,
                     Condition::AmountEquals {
-                        amount: Amount::SpellsCastThisGame(PlayerRef::Controller),
-                        n: 1,
+                        amount: Amount::Quantity {
+                            of: Objects::This,
+                            what: Quantity::SpellsItsCasterCastBeforeItThisGame,
+                        },
+                        n: 0,
                     },
                 ]),
                 Effect::gain_life(2),

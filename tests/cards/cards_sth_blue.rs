@@ -283,3 +283,15 @@ fn walking_dream_stays_tapped_against_two_creatures() {
         assert_eq!(!s.object(it).unwrap().tapped, untaps);
     }
 }
+
+/// Volrath's Shapeshifter with Ashaya on top of its controller's graveyard
+/// is Ashaya: what they control is affected by the text it has (613.6).
+#[test]
+fn volraths_shapeshifter_with_ashayas_text() {
+    let s = Scenario::new()
+        .battlefield(P0, &[VOLRATHS_SHAPESHIFTER, GRIZZLY_BEARS])
+        .graveyard(P0, &[ASHAYA_SOUL_OF_THE_WILD])
+        .build();
+    let bear = s.characteristics_arc(bf(&s, P0, &GRIZZLY_BEARS)).unwrap();
+    assert!(bear.is_land() && bear.has_subtype("Forest"));
+}

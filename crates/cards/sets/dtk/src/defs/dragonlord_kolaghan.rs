@@ -17,9 +17,10 @@ pub fn card() -> CardDefinition {
     }))
     .with_ability(
         Ability::triggered(
+            // Rule 201.2c: a spell with no name shares none.
             Trigger::casts(
                 Who::Opponent,
-                ObjectFilter::spell().any_type(&[CardType::Creature, CardType::Planeswalker]).with(Predicate::Not(Box::new(Predicate::DifferentNameFrom(
+                ObjectFilter::spell().face_down(false).any_type(&[CardType::Creature, CardType::Planeswalker]).with(Predicate::Not(Box::new(Predicate::DifferentNameFrom(
                     Box::new(ObjectFilter::card_in_graveyard().owned_by(ControllerFilter::Opponent)),
                 )))),
             ),

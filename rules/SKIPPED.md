@@ -97,7 +97,6 @@ handle and announce what they see, not what they may see.
 - 713.8b — the relative timestamp order of a melded permanent's two cards as they're exiled (no card in the data tells cards in exile apart by timestamp)
 - 701.27j — an effect making a front-face-up spell enter transformed (no card in the data has one)
 - 506.4e — a permanent being attacked that's both a planeswalker and a battle (no card in the data is both)
-- 400.7k, 702.35c — finding a card discarded with madness once its trigger put it into a graveyard (no implemented card refers to a discarded card after the madness trigger resolved)
 
 ## Rules for a single named card or keyword variant
 

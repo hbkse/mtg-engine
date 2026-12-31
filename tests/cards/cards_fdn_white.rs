@@ -1500,3 +1500,25 @@ fn valkyries_call_brings_back_an_angel_once() {
     let s = kill(&s);
     assert!(s.find_in_graveyard(P0, &GRIZZLY_BEARS).is_some());
 }
+
+/// Valkyrie's Call returns both cards of a melded creature (731.3c), each
+/// with a counter, flying and an Angel.
+#[test]
+fn valkyries_call_returns_both_cards_of_a_melded_creature() {
+    let (s, melded) = with_hanweir_melded(
+        Scenario::new()
+            .battlefield(P0, &[VALKYRIES_CALL])
+            .hand(P0, &[MURDER]),
+    );
+    let s = resolve_stack(&play(&s, P0, &MURDER, vec![Target::Object(melded)]));
+    let garrison = bf(&s, P0, &HANWEIR_GARRISON);
+    let battlements = bf(&s, P0, &HANWEIR_BATTLEMENTS);
+    assert_eq!(pt(&s, garrison), (3, 4));
+    for id in [garrison, battlements] {
+        assert!(s.has_keyword(id, Keyword::Flying));
+        assert_eq!(
+            s.object(id).unwrap().counter(&CounterKind::PlusOnePlusOne),
+            1
+        );
+    }
+}

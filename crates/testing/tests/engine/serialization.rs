@@ -109,7 +109,7 @@ fn states_with_new_decisions_round_trip_through_json() {
 #[test]
 fn a_spell_waiting_to_enter_as_a_vampire_round_trips_through_json() {
     // The Tomb of Aclazotz's permission (kept on a command-zone object with
-    // `StaticAbility::PlayedThisWayEntersAs`), then a creature cast with it:
+    // `StaticAbility::PlayedThisWayIs`), then a creature cast with it:
     // the change waits in `entering_with` for the spell to enter.
     let s = Scenario::new()
         .battlefield_transformed(P0, &[TARRIANS_JOURNAL_THE_TOMB_OF_ACLAZOTZ])

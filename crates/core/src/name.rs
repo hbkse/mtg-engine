@@ -212,6 +212,7 @@ impl Visitor for Names {
                 | Effect::Repeat { .. }
                 | Effect::ForEachPlayer { .. }
                 | Effect::ForEachObject { .. }
+                | Effect::OneByOne { .. }
         ) {
             // A pass after the first goes on with what it adds to
             // (`one_pass`).

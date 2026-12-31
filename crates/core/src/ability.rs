@@ -2904,13 +2904,12 @@ pub enum StaticAbility {
     /// game).
     GrantToPlayedThisWay(Box<Ability>),
     /// "If you do, it [enters ... and] is [characteristics]" on a
-    /// permission this object's `MayPlay` gives: the permanent the card
-    /// played this way becomes has these changes as it enters the
-    /// battlefield (rules 611.2e, 614.1c: they apply simultaneously with
-    /// its entering, so 614.12 sees them, rather than after it's there),
-    /// for as long as it stays there (400.7). The spell it is on the stack
-    /// doesn't have them.
-    PlayedThisWayEntersAs(crate::effect::CharacteristicChanges),
+    /// permission this object's `MayPlay` gives: the spell the card is cast
+    /// as has these changes (The Tomb of Aclazotz's ruling), and so the
+    /// permanent it becomes (400.7a); a land has them as it enters (rules
+    /// 611.2e, 614.1c), so 614.12 sees them. For as long as it stays there
+    /// (400.7).
+    PlayedThisWayIs(crate::effect::CharacteristicChanges),
     /// "Spells you cast this way cost {N} less to cast" on a permission this
     /// object's `MayPlay` gives (rules 601.2f, 118.7a): only a spell cast by
     /// that permission. Given to a player together with the `MayPlay`

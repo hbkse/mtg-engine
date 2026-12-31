@@ -2044,3 +2044,20 @@ fn gnoll_war_band_costs_less_once_the_opponent_was_dealt_damage() {
     assert!(castable(P1), "{{4}}{{R}}");
     assert!(!castable(P0), "you aren't an opponent");
 }
+
+/// Laelia, the Blade Reforged: cards exiled one after another ("exile cards
+/// from the top of your library until ...") are put into exile one by one,
+/// so she gets a counter for each.
+#[test]
+fn laelia_gets_a_counter_for_each_card_cascade_exiles() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[LAELIA_THE_BLADE_REFORGED])
+        .hand(P0, &[BLOODBRAID_ELF])
+        .library(P0, &[FOREST, FOREST, FOREST])
+        .build();
+    let mut s = cast(&s, P0, &BLOODBRAID_ELF, vec![], Payment::from_pool());
+    while !s.stack.is_empty() {
+        s = resolve_top(&s);
+    }
+    assert_eq!(pt(&s, bf(&s, P0, &LAELIA_THE_BLADE_REFORGED)), (5, 5));
+}

@@ -781,6 +781,9 @@ fn move_object_inner(
     if was_face_down {
         crate::mechanics::face_down::left_face_down(s, &old, new_id, to);
     }
+    if old.exiled_by_madness {
+        crate::mechanics::madness::left_exile(s, id, new_id, to);
+    }
     // Rule 608.3g: a spell's static ability may create a delayed triggered
     // ability as the permanent it becomes is put onto the battlefield.
     if old.zone == Zone::Stack && to == Zone::Battlefield {
@@ -1956,17 +1959,35 @@ impl Entering {
 
     /// Rules 614.5 / 614.16: an effect that changes how many counters are
     /// put on it (those of `kind`, or of every kind) changes the number of
-    /// each kind once, however many effects have it enter with them.
-    fn modify_counters(&mut self, kind: Option<&CounterKind>, instead: &Instead) {
+    /// each kind once, however many effects have it enter with them, and
+    /// none of a kind it wouldn't enter with. Rule 122.6a: only those put by
+    /// a player `putter` accepts (`None`: by the permanent's controller).
+    fn modify_counters(
+        &mut self,
+        kind: Option<&CounterKind>,
+        instead: &Instead,
+        putter: impl Fn(Option<PlayerId>) -> bool,
+    ) {
         for i in 0..self.counters.len() {
-            let this = self.counters[i].0.clone();
-            if kind.is_some_and(|k| *k != this) || self.counters[..i].iter().any(|c| c.0 == this) {
+            let (this, _, by) = self.counters[i].clone();
+            let changed = |c: &(CounterKind, u32, Option<PlayerId>)| c.0 == this && putter(c.2);
+            if kind.is_some_and(|k| *k != this)
+                || !putter(by)
+                || self.counters[..i].iter().any(changed)
+            {
                 continue;
             }
-            let all = self.counters.iter().filter(|c| c.0 == this);
-            let mut left =
-                crate::engine::resolve::modified_counter_count(all.map(|c| c.1).sum(), instead);
-            for (_, n, _) in self.counters.iter_mut().filter(|c| c.0 == this) {
+            let all: u32 = self
+                .counters
+                .iter()
+                .filter(|c| changed(c))
+                .map(|c| c.1)
+                .sum();
+            if all == 0 {
+                continue;
+            }
+            let mut left = crate::engine::resolve::modified_counter_count(all, instead);
+            for (_, n, _) in self.counters.iter_mut().filter(|c| changed(c)) {
                 *n = left.min(*n);
                 left -= *n;
             }
@@ -1998,8 +2019,13 @@ enum EnterModifier {
     /// planeswalker's loyalty (306.5b), one effect's of several kinds too.
     Counters(Vec<(CounterKind, u32)>),
     /// "Twice that many of those counters instead" / "that many plus N"
-    /// (614.1a, 614.16), for counters of a kind (or any kind).
-    ModifyCounters(Option<CounterKind>, Instead),
+    /// (614.1a, 614.16), for counters of a kind (or any kind) that such a
+    /// player, relative to the effect's controller, puts on it (122.6a).
+    ModifyCounters(
+        Option<CounterKind>,
+        Instead,
+        (crate::ability::Who, PlayerId),
+    ),
     /// "Enters prepared" (723.3a).
     Prepared,
     /// "Enters tapped and attacking" (508.4, 614.1c).
@@ -2077,8 +2103,10 @@ fn apply_enters_replacements(
                     entering.add_counters(kind, n, None);
                 }
             }
-            EnterModifier::ModifyCounters(kind, instead) => {
-                entering.modify_counters(kind.as_ref(), &instead)
+            EnterModifier::ModifyCounters(kind, instead, (who, you)) => {
+                entering.modify_counters(kind.as_ref(), &instead, |by| {
+                    GameState::who_ok(who, by.unwrap_or(controller), you)
+                })
             }
             EnterModifier::Prepared => entering.prepared = true,
             EnterModifier::TappedAndAttacking => {
@@ -2371,7 +2399,11 @@ fn enters_modifiers(
             out.push(Applicable::of_static(
                 obj,
                 index,
-                EnterModifier::ModifyCounters(Some(counter), instead),
+                EnterModifier::ModifyCounters(
+                    Some(counter),
+                    instead,
+                    (crate::ability::Who::Any, obj.controller),
+                ),
             ));
         }
     }
@@ -2447,19 +2479,23 @@ fn enters_modifiers(
             // Rules 614.16 / 616.2: once another replacement effect has it
             // entering with counters, "if an effect would put one or more
             // counters on [it], it puts twice that many instead" applies.
-            // Rule 122.6a: its controller puts the counters it enters with.
+            // Rule 122.6a: its controller puts the counters it enters with,
+            // unless another player does (702.104a: tribute).
             StaticAbility::Replace {
                 event: ProposedEvent::CountersPut { counter, by, .. },
                 instead: instead @ (Instead::Double | Instead::Half { .. } | Instead::Plus(_)),
-            } => (GameState::who_ok(by, obj.controller, src.controller)
-                && entering
-                    .counter_totals()
-                    .keys()
-                    .any(|k| counter.as_ref().is_none_or(|c| c == *k)))
-            .then(|| {
-                let instead = instead.evaluated(entry.before(), src.controller, src.id);
-                EnterModifier::ModifyCounters(counter, instead)
-            }),
+            } => entering
+                .counters
+                .iter()
+                .any(|(k, n, putter)| {
+                    *n > 0
+                        && counter.as_ref().is_none_or(|c| c == k)
+                        && GameState::who_ok(by, putter.unwrap_or(obj.controller), src.controller)
+                })
+                .then(|| {
+                    let instead = instead.evaluated(entry.before(), src.controller, src.id);
+                    EnterModifier::ModifyCounters(counter, instead, (by, src.controller))
+                }),
             _ => None,
         };
         out.extend(kind.map(|kind| Applicable::of_static(src, index, kind)));
@@ -4980,11 +5016,10 @@ fn create_token_carrying(
     counters: Vec<(CounterKind, u32)>,
     attach: Option<Target>,
 ) -> Option<ObjectId> {
-    // Rule 709.5d: a copy of a Room spell that was itself cast (707.12)
-    // enters with the door of the half cast unlocked.
+    // Rule 709.5d: a copy of a Room spell keeps which half was cast, and
+    // enters with its door unlocked (the Rooms' rulings).
     let unlocked: Vec<_> = spell
         .and_then(|sp| s.object(sp))
-        .filter(|o| o.cast)
         .and_then(|o| crate::mechanics::room::cast_half(&o.card))
         .into_iter()
         .collect();
@@ -5011,6 +5046,9 @@ fn create_token_carrying(
             // Rules 702.103b-c: a copy of a bestowed Aura spell becomes a
             // bestowed Aura.
             o.bestowed = old.bestowed;
+            // Rule 702.190b: one whose sneak cost was paid enters tapped and
+            // attacking.
+            o.enters_attacking = old.enters_attacking;
             // Rules 608.3f / 603.6a: the spell became it: it entered from
             // the stack, and wasn't created (111.13).
             o.entered_from = Some(Zone::Stack);
@@ -5091,6 +5129,9 @@ fn create_token_carrying(
             o.base_controller = base;
         }
         remove_object(s, spell);
+        // Rule 608.3g: with what the spell's static abilities create as it's
+        // put onto the battlefield (blitz's sacrifice).
+        crate::mechanics::entered_from_stack(s, id);
     }
     // Rule 616.1b: "enters under [a player]'s control instead". (One that
     // changes whose control it's created under has applied already.)
@@ -5504,32 +5545,13 @@ pub(crate) fn discard(
         player = s.player_arg(player),
         card = s.name_arg(id)
     ));
-    // Rule 614.1a: "put it onto the battlefield instead", or another effect
-    // instead ("... with two +1/+1 counters on it"), followed for the
-    // replacement's controller with its source as "this" and the discarded
-    // card as `Objects::Triggering`.
-    let instead = replacement::static_replacements(s, Some(id), |e| {
-        matches!(e, ProposedEvent::Discarded { .. })
-    })
-    .into_iter()
-    .find_map(|(src, _, st)| match st {
-        StaticAbility::Replace {
-            event: ProposedEvent::Discarded { what, by_opponent },
-            instead: instead @ (Instead::PutOntoBattlefield | Instead::Effect(_)),
-        } if (!by_opponent || cause.is_some_and(|c| c != player))
-            && crate::engine::targets::matches_ignoring_zone(
-                s,
-                &what,
-                id,
-                Asker::new(src.controller, Some(src.id)),
-            ) =>
-        {
-            Some((src.controller, src.id, instead))
+    let new = match discarded_instead(s, player, id, cause) {
+        None => move_object(s, id, Zone::Graveyard(player)),
+        // Madness (702.35a): discarded, into exile.
+        Some(DiscardedInstead::Madness(ability)) => {
+            crate::mechanics::madness::discard_into_exile(s, id, ability)
         }
-        _ => None,
-    });
-    let new = if let Some((controller, source, instead)) = instead {
-        match instead {
+        Some(DiscardedInstead::Static(controller, source, instead)) => match *instead {
             Instead::Effect(effect) => {
                 s.log(msg!("log-discard-replaced", card = s.name_arg(id)));
                 let mut ctx = crate::state::ResolutionContext::new(controller, source);
@@ -5543,12 +5565,7 @@ pub(crate) fn discard(
                 s.log(msg!("log-onto-battlefield-instead", card = s.name_arg(id)));
                 move_to_battlefield(s, id, player, false)
             }
-        }
-    } else if let Some(new) = crate::mechanics::discarded_instead(s, player, id) {
-        // Madness (702.35a): discarded, into exile.
-        new
-    } else {
-        move_object(s, id, Zone::Graveyard(player))
+        },
     };
     if let Some(card) = new {
         let cause = cause.or(s.resolving_controller());
@@ -5562,6 +5579,80 @@ pub(crate) fn discard(
         );
     }
     new
+}
+
+/// What happens to a discarded card instead of its being put into a graveyard.
+#[derive(Clone, PartialEq)]
+enum DiscardedInstead {
+    /// "Put it onto the battlefield instead", or another effect instead
+    /// ("... with two +1/+1 counters on it"), followed for the replacement's
+    /// controller with its source as "this" and the discarded card as
+    /// `Objects::Triggering`.
+    Static(PlayerId, ObjectId, Box<Instead>),
+    /// Rule 702.35a: the madness ability at this position among the card's
+    /// exiles it.
+    Madness(usize),
+}
+
+/// Rules 614.1a / 702.35a: what happens instead of `id`, a card `player`
+/// discards, being put into their graveyard; with several such effects, the
+/// one the player chooses (616.1).
+fn discarded_instead(
+    s: &mut GameState,
+    player: PlayerId,
+    id: ObjectId,
+    cause: Option<PlayerId>,
+) -> Option<DiscardedInstead> {
+    let mut chosen = None;
+    replacement::apply_all(
+        s,
+        &mut chosen,
+        player,
+        Target::Object(id),
+        |s, _| msg!("replacement-event-discarded", card = s.name_arg(id)),
+        |s, chosen| {
+            // Rule 616.1f: it's no longer put into a graveyard.
+            if chosen.is_some() {
+                return vec![];
+            }
+            let statics = replacement::static_replacements(s, Some(id), |e| {
+                matches!(e, ProposedEvent::Discarded { .. })
+            })
+            .into_iter()
+            .filter_map(|(src, index, st)| match st {
+                StaticAbility::Replace {
+                    event: ProposedEvent::Discarded { what, by_opponent },
+                    instead: instead @ (Instead::PutOntoBattlefield | Instead::Effect(_)),
+                } if (!by_opponent || cause.is_some_and(|c| c != player))
+                    && crate::engine::targets::matches_ignoring_zone(
+                        s,
+                        &what,
+                        id,
+                        Asker::new(src.controller, Some(src.id)),
+                    ) =>
+                {
+                    let instead =
+                        DiscardedInstead::Static(src.controller, src.id, Box::new(instead));
+                    Some(Applicable::of_static(src, index, instead))
+                }
+                _ => None,
+            });
+            let timestamp = s.object(id).map_or(0, |o| o.timestamp);
+            let madness = crate::mechanics::madness::abilities(s, player, id)
+                .into_iter()
+                .map(|(index, costs)| {
+                    Applicable::new(
+                        EffectId::Static(id, index),
+                        timestamp,
+                        msg!("replacement-label-madness", cost = costs),
+                        DiscardedInstead::Madness(index),
+                    )
+                });
+            statics.chain(madness).collect()
+        },
+        |_, chosen, instead| *chosen = Some(instead),
+    );
+    chosen
 }
 
 /// Rule 701.9: `player` discards `id`, which an effect lets them put on top
@@ -7662,7 +7753,21 @@ fn leave_battlefield_cleanup(s: &mut GameState, id: ObjectId) {
     // creature" look-backs (603.10a) still work until then.
     // Rules 611.2a / 611.3a: effects lasting while it's attached end when
     // it leaves, "you control enchanted permanent" (613.1b) among them.
-    end_effects(s, |d| *d == Duration::WhileAttached(id));
+    // Rule 701.3d: what was attached to it has become unattached too: a
+    // bestowed Aura is a creature from now on (702.103f), as is a reconfigured
+    // Equipment (702.151b).
+    let loose: Vec<ObjectId> = s
+        .permanents()
+        .filter(|o| o.attached_to == Some(id))
+        .map(|o| o.id)
+        .collect();
+    for what in &loose {
+        crate::mechanics::bestow::cease(s, *what);
+    }
+    end_effects(
+        s,
+        |d| matches!(d, Duration::WhileAttached(what) if *what == id || loose.contains(what)),
+    );
     // Rule 611.2b: "for as long as" durations tied to it end.
     end_lapsed_durations(s);
     control::settle(s);

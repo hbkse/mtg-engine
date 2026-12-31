@@ -2060,3 +2060,39 @@ fn zephyr_winder_untaps_a_creature_on_combat_damage() {
     let s = resolve_top(&choose_targets(&s, P0, vec![Target::Object(bears)]));
     assert!(!s.object(bears).unwrap().tapped);
 }
+
+/// See Double on a Room spell: the token the copy becomes enters with the
+/// door of the half that was cast unlocked (709.5, 707.10f).
+#[test]
+fn see_double_copies_a_room_with_its_door_unlocked() {
+    let s = plenty(Scenario::new(), P0)
+        .hand(P0, &[BOTTOMLESS_POOL_LOCKER_ROOM, SEE_DOUBLE])
+        .battlefield(P1, &[GRIZZLY_BEARS])
+        .build();
+    let first = SplitHalf::Left;
+    let s = cast_room_half(
+        &s,
+        P0,
+        &BOTTOMLESS_POOL_LOCKER_ROOM,
+        first,
+        vec![],
+        Payment::from_pool(),
+    );
+    let spell = vec![Target::Object(spell_at(&s, 0))];
+    let see = Some(0);
+    let s = resolve_top(&cast_mode(
+        &s,
+        P0,
+        &SEE_DOUBLE,
+        spell,
+        Payment::from_pool(),
+        see,
+    ));
+    // The copy resolves: its door is unlocked, so "when you unlock this
+    // door" triggers.
+    let s = resolve_top(&s);
+    let bear = bf(&s, P1, &GRIZZLY_BEARS);
+    let s = resolve_top(&choose_targets(&s, P0, vec![Target::Object(bear)]));
+    assert!(s.find_on_battlefield(P1, &GRIZZLY_BEARS).is_none());
+    assert_eq!(s.permanents_controlled_by(P0).len(), 1);
+}

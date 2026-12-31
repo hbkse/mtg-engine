@@ -1,7 +1,7 @@
 use crate::helpers::*;
 use crate::ids::ESSENCE_FLUX;
 use mtg_engine_core::card::CardDefinition;
-use mtg_engine_core::effect::{Condition, Effect, Objects};
+use mtg_engine_core::effect::{Effect, Objects};
 use mtg_engine_core::target::{FilterZone, ObjectFilter, TargetSpec};
 
 // Essence Flux: Exile target creature you control, then return that card to the battlefield under its owner's control. If it's a Spirit, put a +1/+1 counter on it.
@@ -22,17 +22,12 @@ pub fn card() -> CardDefinition {
             }
             .named("entered"),
             // Checked on the battlefield, after it has returned.
-            Effect::when(
-                Condition::AmountAtLeast {
-                    amount: count(
-                        ObjectFilter::in_zone(FilterZone::Battlefield)
-                            .among(Objects::named("entered"))
-                            .subtype("Spirit"),
-                    ),
-                    n: 1,
-                },
-                plus_one_counter_on(Objects::named("entered")),
-            ),
+            // Rule 731.3c: each one that's a Spirit.
+            plus_one_counter_on(Objects::Matching(
+                ObjectFilter::in_zone(FilterZone::Battlefield)
+                    .among(Objects::named("entered"))
+                    .subtype("Spirit"),
+            )),
         ]),
     )
 }

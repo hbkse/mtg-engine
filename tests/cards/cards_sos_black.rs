@@ -1184,3 +1184,81 @@ fn scheming_silvertongue_waits_for_no_third_main_phase() {
     let s = at_second_main(&to_declare_attackers(&s));
     assert!(s.stack.is_empty(), "the third main phase");
 }
+
+/// Paradigm: "you may cast a copy of it from exile" copies the spell as it
+/// was, even once its card has left exile (ruling).
+#[test]
+fn decorum_dissertation_is_copied_after_its_card_leaves_exile() {
+    let s = plenty(Scenario::new(), P0)
+        .hand(P0, &[DECORUM_DISSERTATION, PULL_FROM_ETERNITY])
+        .unknown_library(P0, 12)
+        .unknown_library(P1, 12)
+        .build();
+    let s = play(&s, P0, &DECORUM_DISSERTATION, vec![Target::Player(P0)]);
+    let card = Target::Object(exiled(&s, &DECORUM_DISSERTATION));
+    let s = play(&s, P0, &PULL_FROM_ETERNITY, vec![card]);
+    assert!(s.find_in_graveyard(P0, &DECORUM_DISSERTATION).is_some());
+    let s = advance_until(&s, |s| s.pending.is_some());
+    let Some(Decision::EffectChoice {
+        choice: EffectChoice::CastCopy { copy, .. },
+        ..
+    }) = &s.pending
+    else {
+        panic!("{:?}", s.pending)
+    };
+    let copy = s.object(*copy).unwrap();
+    assert!(copy.is_copy && copy.zone == Zone::Exile);
+    assert_eq!(
+        (s.turn.active_player, s.turn.step),
+        (P0, Step::PrecombatMain)
+    );
+}
+
+/// Paradigm on a copy of the spell, which resolves first: the copy cast each
+/// turn is of that copy (707.10), though it has no card.
+#[test]
+fn decorum_dissertation_copied_as_it_was_cast() {
+    let s = plenty(Scenario::new(), P0)
+        .hand(P0, &[DECORUM_DISSERTATION, REVERBERATE])
+        .unknown_library(P0, 12)
+        .unknown_library(P1, 12)
+        .build();
+    let on = vec![Target::Player(P0)];
+    let s = cast(&s, P0, &DECORUM_DISSERTATION, on, Payment::from_pool());
+    let spell = vec![Target::Object(spell_at(&s, 0))];
+    let mut s = play(&s, P0, &REVERBERATE, spell);
+    while !s.stack.is_empty() || s.pending.is_some() {
+        s = match s.pending {
+            Some(_) => choose_targets(&s, P0, vec![Target::Player(P0)]),
+            None => resolve_top(&s),
+        };
+    }
+    let s = advance_until(&s, |s| s.pending.is_some());
+    assert!(matches!(
+        s.pending,
+        Some(Decision::EffectChoice {
+            choice: EffectChoice::CastCopy { .. },
+            ..
+        })
+    ));
+}
+
+/// Rule 723.3c: a prepared permanent that phases out has no copy of its
+/// prepare spell in exile, and makes another as it phases in, still prepared.
+#[test]
+fn a_prepared_creature_that_phases_makes_another_copy() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[CHEERFUL_OSTEOMANCER_RAISE_DEAD])
+        .prepared(P0, &CHEERFUL_OSTEOMANCER_RAISE_DEAD)
+        .hand(P0, &[SLIP_OUT_THE_BACK])
+        .unknown_library(P0, 5)
+        .unknown_library(P1, 5)
+        .build();
+    let creature = bf(&s, P0, &CHEERFUL_OSTEOMANCER_RAISE_DEAD);
+    let copy = prepared_copy(&s, creature);
+    let s = play(&s, P0, &SLIP_OUT_THE_BACK, vec![Target::Object(creature)]);
+    assert!(s.object(copy).is_none() && s.exile.is_empty());
+    let s = to_next_turn(&to_next_turn(&s));
+    assert!(is_prepared(&s, creature));
+    assert_ne!(prepared_copy(&s, creature), copy);
+}

@@ -1,7 +1,7 @@
 use crate::ids::VANISH_INTO_MEMORY;
 use mtg_engine_core::ability::Trigger;
 use mtg_engine_core::card::CardDefinition;
-use mtg_engine_core::effect::{Amount, Condition, Effect, Objects, PlayerRef, Quantity};
+use mtg_engine_core::effect::{Aggregate, Amount, Effect, Objects, PlayerRef, Quantity};
 use mtg_engine_core::state::DelayedAt;
 use mtg_engine_core::target::{ObjectFilter, TargetSpec};
 
@@ -33,19 +33,16 @@ pub fn card() -> CardDefinition {
                         attached_to: None,
                     }
                     .named("entered"),
-                    Effect::when(
-                        Condition::Matches {
-                            what: Objects::named("entered"),
-                            filter: ObjectFilter::creature(),
-                        },
-                        Effect::Discard {
-                            player: PlayerRef::Controller,
-                            count: Some(Amount::Quantity {
-                                of: Objects::named("entered"),
-                                what: Quantity::Toughness,
-                            }),
-                        },
-                    ),
+                    // Rule 731.3c: each creature it returned as.
+                    Effect::Discard {
+                        player: PlayerRef::Controller,
+                        count: Some(Amount::Aggregate {
+                            over: Objects::Matching(
+                                ObjectFilter::creature().among(Objects::named("entered")),
+                            ),
+                            what: Aggregate::TotalToughness,
+                        }),
+                    },
                 ]),
             ),
         ]),

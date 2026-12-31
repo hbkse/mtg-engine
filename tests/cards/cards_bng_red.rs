@@ -1600,3 +1600,20 @@ fn thunderous_might_counts_devotion_only_on_the_battlefield() {
     let s = settle(&s);
     assert_eq!(s.power(bear), Some(3));
 }
+
+/// Tribute's counters are put by the opponent, and Grumgully's by the
+/// Phoenix's controller: Vorinclex halves the first and doubles the second
+/// (614.16).
+#[test]
+fn flame_wreathed_phoenix_enters_with_counters_two_players_put() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[VORINCLEX_MONSTROUS_RAIDER, GRUMGULLY_THE_GENEROUS])
+        .hand(P0, &[FLAME_WREATHED_PHOENIX])
+        .build();
+    let mut s = play(&s, P0, &FLAME_WREATHED_PHOENIX, vec![]);
+    while s.pending.is_some() {
+        let who = s.pending.as_ref().unwrap().player();
+        s = option(&s, who, 0);
+    }
+    assert_eq!(pt(&s, bf(&s, P0, &FLAME_WREATHED_PHOENIX)), (6, 6));
+}

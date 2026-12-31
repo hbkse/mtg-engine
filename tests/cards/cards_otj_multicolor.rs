@@ -3113,3 +3113,20 @@ fn kambal_sees_different_tokens_enter_together() {
     assert_eq!(s.permanents().filter(|o| o.card.is_token).count(), 2);
     assert_eq!(s.player(P1).life, 19);
 }
+
+/// Vraska, the Silencer returns both cards of a melded creature (731.3c).
+#[test]
+fn vraska_the_silencer_returns_both_cards_of_a_melded_creature() {
+    let (s, melded) = with_hanweir_melded(
+        plenty(Scenario::new(), P1)
+            .battlefield(P1, &[VRASKA_THE_SILENCER])
+            .hand(P0, &[MURDER]),
+    );
+    let s = resolve_top(&play(&s, P0, &MURDER, vec![Target::Object(melded)]));
+    let s = pay(&s, P1, Some(Payment::from_pool()));
+    for card in [HANWEIR_GARRISON, HANWEIR_BATTLEMENTS] {
+        let id = bf(&s, P1, &card);
+        assert!(s.object(id).unwrap().tapped);
+        assert!(s.characteristics_arc(id).unwrap().has_subtype("Treasure"));
+    }
+}

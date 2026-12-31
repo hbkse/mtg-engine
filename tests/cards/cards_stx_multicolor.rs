@@ -3169,3 +3169,61 @@ fn augusta_untaps_attackers_and_pumps_by_tapped_state() {
     assert_eq!(s.power(bears), Some(3), "tapped: +1/+0");
     assert_eq!(s.toughness(cub), Some(3), "untapped: +0/+1");
 }
+
+/// Double Major on a blitzed creature spell: the token is what the copy
+/// became, so it has haste, is sacrificed at the end step and draws a card
+/// (702.152b, 707.10).
+#[test]
+fn double_major_copies_a_blitzed_creature() {
+    let s = plenty(Scenario::new(), P0)
+        .hand(P0, &[MAYHEM_PATROL, DOUBLE_MAJOR])
+        .unknown_library(P0, 5)
+        .unknown_library(P1, 5)
+        .build();
+    let blitz = Payment {
+        alternative: Some(AlternativeCost::Blitz),
+        ..Payment::from_pool()
+    };
+    let s = cast(&s, P0, &MAYHEM_PATROL, vec![], blitz);
+    let spell = vec![Target::Object(spell_at(&s, 0))];
+    let s = resolve_stack(&play(&s, P0, &DOUBLE_MAJOR, spell));
+    let both = s.permanents_controlled_by(P0);
+    assert_eq!(both.len(), 2);
+    assert!(both.iter().all(|id| s.has_keyword(*id, Keyword::Haste)));
+    let s = through_end_step(&s);
+    assert!(s.permanents_controlled_by(P0).is_empty());
+    assert_eq!(s.player(P0).hand.len(), 2);
+}
+
+/// Double Major on a creature spell cast for its sneak cost: the token
+/// enters tapped and attacking too (702.190b).
+#[test]
+fn double_major_copies_a_sneaked_creature() {
+    let s = Scenario::new()
+        .battlefield(P0, &[SAVANNAH_LIONS])
+        .battlefield(P0, &[TROPICAL_ISLAND; 2])
+        .battlefield(P0, &[PLAINS; 4])
+        .hand(P0, &[FOOT_NINJAS, DOUBLE_MAJOR])
+        .step(Step::DeclareAttackers)
+        .build();
+    let lions = bf(&s, P0, &SAVANNAH_LIONS);
+    let s = advance_until(&attack(&s, P0, &[lions], P1), |s| {
+        s.turn.step == Step::DeclareBlockers && s.pending.is_none()
+    });
+    let sneak = Payment {
+        additional: vec![AdditionalCost::Return(lions)],
+        alternative: Some(AlternativeCost::Sneak),
+        ..Payment::tap(&s.find_all_on_battlefield(P0, &PLAINS))
+    };
+    let s = cast(&s, P0, &FOOT_NINJAS, vec![], sneak);
+    let spell = vec![Target::Object(spell_at(&s, 0))];
+    let green_blue = Payment::tap(&s.find_all_on_battlefield(P0, &TROPICAL_ISLAND));
+    let s = resolve_stack(&cast(&s, P0, &DOUBLE_MAJOR, spell, green_blue));
+    let ninjas = s.find_all_on_battlefield(P0, &FOOT_NINJAS);
+    assert_eq!(ninjas.len(), 2);
+    for id in ninjas {
+        let o = s.object(id).unwrap();
+        assert!(o.tapped);
+        assert_eq!(o.attacking, Some(AttackTarget::Player(P1)));
+    }
+}

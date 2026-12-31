@@ -662,3 +662,21 @@ fn suture_spirit_regenerates_a_creature_paid_with_white_or_black() {
     assert!(s.find_on_battlefield(P0, &GRIZZLY_BEARS).is_some());
     assert!(tapped(&s, bear), "regeneration taps it");
 }
+
+/// Flickerwisp: one of the two cards of a melded creature has left exile by
+/// the end step; the other still returns (731.3c).
+#[test]
+fn flickerwisp_returns_the_card_left_of_a_melded_creature() {
+    let (s, melded) = with_hanweir_melded(
+        Scenario::new()
+            .hand(P0, &[FLICKERWISP, PULL_FROM_ETERNITY])
+            .unknown_library(P0, 3),
+    );
+    let s = play(&s, P0, &FLICKERWISP, vec![]);
+    let s = resolve_stack(&choose_targets(&s, P0, vec![Target::Object(melded)]));
+    let garrison = Target::Object(exiled(&s, &HANWEIR_GARRISON));
+    let s = play(&s, P0, &PULL_FROM_ETERNITY, vec![garrison]);
+    let s = through_end_step(&s);
+    assert!(s.find_on_battlefield(P0, &HANWEIR_BATTLEMENTS).is_some());
+    assert!(s.find_in_graveyard(P0, &HANWEIR_GARRISON).is_some());
+}

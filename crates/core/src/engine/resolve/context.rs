@@ -1324,6 +1324,252 @@ fn judged_as<'a>(
     Some((o, chars))
 }
 
+/// Rule 608.2h: `what` about the object `id`, one of `of`.
+fn quantity(
+    s: &GameState,
+    ctx: &ResolutionContext,
+    of: &Objects,
+    id: ObjectId,
+    what: &Quantity,
+) -> i32 {
+    let card = card_it_is(s, ctx, of, id);
+    let Some((o, chars)) = judged_as(s, ctx, of, id) else {
+        return 0;
+    };
+    let there_now = card.is_some() && s.object(id).is_some();
+    match what {
+        Quantity::Power if there_now => s.power(id).unwrap_or(0),
+        Quantity::Toughness if there_now => s.toughness(id).unwrap_or(0),
+        Quantity::BasePower if there_now => s.base_power(id).unwrap_or(0),
+        Quantity::BaseToughness if there_now => s.base_toughness(id).unwrap_or(0),
+        Quantity::Power | Quantity::BasePower if card.is_some() => o.card.power.unwrap_or(0),
+        Quantity::Toughness | Quantity::BaseToughness if card.is_some() => {
+            o.card.toughness.unwrap_or(0)
+        }
+        Quantity::Power => s.last_known_power(id).unwrap_or(0),
+        // Rule 208.4b.
+        Quantity::BasePower => s.last_known_base_power(id).unwrap_or(0),
+        Quantity::BaseToughness => s.last_known_base_toughness(id).unwrap_or(0),
+        Quantity::Toughness => s.last_known_toughness(id).unwrap_or(0),
+        Quantity::ManaValue => o.mana_value_as(&chars) as i32,
+        // Rule 400.7: the card a permanent that entered as a copy is.
+        Quantity::CardManaValue => o.original_card.as_ref().unwrap_or(&o.card).mana_value() as i32,
+        Quantity::ColorCount => chars.colors.len() as i32,
+        Quantity::Counters(kind) => o.counter(kind) as i32,
+        // Rules 107.4 / 107.4e-f: the symbols of that color.
+        Quantity::ManaSymbols(color) => chars.mana_cost.as_ref().map_or(0, |c| {
+            c.symbols.iter().filter(|m| m.is_of_color(*color)).count() as i32
+        }),
+        // Rules 107.4 / 202.1: each colored symbol once.
+        Quantity::ColoredManaSymbols => chars.mana_cost.as_ref().map_or(0, |c| {
+            c.symbols
+                .iter()
+                .filter(|m| crate::mana::Color::ALL.iter().any(|k| m.is_of_color(*k)))
+                .count() as i32
+        }),
+        // Rule 122.1: every kind together.
+        Quantity::TotalCounters => o.counters.values().sum::<u32>() as i32,
+        // Rules 603.10a / 608.2h: what was attached to it as it
+        // left the battlefield, each as it was then.
+        // Still on the battlefield: what's attached to it now.
+        Quantity::AttachedWhenItLeft(filter)
+            if s.object(o.id).is_some_and(|now| now.is_on_battlefield()) =>
+        {
+            s.permanents()
+                .filter(|a| a.attached_to == Some(o.id))
+                .filter(|a| crate::engine::targets::object_matches(s, filter, a.id, Asker::of(ctx)))
+                .count() as i32
+        }
+        Quantity::AttachedWhenItLeft(filter) => {
+            crate::engine::targets::attached_as_it_left(s, o, filter, Asker::of(ctx)).count() as i32
+        }
+        // Rule 702.82b: what it devoured, each as it last existed.
+        Quantity::Devoured(filter) => o
+            .devoured
+            .iter()
+            .filter(|a| {
+                crate::engine::targets::matches_last_known(
+                    s,
+                    filter,
+                    &a.card,
+                    a.controller,
+                    a.token,
+                    ObjectId(u32::MAX),
+                    Asker::of(ctx),
+                )
+            })
+            .count() as i32,
+        // Rule 702.122c: each creature that crewed it once, gone or
+        // not.
+        Quantity::CreaturesThatCrewedIt => {
+            let mut crew = o.crewed_by.clone();
+            crew.sort_unstable();
+            crew.dedup();
+            crew.len() as i32
+        }
+        // Rule 702.51c: each creature that convoked it, gone or not.
+        Quantity::CreaturesThatConvokedIt => o.costs_paid.convoked.len() as i32,
+        // Rule 601.2h: the mana that paid its total cost.
+        Quantity::ManaSpentToCast => o.mana_spent_to_cast.len() as i32,
+        // Rule 107.4h: the mana from snow sources among it.
+        Quantity::SnowManaSpentToCast => o.mana_spent_snow.len() as i32,
+        // Rules 107.4h / 105.1: of its colors.
+        Quantity::SnowManaOfItsColorsSpentToCast => {
+            let colors = s
+                .characteristics_arc(o.id)
+                .map(|c| c.colors.clone())
+                .unwrap_or_else(|| o.card.colors.clone());
+            o.mana_spent_snow
+                .iter()
+                .filter(|m| m.color().is_some_and(|c| colors.contains(&c)))
+                .count() as i32
+        }
+        // Rules 105.1 / 105.2c: the colors among that mana.
+        Quantity::ColorsOfManaSpentToCast => mana_spent_measure(
+            s,
+            ctx,
+            &crate::effect::ManaSpent::Colors,
+            &o.mana_spent_to_cast,
+            &o.mana_spent_sources,
+        ),
+        // Rule 601.2h: the mana of that type among what paid it.
+        Quantity::ManaOfTypeSpentToCast(kind) => mana_spent_measure(
+            s,
+            ctx,
+            &crate::effect::ManaSpent::OfType(*kind),
+            &o.mana_spent_to_cast,
+            &o.mana_spent_sources,
+        ),
+        // Rules 107.3 / 601.2h: the mana of that type spent on X.
+        Quantity::ManaOfTypeSpentOnX(kind) => {
+            o.mana_spent_on_x.iter().filter(|m| *m == kind).count() as i32
+        }
+        // Rules 601.2h / 106.3: the mana among it from sources of a
+        // kind, each source as it was when the mana was spent.
+        Quantity::ManaFromSourcesSpentToCast(filter) => mana_spent_measure(
+            s,
+            ctx,
+            &crate::effect::ManaSpent::FromSources(filter.clone()),
+            &o.mana_spent_to_cast,
+            &o.mana_spent_sources,
+        ),
+        // Rule 107.3: the X chosen as it was cast.
+        Quantity::ValueOfX => o.x as i32,
+        // Rule 700.2d: the modes chosen as it was cast (601.2b).
+        Quantity::ModesChosen => {
+            s.stack
+                .iter()
+                .find(|e| matches!(e.source, crate::stack::StackSource::Spell(x) if x == id))
+                .map_or(0, |e| e.modes.len() + usize::from(e.mode.is_some())) as i32
+        }
+        // Rules 717.2b / 717.2d: level 1 without a level.
+        Quantity::Level => o.class_level.unwrap_or(1) as i32,
+        // Rule 205.3m: its creature types now (as it last existed
+        // once it has left the battlefield).
+        Quantity::CreatureTypes => {
+            let card = s.characteristics_arc(id).unwrap_or_else(|| o.card.clone());
+            creature_types(&card).len() as i32
+        }
+        Quantity::SupertypesTypesAndSubtypes => {
+            let card = s.characteristics_arc(id).unwrap_or_else(|| o.card.clone());
+            (card.supertypes.len() + card.types.len() + card.subtypes.len()) as i32
+        }
+        Quantity::NotedCreatureTypes => o.noted_types.len() as i32,
+        // Rule 706.8a.
+        Quantity::MostStoredResultsAlike => crate::mechanics::dice::most_alike(&o.stored_results),
+        // Rules 702.33d / 702.33f: the kicker costs paid for it.
+        Quantity::TimesKicked => {
+            (o.costs_paid.times_kicked).max(o.kickers_paid().count_ones()) as i32
+        }
+        // Rule 118.8: its additional cost paid any number of times.
+        Quantity::TimesPaid(instance) => {
+            o.costs_paid.repeatable.get(*instance).copied().unwrap_or(0) as i32
+        }
+        // Rule 702.164b: the N of each of its toxic abilities, now
+        // (as it last existed once it has left the battlefield).
+        Quantity::TotalToxicValue => {
+            let card = s.characteristics_arc(id).unwrap_or_else(|| o.card.clone());
+            card.total_toxic_value() as i32
+        }
+        // Rule 702.45a: the N of each of its bushido abilities, an X
+        // for its controller with it as "this".
+        Quantity::TotalBushido => {
+            let card = s.characteristics_arc(id).unwrap_or_else(|| o.card.clone());
+            card.abilities
+                .iter()
+                .filter_map(crate::mechanics::bushido::points)
+                .map(|n| s.evaluate_amount(n, o.controller, Some(id)))
+                .sum()
+        }
+        // Rule 702.140c.
+        Quantity::TimesMutated => o.times_mutated() as i32,
+        // Rule 404.2: the top card is the last put there. Where it is
+        // now, not where it last was if it died this turn.
+        Quantity::CardsAboveIt(filter) | Quantity::CardsBelowIt(filter) => {
+            match s.object(id).map_or(o.zone, |now| now.zone) {
+                crate::zone::Zone::Graveyard(p) => {
+                    crate::lookups::note_graveyard_order();
+                    let yard = &s.player(p).graveyard;
+                    let place = yard.iter().position(|c| *c == id).unwrap_or(yard.len());
+                    let cards = match what {
+                        Quantity::CardsBelowIt(_) => &yard[..place],
+                        _ => yard.get(place + 1..).unwrap_or_default(),
+                    };
+                    cards
+                        .iter()
+                        .filter(|c| targets::object_matches(s, filter, **c, Asker::of(ctx)))
+                        .count() as i32
+                }
+                _ => 0,
+            }
+        }
+        Quantity::CardsAboveItInLibrary => match s.object(id).map(|now| now.zone) {
+            Some(crate::zone::Zone::Library(p)) => {
+                let library = &s.player(p).library;
+                library.iter().position(|c| *c == id).unwrap_or(0) as i32
+            }
+            _ => 0,
+        },
+        // Rules 702.184a / 702.184c: power, or toughness if a
+        // static says so; rule 608.2h: a creature gone by now is
+        // judged as it last existed on the battlefield, against the
+        // statics applying now.
+        Quantity::StationAmount => {
+            let (by_toughness, times, bonus) =
+                crate::mechanics::crew::tap_cost_changes(s, id, crate::ability::TapCost::Station);
+            let base = if by_toughness {
+                s.last_known_toughness(id).unwrap_or(0)
+            } else {
+                s.last_known_power(id).unwrap_or(0)
+            };
+            base.saturating_mul(times) + bonus
+        }
+        // Rule 702.40a: the spells cast this turn before it was.
+        Quantity::SpellsCastBeforeItThisTurn => {
+            let casts = crate::event::EventKind::SpellCast;
+            let it = |e: &crate::event::GameEvent| matches!(e, crate::event::GameEvent::SpellCast { spell, .. } if *spell == id);
+            let mut events = s.history.this_turn.of(casts);
+            events.position(|(_, e)| it(e)).unwrap_or(0) as i32
+        }
+        Quantity::SpellsItsCasterCastBeforeItThisGame => {
+            use crate::event::GameEvent::SpellCast;
+            let casts = || s.history.this_turn.of(crate::event::EventKind::SpellCast);
+            let Some((at, caster)) = casts().find_map(|(at, e)| match e {
+                SpellCast { spell, caster, .. } if *spell == id => Some((at, *caster)),
+                _ => None,
+            }) else {
+                return 0;
+            };
+            let from_it = casts()
+                .filter(|(i, e)| {
+                    *i >= at && matches!(e, SpellCast { caster: by, .. } if *by == caster)
+                })
+                .count();
+            s.player(caster).spells_cast_this_game as i32 - from_it as i32
+        }
+    }
+}
+
 /// Rule 608.2h: information is determined once, when the effect is applied;
 /// 107.3c: an X defined by the text ("where X is ...") is computed then, so
 /// it may change while the spell or ability waits on the stack.
@@ -1339,244 +1585,20 @@ pub(crate) fn amount(s: &GameState, ctx: &ResolutionContext, value: &Amount) -> 
         // Rules 615.5 / 615.12.
         Amount::PreventedThisWay => ctx.prevented,
         Amount::Quantity { of, what } => {
+            // Rule 607.3: "the exiled card" is each card the linked ability
+            // exiled, and what's asked about it the sum of the answers.
+            if matches!(of, Objects::ExiledWithThis) {
+                return object_ids(s, ctx, of)
+                    .into_iter()
+                    .map(|id| quantity(s, ctx, of, id, what))
+                    .sum();
+            }
             // Objects that left the battlefield, or a graveyard or exile
             // during the resolution, use last known information (608.2h);
             // "this" and targets are looked up without the game so
             // a card now in a graveyard still counts.
             let id = first_object(ctx, of).or_else(|| object_ids(s, ctx, of).first().copied());
-            let Some(id) = id else { return 0 };
-            let card = card_it_is(s, ctx, of, id);
-            let Some((o, chars)) = judged_as(s, ctx, of, id) else {
-                return 0;
-            };
-            let there_now = card.is_some() && s.object(id).is_some();
-            match what {
-                Quantity::Power if there_now => s.power(id).unwrap_or(0),
-                Quantity::Toughness if there_now => s.toughness(id).unwrap_or(0),
-                Quantity::BasePower if there_now => s.base_power(id).unwrap_or(0),
-                Quantity::BaseToughness if there_now => s.base_toughness(id).unwrap_or(0),
-                Quantity::Power | Quantity::BasePower if card.is_some() => {
-                    o.card.power.unwrap_or(0)
-                }
-                Quantity::Toughness | Quantity::BaseToughness if card.is_some() => {
-                    o.card.toughness.unwrap_or(0)
-                }
-                Quantity::Power => s.last_known_power(id).unwrap_or(0),
-                // Rule 208.4b.
-                Quantity::BasePower => s.last_known_base_power(id).unwrap_or(0),
-                Quantity::BaseToughness => s.last_known_base_toughness(id).unwrap_or(0),
-                Quantity::Toughness => s.last_known_toughness(id).unwrap_or(0),
-                Quantity::ManaValue => o.mana_value_as(&chars) as i32,
-                // Rule 400.7: the card a permanent that entered as a copy is.
-                Quantity::CardManaValue => {
-                    o.original_card.as_ref().unwrap_or(&o.card).mana_value() as i32
-                }
-                Quantity::ColorCount => chars.colors.len() as i32,
-                Quantity::Counters(kind) => o.counter(kind) as i32,
-                // Rules 107.4 / 107.4e-f: the symbols of that color.
-                Quantity::ManaSymbols(color) => chars.mana_cost.as_ref().map_or(0, |c| {
-                    c.symbols.iter().filter(|m| m.is_of_color(*color)).count() as i32
-                }),
-                // Rules 107.4 / 202.1: each colored symbol once.
-                Quantity::ColoredManaSymbols => chars.mana_cost.as_ref().map_or(0, |c| {
-                    c.symbols
-                        .iter()
-                        .filter(|m| crate::mana::Color::ALL.iter().any(|k| m.is_of_color(*k)))
-                        .count() as i32
-                }),
-                // Rule 122.1: every kind together.
-                Quantity::TotalCounters => o.counters.values().sum::<u32>() as i32,
-                // Rules 603.10a / 608.2h: what was attached to it as it
-                // left the battlefield, each as it was then.
-                // Still on the battlefield: what's attached to it now.
-                Quantity::AttachedWhenItLeft(filter)
-                    if s.object(o.id).is_some_and(|now| now.is_on_battlefield()) =>
-                {
-                    s.permanents()
-                        .filter(|a| a.attached_to == Some(o.id))
-                        .filter(|a| {
-                            crate::engine::targets::object_matches(s, filter, a.id, Asker::of(ctx))
-                        })
-                        .count() as i32
-                }
-                Quantity::AttachedWhenItLeft(filter) => {
-                    crate::engine::targets::attached_as_it_left(s, o, filter, Asker::of(ctx))
-                        .count() as i32
-                }
-                // Rule 702.82b: what it devoured, each as it last existed.
-                Quantity::Devoured(filter) => o
-                    .devoured
-                    .iter()
-                    .filter(|a| {
-                        crate::engine::targets::matches_last_known(
-                            s,
-                            filter,
-                            &a.card,
-                            a.controller,
-                            a.token,
-                            ObjectId(u32::MAX),
-                            Asker::of(ctx),
-                        )
-                    })
-                    .count() as i32,
-                // Rule 702.122c: each creature that crewed it once, gone or
-                // not.
-                Quantity::CreaturesThatCrewedIt => {
-                    let mut crew = o.crewed_by.clone();
-                    crew.sort_unstable();
-                    crew.dedup();
-                    crew.len() as i32
-                }
-                // Rule 702.51c: each creature that convoked it, gone or not.
-                Quantity::CreaturesThatConvokedIt => o.costs_paid.convoked.len() as i32,
-                // Rule 601.2h: the mana that paid its total cost.
-                Quantity::ManaSpentToCast => o.mana_spent_to_cast.len() as i32,
-                // Rule 107.4h: the mana from snow sources among it.
-                Quantity::SnowManaSpentToCast => o.mana_spent_snow.len() as i32,
-                // Rules 107.4h / 105.1: of its colors.
-                Quantity::SnowManaOfItsColorsSpentToCast => {
-                    let colors = s
-                        .characteristics_arc(o.id)
-                        .map(|c| c.colors.clone())
-                        .unwrap_or_else(|| o.card.colors.clone());
-                    o.mana_spent_snow
-                        .iter()
-                        .filter(|m| m.color().is_some_and(|c| colors.contains(&c)))
-                        .count() as i32
-                }
-                // Rules 105.1 / 105.2c: the colors among that mana.
-                Quantity::ColorsOfManaSpentToCast => mana_spent_measure(
-                    s,
-                    ctx,
-                    &crate::effect::ManaSpent::Colors,
-                    &o.mana_spent_to_cast,
-                    &o.mana_spent_sources,
-                ),
-                // Rule 601.2h: the mana of that type among what paid it.
-                Quantity::ManaOfTypeSpentToCast(kind) => mana_spent_measure(
-                    s,
-                    ctx,
-                    &crate::effect::ManaSpent::OfType(*kind),
-                    &o.mana_spent_to_cast,
-                    &o.mana_spent_sources,
-                ),
-                // Rules 107.3 / 601.2h: the mana of that type spent on X.
-                Quantity::ManaOfTypeSpentOnX(kind) => {
-                    o.mana_spent_on_x.iter().filter(|m| *m == kind).count() as i32
-                }
-                // Rules 601.2h / 106.3: the mana among it from sources of a
-                // kind, each source as it was when the mana was spent.
-                Quantity::ManaFromSourcesSpentToCast(filter) => mana_spent_measure(
-                    s,
-                    ctx,
-                    &crate::effect::ManaSpent::FromSources(filter.clone()),
-                    &o.mana_spent_to_cast,
-                    &o.mana_spent_sources,
-                ),
-                // Rule 107.3: the X chosen as it was cast.
-                Quantity::ValueOfX => o.x as i32,
-                // Rule 700.2d: the modes chosen as it was cast (601.2b).
-                Quantity::ModesChosen => s
-                    .stack
-                    .iter()
-                    .find(|e| matches!(e.source, crate::stack::StackSource::Spell(x) if x == id))
-                    .map_or(0, |e| e.modes.len() + usize::from(e.mode.is_some()))
-                    as i32,
-                // Rules 717.2b / 717.2d: level 1 without a level.
-                Quantity::Level => o.class_level.unwrap_or(1) as i32,
-                // Rule 205.3m: its creature types now (as it last existed
-                // once it has left the battlefield).
-                Quantity::CreatureTypes => {
-                    let card = s.characteristics_arc(id).unwrap_or_else(|| o.card.clone());
-                    creature_types(&card).len() as i32
-                }
-                Quantity::SupertypesTypesAndSubtypes => {
-                    let card = s.characteristics_arc(id).unwrap_or_else(|| o.card.clone());
-                    (card.supertypes.len() + card.types.len() + card.subtypes.len()) as i32
-                }
-                Quantity::NotedCreatureTypes => o.noted_types.len() as i32,
-                // Rule 706.8a.
-                Quantity::MostStoredResultsAlike => {
-                    crate::mechanics::dice::most_alike(&o.stored_results)
-                }
-                // Rules 702.33d / 702.33f: the kicker costs paid for it.
-                Quantity::TimesKicked => {
-                    (o.costs_paid.times_kicked).max(o.kickers_paid().count_ones()) as i32
-                }
-                // Rule 118.8: its additional cost paid any number of times.
-                Quantity::TimesPaid(instance) => {
-                    o.costs_paid.repeatable.get(*instance).copied().unwrap_or(0) as i32
-                }
-                // Rule 702.164b: the N of each of its toxic abilities, now
-                // (as it last existed once it has left the battlefield).
-                Quantity::TotalToxicValue => {
-                    let card = s.characteristics_arc(id).unwrap_or_else(|| o.card.clone());
-                    card.total_toxic_value() as i32
-                }
-                // Rule 702.45a: the N of each of its bushido abilities, an X
-                // for its controller with it as "this".
-                Quantity::TotalBushido => {
-                    let card = s.characteristics_arc(id).unwrap_or_else(|| o.card.clone());
-                    card.abilities
-                        .iter()
-                        .filter_map(crate::mechanics::bushido::points)
-                        .map(|n| s.evaluate_amount(n, o.controller, Some(id)))
-                        .sum()
-                }
-                // Rule 702.140c.
-                Quantity::TimesMutated => o.times_mutated() as i32,
-                // Rule 404.2: the top card is the last put there. Where it is
-                // now, not where it last was if it died this turn.
-                Quantity::CardsAboveIt(filter) | Quantity::CardsBelowIt(filter) => {
-                    match s.object(id).map_or(o.zone, |now| now.zone) {
-                        crate::zone::Zone::Graveyard(p) => {
-                            crate::lookups::note_graveyard_order();
-                            let yard = &s.player(p).graveyard;
-                            let place = yard.iter().position(|c| *c == id).unwrap_or(yard.len());
-                            let cards = match what {
-                                Quantity::CardsBelowIt(_) => &yard[..place],
-                                _ => yard.get(place + 1..).unwrap_or_default(),
-                            };
-                            cards
-                                .iter()
-                                .filter(|c| targets::object_matches(s, filter, **c, Asker::of(ctx)))
-                                .count() as i32
-                        }
-                        _ => 0,
-                    }
-                }
-                Quantity::CardsAboveItInLibrary => match s.object(id).map(|now| now.zone) {
-                    Some(crate::zone::Zone::Library(p)) => {
-                        let library = &s.player(p).library;
-                        library.iter().position(|c| *c == id).unwrap_or(0) as i32
-                    }
-                    _ => 0,
-                },
-                // Rules 702.184a / 702.184c: power, or toughness if a
-                // static says so; rule 608.2h: a creature gone by now is
-                // judged as it last existed on the battlefield, against the
-                // statics applying now.
-                Quantity::StationAmount => {
-                    let (by_toughness, times, bonus) = crate::mechanics::crew::tap_cost_changes(
-                        s,
-                        id,
-                        crate::ability::TapCost::Station,
-                    );
-                    let base = if by_toughness {
-                        s.last_known_toughness(id).unwrap_or(0)
-                    } else {
-                        s.last_known_power(id).unwrap_or(0)
-                    };
-                    base.saturating_mul(times) + bonus
-                }
-                // Rule 702.40a: the spells cast this turn before it was.
-                Quantity::SpellsCastBeforeItThisTurn => {
-                    let casts = crate::event::EventKind::SpellCast;
-                    let it = |e: &crate::event::GameEvent| matches!(e, crate::event::GameEvent::SpellCast { spell, .. } if *spell == id);
-                    let mut events = s.history.this_turn.of(casts);
-                    events.position(|(_, e)| it(e)).unwrap_or(0) as i32
-                }
-            }
+            id.map_or(0, |id| quantity(s, ctx, of, id, what))
         }
         Amount::Aggregate { over, what } => {
             let ids = object_ids(s, ctx, over);
@@ -1738,11 +1760,24 @@ pub(crate) fn amount(s: &GameState, ctx: &ResolutionContext, value: &Amount) -> 
                                 .count() as i32,
                         )
                 }
-                // Rule 202.1: mana costs, symbol by symbol.
+                // Rule 202.1: mana costs, symbol by symbol; 709.4b: a split
+                // card's halves' costs combined, their generic mana one
+                // symbol.
                 Aggregate::DistinctManaCosts => {
                     let mut costs: Vec<Vec<crate::mana::ManaSymbol>> = chars()
                         .filter_map(|c| c.mana_cost.as_ref().map(|m| m.symbols.clone()))
                         .map(|mut symbols| {
+                            use crate::mana::ManaSymbol::Generic;
+                            let generic = |m: &crate::mana::ManaSymbol| match m {
+                                Generic(n) => Some(*n),
+                                _ => None,
+                            };
+                            let numbers = symbols.iter().filter_map(generic);
+                            if numbers.clone().count() > 1 {
+                                let total = numbers.sum();
+                                symbols.retain(|m| generic(m).is_none());
+                                symbols.push(Generic(total));
+                            }
                             symbols.sort_by_key(|m| format!("{m:?}"));
                             symbols
                         })

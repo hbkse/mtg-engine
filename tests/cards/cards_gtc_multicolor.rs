@@ -3379,3 +3379,18 @@ fn aurelias_fury_looks_at_its_own_damage() {
     let shock = s.find_in_hand(P0, &SHOCK).unwrap();
     assert!(queries::can_cast(&s, shock, false, None));
 }
+
+/// Fathom Mage: "Whenever a +1/+1 counter is put on this creature, you may
+/// draw a card.": once for each counter (603.2c).
+#[test]
+fn fathom_mage_triggers_for_each_counter() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[FATHOM_MAGE])
+        .hand(P0, &[DRAGONSCALE_BOON])
+        .unknown_library(P0, 5)
+        .build();
+    let mage = bf(&s, P0, &FATHOM_MAGE);
+    let s = play(&s, P0, &DRAGONSCALE_BOON, vec![Target::Object(mage)]);
+    assert_eq!(pt(&s, mage), (3, 3));
+    assert_eq!(s.stack.len(), 2);
+}

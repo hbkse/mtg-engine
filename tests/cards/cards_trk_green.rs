@@ -2524,3 +2524,31 @@ fn support_mission_uses_its_last_known_counters_when_it_has_left() {
         assert_eq!(plus(&c, bear), pluses, "{counters} counters when it left");
     }
 }
+
+/// First Contact: "if this spell is the first spell you've cast this game":
+/// whatever was cast after it, before it resolves.
+#[test]
+fn first_contact_is_the_first_spell_with_another_cast_in_response() {
+    let after = |first: &OracleId, second: &OracleId| {
+        let s = plenty(Scenario::new(), P0)
+            .hand(P0, &[FIRST_CONTACT, SHOCK])
+            .library(P0, &[SHOCK; 6])
+            .build();
+        let target = |c: &OracleId| match *c == SHOCK {
+            true => vec![Target::Player(P1)],
+            false => vec![],
+        };
+        let s = cast(&s, P0, first, target(first), Payment::from_pool());
+        let s = cast(&s, P0, second, target(second), Payment::from_pool());
+        let mut s = s;
+        while !s.stack.is_empty() || s.pending.is_some() {
+            s = match s.pending {
+                Some(_) => choose(&s, P0, vec![]),
+                None => resolve_top(&s),
+            };
+        }
+        s.player(P0).life
+    };
+    assert_eq!(after(&FIRST_CONTACT, &SHOCK), 22);
+    assert_eq!(after(&SHOCK, &FIRST_CONTACT), 20);
+}

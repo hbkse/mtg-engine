@@ -418,15 +418,15 @@ pub struct ManaParseError(pub String);
 )]
 pub struct ManaCost {
     pub symbols: Vec<ManaSymbol>,
-    /// What changes it once the halves of its hybrid symbols are chosen, in
-    /// order. Only a cost being paid has any, and only where that choice
+    /// What changes it once the halves of its hybrid symbols and its X are
+    /// chosen, in order. Only a cost being paid has any, and only where that choice
     /// matters to them.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub then: Vec<CostChange>,
 }
 
 /// What changes a cost once its payer has chosen a half of each of its hybrid
-/// symbols (rules 107.4e, 601.2b): only then is the total cost determined
+/// symbols, and its X (rules 107.3a, 107.4e, 601.2b): only then is the total cost determined
 /// (601.2f), and part of it paid other than with their mana (702.51b).
 #[derive(
     Clone,
@@ -881,10 +881,11 @@ impl ManaCost {
     }
 
     /// Rule 118.7a: this much generic mana less: what there is of it, and the
-    /// rest off the {2} chosen for a monocolored hybrid symbol.
+    /// rest off the {2} chosen for a monocolored hybrid symbol, or the number
+    /// chosen for {X} (107.3b).
     pub(crate) fn less_generic(&mut self, n: u32) {
         let left = self.take_generic(n);
-        if left > 0 && self.has_monocolored_hybrid() {
+        if left > 0 && (self.has_monocolored_hybrid() || self.x_count() > 0) {
             self.reduced_once_chosen(CostChange::LessGeneric(left));
         }
     }
@@ -967,10 +968,10 @@ impl ManaCost {
     }
 
     /// This cost with what changes it done, if that leaves one cost whichever
-    /// halves its payer chooses.
+    /// halves its payer chooses (and once X is chosen).
     pub(crate) fn settled(&self) -> ManaCost {
         let waits = |change: &CostChange| matches!(change, CostChange::Less { .. });
-        if self.has_monocolored_hybrid() || self.then.iter().any(waits) {
+        if self.x_count() > 0 || self.has_monocolored_hybrid() || self.then.iter().any(waits) {
             return self.clone();
         }
         let unchanged = ManaCost::from(self.symbols.clone());

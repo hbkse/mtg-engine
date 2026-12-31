@@ -1960,3 +1960,32 @@ fn avacyns_judgment_may_have_no_targets() {
     );
     assert_eq!((life(&s, P1), damage_on(&s, bear)), (20, 0));
 }
+
+/// Falkenrath Gorger gives a Vampire card with madness of its own another
+/// madness ability: its owner chooses which one discards it (616.1), and it's
+/// cast for that one's cost.
+#[test]
+fn falkenrath_gorger_and_a_card_with_madness_of_its_own() {
+    // Bloodmad Vampire: {2}{R}, madness {1}{R}.
+    let offers = |which: usize| {
+        let s = plenty(Scenario::new(), P0)
+            .battlefield(P0, &[FALKENRATH_GORGER])
+            .hand(P0, &[BLOODMAD_VAMPIRE])
+            .permanent(P0, discarder())
+            .build();
+        let card = s.find_in_hand(P0, &BLOODMAD_VAMPIRE).unwrap();
+        let source = s.find_on_battlefield_named(P0, "Discarder").unwrap();
+        let discard = Payment {
+            additional: vec![AdditionalCost::Discard(card)],
+            ..Payment::default()
+        };
+        let s = activate(&s, P0, source, 0, vec![], discard).unwrap();
+        let s = resolve_top(&option(&s, P0, which));
+        let before = s.player(P0).mana_pool.total();
+        let s = cast_madness(&s, vec![], None);
+        before - s.player(P0).mana_pool.total()
+    };
+    let mut spent = [offers(0), offers(1)];
+    spent.sort();
+    assert_eq!(spent, [2, 3]);
+}

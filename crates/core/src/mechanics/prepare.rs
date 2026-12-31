@@ -57,12 +57,23 @@ impl Ability {
 /// Rules 723.3a / 723.3c: `id` becomes prepared, if it's a permanent with a
 /// prepare spell that isn't prepared already. Returns whether it did.
 pub(crate) fn become_prepared(s: &mut GameState, id: ObjectId) -> bool {
+    if !s
+        .object(id)
+        .is_some_and(|o| o.is_on_battlefield() && o.prepared.is_none())
+        || !create_copy(s, id)
+    {
+        return false;
+    }
+    s.log(msg!("log-becomes-prepared", card = s.name_arg(id)));
+    true
+}
+
+/// Rule 723.3c: the controller of the permanent `id`, now prepared, creates a
+/// copy of its prepare spell in exile, if it has one.
+fn create_copy(s: &mut GameState, id: ObjectId) -> bool {
     let Some(obj) = s.object(id) else {
         return false;
     };
-    if !obj.is_on_battlefield() || obj.prepared.is_some() {
-        return false;
-    }
     let controller = obj.controller;
     let printing = obj.card.printing.clone();
     // Rule 723.2b: the prepare spell is part of the copiable values.
@@ -74,8 +85,7 @@ pub(crate) fn become_prepared(s: &mut GameState, id: ObjectId) -> bool {
     };
     let mut spell = *spell;
     spell.printing = printing;
-    // Rule 723.3c: the copy is created in exile by the permanent's
-    // controller, with only the prepare spell's characteristics.
+    // With only the prepare spell's characteristics.
     let copy = s.new_object(spell, controller, Zone::Exile);
     if let Some(c) = s.object_mut(copy) {
         c.is_copy = true;
@@ -84,8 +94,23 @@ pub(crate) fn become_prepared(s: &mut GameState, id: ObjectId) -> bool {
     if let Some(o) = s.object_mut(id) {
         o.prepared = Some(copy);
     }
-    s.log(msg!("log-becomes-prepared", card = s.name_arg(id)));
     true
+}
+
+/// Rules 702.26b / 723.3c: `id` phased out: if it's prepared, it's no longer
+/// on the battlefield, and the copy of its prepare spell ceases to exist.
+pub(crate) fn phased_out(s: &mut GameState, id: ObjectId) {
+    if let Some(copy) = s.object(id).and_then(|o| o.prepared) {
+        copy_ceases(s, copy);
+    }
+}
+
+/// Rule 723.3c: `id` phased in; if it's prepared (702.26d), its controller
+/// creates another copy of the prepare spell it has now.
+pub(crate) fn phased_in(s: &mut GameState, id: ObjectId) {
+    if s.object(id).is_some_and(|o| o.prepared.is_some()) {
+        create_copy(s, id);
+    }
 }
 
 /// Rule 723.3b: `id` becomes unprepared; rule 723.3c: the copy of its

@@ -2125,3 +2125,19 @@ fn avengers_under_siege_chapter_two_deals_damage_at_once() {
         .collect();
     assert_eq!(batches, vec![4]);
 }
+
+/// The Serpent Society's ward, paid with Vorinclex doubling the counters:
+/// ten poison counters lose the game (704.5c).
+#[test]
+fn the_serpent_society_ward_with_doubled_counters() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[VORINCLEX_MONSTROUS_RAIDER])
+        .battlefield(P1, &[THE_SERPENT_SOCIETY])
+        .hand(P0, &[SHOCK])
+        .build();
+    let society = Target::Object(bf(&s, P1, &THE_SERPENT_SOCIETY));
+    let s = resolve_top(&cast(&s, P0, &SHOCK, vec![society], Payment::from_pool()));
+    let s = option(&s, P0, 0);
+    assert_eq!(s.player(P0).poison(), 10);
+    assert!(s.is_finished());
+}

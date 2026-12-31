@@ -200,6 +200,10 @@ pub const P1: PlayerId = PlayerId(1);
 /// program has (the store, or the engine suite's fixtures) supplies them.
 const FOREST: OracleId = OracleId::from_static("b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6");
 const HARMLESS_OFFERING: OracleId = OracleId::from_static("f5d32e5f-066b-42cf-8dd1-072a96275313");
+const HANWEIR_BATTLEMENTS: OracleId = OracleId::from_static("0e735ba6-7fd1-4d12-b20c-21525dc1e2b5");
+const HANWEIR_GARRISON: OracleId = OracleId::from_static("7cb29569-48e1-4782-9906-fad155ebfafe");
+const HANWEIR_THE_WRITHING_TOWNSHIP: OracleId =
+    OracleId::from_static("f4905c40-003e-4992-b8d7-3f07ba09c686");
 
 pub struct Game {
     pub s: GameState,
@@ -496,6 +500,22 @@ pub fn mutate_onto_bear(
     .build();
     let onto = s.find_on_battlefield(P0, bear).expect("bear");
     (mutate(&s, P0, card, onto, over), onto)
+}
+
+/// The position with P0's Hanweir Battlements and Hanweir Garrison melded
+/// (rule 701.42) into Hanweir, the Writhing Township (7/4), and more mana
+/// than P0 needs: the state, and the melded permanent.
+pub fn with_hanweir_melded(scenario: Scenario) -> (GameState, ObjectId) {
+    let s = plenty(
+        scenario.battlefield(P0, &[HANWEIR_BATTLEMENTS, HANWEIR_GARRISON]),
+        P0,
+    )
+    .build();
+    let s = resolve_top(
+        &use_ability(&s, P0, &HANWEIR_BATTLEMENTS, "meld them", vec![]).expect("they meld"),
+    );
+    let melded = bf(&s, P0, &HANWEIR_THE_WRITHING_TOWNSHIP);
+    (s, melded)
 }
 
 /// More mana of every kind in `player`'s pool than a card costs, for a test

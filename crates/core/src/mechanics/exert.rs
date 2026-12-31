@@ -17,8 +17,8 @@
 //! - Every exert fires `GameEvent::Exerted` ("whenever you exert a
 //!   creature", `Trigger::exerts`; "hasn't been exerted this turn").
 //!
-//! Rule 701.43a: an exerted permanent won't untap during its controller's
-//! next untap step (a "doesn't untap" restriction through that step,
+//! Rule 701.43a: an exerted permanent won't untap during the next untap step
+//! of the player who exerted it, whoever controls it then (a "doesn't untap" restriction through that step,
 //! `ForAsLongAs::ThroughNextUntapStep`); 701.43b: it can be exerted while
 //! untapped (a creature with vigilance) or already exerted, and exerting
 //! it again ends at the same untap step; 701.43c: only a permanent can be
@@ -27,7 +27,7 @@
 
 use crate::ability::{Ability, StaticAbility, Trigger, Who};
 use crate::action::AttackDeclaration;
-use crate::effect::{Condition, Effect, Objects};
+use crate::effect::{Condition, Effect, Objects, PlayerRef};
 use crate::engine::resolve::execute;
 use crate::engine::triggers;
 use crate::error::InvalidAction;
@@ -86,7 +86,7 @@ fn exert_as(s: &mut GameState, player: PlayerId, permanent: ObjectId, as_it_atta
     let ctx = ResolutionContext::new(player, permanent);
     execute(
         s,
-        &Effect::doesnt_untap_during_next_untap_step(Objects::This, None),
+        &Effect::doesnt_untap_during_next_untap_step(Objects::This, Some(PlayerRef::Controller)),
         &ctx,
     );
     triggers::fire(

@@ -340,3 +340,42 @@ fn clown_car_unloads_clowns() {
     assert_eq!(clowns.count(), 3);
     assert!(s.ability_list(car).iter().any(|a| *a == Ability::crew(2)));
 }
+
+/// Containment Construct: a card discarded into exile for madness and then
+/// not cast goes to the graveyard, where the ability its discard triggered
+/// finds it (400.7k, 702.35c).
+#[test]
+fn containment_construct_finds_a_card_not_cast_for_madness() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[CONTAINMENT_CONSTRUCT])
+        .permanent(P0, discarder())
+        .hand(P0, &[FIERY_TEMPER])
+        .build();
+    let discard = Payment {
+        additional: vec![AdditionalCost::Discard(
+            s.find_in_hand(P0, &FIERY_TEMPER).unwrap(),
+        )],
+        ..Payment::default()
+    };
+    let source = s.find_on_battlefield_named(P0, "Discarder").unwrap();
+    let mut s = activate(&s, P0, source, 0, vec![], discard).unwrap();
+    // Madness's trigger is resolved first: the Construct's waits under it.
+    while s.find_in_graveyard(P0, &FIERY_TEMPER).is_none() {
+        s = match &s.pending {
+            Some(Decision::EffectChoice {
+                choice: EffectChoice::CastIfAble { .. },
+                ..
+            }) => option(&s, P0, 0),
+            Some(Decision::OrderTriggers { .. }) => s.clone(),
+            _ => resolve_top(&s),
+        };
+    }
+    while !s.stack.is_empty() || s.pending.is_some() {
+        s = match s.pending {
+            Some(_) => option(&s, P0, 1),
+            None => resolve_top(&s),
+        };
+    }
+    let temper = exiled(&s, &FIERY_TEMPER);
+    assert!(queries::can_cast(&s, temper, false, None));
+}

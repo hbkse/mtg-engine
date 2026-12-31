@@ -273,6 +273,16 @@ fn queue(
                 .map_or(0, |o| times_listed(list(o), identity, i))
         })
     };
+    // How many more times it may trigger, if its text limits it ("triggers
+    // only once each turn", "triggers only once"), whatever makes it trigger
+    // additional times (603.2d).
+    let room = |s: &GameState| {
+        let turn = (t.limit_each_turn())
+            .map(|n| (n as usize).saturating_sub(listed(s, |o| &o.triggers_fired_this_turn)));
+        let ever =
+            (t.once_ever).then(|| 1usize.saturating_sub(listed(s, |o| &o.triggers_fired_ever)));
+        turn.into_iter().chain(ever).min()
+    };
     // Rule 603.2c: "whenever one or more ...": once for events that happen
     // at the same time; the objects matched by the others join the one
     // waiting to go on the stack ("that many", "one of them").
@@ -328,20 +338,21 @@ fn queue(
         _ => None,
     };
     if group_condition == Some(false) {
-        let removed = s.pending_triggers.len();
+        let waiting = s.pending_triggers.len();
         s.pending_triggers.retain(|p| {
             !(p.source == source && p.ability_identity == identity && p.group == group)
         });
-        if s.pending_triggers.len() < removed
-            && t.limit_each_turn().is_some()
+        let removed = waiting - s.pending_triggers.len();
+        if t.limit_each_turn().is_some()
             && let Some(identity) = &identity
             && let Some(obj) = crate::engine::resolve::source_to_note_on(s, source)
-            && let Some(last) = obj
-                .triggers_fired_this_turn
-                .iter()
-                .rposition(|f| f == identity)
         {
-            obj.triggers_fired_this_turn.remove(last);
+            let fired = &mut obj.triggers_fired_this_turn;
+            for _ in 0..removed {
+                if let Some(last) = fired.iter().rposition(|f| f == identity) {
+                    fired.remove(last);
+                }
+            }
         }
         return;
     }
@@ -364,7 +375,8 @@ fn queue(
             p.event_amount += event_amount;
         }
         if !waiting.is_empty() {
-            join_doublers(s, &waiting, &doubled_by, card_name, cause);
+            let more = join_doublers(s, &waiting, &doubled_by, room(s), card_name, cause);
+            note_triggered(s, source, identity.as_ref(), t, more);
             return;
         }
     }
@@ -391,19 +403,16 @@ fn queue(
             }
         }
         if !waiting.is_empty() {
-            join_doublers(s, &waiting, &doubled_by, card_name, cause);
+            let more = join_doublers(s, &waiting, &doubled_by, room(s), card_name, cause);
+            note_triggered(s, source, identity.as_ref(), t, more);
             return;
         }
     }
-    // Rule 603.2h: "this ability triggers only once [twice] each turn".
-    if t.limit_each_turn()
-        .is_some_and(|limit| listed(s, |o| &o.triggers_fired_this_turn) as u32 >= limit)
-    {
-        return;
-    }
-    // Rule 603.2: "this ability triggers only once": for this object
-    // (a new one may trigger it again, 400.7); recorded once it triggers.
-    if t.once_ever && listed(s, |o| &o.triggers_fired_ever) > 0 {
+    // Rule 603.2: "this ability triggers only once [twice] each turn", and
+    // "this ability triggers only once": for this object (a new one may
+    // trigger it again, 400.7); recorded once it triggers.
+    let room = room(s);
+    if room == Some(0) {
         return;
     }
     // Rule 603.2h: "do this only once each turn": not if it was done.
@@ -471,17 +480,10 @@ fn queue(
     }
     // Rule 603.4: an ability whose intervening "if" was false didn't
     // trigger, so only now has it triggered once (ever, or this turn).
-    if (t.once_ever || t.limit_each_turn().is_some())
-        && let Some(identity) = &identity
-        && let Some(obj) = crate::engine::resolve::source_to_note_on(s, source)
-    {
-        if t.once_ever {
-            obj.triggers_fired_ever.push(identity.clone());
-        }
-        if t.limit_each_turn().is_some() {
-            obj.triggers_fired_this_turn.push(identity.clone());
-        }
-    }
+    // Rule 603.2d: with "triggers an additional time" abilities, that many
+    // more times, as far as its own limit lets it.
+    let additional = room.map_or(doubled_by.len(), |n| doubled_by.len().min(n - 1));
+    note_triggered(s, source, identity.as_ref(), t, additional + 1);
     let modes: Vec<SpellMode> = t
         .modes
         .iter()
@@ -513,6 +515,17 @@ fn queue(
         };
         crate::engine::resolve::players(s, &ctx, r).first().copied()
     });
+    // Rule 400.7e: what the permanent became is found only in a public zone;
+    // elsewhere, "it" is the permanent, as it last existed.
+    let triggering = triggering.map(|t| match t {
+        Target::Object(id)
+            if s.object(id)
+                .is_some_and(|o| matches!(o.zone, Zone::Library(_) | Zone::Hand(_))) =>
+        {
+            Target::Object(s.last_known.get(&id).map_or(id, |was| was.id))
+        }
+        _ => t,
+    });
     // Rules 603.10a / 400.7e: an ability looking back from a permanent that
     // left together with what it triggered on isn't about its own move, so
     // "this" stays the permanent it was.
@@ -527,7 +540,6 @@ fn queue(
                 && cause.is_some_and(|e| !e.objects().contains(&source))
         })
         .map(|was| was.id);
-    let additional = doubled_by.len();
     s.pending_triggers.push(PendingTrigger {
         source_found,
         granted_by: t.granted_by,
@@ -628,15 +640,18 @@ fn announce_triggers(s: &mut GameState, first: usize, cause: Option<&GameEvent>)
 /// Rules 603.2c-d: an event joining the "one or more" abilities waiting
 /// at `waiting` may be the one an "it triggers an additional time" ability
 /// names: each of those (`doubled_by`) that hadn't applied yet does now.
+/// `room`: how many more times it may trigger, if that's limited. Returns
+/// how many more times it did.
 fn join_doublers(
     s: &mut GameState,
     waiting: &[usize],
     doubled_by: &[(ObjectId, u32)],
+    room: Option<usize>,
     card_name: &str,
     cause: Option<&GameEvent>,
-) {
+) -> usize {
     let Some(first) = waiting.first().copied() else {
-        return;
+        return 0;
     };
     let new: Vec<(ObjectId, u32)> = doubled_by
         .iter()
@@ -644,16 +659,41 @@ fn join_doublers(
         .copied()
         .collect();
     if new.is_empty() {
-        return;
+        return 0;
     }
     for i in waiting {
         s.pending_triggers[*i].doubled_by.extend(&new);
     }
     let from = s.pending_triggers.len();
-    for _ in &new {
+    let more = room.map_or(new.len(), |n| new.len().min(n));
+    for _ in 0..more {
         trigger_again(s, first, card_name);
     }
     announce_triggers(s, from, cause);
+    more
+}
+
+/// Records that the ability `t` of `source` triggered `times` times, if its
+/// text limits how often it may.
+fn note_triggered(
+    s: &mut GameState,
+    source: ObjectId,
+    identity: Option<&AbilityIdentity>,
+    t: &TriggeredAbility,
+    times: usize,
+) {
+    if (t.once_ever || t.limit_each_turn().is_some())
+        && let Some(identity) = identity
+        && let Some(obj) = crate::engine::resolve::source_to_note_on(s, source)
+    {
+        let noted = std::iter::repeat_n(identity, times).cloned();
+        if t.once_ever {
+            obj.triggers_fired_ever.extend(noted.clone());
+        }
+        if t.limit_each_turn().is_some() {
+            obj.triggers_fired_this_turn.extend(noted);
+        }
+    }
 }
 
 /// Rule 603.2c: a "whenever one or more ..." trigger (possibly with a

@@ -29,7 +29,6 @@
 //! | [`optional_additional_costs`]: a keyword's optional additional cost (118.8) | `casting::total_cost` | kicker (702.33), offspring (702.175a), buyback (702.27a), splice (702.47a), squad (702.157a) |
 //! | [`declared_costs`], [`pay_declared_costs`], [`declared_costs_cast`]: the parts of a keyword's additional or alternative cost that aren't mana (118.8, 118.9, 601.2b / 601.2h) and what paying them does as the spell becomes cast (601.2i) | `casting::cast_spell` | casualty (702.153), conspire (702.78), offering (702.48a-b), sneak (702.190a), web-slinging (702.188a), beam me up (702.196a-b), gift (702.174a), teamwork (702.194), harmonize (702.180a-b), emerge (702.119c: the sacrifice), offspring (702.175b: which instances were paid) |
 //! | [`declared_cost_reductions`]: a declared cost reduces the total cost once it's determined (601.2f) | `casting::cast_spell` | harmonize (702.180a: the tapped creature's power), emerge (702.119a: the sacrificed creature's mana value), offering (702.48c: the sacrificed permanent's mana cost) |
-//! | [`discarded_instead`]: a keyword's replacement on discarding a card from a hand (614.1a: still a discard) | `zones::discard` | madness (702.35a) |
 //! | [`drawn`]: a keyword's choice made as a card is drawn | `zones::draw_card` | miracle (702.94a) |
 //! | [`check_optional_attack_costs`], [`pay_optional_attack_costs`]: a keyword's optional cost to attack (508.1g), checked with the declaration and paid with the total cost to attack (508.1h-j), and what paying it triggers | `combat::declare_attackers` | enlist (702.154a-d), exert (701.43d: its linked "when you do" ability triggers on `GameEvent::Exerted`) |
 //! | [`left_battlefield`]: a designation tied to a permanent ends when it leaves | `zones::move_object`, `zones::remove_object` | prepare (723.3c) |
@@ -571,18 +570,6 @@ pub(crate) fn land_play_permission(s: &GameState, player: PlayerId, card: &GameO
     mayhem::land_play_permission(s, player, card) || adventure::land_play_permission(player, card)
 }
 
-/// Extension point: `player` discards `card` from their hand, and a
-/// keyword puts it somewhere other than their graveyard (rule 614.1a; it's
-/// still discarded): `Some` with the object it became (or `None` if it
-/// went nowhere), `None` when no keyword applies.
-pub(crate) fn discarded_instead(
-    s: &mut GameState,
-    player: PlayerId,
-    card: ObjectId,
-) -> Option<Option<ObjectId>> {
-    madness::discard_into_exile(s, player, card)
-}
-
 /// Extension point: `card` just became cast (rule 601.2i).
 pub(crate) fn became_cast(s: &mut GameState, card: ObjectId) {
     prepare::unprepare_on_cast(s, card);
@@ -851,7 +838,7 @@ pub(crate) fn spell_resolution_instructions(
     card: &CardDefinition,
     controller: PlayerId,
 ) -> Vec<crate::effect::Effect> {
-    let mut out = paradigm::instructions_after(s, card, controller);
+    let mut out = paradigm::instructions_after(s, spell, card, controller);
     out.extend(epic::instructions_after(spell, card));
     out.extend(cipher::instructions_after(s, spell, card));
     out

@@ -841,3 +841,23 @@ fn unhallowed_pact_returns_the_creature_under_your_control() {
     assert!(s.find_on_battlefield(P0, &GRIZZLY_BEARS).is_some());
     assert!(s.find_on_battlefield(P1, &GRIZZLY_BEARS).is_none());
 }
+
+/// Dread Slaver: a melded permanent it damaged is two cards once it dies
+/// (731.3c): both return.
+#[test]
+fn dread_slaver_returns_both_cards_of_a_melded_creature() {
+    let (s, melded) = with_hanweir_melded(
+        Scenario::new()
+            .battlefield(P1, &[DREAD_SLAVER])
+            .attached(P1, &DARKSTEEL_PLATE, P1, &DREAD_SLAVER)
+            .attached(P1, &VULSHOK_MORNINGSTAR, P1, &DREAD_SLAVER)
+            .hand(P0, &[PREY_UPON]),
+    );
+    let slaver = bf(&s, P1, &DREAD_SLAVER);
+    let on = vec![Target::Object(melded), Target::Object(slaver)];
+    let s = resolve_stack(&play(&s, P0, &PREY_UPON, on));
+    for card in [HANWEIR_GARRISON, HANWEIR_BATTLEMENTS] {
+        let id = bf(&s, P1, &card);
+        assert!(s.characteristics_arc(id).unwrap().has_subtype("Zombie"));
+    }
+}

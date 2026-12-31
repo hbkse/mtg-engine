@@ -530,6 +530,8 @@ replacement-label-loyalty = { $card }'s loyalty
 replacement-label-intrinsic-counters = { $card }'s { $counter } counters
 replacement-label-played-enters-tapped = "each land played this way enters tapped"
 replacement-label-finality-counter = finality counter
+# $cost: the costs of one of the card's madness abilities.
+replacement-label-madness = madness { $cost }
 replacement-label-enters-under-control = "enters under { $player }'s control instead"
 
 # The event replacement effects would modify, as a choice of their order
@@ -545,6 +547,7 @@ replacement-event-would-enter = { $card } would enter the battlefield
 replacement-event-destroyed = { $card } would be destroyed
 replacement-event-untap = { $card } would untap
 replacement-event-countered = { $card } would be countered
+replacement-event-discarded = { $card } is discarded
 replacement-event-draw = { $player } draws a card
 replacement-event-draws = { $player } draws { $count } cards
 replacement-event-learn = { $player } learns

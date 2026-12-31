@@ -1639,3 +1639,27 @@ fn heart_shaped_herb_a_sacrificed_token_doesnt_return_but_crowns_you() {
     assert_eq!(s.permanents_controlled_by(P0).len(), 0);
     assert_eq!(s.monarch, Some(P0));
 }
+
+/// Molecule Man gives a card with miracle of its own another miracle
+/// ability: its owner reveals it for either.
+#[test]
+fn molecule_man_and_a_card_with_miracle_of_its_own() {
+    let s = Scenario::new()
+        .turn(3)
+        .step(Step::Upkeep)
+        .battlefield(P0, &[MOLECULE_MAN])
+        .library(P0, &[TERMINUS])
+        .unknown_library(P0, 5)
+        .unknown_library(P1, 5)
+        .build();
+    let s = advance_until(&s, |s| s.pending.is_some() || s.turn.step == Step::Draw);
+    // With no mana, only Molecule Man's {0} can be paid: decline the other.
+    let mut s = s;
+    let mut asked = 0;
+    while matches!(s.pending, Some(Decision::Miracle { .. })) {
+        asked += 1;
+        s = option(&s, P0, 1);
+    }
+    assert_eq!(asked, 2);
+    assert_eq!(s.stack.len(), 2);
+}

@@ -4,7 +4,7 @@ use crate::token_ids;
 use mtg_engine_core::ability::{Ability, Trigger};
 use mtg_engine_core::card::CardDefinition;
 use mtg_engine_core::effect::{Effect, PlayerRef};
-use mtg_engine_core::target::{ObjectFilter, Predicate};
+use mtg_engine_core::target::ObjectFilter;
 
 // Kemba, Kha Regent: At the beginning of your upkeep, create a 2/2 white Cat creature token for each Equipment attached to Kemba.
 pub fn card() -> CardDefinition {
@@ -27,7 +27,7 @@ pub fn card() -> CardDefinition {
                 count(
                     ObjectFilter::permanent()
                         .subtype("Equipment")
-                        .with(Predicate::AttachedTo(Box::new(ObjectFilter::attached_self()))),
+                        .attached_to_this(),
                 ),
             ),
         )

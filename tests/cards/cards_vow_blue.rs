@@ -1666,3 +1666,24 @@ fn soulcipher_board_ignores_tokens() {
     assert!(s.object(token).is_none(), "it died");
     assert!(s.stack.is_empty() && s.pending.is_none());
 }
+
+/// Biolume Egg, sacrificed with Wheel of Sun and Moon on its owner: it's in
+/// the library, so nothing returns (400.7e).
+#[test]
+fn biolume_egg_in_the_library_does_not_return() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[BIOLUME_EGG_BIOLUME_SERPENT, CARRION_FEEDER])
+        .hand(P0, &[WHEEL_OF_SUN_AND_MOON])
+        .unknown_library(P0, 5)
+        .build();
+    let serpent = |s: &GameState| {
+        let feeder = bf(s, P0, &CARRION_FEEDER);
+        let i = ability_index(s, feeder, "Sacrifice a creature");
+        let egg = sacrificing(bf(s, P0, &BIOLUME_EGG_BIOLUME_SERPENT));
+        let s = resolve_stack(&activate(s, P0, feeder, i, vec![], egg).unwrap());
+        through_end_step(&s).find_on_battlefield(P0, &BIOLUME_EGG_BIOLUME_SERPENT)
+    };
+    assert!(serpent(&s).is_some());
+    let s = play(&s, P0, &WHEEL_OF_SUN_AND_MOON, vec![Target::Player(P0)]);
+    assert!(serpent(&s).is_none());
+}

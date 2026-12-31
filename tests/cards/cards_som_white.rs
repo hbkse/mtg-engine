@@ -1172,3 +1172,23 @@ fn tempered_steel_leaving_makes_marked_damage_lethal() {
     ));
     assert!(s.find_on_battlefield(P0, &ORNITHOPTER).is_none(), "3 >= 2");
 }
+
+/// Kemba, gone before her ability resolves: the Equipment attached to her
+/// as she last existed (608.2h).
+#[test]
+fn kemba_kha_regent_counts_the_equipment_she_had() {
+    let s = at_upkeep_of(
+        Scenario::new()
+            .battlefield(P0, &[KEMBA_KHA_REGENT, CARRION_FEEDER])
+            .attached(P0, &BONE_SAW, P0, &KEMBA_KHA_REGENT)
+            .attached(P0, &LEONIN_SCIMITAR, P0, &KEMBA_KHA_REGENT),
+        P0,
+    );
+    assert_eq!(s.stack.len(), 1);
+    let (kemba, feeder) = (bf(&s, P0, &KEMBA_KHA_REGENT), bf(&s, P0, &CARRION_FEEDER));
+    let i = ability_index(&s, feeder, "Sacrifice a creature");
+    let s = activate(&s, P0, feeder, i, vec![], sacrificing(kemba)).unwrap();
+    let s = resolve_stack(&s);
+    let cats = s.permanents().filter(|o| o.card.name == "Cat Token");
+    assert_eq!(cats.count(), 2);
+}

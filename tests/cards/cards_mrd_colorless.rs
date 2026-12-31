@@ -662,3 +662,25 @@ fn jinxed_choker_offers_to_remove_a_counter_it_has() {
     let s = option(&using(&s), P0, 1);
     assert_eq!(s.object(choker).unwrap().counter(&charge), 0);
 }
+
+/// Scythe of the Wretched returns both cards of a melded creature it
+/// damaged (731.3c) and is attached to the one that's a creature.
+#[test]
+fn scythe_of_the_wretched_on_a_melded_creature() {
+    let (s, melded) = with_hanweir_melded(
+        Scenario::new()
+            .battlefield(P1, &[PRODIGAL_SORCERER])
+            .attached(P1, &SCYTHE_OF_THE_WRETCHED, P1, &PRODIGAL_SORCERER)
+            .hand(P0, &[MURDER]),
+    );
+    let tim = bf(&s, P1, &PRODIGAL_SORCERER);
+    let s = act(&s, GameAction::pass(P0));
+    let i = ability_index(&s, tim, "1 damage");
+    let on = vec![Target::Object(melded)];
+    let s = resolve_top(&activate(&s, P1, tim, i, on.clone(), Payment::default()).unwrap());
+    let s = resolve_stack(&play(&s, P0, &MURDER, on));
+    let garrison = bf(&s, P1, &HANWEIR_GARRISON);
+    assert!(s.find_on_battlefield(P1, &HANWEIR_BATTLEMENTS).is_some());
+    let scythe = s.object(bf(&s, P1, &SCYTHE_OF_THE_WRETCHED)).unwrap();
+    assert_eq!(scythe.attached_to, Some(garrison));
+}

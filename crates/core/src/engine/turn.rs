@@ -1669,15 +1669,18 @@ fn finish_cleanup(s: &mut GameState) -> Flow {
     crate::mechanics::turn_ended(s, ap, turn);
     // Rule 603.7b: delayed triggers "this turn" that didn't trigger expire,
     // and "until the end of your next turn" ones in that turn's cleanup
-    // (514.2, 611.2a).
+    // (514.2, 611.2a). So do those of a step of a player's next turn that
+    // was skipped (500.11, 725.1): only that turn's step was meant.
     s.delayed_triggers.retain(|d| {
-        !d.this_turn
-            && !(d.controller == ap
-                && turn > d.created_turn
-                && matches!(
-                    d.at,
-                    crate::state::DelayedAt::WheneverUntilEndOfYourNextTurn(_)
-                ))
+        use crate::state::DelayedAt;
+        let next_turn_of = match &d.at {
+            DelayedAt::WheneverUntilEndOfYourNextTurn(_)
+            | DelayedAt::EndStepOfYourNextTurn
+            | DelayedAt::StepOfYourNextTurn(_) => Some(d.controller),
+            DelayedAt::StepOfNextTurnOf(_, crate::effect::PlayerRef::Specific(p)) => Some(*p),
+            _ => None,
+        };
+        !d.this_turn && !(next_turn_of == Some(ap) && turn > d.created_turn)
     });
     // Rule 116.2c: "until end of turn, you may pay ..." ends.
     // One that stops a delayed triggered ability lasts as long as it

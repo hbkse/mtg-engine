@@ -720,3 +720,18 @@ fn swift_warkite_borrows_a_creature_for_a_turn() {
         "returned to hand"
     );
 }
+
+/// Dragonlord Kolaghan: a face-down creature spell has no name, so it has
+/// the same name as nothing (201.2c, 708.2a).
+#[test]
+fn dragonlord_kolaghan_ignores_a_face_down_spell() {
+    let s = plenty(Scenario::new().active_player(P1), P1)
+        .battlefield(P0, &[DRAGONLORD_KOLAGHAN])
+        .hand(P1, &[WILLBENDER, GRIZZLY_BEARS])
+        .graveyard(P1, &[WILLBENDER, GRIZZLY_BEARS])
+        .build();
+    let (down, _) = play_face_down(&s, P1, &WILLBENDER);
+    assert_eq!(down.player(P1).life, 20);
+    let s = resolve_stack(&cast(&s, P1, &GRIZZLY_BEARS, vec![], Payment::from_pool()));
+    assert_eq!(s.player(P1).life, 10);
+}

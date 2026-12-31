@@ -624,3 +624,30 @@ fn unwilling_recruit_can_target_your_own_creature() {
     ));
     assert!(!s.object(g).unwrap().tapped);
 }
+
+/// Hatchet Bully's counter is put on as a cost, which Doubling Season
+/// ("if an effect would put") doesn't double, unless Vorinclex's effect has
+/// already made it two (614.16).
+#[test]
+fn hatchet_bully_counter_is_doubled_by_doubling_season_only_after_an_effect() {
+    for (vorinclex, toughness) in [(false, 5), (true, 2)] {
+        let mut s = plenty(Scenario::new(), P0).battlefield(P0, &[HATCHET_BULLY, DOUBLING_SEASON]);
+        s = match vorinclex {
+            true => s.battlefield(P0, &[VORINCLEX_MONSTROUS_RAIDER]),
+            false => s.battlefield(P0, &[COLOSSAL_DREADMAW]),
+        };
+        let s = s.build();
+        let on = match vorinclex {
+            true => bf(&s, P0, &VORINCLEX_MONSTROUS_RAIDER),
+            false => bf(&s, P0, &COLOSSAL_DREADMAW),
+        };
+        let bully = bf(&s, P0, &HATCHET_BULLY);
+        let i = ability_index(&s, bully, "deals 2 damage");
+        let payment = Payment {
+            additional: vec![AdditionalCost::Blight(on)],
+            ..Payment::from_pool()
+        };
+        let s = activate(&s, P0, bully, i, vec![Target::Player(P1)], payment).unwrap();
+        assert_eq!(pt(&s, on), (toughness, toughness));
+    }
+}

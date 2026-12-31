@@ -94,3 +94,22 @@ fn treefolk_mystic_strips_the_other_creature() {
     assert!(s.find_in_graveyard(P1, &UNHOLY_STRENGTH).is_some());
     on(&s, P0, &HOLY_STRENGTH);
 }
+
+/// Echo on a creature, a token copy of it (Double Major) and Phantasmal
+/// Image as another copy: each came under its controller's control, so each
+/// is to be paid for.
+#[test]
+fn deranged_hermit_and_its_copies_each_have_echo() {
+    let s = plenty(Scenario::new(), P0)
+        .hand(P0, &[DERANGED_HERMIT, DOUBLE_MAJOR, PHANTASMAL_IMAGE])
+        .unknown_library(P0, 5)
+        .unknown_library(P1, 5)
+        .build();
+    let s = cast(&s, P0, &DERANGED_HERMIT, vec![], Payment::from_pool());
+    let spell = vec![Target::Object(spell_at(&s, 0))];
+    let s = resolve_stack(&play(&s, P0, &DOUBLE_MAJOR, spell));
+    let s = play(&s, P0, &PHANTASMAL_IMAGE, vec![]);
+    let s = resolve_stack(&choose(&s, P0, vec![bf(&s, P0, &DERANGED_HERMIT)]));
+    let s = to_next_turn(&to_next_turn(&s));
+    assert_eq!((s.turn.active_player, s.stack.len()), (P0, 3));
+}

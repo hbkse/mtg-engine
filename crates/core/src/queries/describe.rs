@@ -2813,6 +2813,7 @@ pub fn describe_effect(e: &Effect) -> String {
         // The name is the state's to say (`describe_card_option`).
         Effect::CastCopyOfCard { .. }
         | Effect::CastCopyOfCardNotYetChosen { .. }
+        | Effect::CastCopyInExile(_)
         | Effect::CastCopyOfNotedCard => tr!("effect-copy-a-card"),
         // Rule 608.2d: "choose left or right".
         Effect::ChooseDirection => tr!("effect-choose-direction"),
@@ -3132,6 +3133,7 @@ pub fn describe_effect(e: &Effect) -> String {
         }
         Effect::ProduceMana { mana, .. } => tr!("effect-add", mana = describe_mana(mana)),
         // Rule 106.4: "[player] adds ...".
+        Effect::OneByOne { doing, .. } => describe_effect(doing),
         Effect::ForEachPlayer { players, effect }
             if matches!(**effect, Effect::ProduceMana { .. }) =>
         {

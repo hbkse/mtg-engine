@@ -10,8 +10,8 @@
 //!   ability may grant it to cards in a hand (layer 6), so the card's
 //!   current abilities count.
 //! - Rule 702.35a, the static part: a replacement on the discard, through
-//!   the extension point `mechanics::discarded_instead`
-//!   ([`discard_into_exile`]): the card is still discarded (the discard
+//!   `zones::discard` ([`abilities`], [`discard_into_exile`]); with several
+//!   madness abilities, the player chooses which exiles it (616.1): the card is still discarded (the discard
 //!   event fires, with the exiled card), but it goes to exile.
 //! - The trigger (603.2, 603.3a: controlled by the card's owner, who
 //!   controlled it as it was exiled): `Effect::CastIfAble` with the madness
@@ -21,15 +21,15 @@
 //!   doesn't matter), then the card, if it's still that exiled card
 //!   (400.7), is put into its owner's graveyard. The cost rides on the
 //!   trigger.
-//! - The discard event names the exiled card. (Finding that card
-//!   again once the trigger put it into a graveyard, is in
-//!   `rules/SKIPPED.md`: no card refers to a discarded card that late.)
+//! - The discard event names the exiled card, then the card it becomes when
+//!   the trigger puts it into the graveyard ([`left_exile`], 702.35c).
 
 use crate::ability::{Ability, Cost, KeywordCost};
 use crate::action::AlternativeCost;
 use crate::card::CardDefinition;
 use crate::effect::{Effect, Objects, OfferedCost, PlayerRef};
 use crate::engine::zones;
+use crate::event::GameEvent;
 use crate::i18n::msg;
 use crate::ids::{ObjectId, PlayerId};
 use crate::mana::ManaCost;
@@ -63,45 +63,72 @@ impl CardDefinition {
     }
 }
 
-/// Rule 702.35a: `player` discards `card` from their hand; if it has
-/// madness, it's exiled instead of put into their graveyard and its
-/// trigger is queued. Returns the exiled card, or `None` when madness
-/// doesn't apply.
-pub(crate) fn discard_into_exile(
-    s: &mut GameState,
-    player: PlayerId,
-    card: ObjectId,
-) -> Option<Option<ObjectId>> {
-    let obj = s.object(card)?;
-    if obj.zone != Zone::Hand(player) {
-        return None;
-    }
-    let owner = obj.owner;
-    let abilities = s.ability_list(card);
-    let mut abilities = abilities
-        .iter()
-        .skip_while(|a| !matches!(a, Ability::Madness(_)));
-    let Some(Ability::Madness(cost)) = abilities.next() else {
+/// The costs of the madness ability at `index` among `abilities`: its cost,
+/// and its parts that aren't mana, up to any other instance's.
+fn costs(abilities: &[Ability], index: usize) -> Option<(&KeywordCost, Vec<Cost>)> {
+    let Some(Ability::Madness(cost)) = abilities.get(index) else {
         return None;
     };
-    // The rest of that madness cost, up to any other instance's.
-    let other: Vec<Cost> = abilities
+    let other = abilities[index + 1..]
+        .iter()
         .take_while(|a| !matches!(a, Ability::Madness(_)))
         .filter_map(|a| match a {
             Ability::MadnessAdditionalCost(c) => Some(c.clone()),
             _ => None,
         })
         .collect();
+    Some((cost, other))
+}
+
+/// What a card may be cast for with this madness cost, in words: "{1}{R}", or
+/// "{3} or {W}" for its halves or faces. Empty for a cost that can't be paid
+/// (118.6).
+fn in_words(mana: &[ManaCost], other: &[Cost]) -> String {
+    let each: Vec<String> = mana
+        .iter()
+        .map(|c| {
+            let costs: Vec<Cost> = std::iter::once(Cost::Mana(c.clone()))
+                .chain(other.iter().cloned())
+                .collect();
+            crate::queries::describe::costs_list(&costs)
+        })
+        .collect();
+    crate::queries::describe::or_list(&each)
+}
+
+/// Rule 702.35a: the madness abilities of `card` in `player`'s hand, each by
+/// its position among the card's abilities and its costs in words.
+pub(crate) fn abilities(s: &GameState, player: PlayerId, card: ObjectId) -> Vec<(usize, String)> {
+    if s.object(card).map(|o| o.zone) != Some(Zone::Hand(player)) {
+        return vec![];
+    }
+    let abilities = s.ability_list(card);
+    (0..abilities.len())
+        .filter_map(|i| {
+            let (cost, other) = costs(&abilities, i)?;
+            let mana = super::miracle::costs_by_face(s, card, cost);
+            Some((i, in_words(&mana, &other)))
+        })
+        .collect()
+}
+
+/// Rule 702.35a: `card`, discarded from its owner's hand, is exiled instead
+/// of put into their graveyard by the madness ability at `index` among its
+/// abilities, whose trigger is queued. Returns the exiled card.
+pub(crate) fn discard_into_exile(
+    s: &mut GameState,
+    card: ObjectId,
+    index: usize,
+) -> Option<ObjectId> {
+    let owner = s.object(card)?.owner;
+    let abilities = s.ability_list(card);
+    let (cost, other) = costs(&abilities, index)?;
+    let cost = cost.clone();
     // Rule 118.6: a cost equal to the mana cost of a card with none can't
     // be paid; the card is still exiled, and its trigger only puts it into
     // the graveyard.
-    let cost = cost.for_card(&obj.card);
-    let cost_words = cost.as_ref().map_or_else(String::new, |c| {
-        let costs: Vec<Cost> = std::iter::once(Cost::Mana(c.clone()))
-            .chain(other.iter().cloned())
-            .collect();
-        crate::queries::describe::costs_list(&costs)
-    });
+    let mana = super::miracle::costs_by_face(s, card, &cost);
+    let cost_words = in_words(&mana, &other);
     let name = s.name_of(card);
     s.log(msg!(
         "log-madness-exile",
@@ -111,8 +138,10 @@ pub(crate) fn discard_into_exile(
     let exiled = zones::move_object(s, card, Zone::Exile);
     // "When this card is exiled this way".
     if let Some(id) = exiled
-        && s.object(id).is_some_and(|o| o.zone == Zone::Exile)
+        && let Some(o) = s.object_mut(id)
+        && o.zone == Zone::Exile
     {
+        o.exiled_by_madness = true;
         s.pending_triggers.push(PendingTrigger {
             doubled_by: vec![],
             source_found: None,
@@ -123,8 +152,8 @@ pub(crate) fn discard_into_exile(
             source_name: name,
             targets: vec![],
             effect: Effect::seq(
-                cost.iter()
-                    .map(|cost| Effect::CastIfAble {
+                mana.first()
+                    .map(|first| Effect::CastIfAble {
 less: 0,
                         what: Objects::This,
                         player: PlayerRef::Controller,
@@ -132,8 +161,11 @@ less: 0,
                         optional: true,
                         exiled_instead_of_graveyard: false,
                         cost: Some(OfferedCost {
-                            other: other.clone(),
-                            ..OfferedCost::keyword(AlternativeCost::Madness, cost.clone())
+                            other,
+                            // Rules 709.3a / 712.11b: "equal to its mana
+                            // cost", of the half or face that is cast.
+                            by_face: Some(cost).filter(|c| !matches!(c, KeywordCost::Mana(_))),
+                            ..OfferedCost::keyword(AlternativeCost::Madness, first.clone())
                         }),
                         any_mana: false,
                         transformed: false,
@@ -141,6 +173,7 @@ less: 0,
                         spell_max_mana_value: None,
                         spells: None,
                     })
+                    .into_iter()
                     // "If that player doesn't, they put this card into their
                     // graveyard": only the card still exiled this way (400.7).
                     .chain(std::iter::once(Effect::PutIntoGraveyard(Objects::Matching(
@@ -183,5 +216,33 @@ less: 0,
             granted_by: None,
         });
     }
-    Some(exiled)
+    exiled
+}
+
+/// Rules 400.7k / 702.35c: the card madness exiled as `was` left exile, to
+/// `to`, without being cast: what refers to the discarded card finds it in
+/// the public zone it was moved to.
+pub(crate) fn left_exile(s: &mut GameState, was: ObjectId, now: ObjectId, to: Zone) {
+    if matches!(to, Zone::Stack | Zone::Hand(_) | Zone::Library(_)) {
+        return;
+    }
+    for e in s.history.this_turn.events_mut() {
+        if let GameEvent::Discarded { card, .. } | GameEvent::Cycled { card, .. } = e
+            && *card == was
+        {
+            *card = now;
+        }
+    }
+    for entry in &mut s.stack {
+        entry.roles.replace(was, now);
+    }
+    for t in &mut s.pending_triggers {
+        if t.triggering == Some(Target::Object(was)) {
+            t.triggering = Some(Target::Object(now));
+        }
+        t.outer_roles.replace(was, now);
+    }
+    for d in &mut s.delayed_triggers {
+        d.outer_roles.replace(was, now);
+    }
 }

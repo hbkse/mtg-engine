@@ -1500,6 +1500,9 @@ fn copy_spell(
         // additional and alternative costs.
         obj.costs_paid = original.costs_paid.clone();
         obj.alternative_cost_paid = original.alternative_cost_paid;
+        // Rule 702.190b: its sneak cost was paid too, by returning the same
+        // creature.
+        obj.enters_attacking = original.enters_attacking;
         obj.chosen_creature_type = original.chosen_creature_type.clone();
         // Rule 702.103c: a copy of a bestowed Aura spell is bestowed.
         obj.bestowed = original.bestowed;
@@ -1927,13 +1930,14 @@ pub(crate) fn doubled_counters(
     count: u32,
     from: CountersFrom,
 ) -> u32 {
-    let mut count = count;
+    // Rule 614.16: counters another replacement effect puts are an effect's.
+    let mut event = (count, from);
     crate::engine::replacement::apply_all(
         s,
-        &mut count,
+        &mut event,
         controller,
         on,
-        |s, count| {
+        |s, (count, _)| {
             let name = match on {
                 crate::target::Target::Object(id) => s.name_arg(id),
                 crate::target::Target::Player(p) => s.player_arg(p),
@@ -1946,7 +1950,7 @@ pub(crate) fn doubled_counters(
                 target = name
             )
         },
-        |s, count| {
+        |s, (count, from)| {
             if *count == 0 {
                 return vec![];
             }
@@ -1970,7 +1974,7 @@ pub(crate) fn doubled_counters(
                         | Instead::Plus(_)
                         | Instead::Exactly { .. }),
                 } if kind.as_ref().is_none_or(|k| k == counter)
-                    && (!by_effect || from == CountersFrom::Effect)
+                    && (!by_effect || *from == CountersFrom::Effect)
                     && GameState::who_ok(putter, by, src.controller)
                     && match on {
                         crate::target::Target::Object(id) => targets::object_matches(
@@ -2002,8 +2006,9 @@ pub(crate) fn doubled_counters(
             })
             .collect()
         },
-        |s, count, (instead, controller, source)| {
+        |s, (count, from), (instead, controller, source)| {
             *count = modified_counter_count(*count, &instead);
+            *from = CountersFrom::Effect;
             // Rule 614.1a: "instead [that many], and [effect]": the effect
             // is part of what replaces the event, followed for the
             // replacement's controller ("you can't get additional poison
@@ -2021,7 +2026,7 @@ pub(crate) fn doubled_counters(
             }
         },
     );
-    count
+    event.0
 }
 
 /// Rule 614.1a: the number of counters (or cards milled) a "twice that
@@ -5997,6 +6002,15 @@ pub(super) fn step(
                 // chooses as it enters (303.4g: with none, it stays).
                 let among = match attached_to {
                     Some(Objects::Matching(f)) if is_aura => Some(ctx.capture(s, f)),
+                    // The cards of a melded creature (712.21) or the like:
+                    // one of them that it can enchant.
+                    Some(o) if is_aura => {
+                        let they = object_ids(s, ctx, o);
+                        (they.len() > 1).then(|| {
+                            ObjectFilter::in_zone(crate::target::FilterZone::Any)
+                                .with(crate::target::Predicate::ObjectIn(they))
+                        })
+                    }
                     _ => None,
                 };
                 let host = attached_to
@@ -6006,6 +6020,7 @@ pub(super) fn step(
                 // Rules 303.4f / 707.6: nor is it chosen for a card that
                 // becomes a copy of an Aura as it enters.
                 let enchanting = match attached_to {
+                    _ if among.is_some() => among.clone(),
                     Some(Objects::Matching(f)) => Some(ctx.capture(s, f)),
                     Some(_) if !is_aura => {
                         let there = crate::target::Predicate::ObjectIn(host.into_iter().collect());
@@ -8682,10 +8697,12 @@ pub(super) fn step(
                 ctx.source,
                 ctx.ability_index,
             );
-            if let Some(to) = object_ids(s, ctx, to).first().copied() {
-                for what in object_ids(s, ctx, what) {
-                    attached += attach(s, what, to, as_creature) as i32;
-                }
+            // Rule 731.3c: "attach this to that creature" of the cards a
+            // melded or merged permanent became: to one it can be attached
+            // to (301.5c).
+            let to = object_ids(s, ctx, to);
+            for what in object_ids(s, ctx, what) {
+                attached += to.iter().any(|to| attach(s, what, *to, as_creature)) as i32;
             }
             ctx.last_count = Some(attached);
         }
@@ -11589,8 +11606,9 @@ pub(super) fn step(
                 }
             }
         }
+        // Rule 731.3c: each card of a melded or merged permanent.
         Effect::EntersWith { what, changes } => {
-            for id in object_ids(s, ctx, what) {
+            for id in cards_to_move(s, ctx, what) {
                 s.entering_with.push((id, changes.clone()));
             }
         }
@@ -12895,6 +12913,55 @@ pub(super) fn step(
                     .collect(),
             ));
         }
+        Effect::OneByOne {
+            what,
+            doing,
+            chosen,
+        } => {
+            let mut left = object_ids(s, ctx, what);
+            let among = |left: Vec<ObjectId>| {
+                ObjectFilter::in_zone(crate::target::FilterZone::Any)
+                    .with(crate::target::Predicate::ObjectIn(left))
+            };
+            let next = |left: Vec<ObjectId>, chosen: bool| Effect::OneByOne {
+                what: Objects::Matching(among(left)),
+                doing: doing.clone(),
+                chosen,
+            };
+            if left.len() > 1 && !*chosen {
+                queue.push_front(next(left.clone(), true));
+                queue.push_front(Effect::choose_objects(
+                    PlayerRef::Controller,
+                    among(left),
+                    1,
+                ));
+                return Progress::Continue;
+            }
+            if !*chosen {
+                ctx.last_chosen = left.clone();
+            }
+            let Some(now) = ctx.last_chosen.first().copied() else {
+                return Progress::Continue;
+            };
+            left.retain(|id| *id != now);
+            if !left.is_empty() {
+                queue.push_front(next(left, false));
+            }
+            queue.push_front(crate::name::one_pass(doing));
+        }
+        Effect::CastCopyInExile(spell) => {
+            let caster = ctx.performer.unwrap_or(ctx.controller);
+            let Some(id) = object_ids(s, ctx, spell).first().copied() else {
+                return Progress::Continue;
+            };
+            let Some(original) = (s.object(id)).or_else(|| s.last_known.get(&id).map(|o| &**o))
+            else {
+                return Progress::Continue;
+            };
+            let card = original.copiable_values();
+            let copy = new_copy_to_cast(s, card, caster, Zone::Exile);
+            return may_cast_copy(s, ctx, copy, caster, true, 0);
+        }
         // Rule 707.13.
         Effect::CastCopyOfNotedCard => {
             let noted = s
@@ -13088,7 +13155,8 @@ pub(super) fn step(
             until,
             with_source,
         } => {
-            // Rule 701.13a: one card at a time from the top.
+            // Rule 701.13a: one card at a time from the top, each an event
+            // of its own (603.2c).
             let mut exiled = vec![];
             use crate::effect::ExileUntil;
             for p in players(s, ctx, *player) {
@@ -13108,6 +13176,9 @@ pub(super) fn step(
                 let filter = filter.map(|f| ctx.capture(s, f));
                 let mut total = 0;
                 while let Some(top) = s.player(p).library.first().copied() {
+                    if !exiled.is_empty() {
+                        crate::engine::history::new_group(s);
+                    }
                     let Some(new) = zones::move_object(s, top, Zone::Exile) else {
                         break;
                     };

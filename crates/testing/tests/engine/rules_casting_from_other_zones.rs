@@ -2770,12 +2770,10 @@ fn crypt_door() -> CardDefinition {
                         condition: None,
                     }),
                 ))),
-                Ability::Static(StaticAbility::PlayedThisWayEntersAs(
-                    CharacteristicChanges {
-                        add_subtypes: vec!["Vampire".into()],
-                        ..Default::default()
-                    },
-                )),
+                Ability::Static(StaticAbility::PlayedThisWayIs(CharacteristicChanges {
+                    add_subtypes: vec!["Vampire".into()],
+                    ..Default::default()
+                })),
             ]),
         ),
     )

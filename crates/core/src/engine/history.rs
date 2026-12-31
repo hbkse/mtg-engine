@@ -544,7 +544,12 @@ pub(crate) fn count_with(
         usize::from(if as_source {
             !found.is_empty() && e.source() == Some(object)
         } else {
-            found.contains(&Some(object)) || (found == [None] && e.is_about(object))
+            found.contains(&Some(object))
+                || (found == [None] && e.is_about(object))
+                || found
+                    .iter()
+                    .flatten()
+                    .any(|known| crate::mechanics::meld::cards_of_one_permanent(s, object, *known))
         })
     })
 }

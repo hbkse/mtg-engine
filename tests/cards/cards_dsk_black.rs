@@ -2287,3 +2287,14 @@ fn overlord_of_the_balemurk_mills_when_it_attacks() {
     assert_eq!(s.player(P0).graveyard.len(), 4);
     assert!(s.player(P0).hand.is_empty());
 }
+
+/// Come Back Wrong on a melded creature: only its creature card returns.
+#[test]
+fn come_back_wrong_returns_the_creature_card_of_a_melded_creature() {
+    let (s, melded) = with_hanweir_melded(Scenario::new().hand(P0, &[COME_BACK_WRONG]));
+    let s = play(&s, P0, &COME_BACK_WRONG, vec![Target::Object(melded)]);
+    assert!(s.find_on_battlefield(P0, &HANWEIR_GARRISON).is_some());
+    assert!(s.find_in_graveyard(P0, &HANWEIR_BATTLEMENTS).is_some());
+    let s = through_end_step(&s);
+    assert!(s.find_on_battlefield(P0, &HANWEIR_GARRISON).is_none());
+}

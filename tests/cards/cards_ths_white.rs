@@ -819,3 +819,37 @@ fn hundred_handed_one_second_monstrosity_adds_no_counters() {
     let s = resolve_top(&activate(&s, P0, giant, i, vec![], Payment::from_pool()).unwrap());
     assert_eq!(plus_counters(&s, giant), 3);
 }
+
+/// Gift of Immortality on a melded creature: both cards return (731.3c), and
+/// the Aura on the one it can enchant.
+#[test]
+fn gift_of_immortality_on_a_melded_creature() {
+    let (s, melded) = with_hanweir_melded(Scenario::new().hand(P0, &[GIFT_OF_IMMORTALITY, MURDER]));
+    let on = vec![Target::Object(melded)];
+    let s = play(&s, P0, &GIFT_OF_IMMORTALITY, on.clone());
+    let s = resolve_stack(&play(&s, P0, &MURDER, on));
+    assert!(s.find_on_battlefield(P0, &HANWEIR_BATTLEMENTS).is_some());
+    let garrison = bf(&s, P0, &HANWEIR_GARRISON);
+    let s = through_end_step(&s);
+    let gift = s.object(bf(&s, P0, &GIFT_OF_IMMORTALITY)).unwrap();
+    assert_eq!(gift.attached_to, Some(garrison));
+}
+
+/// A bestowed Aura whose creature dies is a creature at once (702.103f):
+/// Crusader of Odric, 3/3 and dealt 2 damage, still counts three creatures
+/// as the two others it was counting die.
+#[test]
+fn bestowed_auras_are_creatures_as_soon_as_their_creature_is_gone() {
+    let mut s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[CRUSADER_OF_ODRIC, MEMNITE, MEMNITE])
+        .hand(P0, &[HOPEFUL_EIDOLON, HOPEFUL_EIDOLON, PYROCLASM])
+        .build();
+    for memnite in s.find_all_on_battlefield(P0, &MEMNITE) {
+        s = cast_bestowed(&s, P0, &HOPEFUL_EIDOLON, memnite);
+    }
+    let crusader = bf(&s, P0, &CRUSADER_OF_ODRIC);
+    assert_eq!(pt(&s, crusader), (3, 3));
+    let s = play(&s, P0, &PYROCLASM, vec![]);
+    assert!(s.find_on_battlefield(P0, &MEMNITE).is_none());
+    assert_eq!(pt(&s, crusader), (3, 3));
+}

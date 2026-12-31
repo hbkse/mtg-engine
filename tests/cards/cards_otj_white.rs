@@ -2016,3 +2016,28 @@ fn one_last_job_with_no_creature_to_attach_to() {
         "the Equipment enters"
     );
 }
+
+/// Dust Animus with Vorinclex and Winding Constrictor: each kind of counter
+/// it enters with is doubled and gets one more, in the order chosen (616.1).
+#[test]
+fn dust_animus_enters_with_modified_counters() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[VORINCLEX_MONSTROUS_RAIDER, WINDING_CONSTRICTOR])
+        .battlefield(P0, &[PLAINS; 5])
+        .hand(P0, &[DUST_ANIMUS])
+        .build();
+    let mut s = play(&s, P0, &DUST_ANIMUS, vec![]);
+    while s.pending.is_some() {
+        s = option(&s, P0, 0);
+    }
+    let animus = s.object(bf(&s, P0, &DUST_ANIMUS)).unwrap();
+    let counters = |kind| animus.counter(&kind);
+    let (plus, lifelink) = (
+        counters(CounterKind::PlusOnePlusOne),
+        counters(CounterKind::Named("lifelink".into())),
+    );
+    assert!(
+        matches!((plus, lifelink), (5, 3) | (6, 4)),
+        "{plus} {lifelink}"
+    );
+}

@@ -3967,3 +3967,19 @@ fn domris_nodorog_search_puts_domri_in_hand() {
     assert!(s.find_in_hand(P0, &DOMRI_CITY_SMASHER).is_some());
     assert_eq!(lib_size(&s, P0), 2);
 }
+
+/// Teysa Karlov: an ability that "triggers only once each turn" doesn't
+/// trigger an additional time (603.2d: how many times it triggers is up to
+/// its own limit).
+#[test]
+fn teysa_karlov_doesnt_exceed_an_abilitys_own_limit() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[TEYSA_KARLOV, MORBID_OPPORTUNIST])
+        .battlefield(P1, &[GRIZZLY_BEARS])
+        .hand(P0, &[MURDER])
+        .unknown_library(P0, 5)
+        .build();
+    let bear = bf(&s, P1, &GRIZZLY_BEARS);
+    let s = play(&s, P0, &MURDER, vec![Target::Object(bear)]);
+    assert_eq!(s.stack.len(), 1);
+}

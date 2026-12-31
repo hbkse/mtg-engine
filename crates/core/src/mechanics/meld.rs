@@ -230,7 +230,9 @@ pub(crate) fn melded_mana_value(obj: &GameObject) -> Option<u32> {
 /// permanent became two cards, and the instruction finds both), right after
 /// the first; each listed once. Two objects that were the same object before
 /// they moved are the cards of one melded permanent, for as long as both
-/// stay there (400.7: one that has moved on since was another object).
+/// stay there (400.7: one that has moved on since was another object). Where
+/// the one an instruction knows of has moved on, the others that are still
+/// where they went are found (731.3c).
 pub(crate) fn with_other_melded_cards(s: &GameState, ids: Vec<ObjectId>) -> Vec<ObjectId> {
     let mut all: Vec<ObjectId> = Vec::with_capacity(ids.len());
     for id in ids {
@@ -238,10 +240,14 @@ pub(crate) fn with_other_melded_cards(s: &GameState, ids: Vec<ObjectId>) -> Vec<
             continue;
         }
         all.push(id);
-        let Some((was, zone)) = s
-            .object(id)
-            .filter(|o| !o.is_on_battlefield())
-            .and_then(|o| Some((o.former_id()?, o.zone)))
+        let Some(o) = s.object(id) else {
+            all.extend(cards_left_of(s, id));
+            continue;
+        };
+        let Some((was, zone)) = (!o.is_on_battlefield())
+            .then(|| o.former_id())
+            .flatten()
+            .map(|was| (was, o.zone))
         else {
             continue;
         };
@@ -252,6 +258,38 @@ pub(crate) fn with_other_melded_cards(s: &GameState, ids: Vec<ObjectId>) -> Vec<
         }
     }
     all
+}
+
+/// Rule 731.3c: the other cards of the permanent that became `gone` (a card
+/// that has moved on since), in the public zone they went to with it.
+fn cards_left_of(s: &GameState, gone: ObjectId) -> impl Iterator<Item = ObjectId> {
+    let was = s
+        .last_known
+        .get(&gone)
+        .map(|o| o.id)
+        .filter(|was| *was != gone);
+    s.objects
+        .values()
+        .filter(move |o| {
+            was.is_some_and(|was| o.came_from(was))
+                && matches!(
+                    o.zone,
+                    crate::zone::Zone::Graveyard(_) | crate::zone::Zone::Exile
+                )
+        })
+        .map(|o| o.id)
+}
+
+/// Rules 731.3c / 713.8c: whether `card` and `known` are two cards that one
+/// melded or merged permanent became: what happened to the permanent
+/// ("a creature that died this turn") happened to each.
+pub(crate) fn cards_of_one_permanent(s: &GameState, card: ObjectId, known: ObjectId) -> bool {
+    card != known
+        && s.last_known.get(&known).is_some_and(|was| {
+            was.id != known
+                && s.object(card)
+                    .is_some_and(|o| !o.is_on_battlefield() && o.came_from(was.id))
+        })
 }
 
 /// Rule 713.1a: a melded permanent of the meld pair whose combined back

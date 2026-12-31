@@ -2020,3 +2020,43 @@ fn renegade_reaper_finds_an_angel_milled_into_exile() {
     let s = cast(&s, P0, &RENEGADE_REAPER, vec![], Payment::from_pool());
     assert_eq!(resolve_top(&resolve_top(&s)).player(P0).life, 24);
 }
+
+/// Dream Devourer on a card with {X} in its cost: {X} less {2} is worked out
+/// once X is chosen, so X is 2 for nothing and 3 for {1}.
+#[test]
+fn dream_devourer_reduces_an_x_cost_once_x_is_chosen() {
+    let s = Scenario::new()
+        .battlefield(P0, &[DREAM_DEVOURER, ISLAND, ISLAND])
+        .hand(P0, &[STONECOIL_SERPENT])
+        .unknown_library(P0, 5)
+        .unknown_library(P1, 5)
+        .build();
+    let islands = s.find_all_on_battlefield(P0, &ISLAND);
+    let s = act(
+        &s,
+        GameAction::Foretell {
+            player: P0,
+            card: s.find_in_hand(P0, &STONECOIL_SERPENT).unwrap(),
+            payment: Payment::tap(&islands),
+        },
+    );
+    let mut g = Game { s: settle(&s) };
+    g.advance_to(3, Step::PrecombatMain);
+    let s = g.s;
+    let serpent = exiled(&s, &STONECOIL_SERPENT);
+    let foretell = |x: u32, lands: usize| {
+        let payment = Payment {
+            alternative: Some(AlternativeCost::Foretell),
+            ..Payment::tap(&islands[..lands])
+        };
+        let cast = GameAction::cast(P0, serpent).x(x).payment(payment);
+        apply(&s, cast.build(), &ApplyFlags::NONE).map(|s| {
+            let s = resolve_top(&s);
+            pt(&s, bf(&s, P0, &STONECOIL_SERPENT))
+        })
+    };
+    assert_eq!(foretell(2, 0).unwrap(), (2, 2));
+    assert!(foretell(3, 0).is_err());
+    assert_eq!(foretell(3, 1).unwrap(), (3, 3));
+    assert_eq!(foretell(4, 2).unwrap(), (4, 4));
+}

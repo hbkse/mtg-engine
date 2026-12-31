@@ -786,3 +786,25 @@ fn bell_borca_grows_with_the_card_it_exiles() {
     let s = advance_until(&s, |s| s.turn.active_player == P1);
     assert_eq!(pt(&s, borca), (0, 5));
 }
+
+/// Ruling: with Archelos untapped, a land that says it enters tapped does
+/// either, as its controller chooses (616.1).
+#[test]
+fn archelos_and_a_land_that_enters_tapped() {
+    let build = |up: bool| {
+        let s = Scenario::new().hand(P0, &[EVOLVING_WILDS, THRIVING_GROVE]);
+        match up {
+            true => s.battlefield(P0, &[ARCHELOS_LAGOON_MYSTIC]).build(),
+            false => s.battlefield_tapped(P0, &[ARCHELOS_LAGOON_MYSTIC]).build(),
+        }
+    };
+    let entered = |up: bool, first: usize| {
+        let mut s = play_land(&build(up), P0, &THRIVING_GROVE);
+        while s.pending.is_some() {
+            s = option(&s, P0, first);
+        }
+        s.object(bf(&s, P0, &THRIVING_GROVE)).unwrap().tapped
+    };
+    assert_ne!(entered(true, 0), entered(true, 1));
+    assert!(entered(false, 0));
+}

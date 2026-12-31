@@ -6787,8 +6787,25 @@ impl GameState {
 
     /// "Doesn't untap during its controller's untap step" (502.3: effects
     /// can keep permanents from untapping).
+    ///
+    /// Rule 611.2a: "during [a player's] next untap step" says nothing of
+    /// another player's untap step, though that comes first.
     pub fn doesnt_untap(&self, id: ObjectId) -> bool {
-        self.restricted(id, |r| matches!(r, Restriction::DoesntUntap))
+        let ap = self.turn.active_player;
+        let of_another = |holder: ObjectId| {
+            self.continuous_effects.iter().any(|e| {
+                e.kind == ContinuousEffectKind::PlayerAbilities { holder }
+                    && matches!(
+                        e.duration,
+                        Duration::ThroughNextUntapStep(Some(p))
+                            | Duration::ThroughNextUntapSteps { player: Some(p), .. }
+                            if p != ap
+                    )
+            })
+        };
+        self.restrictions_of(id).iter().any(|(r, _, source)| {
+            matches!(r, Restriction::DoesntUntap) && !source.is_some_and(of_another)
+        })
     }
 
     /// "Can't become untapped" (rules 701.26b, 101.2).
@@ -7367,6 +7384,7 @@ impl GameState {
                 is_remembered_spell: false,
                 foretold_turn: None,
                 was_foretold: false,
+                exiled_by_madness: false,
                 foretell_cost: None,
                 dealt_combat_damage: false,
                 dealt_damage: false,

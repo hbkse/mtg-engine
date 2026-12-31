@@ -1202,3 +1202,23 @@ fn soul_scar_mage_turns_burn_into_minus_counters() {
     assert_eq!(o.damage, 0);
     assert_eq!(o.counter(&CounterKind::MinusOneMinusOne), 2);
 }
+
+/// Rule 701.43a: an exerted permanent doesn't untap during the exerting
+/// player's next untap step: exerted by a player who borrowed it, it untaps
+/// as usual for its owner.
+#[test]
+fn glorybringer_exerted_by_another_player_untaps_for_its_owner() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P1, &[GLORYBRINGER])
+        .hand(P0, &[ACT_OF_TREASON])
+        .unknown_library(P0, 5)
+        .unknown_library(P1, 5)
+        .build();
+    let dragon = bf(&s, P1, &GLORYBRINGER);
+    let s = play(&s, P0, &ACT_OF_TREASON, vec![Target::Object(dragon)]);
+    let s = attack_exerting(&to_declare_attackers(&s), P0, &[dragon], &[dragon], P1);
+    assert!(s.object(dragon).unwrap().tapped);
+    let s = to_next_turn(&s);
+    let dragon = s.object(dragon).unwrap();
+    assert_eq!((dragon.controller, dragon.tapped), (P1, false));
+}

@@ -13,7 +13,7 @@
 
 use mtg_engine_core::action::{
     AdditionalCost, AlternativeCost, AttackDeclaration, DamageAssignment, EnlistDeclaration,
-    Payment,
+    ManaSource, Payment,
 };
 use mtg_engine_core::card::SplitHalf;
 use mtg_engine_core::lookups::Kinds;
@@ -22,7 +22,7 @@ use mtg_engine_core::queries::{
     abilities_for, activation_action, attack_options, can_activate, cast_info, mana_sources,
     without_words,
 };
-use mtg_engine_core::state::{Decision, EffectChoice};
+use mtg_engine_core::state::Decision;
 use mtg_engine_core::target::Target;
 use mtg_engine_core::zone::Zone;
 use mtg_engine_core::{GameAction, GameState, ObjectId, PlayerId};
@@ -64,8 +64,14 @@ impl Move {
 const X_SLACK: u32 = 2;
 
 /// What move generation knows about the whole puzzle.
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug)]
 pub struct Context {
+    /// Whose moves they are: the solver's, player 0. Another's have no mana
+    /// abilities on their own (`moves_with`).
+    pub you: PlayerId,
+    /// One way to pay the mana of each cast and activation, the engine's
+    /// own choice (`queries::auto_payment`), stands for them all.
+    pub one_payment: bool,
     /// A card in the game asks for a tapped permanent (a filter with
     /// `Predicate::Tapped` not under `Not`): mana abilities are offered on
     /// their own everywhere (see `Gen::floats`).
@@ -105,6 +111,8 @@ impl Context {
             }
         }
         Context {
+            you: YOU,
+            one_payment: false,
             full_floats,
             canon,
             events: Kinds::NONE,
@@ -373,16 +381,16 @@ pub fn moves_with(s: &GameState, ctx: &Context, gaps: &mut Gaps, floats: bool) -
 
 fn moves_in(s: &GameState, ctx: &Context, gaps: &mut Gaps, floats: bool) -> Vec<Move> {
     if let Some(d) = &s.pending {
-        if d.player() != YOU {
+        if d.player() != ctx.you {
             return vec![];
         }
         let _t = crate::prof::time(5);
         return decision_answers(s, ctx, gaps);
     }
-    if s.priority != Some(YOU) {
+    if s.priority != Some(ctx.you) {
         return vec![];
     }
-    let mut out = vec![Move::untried(GameAction::pass(YOU))];
+    let mut out = vec![Move::untried(GameAction::pass(ctx.you))];
     let mut g = Gen::new(s, ctx, gaps);
     {
         let _t = crate::prof::time(0);
@@ -433,6 +441,8 @@ impl AsItIs {
 
 struct Gen<'a> {
     s: &'a GameState,
+    you: PlayerId,
+    one_payment: bool,
     read: Read,
     gaps: &'a mut Gaps,
     out: Vec<Move>,
@@ -449,12 +459,14 @@ impl<'a> Gen<'a> {
     fn new(s: &'a GameState, ctx: &Context, gaps: &'a mut Gaps) -> Self {
         Gen {
             s,
+            you: ctx.you,
+            one_payment: ctx.one_payment,
             read: ctx.read(),
             gaps,
             out: vec![],
             mana: None,
             sources: None,
-            reach: Reach::new(s, YOU),
+            reach: Reach::new(s, ctx.you),
             as_it_is: AsItIs::default(),
             passed: None,
         }
@@ -465,7 +477,7 @@ impl<'a> Gen<'a> {
         if self.sources.is_none() {
             let _t = crate::prof::time(13);
             self.sources = Some(std::rc::Rc::new(Sources::of(
-                self.s, YOU, self.read, self.gaps,
+                self.s, self.you, self.read, self.gaps,
             )));
         }
         self.sources.clone().expect("set above")
@@ -475,7 +487,7 @@ impl<'a> Gen<'a> {
     /// there is.
     fn beyond_reach(&mut self, least: Least) -> bool {
         let most = match least {
-            Least::Mana(1..) => self.sources().most_mana(self.s, YOU),
+            Least::Mana(1..) => self.sources().most_mana(self.s, self.you),
             _ => None,
         };
         least.is_beyond(most.map(|most| most as u32))
@@ -489,6 +501,11 @@ impl<'a> Gen<'a> {
     /// `paid`, with what's known of the cost of the spell it casts, whatever
     /// its targets.
     fn paid_at(&mut self, action: GameAction, cost: Option<&CastingCost>) {
+        if self.one_payment {
+            let paid = queries::auto_payment(self.s, &action).ok();
+            self.out.extend(paid.map(Move::untried));
+            return;
+        }
         let srcs = self.sources();
         for (a, after) in payments(self.s, &srcs, &action, cost, self.gaps) {
             self.out.push(Move {
@@ -506,28 +523,34 @@ impl<'a> Gen<'a> {
             return m;
         }
         let s = self.s;
-        let pool = s.player(YOU).mana_pool.total();
+        let pool = s.player(self.you).mana_pool.total();
         let mut total = pool;
-        for src in mana_sources(s, YOU) {
+        for src in mana_sources(s, self.you) {
             let fixed = (src.produces.len() as u32).max(src.combination);
-            let probe = GameAction::activate(YOU, src.object, src.ability)
+            let probe = GameAction::activate(self.you, src.object, src.ability)
                 .mana_choice(src.options.first().copied())
                 .build();
             let measured = queries::auto_payment(s, &probe)
                 .ok()
                 .and_then(|a| apply(s, a, &flags()).ok())
-                .map(|after| after.player(YOU).mana_pool.total().saturating_sub(pool));
+                .map(|after| {
+                    after
+                        .player(self.you)
+                        .mana_pool
+                        .total()
+                        .saturating_sub(pool)
+                });
             total += measured.unwrap_or(fixed).max(fixed).max(1);
         }
         // Creatures and artifacts that can pay generic mana (convoke,
         // improvise, waterbend) and cards to delve.
-        total += s.battlefield.len() as u32 + s.player(YOU).graveyard.len() as u32;
+        total += s.battlefield.len() as u32 + s.player(self.you).graveyard.len() as u32;
         self.mana = Some(total);
         total
     }
 
     fn lands(&mut self) {
-        for p in queries::playable_lands(self.s, YOU).cards {
+        for p in queries::playable_lands(self.s, self.you).cards {
             match p.permissions {
                 None => self.out.push(Move::untried(p.action)),
                 Some(by) => self
@@ -543,23 +566,23 @@ impl<'a> Gen<'a> {
     fn casts(&mut self) {
         let s = self.s;
         if s.players.iter().any(|p| !p.sideboard.is_empty())
-            && queries::playable_cards(s, YOU)
+            && queries::playable_cards(s, self.you)
                 .cards
                 .iter()
                 .any(|p| p.outside.is_some())
         {
             self.gaps.add("casting a card from outside the game");
         }
-        for (id, _) in queries::candidates(s, YOU) {
+        for (id, _) in queries::candidates(s, self.you) {
             let Some(o) = s.object(id) else { continue };
             if self.beyond_reach(self.reach.casting(id)) {
                 continue;
             }
             let card = o.card.clone();
-            let base = GameAction::cast(YOU, id).build();
+            let base = GameAction::cast(self.you, id).build();
             self.casts_of(&base);
             if card.is_modal_double_faced() {
-                let back = GameAction::cast(YOU, id).back_face(true).build();
+                let back = GameAction::cast(self.you, id).back_face(true).build();
                 self.casts_of(&back);
             }
             let mut special: Vec<AlternativeCost> = vec![];
@@ -601,7 +624,7 @@ impl<'a> Gen<'a> {
                 special.push(AlternativeCost::MoreThanMeetsTheEye);
             }
             for alt in special {
-                let a = GameAction::cast(YOU, id)
+                let a = GameAction::cast(self.you, id)
                     .payment(Payment {
                         alternative: Some(alt),
                         ..Payment::default()
@@ -610,7 +633,7 @@ impl<'a> Gen<'a> {
                 self.casts_of(&a);
             }
             if card.has_printed_keyword(mtg_engine_core::Keyword::Fuse) {
-                let a = GameAction::cast(YOU, id).fused().build();
+                let a = GameAction::cast(self.you, id).fused().build();
                 self.casts_of(&a);
             }
         }
@@ -635,7 +658,7 @@ impl<'a> Gen<'a> {
         };
         // Rule 601.3: by each permission there is to choose; from hand, also
         // with none named.
-        let in_hand = self.s.player(YOU).hand.contains(&object);
+        let in_hand = self.s.player(self.you).hand.contains(&object);
         let mut by: Vec<(Option<ObjectId>, CastInfo)> = vec![];
         if info.permissions.is_empty() || in_hand {
             by.push((None, info.clone()));
@@ -732,7 +755,7 @@ impl<'a> Gen<'a> {
             replicate,
             replicate_costs,
             repeatable,
-            repeatable_costs: _,
+            repeatable_costs,
             buyback,
             buyback_costs,
             flashback,
@@ -831,9 +854,9 @@ impl<'a> Gen<'a> {
         // keyword's alternative cost (evoke, impending, morph, disguise)
         // may still be paid; `cast_info` lists them from the hand only.
         if !matches!(way, Way::Special(_)) {
-            for (alt, instance, _, other) in
-                mtg_engine_core::mechanics::keyword_alternatives(&s.abilities_as_cast(object, YOU))
-            {
+            for (alt, instance, _, other) in mtg_engine_core::mechanics::keyword_alternatives(
+                &s.abilities_as_cast(object, self.you),
+            ) {
                 if alts
                     .iter()
                     .any(|(x, i, _)| *x == Some(alt) && *i == instance)
@@ -860,8 +883,8 @@ impl<'a> Gen<'a> {
         if *modes_chosen_by_opponent {
             self.gaps.add("a spell whose mode the opponent chooses");
         }
-        if !splice.is_empty() {
-            self.gaps.add("splice not enumerated");
+        if splice.len() > 2 {
+            self.gaps.add("at most two cards spliced onto a spell");
         }
         if !x_colors.is_empty() {
             self.gaps
@@ -869,7 +892,7 @@ impl<'a> Gen<'a> {
         }
         if !mana_for_counters.is_empty() {
             self.gaps
-                .add("optional mana for counters (any amount) not enumerated");
+                .add("optional mana for counters: at most 4 for each permanent");
         }
         if !replicate.is_empty() {
             self.gaps.add("replicate paid at most twice");
@@ -883,7 +906,7 @@ impl<'a> Gen<'a> {
         }
         if !repeatable.is_empty() {
             self.gaps
-                .add("additional costs paid any number of times not enumerated");
+                .add("additional costs paid any number of times: at most 4 times");
         }
         // Optional additional costs: each a list of alternatives, each the
         // entries it adds and whether it kicks / promises the gift / pays
@@ -986,17 +1009,22 @@ impl<'a> Gen<'a> {
                 (vec![AdditionalCost::Offspring(i)], Flags::default()),
             ]);
         }
-        for i in 0..replicate.len() {
-            let each: &[_] = replicate_costs.get(i).map_or(&[], |c| c.as_slice());
+        let replicated = (0..replicate.len()).map(|i| (i, replicate_costs.get(i), 2, true));
+        let repeated = (0..repeatable.len()).map(|i| (i, repeatable_costs.get(i), 4, false));
+        for (i, each, most, replicate) in replicated.chain(repeated) {
+            let each: &[_] = each.map_or(&[], |c| c.as_slice());
             let mut opts = vec![(vec![], Flags::default())];
-            for times in 1..=2u32 {
+            for times in 1..=most {
                 let asked = each.iter().cycle().take(each.len() * times as usize);
                 for answer in product(
                     &asked
                         .map(|c| costs::answers(c, 0, self.gaps))
                         .collect::<Vec<_>>(),
                 ) {
-                    let mut e = vec![AdditionalCost::Replicate { instance: i, times }];
+                    let mut e = vec![match replicate {
+                        true => AdditionalCost::Replicate { instance: i, times },
+                        false => AdditionalCost::Repeatable { instance: i, times },
+                    }];
                     e.extend(answer.into_iter().flatten());
                     opts.push((e, Flags::default()));
                 }
@@ -1023,6 +1051,40 @@ impl<'a> Gen<'a> {
                     Flags::default(),
                 ),
             ]);
+        }
+        for m in mana_for_counters {
+            let paid = |amount| AdditionalCost::ManaForCounters {
+                source: m.source,
+                amount,
+            };
+            let mut opts = vec![(vec![], Flags::default())];
+            opts.extend((1..=4).map(|n| (vec![paid(n)], Flags::default())));
+            optional.push(opts);
+        }
+        // Rule 702.47b: in the order chosen.
+        if !splice.is_empty() {
+            let mut opts = vec![(vec![], Flags::default())];
+            let mut chosen: Vec<Vec<usize>> = (0..splice.len()).map(|i| vec![i]).collect();
+            for i in 0..splice.len() {
+                let others = (0..splice.len()).filter(|j| *j != i);
+                chosen.extend(others.map(|j| vec![i, j]));
+            }
+            for cards in chosen {
+                let asked = cards.iter().flat_map(|&i| &splice[i].costs);
+                for answer in product(
+                    &asked
+                        .map(|c| costs::answers(c, 0, self.gaps))
+                        .collect::<Vec<_>>(),
+                ) {
+                    let named = cards
+                        .iter()
+                        .map(|&i| AdditionalCost::Splice(splice[i].card));
+                    let mut e: Vec<AdditionalCost> = named.collect();
+                    e.extend(answer.into_iter().flatten());
+                    opts.push((e, Flags::default()));
+                }
+            }
+            optional.push(opts);
         }
         if life_or_pay.is_some() {
             optional.push(vec![
@@ -1053,8 +1115,15 @@ impl<'a> Gen<'a> {
         } else {
             permanent_types.iter().map(|t| Some(t.card_type)).collect()
         };
+        // A cost instead of its mana cost can have an X that a card pays
+        // ("exile a green card with mana value X").
+        let from_cards = match (*has_x && alternative.is_some(), s.player(self.you)) {
+            (true, you) => you.hand.iter().map(|c| mana_value(s, *c)).max(),
+            _ => None,
+        };
+        let x_bound = self.mana_bound().max(from_cards.unwrap_or(0));
         let x_values: Vec<u32> = if *has_x {
-            (0..=self.mana_bound() + X_SLACK).collect()
+            (0..=x_bound + X_SLACK).collect()
         } else {
             vec![0]
         };
@@ -1062,7 +1131,7 @@ impl<'a> Gen<'a> {
             // Refused whatever the choices (when it may be cast, from where,
             // by whom): skip this way of casting it.
             {
-                let mut b = GameAction::cast(YOU, object)
+                let mut b = GameAction::cast(self.you, object)
                     .back_face(back_face)
                     .permission(permission)
                     .payment(Payment {
@@ -1152,7 +1221,7 @@ impl<'a> Gen<'a> {
                                 let teamwork = additional
                                     .iter()
                                     .any(|a| matches!(a, AdditionalCost::Teamwork(_)));
-                                let mut builder = GameAction::cast(YOU, object)
+                                let mut builder = GameAction::cast(self.you, object)
                                     .x(x)
                                     .mode(*mode)
                                     .modes(modes_vec.clone())
@@ -1202,6 +1271,11 @@ impl<'a> Gen<'a> {
                                     .optional_cost(flags.optional_cost)
                                     .awaken(*alt == Some(AlternativeCost::Printed));
                                 q.fused = way == Way::Fused;
+                                let spliced = |a: &AdditionalCost| match a {
+                                    AdditionalCost::Splice(card) => Some(*card),
+                                    _ => None,
+                                };
+                                q.splice = additional.iter().filter_map(spliced).collect();
                                 if let Way::Half(h) = way {
                                     q.half = Some(h);
                                 }
@@ -1213,7 +1287,7 @@ impl<'a> Gen<'a> {
                                 );
                                 let vectors = match face_down {
                                     true => Some(vec![vec![]]),
-                                    false => target_vectors(s, YOU, &q, Some(x), self.gaps),
+                                    false => target_vectors(s, self.you, &q, Some(x), self.gaps),
                                 };
                                 let Some(vectors) = vectors else { continue };
                                 for targets in vectors {
@@ -1233,7 +1307,7 @@ impl<'a> Gen<'a> {
                 }
                 // Past what the mana could pay, X stops at the first value
                 // nothing pays (a larger X costs more).
-                if *has_x && !found_at_x && x > self.mana_bound() {
+                if *has_x && !found_at_x && x > x_bound {
                     break;
                 }
             }
@@ -1242,19 +1316,21 @@ impl<'a> Gen<'a> {
 
     fn activations(&mut self) {
         let s = self.s;
-        let elsewhere = queries::candidates(s, YOU).into_iter().map(|(id, _)| id);
+        let elsewhere = queries::candidates(s, self.you)
+            .into_iter()
+            .map(|(id, _)| id);
         for id in s.battlefield.iter().copied().chain(elsewhere) {
-            if !queries::may_have_abilities_for(s, YOU, id) {
+            if !queries::may_have_abilities_for(s, self.you, id) {
                 continue;
             }
             if self.beyond_reach(self.reach.activating(id)) {
                 continue;
             }
-            for info in without_words(|| abilities_for(s, id, YOU, None)) {
+            for info in without_words(|| abilities_for(s, id, self.you, None)) {
                 if info.kind != AbilityKind::Activated || info.mana_ability {
                     continue;
                 }
-                if !can_activate(s, YOU, id, info.index) {
+                if !can_activate(s, self.you, id, info.index) {
                     continue;
                 }
                 let before = self.out.len();
@@ -1281,7 +1357,7 @@ impl<'a> Gen<'a> {
         // What other costs use up: its counters, the player's, their cards.
         let left = |s: &GameState| {
             let counters = s.object(source).map(|o| o.counters.values().sum::<u32>());
-            let you = s.player(YOU);
+            let you = s.player(self.you);
             let cards = you.hand.len() + you.library.len() + you.graveyard.len();
             (counters.unwrap_or(0) + you.counters.values().sum::<u32>()) as usize + cards
         };
@@ -1294,8 +1370,8 @@ impl<'a> Gen<'a> {
                 && p.pool.is_none()
                 && p.phyrexian_life == 0
                 && p.alternative.is_none()
-                && after.player(YOU).mana_pool == s.player(YOU).mana_pool
-                && after.player(YOU).life == s.player(YOU).life
+                && after.player(self.you).mana_pool == s.player(self.you).mana_pool
+                && after.player(self.you).life == s.player(self.you).life
                 && after.object(source).map(|o| o.tapped) == s.object(source).map(|o| o.tapped)
                 && left(after) >= left(s);
         }
@@ -1327,7 +1403,7 @@ impl<'a> Gen<'a> {
         };
         for &x in &xs {
             let mut found_at_x = false;
-            let infos = without_words(|| abilities_for(s, id, YOU, Some(x)));
+            let infos = without_words(|| abilities_for(s, id, self.you, Some(x)));
             let Some(info) = infos.iter().find(|i| i.index == index) else {
                 continue;
             };
@@ -1339,13 +1415,13 @@ impl<'a> Gen<'a> {
             let cost_combos = product(&per);
             for mode in &modes {
                 let q = TargetQuery::ability(id, index).mode(*mode);
-                let Some(vectors) = target_vectors(s, YOU, &q, Some(x), self.gaps) else {
+                let Some(vectors) = target_vectors(s, self.you, &q, Some(x), self.gaps) else {
                     continue;
                 };
                 for alt in &alts {
                     for combo in &cost_combos {
                         for targets in &vectors {
-                            let mut b = GameAction::activate(YOU, id, index)
+                            let mut b = GameAction::activate(self.you, id, index)
                                 .targets(targets.clone())
                                 .x(x)
                                 .payment(Payment {
@@ -1403,7 +1479,7 @@ impl<'a> Gen<'a> {
             let src = &srcs.sources[first];
             let infos = {
                 let _t = crate::prof::time(10);
-                without_words(|| abilities_for(s, src.object, YOU, None))
+                without_words(|| abilities_for(s, src.object, self.you, None))
             };
             let Some(info) = infos.iter().find(|a| a.index == src.ability) else {
                 continue;
@@ -1422,7 +1498,7 @@ impl<'a> Gen<'a> {
                 for combo in product(&per) {
                     let mut additional: Vec<AdditionalCost> = combo.into_iter().flatten().collect();
                     additional.extend(v.1.iter().cloned());
-                    let a = GameAction::activate(YOU, src.object, src.ability)
+                    let a = GameAction::activate(self.you, src.object, src.ability)
                         .mana_choice(v.0)
                         .payment(Payment {
                             additional,
@@ -1430,7 +1506,7 @@ impl<'a> Gen<'a> {
                         })
                         .build();
                     let alone = match per[..] {
-                        [] => srcs.for_free(s, YOU, first, way),
+                        [] => srcs.for_free(s, self.you, first, way),
                         _ => None,
                     };
                     let paid = match alone {
@@ -1467,9 +1543,9 @@ impl<'a> Gen<'a> {
         let s = self.s;
         // Foretell, from hand, and plot, from there or where an effect lets
         // it (rule 702.170f).
-        for (card, zone) in queries::candidates(s, YOU) {
-            let held = zone == Zone::Hand(YOU);
-            if !held && mtg_engine_core::mechanics::plot::plot_costs(s, YOU, card).is_empty() {
+        for (card, zone) in queries::candidates(s, self.you) {
+            let held = zone == Zone::Hand(self.you);
+            if !held && mtg_engine_core::mechanics::plot::plot_costs(s, self.you, card).is_empty() {
                 continue;
             }
             if self.beyond_reach(self.reach.casting(card)) {
@@ -1479,7 +1555,7 @@ impl<'a> Gen<'a> {
                 continue;
             };
             for (i, _) in info.plots.iter().enumerate() {
-                let a = GameAction::plot(YOU, card).ability(i).build();
+                let a = GameAction::plot(self.you, card).ability(i).build();
                 self.paid(a);
             }
             if !held {
@@ -1488,26 +1564,26 @@ impl<'a> Gen<'a> {
             // Foretell may be granted (a "Foretelling" static): tried for
             // every card in hand.
             let a = GameAction::Foretell {
-                player: YOU,
+                player: self.you,
                 card,
                 payment: Payment::default(),
             };
             let _ = &info.foretell;
             self.paid(a);
         }
-        for o in queries::suspend_options(s, YOU) {
+        for o in queries::suspend_options(s, self.you) {
             if o.count.is_none() {
                 self.gaps.add("suspend X not enumerated");
                 continue;
             }
-            self.paid(GameAction::suspend(YOU, o.card).build());
+            self.paid(GameAction::suspend(self.you, o.card).build());
         }
-        for o in queries::face_up_options(s, YOU) {
+        for o in queries::face_up_options(s, self.you) {
             if o.has_x {
                 self.gaps.add("turning face up for a cost with X");
             }
             for additional in costs_answers(Some(&o.costs), 0, self.gaps) {
-                let a = GameAction::turn_face_up(YOU, o.permanent)
+                let a = GameAction::turn_face_up(self.you, o.permanent)
                     .payment(Payment {
                         alternative: o.alternative,
                         additional,
@@ -1517,14 +1593,14 @@ impl<'a> Gen<'a> {
                 self.paid(a);
             }
         }
-        for o in queries::unlock_options(s, YOU) {
-            let a = GameAction::unlock(YOU, o.permanent, o.door, Payment::default());
+        for o in queries::unlock_options(s, self.you) {
+            let a = GameAction::unlock(self.you, o.permanent, o.door, Payment::default());
             self.paid(a);
         }
-        for o in queries::special_actions(s, YOU) {
+        for o in queries::special_actions(s, self.you) {
             for additional in costs_answers(Some(&o.costs), 0, self.gaps) {
                 let a = GameAction::TakeSpecialAction {
-                    player: YOU,
+                    player: self.you,
                     index: o.index,
                     payment: Payment {
                         additional,
@@ -1534,9 +1610,9 @@ impl<'a> Gen<'a> {
                 self.paid(a);
             }
         }
-        if queries::companion_option(s, YOU).is_some() {
+        if queries::companion_option(s, self.you).is_some() {
             let a = GameAction::PutCompanionIntoHand {
-                player: YOU,
+                player: self.you,
                 payment: Payment::default(),
             };
             self.paid(a);
@@ -1671,16 +1747,16 @@ fn mode_choices(
 
 // ----- decisions --------------------------------------------------------------
 
-fn option(i: usize) -> GameAction {
+fn option(you: PlayerId, i: usize) -> GameAction {
     GameAction::ChooseOption {
-        player: YOU,
+        player: you,
         option: i,
     }
 }
 
-fn objects(o: Vec<ObjectId>) -> GameAction {
+fn objects(you: PlayerId, o: Vec<ObjectId>) -> GameAction {
     GameAction::ChooseObjects {
-        player: YOU,
+        player: you,
         objects: o,
     }
 }
@@ -1691,6 +1767,7 @@ const MAX_DECISION_ANSWERS: usize = 20_000;
 /// Every subset of `c` with between `min` and `max` elements, each as a
 /// `ChooseObjects`; with `ordered`, every ordering of each.
 fn object_answers(
+    you: PlayerId,
     c: &[ObjectId],
     min: usize,
     max: usize,
@@ -1705,9 +1782,9 @@ fn object_answers(
         let picked: Vec<ObjectId> = set.iter().map(|&i| c[i]).collect();
         if ordered && picked.len() > 1 {
             let orders = permutations_capped(&picked, cap - out.len());
-            out.extend(orders.into_iter().map(objects));
+            out.extend(orders.into_iter().map(|o| objects(you, o)));
         } else {
-            out.push(objects(picked));
+            out.push(objects(you, picked));
         }
         if out.len() >= cap {
             gaps.add("over 20000 answers to a decision (first ones)");
@@ -1727,11 +1804,14 @@ fn decision_answers(s: &GameState, ctx: &Context, gaps: &mut Gaps) -> Vec<Move> 
     let named = |names: Vec<String>| {
         names
             .into_iter()
-            .map(|name| GameAction::ChooseName { player: YOU, name })
+            .map(|name| GameAction::ChooseName {
+                player: ctx.you,
+                name,
+            })
             .collect()
     };
     let aimed = |targets| GameAction::ChooseTargets {
-        player: YOU,
+        player: ctx.you,
         targets,
     };
     let actions: Vec<GameAction> = match asked {
@@ -1740,7 +1820,7 @@ fn decision_answers(s: &GameState, ctx: &Context, gaps: &mut Gaps) -> Vec<Move> 
             gaps.add("the player declaring blockers");
             vec![]
         }
-        Asked::Mulligan { .. } => vec![GameAction::KeepHand { player: YOU }],
+        Asked::Mulligan { .. } => vec![GameAction::KeepHand { player: ctx.you }],
         Asked::Objects {
             from,
             min,
@@ -1749,14 +1829,14 @@ fn decision_answers(s: &GameState, ctx: &Context, gaps: &mut Gaps) -> Vec<Move> 
             ordered,
             ..
         } => {
-            let mut v = object_answers(&from, min, max, ordered, gaps);
+            let mut v = object_answers(ctx.you, &from, min, max, ordered, gaps);
             if or_none && min > 0 {
-                v.insert(0, objects(vec![]));
+                v.insert(0, objects(ctx.you, vec![]));
             }
             v
         }
-        Asked::Option { options, .. } => options.into_iter().map(option).collect(),
-        Asked::Several { labels } => (1..1 << labels.len()).map(option).collect(),
+        Asked::Option { options, .. } => options.into_iter().map(|i| option(ctx.you, i)).collect(),
+        Asked::Several { labels } => (1..1 << labels.len()).map(|i| option(ctx.you, i)).collect(),
         Asked::Name { names, .. } => named(up_to_equivalence(s, names)),
         Asked::CardName { .. } => {
             gaps.add("naming a card (names not enumerated)");
@@ -1772,7 +1852,7 @@ fn decision_answers(s: &GameState, ctx: &Context, gaps: &mut Gaps) -> Vec<Move> 
             let zero = (or_zero && min > 0).then_some(0);
             zero.into_iter()
                 .chain(min..=max)
-                .map(|n| option(n as usize))
+                .map(|n| option(ctx.you, n as usize))
                 .collect()
         }
         Asked::Division {
@@ -1784,6 +1864,7 @@ fn decision_answers(s: &GameState, ctx: &Context, gaps: &mut Gaps) -> Vec<Move> 
             .map(|named| match answer {
                 DivisionAnswer::Targets => aimed(named),
                 DivisionAnswer::Objects => objects(
+                    ctx.you,
                     named
                         .into_iter()
                         .filter_map(|t| match t {
@@ -1830,13 +1911,13 @@ fn decision_answers(s: &GameState, ctx: &Context, gaps: &mut Gaps) -> Vec<Move> 
                         }
                     }
                     GameAction::AssignCombatDamage {
-                        player: YOU,
+                        player: ctx.you,
                         assignment,
                     }
                 })
                 .collect()
         }
-        Asked::Targets { .. } => target_vectors(s, YOU, &TargetQuery::pending(), None, gaps)
+        Asked::Targets { .. } => target_vectors(s, ctx.you, &TargetQuery::pending(), None, gaps)
             .unwrap_or_default()
             .into_iter()
             .map(aimed)
@@ -1853,24 +1934,31 @@ fn decision_answers(s: &GameState, ctx: &Context, gaps: &mut Gaps) -> Vec<Move> 
             ..
         } => {
             let mut v: Vec<Move> = may_decline
-                .then(|| Move::untried(option(0)))
+                .then(|| Move::untried(option(ctx.you, 0)))
                 .into_iter()
                 .collect();
             v.extend(cast_answers(s, ctx, &cards, gaps));
-            v.extend(
-                lands
-                    .into_iter()
-                    .map(|l| Move::untried(GameAction::play_land(YOU, l).build())),
-            );
+            // Rule 712.8c: a modal double-faced card's either land face.
+            let pending = queries::pending_cast(s);
+            let backs = pending.as_ref().map(|p| p.playable_back_faces.clone());
+            let backs = backs.unwrap_or_default();
+            for l in lands {
+                for back_face in [false, true] {
+                    if !back_face || backs.contains(&l) {
+                        let play = GameAction::play_land(ctx.you, l).back_face(back_face);
+                        v.push(Move::untried(play.build()));
+                    }
+                }
+            }
             return v;
         }
         Asked::ManaAbility {
             permanents,
             may_stop,
         } => {
-            let mut v = mana_ability_answers(s, &permanents, gaps);
+            let mut v = mana_ability_answers(s, ctx.you, &permanents, gaps);
             if may_stop {
-                v.insert(0, option(0));
+                v.insert(0, option(ctx.you, 0));
             }
             v
         }
@@ -1895,78 +1983,95 @@ fn divisions(among: &[(Target, u32)], amount: u32) -> Vec<Vec<Target>> {
         .collect()
 }
 
+/// Rule 202.3: the mana value of a card in a hand or a graveyard.
+fn mana_value(s: &GameState, id: ObjectId) -> u32 {
+    s.object(id).map_or(0, |o| o.card.mana_value())
+}
+
 /// Paying the cost an effect asks for, or not.
 fn payment_answers(s: &GameState, ctx: &Context, gaps: &mut Gaps) -> Vec<Move> {
     let mut v = vec![Move::untried(GameAction::PayCost {
-        player: YOU,
+        player: ctx.you,
         payment: None,
     })];
-    let Some(Decision::EffectChoice {
-        choice:
-            EffectChoice::PayCost {
-                any_number_of_times,
-                sacrifice,
-                sacrifice_count,
-                discard,
-                exile_from_graveyard,
-                collect_evidence,
-                waterbend,
-                ..
-            },
+    let Some(Asked::Payment {
+        costs,
+        any_number_of_times,
+        has_x,
         ..
-    }) = &s.pending
+    }) = queries::asked(s)
     else {
         return v;
     };
-    if *any_number_of_times {
-        gaps.add("a cost paid any number of times (once)");
+    if any_number_of_times {
+        gaps.add("a cost paid any number of times (at most 4)");
     }
-    if *discard > 0 || *exile_from_graveyard > 0 || collect_evidence.is_some() || *waterbend {
-        gaps.add("a resolution cost naming cards (the engine's auto-payment)");
+    let named: Vec<_> = costs.iter().map(|c| costs::answers(c, 0, gaps)).collect();
+    let most = if any_number_of_times { 4 } else { 0 };
+    // Rule 107.3: X is the mana put up beyond the rest of the cost.
+    let mut for_x: Vec<ManaSource> = vec![];
+    if has_x {
+        gaps.add("an X paid as an effect resolves (sources in order, one mana type each)");
+        for m in mana_sources(s, ctx.you) {
+            if m.choices.is_empty() && !for_x.iter().any(|x| x.source == m.object) {
+                let kind = m.options.first().copied();
+                for_x.push(ManaSource::new(m.object, m.ability, kind));
+            }
+        }
     }
-    let extras: Vec<Vec<AdditionalCost>> = if sacrifice.is_empty() {
-        vec![vec![]]
-    } else {
-        let n = *sacrifice_count as usize;
-        subsets(sacrifice.len(), n, n)
-            .into_iter()
-            .map(|set| {
-                set.into_iter()
-                    .map(|i| AdditionalCost::Sacrifice(sacrifice[i]))
-                    .collect()
-            })
-            .collect()
-    };
     let mut g = Gen::new(s, ctx, gaps);
-    for additional in extras {
-        let a = GameAction::PayCost {
-            player: YOU,
-            payment: Some(Payment {
-                additional,
-                times: if *any_number_of_times { 1 } else { 0 },
-                ..Payment::default()
-            }),
-        };
-        g.paid(a);
+    for additional in product(&named) {
+        for times in u32::from(most > 0)..=most {
+            let before = g.out.len();
+            g.paid(GameAction::PayCost {
+                player: ctx.you,
+                payment: Some(Payment {
+                    additional: additional.iter().flatten().cloned().collect(),
+                    times,
+                    ..Payment::default()
+                }),
+            });
+            let Some(least) = g.out.get(before).map(|m| m.action.clone()) else {
+                continue;
+            };
+            let GameAction::PayCost {
+                payment: Some(paid),
+                ..
+            } = &least
+            else {
+                continue;
+            };
+            let used = |x: &&ManaSource| !paid.mana_sources.iter().any(|m| m.source == x.source);
+            let more: Vec<ManaSource> = for_x.iter().filter(used).cloned().collect();
+            for n in 1..=more.len() {
+                let mut paid = paid.clone();
+                paid.mana_sources.extend_from_slice(&more[..n]);
+                g.out.push(Move::untried(GameAction::PayCost {
+                    player: ctx.you,
+                    payment: Some(paid),
+                }));
+            }
+        }
     }
     v.extend(g.out);
     v
 }
 
 /// Activating a mana ability of one of `permanents`, as an effect asks.
-fn mana_ability_answers(
+pub fn mana_ability_answers(
     s: &GameState,
+    you: PlayerId,
     permanents: &[ObjectId],
     gaps: &mut Gaps,
 ) -> Vec<GameAction> {
     gaps.add("a mana ability an effect has a player activate (one way for each)");
     let mut v = vec![];
     for &id in permanents {
-        for info in without_words(|| abilities_for(s, id, YOU, None)) {
+        for info in without_words(|| abilities_for(s, id, you, None)) {
             if !info.mana_ability {
                 continue;
             }
-            let Some(found) = activation_action(s, YOU, id, info.index) else {
+            let Some(found) = activation_action(s, you, id, info.index) else {
                 continue;
             };
             let mut kinds: Vec<_> = info.mana_options.iter().copied().map(Some).collect();
@@ -1996,13 +2101,19 @@ fn cast_answers(s: &GameState, ctx: &Context, cards: &[ObjectId], gaps: &mut Gap
         if pending.as_ref().is_some_and(|p| !p.castable.contains(&c)) {
             continue;
         }
-        let base = GameAction::cast(YOU, c)
-            .payment(Payment {
+        // Rule 712.8c: either face of a modal double-faced card.
+        let two_faces = s.object(c).is_some_and(|o| o.card.double_faced.is_some());
+        let cast = || {
+            GameAction::cast(ctx.you, c).payment(Payment {
                 alternative,
                 ..Payment::default()
             })
-            .build();
-        g.casts_of(&base);
+        };
+        for back_face in [false, true].into_iter().take(1 + usize::from(two_faces)) {
+            g.casts_of(&cast().back_face(back_face).build());
+        }
+        // Rule 702.102a: both halves of a split card with fuse.
+        g.casts_of(&cast().fused().build());
     }
     g.out
 }
@@ -2109,11 +2220,12 @@ fn names_in_game(s: &GameState) -> Vec<String> {
 /// included: each a list of bands, no creature in two.
 fn bandings(
     s: &GameState,
+    you: PlayerId,
     attackers: &[AttackDeclaration],
     gaps: &mut Gaps,
 ) -> Vec<Vec<Vec<ObjectId>>> {
     let options = |bands: &[Vec<ObjectId>], chosen: &[ObjectId]| {
-        let mut action = GameAction::declare_attackers(YOU, attackers.to_vec());
+        let mut action = GameAction::declare_attackers(you, attackers.to_vec());
         for band in bands {
             action = action.band(band);
         }
@@ -2160,7 +2272,7 @@ fn bandings(
 /// of what it may attack or stays back, exerted or not, enlisting or not, in
 /// any bands they can form (702.22c).
 fn attack_declarations(s: &GameState, ctx: &Context, gaps: &mut Gaps) -> Vec<Move> {
-    let opts = attack_options(s, YOU);
+    let opts = attack_options(s, ctx.you);
     // Per attacker: None, or each target.
     let per: Vec<Vec<Option<mtg_engine_core::AttackTarget>>> = opts
         .iter()
@@ -2221,7 +2333,7 @@ fn attack_declarations(s: &GameState, ctx: &Context, gaps: &mut Gaps) -> Vec<Mov
                     .collect()
             })
             .collect();
-        let bandings = bandings(s, &attackers, gaps);
+        let bandings = bandings(s, ctx.you, &attackers, gaps);
         for exert in subsets(exertable.len(), 0, exertable.len()) {
             for (en, bands) in product(&enlist_per)
                 .into_iter()
@@ -2246,7 +2358,7 @@ fn attack_declarations(s: &GameState, ctx: &Context, gaps: &mut Gaps) -> Vec<Mov
                     continue;
                 }
                 let action = GameAction::DeclareAttackers {
-                    player: YOU,
+                    player: ctx.you,
                     attackers: attackers.clone(),
                     payment: Payment::default(),
                     enlist,
@@ -2261,7 +2373,7 @@ fn attack_declarations(s: &GameState, ctx: &Context, gaps: &mut Gaps) -> Vec<Mov
                     }),
                     Err(_) if !attackers.is_empty() => {
                         // A cost to attack (rules 508.1h-j): every payment.
-                        let srcs = Sources::of(s, YOU, ctx.read(), gaps);
+                        let srcs = Sources::of(s, ctx.you, ctx.read(), gaps);
                         for (a, after) in payments(s, &srcs, &action, None, gaps) {
                             out.push(Move {
                                 action: a,

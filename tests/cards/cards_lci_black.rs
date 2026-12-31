@@ -1722,3 +1722,24 @@ fn queens_bay_paladin_costs_the_mana_value_of_the_card_in_the_graveyard() {
     assert_eq!(s.find_all_on_battlefield(P0, &ESSENCE_OF_THE_WILD).len(), 2);
     assert_eq!(s.player(P0).life, 17);
 }
+
+/// The Tomb of Aclazotz: the creature spell cast this way is a Vampire on
+/// the stack already, as Edgar Markov's ability asks.
+#[test]
+fn the_tomb_of_aclazotz_makes_the_spell_a_vampire() {
+    let s = Scenario::new()
+        .battlefield_transformed(P0, &[TARRIANS_JOURNAL_THE_TOMB_OF_ACLAZOTZ])
+        .battlefield(P0, &[EDGAR_MARKOV, FOREST, FOREST])
+        .graveyard(P0, &[GRIZZLY_BEARS])
+        .build();
+    let tomb = bf(&s, P0, &TARRIANS_JOURNAL_THE_TOMB_OF_ACLAZOTZ);
+    let i = ability_index(&s, tomb, "You may cast");
+    let s = resolve_stack(&activate(&s, P0, tomb, i, vec![], Payment::default()).unwrap());
+    let bear = s.find_in_graveyard(P0, &GRIZZLY_BEARS).unwrap();
+    let forests = s.find_all_on_battlefield(P0, &FOREST);
+    let s = cast_from(&s, P0, bear, vec![], Payment::tap(&forests)).unwrap();
+    assert_eq!(s.stack.len(), 2, "Edgar's ability is over the spell");
+    let s = resolve_stack(&s);
+    let bear = s.characteristics_arc(bf(&s, P0, &GRIZZLY_BEARS)).unwrap();
+    assert!(bear.has_subtype("Vampire") && bear.has_subtype("Bear"));
+}

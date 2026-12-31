@@ -426,3 +426,26 @@ fn zur_fetches_a_cheap_enchantment_when_attacking() {
     let s = choose(&s, P0, vec![seal]);
     assert!(s.find_on_battlefield(P0, &SEAL_OF_FIRE).is_some());
 }
+
+/// Vanish into Memory on a melded creature: it returns as two cards
+/// (731.3c), and the discard is for the toughness of the creature among them.
+#[test]
+fn vanish_into_memory_on_a_melded_creature() {
+    let (s, melded) = with_hanweir_melded(
+        Scenario::new()
+            .hand(P0, &[VANISH_INTO_MEMORY])
+            .unknown_library(P0, 20)
+            .unknown_library(P1, 20),
+    );
+    let s = play(&s, P0, &VANISH_INTO_MEMORY, vec![Target::Object(melded)]);
+    assert_eq!(s.player(P0).hand.len(), 7);
+    let s = advance_until(&to_next_turn(&s), |s| {
+        s.turn.active_player == P0 && !s.stack.is_empty()
+    });
+    let s = resolve_top(&s);
+    assert!(s.find_on_battlefield(P0, &HANWEIR_BATTLEMENTS).is_some());
+    assert!(s.find_on_battlefield(P0, &HANWEIR_GARRISON).is_some());
+    let hand = s.player(P0).hand.clone();
+    let s = choose(&s, P0, hand[..3].to_vec());
+    assert_eq!(s.player(P0).hand.len(), hand.len() - 3);
+}
