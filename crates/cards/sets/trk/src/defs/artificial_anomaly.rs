@@ -11,17 +11,7 @@ pub fn card() -> CardDefinition {
         "Artificial Anomaly",
         "{3}{B}",
         vec![],
-        drain_each_opponent_two(),
+        drain(2),
         "{3}{B}, {T}, Sacrifice this land: Each opponent loses 2 life and you gain 2 life. Create a tapped Planet land token named New Planet with \"{T}: Add one mana of any color.\"",
     )
-}
-
-fn drain_each_opponent_two() -> Effect {
-    Effect::seq(vec![
-        Effect::LoseLife {
-            player: mtg_engine_core::effect::PlayerRef::EachOpponent,
-            amount: mtg_engine_core::effect::Amount::Fixed(2),
-        },
-        Effect::gain_life(2),
-    ])
 }

@@ -8,6 +8,6 @@ use mtg_engine_core::target::TargetSpec;
 pub fn card() -> CardDefinition {
     CardDefinition::instant(FAILED_INSPECTION, "Failed Inspection", "{2}{U}{U}").spell(
         vec![TargetSpec::spell()],
-        Effect::seq(vec![Effect::counter(0), draw_then_discard(1)]),
+        Effect::seq(vec![Effect::counter(0), draw_then_discard(1, 1)]),
     )
 }

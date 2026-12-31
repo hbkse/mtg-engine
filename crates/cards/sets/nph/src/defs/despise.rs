@@ -7,19 +7,16 @@ use mtg_engine_core::target::{ObjectFilter, TargetSpec};
 pub fn card() -> CardDefinition {
     CardDefinition::sorcery(DESPISE, "Despise", "{B}").spell(
         vec![TargetSpec::opponent()],
-        Effect::seq(vec![
-            Effect::look_at_hand(mtg_engine_core::target::ControllerFilter::TargetPlayer(0)),
-            Effect::ChooseCards {
-                chooser: PlayerRef::Controller,
-                from: CardSource::HandOf(PlayerRef::Target(0)),
-                filter: ObjectFilter::card_in_hand()
-                    .any_type(&[CardType::Creature, CardType::Planeswalker]),
-                min: 1,
-                max: 1,
-                destination: CardDestination::Graveyard,
-                rest: RestDestination::Stay,
-                together: vec![],
-            },
-        ]),
+        Effect::ChooseCards {
+            chooser: PlayerRef::Controller,
+            from: CardSource::HandOf(PlayerRef::Target(0)),
+            filter: ObjectFilter::card_in_hand()
+                .any_type(&[CardType::Creature, CardType::Planeswalker]),
+            min: 1,
+            max: 1,
+            destination: CardDestination::Graveyard,
+            rest: RestDestination::Stay,
+            together: vec![],
+        },
     )
 }

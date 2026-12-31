@@ -31,7 +31,7 @@ pub fn card() -> CardDefinition {
                 filter: ObjectFilter::spell().with_keyword_ability(KeywordAbility::Mutate, true),
             },
             vec![],
-            draw_then_discard(1),
+            draw_then_discard(1, 1),
         )
         .with_text("Whenever you cast a creature spell, if it has mutate, draw a card, then discard a card."),
     )

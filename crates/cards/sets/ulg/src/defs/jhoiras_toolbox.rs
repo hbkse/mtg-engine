@@ -3,7 +3,7 @@ use crate::ids::JHOIRAS_TOOLBOX;
 use mtg_engine_core::ability::Ability;
 use mtg_engine_core::card::{CardDefinition, CardType};
 use mtg_engine_core::effect::{Effect, Objects};
-use mtg_engine_core::target::{ObjectFilter, TargetSpec};
+use mtg_engine_core::target::{ObjectFilter, Predicate, TargetSpec};
 
 // Jhoira's Toolbox: {2}: Regenerate target artifact creature.
 pub fn card() -> CardDefinition {
@@ -20,7 +20,7 @@ pub fn card() -> CardDefinition {
         Ability::activated(
             vec![mana("{2}")],
             vec![TargetSpec::object(
-                ObjectFilter::creature().with_type(CardType::Artifact),
+                ObjectFilter::creature().with(Predicate::Type(vec![CardType::Artifact])),
             )],
             Effect::regenerate(Objects::Target(0)),
         )

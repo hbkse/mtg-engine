@@ -19,6 +19,6 @@ pub fn card() -> CardDefinition {
     .with_ability(Ability::enters_prepared())
     .with_prepare_spell(
         CardDefinition::sorcery(SPELLBOOK_SEEKER_CAREFUL_STUDY, "Careful Study", "{U}")
-            .spell(vec![], draw_then_discard(2)),
+            .spell(vec![], draw_then_discard(2, 2)),
     )
 }

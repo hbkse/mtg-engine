@@ -14,7 +14,7 @@ pub fn card() -> CardDefinition {
                 vec![TargetSpec::player_or_planeswalker()],
                 Effect::when(
                     Condition::Matches {
-                        what: Objects::DiscardedForCost,
+                        what: Objects::PaidForCost,
                         filter: ObjectFilter::in_zone(FilterZone::Any).with_type(CardType::Land),
                     },
                     Effect::damage(2, 0),

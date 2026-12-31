@@ -199,3 +199,20 @@ fn kokusho_gains_the_life_lost() {
     let s = resolve_top(&s);
     assert_eq!((s.player(P0).life, s.player(P1).life), (25, 15));
 }
+
+/// Horobi, Death's Wail destroys the creature that became a target, whoever
+/// targets it with whatever, before the spell does anything.
+#[test]
+fn horobi_destroys_what_is_targeted() {
+    let s = Scenario::new()
+        .battlefield(P0, &[HOROBI_DEATHS_WAIL])
+        .battlefield(P1, &[HILL_GIANT])
+        .hand(P0, &[GIANT_GROWTH])
+        .mana(P0, ManaType::Green, 1)
+        .build();
+    let giant = s.find_on_battlefield(P1, &HILL_GIANT).unwrap();
+    let s = go(&s, P0, &GIANT_GROWTH, vec![Target::Object(giant)]);
+    let s = resolve_top(&s);
+    assert!(s.find_on_battlefield(P1, &HILL_GIANT).is_none());
+    assert_eq!(s.stack.len(), 1, "Giant Growth has yet to resolve");
+}

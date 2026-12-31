@@ -10,6 +10,6 @@ pub fn card() -> CardDefinition {
         vec![TargetSpec::object(
             ObjectFilter::spell().with_type(CardType::Creature),
         )],
-        Effect::seq(vec![Effect::counter(0), draw_then_discard(1)]),
+        Effect::seq(vec![Effect::counter(0), draw_then_discard(1, 1)]),
     )
 }

@@ -29,7 +29,7 @@ pub fn card() -> CardDefinition {
                     ),
                     vec![],
                     Effect::seq(vec![
-                        draw_then_discard(1).named("drawn"),
+                        draw_then_discard(1, 1).named("drawn"),
                         Effect::LoseLife {
                             player: PlayerRef::Triggering,
                             amount: Amount::Quantity {

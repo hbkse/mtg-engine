@@ -36,7 +36,7 @@ pub fn card() -> CardDefinition {
             Effect::If {
                 condition: full_party(),
                 then: Box::new(Effect::draw(3)),
-                otherwise: Some(Box::new(draw_then_discard(1))),
+                otherwise: Some(Box::new(draw_then_discard(1, 1))),
             },
         )
         .with_text("Whenever one or more creatures you control deal combat damage to one or more players, draw a card, then discard a card. If you have a full party, instead draw three cards."),

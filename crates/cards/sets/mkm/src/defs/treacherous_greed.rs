@@ -9,7 +9,7 @@ use mtg_engine_core::effect::Effect;
 pub fn card() -> CardDefinition {
     CardDefinition::instant(TREACHEROUS_GREED, "Treacherous Greed", "{1}{W}{B}")
         .with_ability(Ability::AdditionalCost(Cost::SacrificeMatching(
-            creatures_you_control().dealt_damage_this_turn(),
+            creatures_you_control().that_dealt_damage_this_turn(),
         )))
         .spell(vec![], Effect::seq(vec![Effect::draw(3), drain(3)]))
 }

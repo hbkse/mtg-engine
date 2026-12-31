@@ -203,3 +203,23 @@ fn glyph_of_destruction_burns_the_wall_out() {
             .is_none()
     );
 }
+
+/// Land's Edge deals 2 damage if the card discarded for it was a land card,
+/// and any player may use it.
+#[test]
+fn lands_edge_throws_lands() {
+    for (discarded, life) in [(FOREST, 18), (GRIZZLY_BEARS, 20)] {
+        let s = Scenario::new()
+            .active_player(P1)
+            .battlefield(P0, &[LANDS_EDGE])
+            .hand(P1, std::slice::from_ref(&discarded))
+            .build();
+        let edge = bf(&s, P0, &LANDS_EDGE);
+        let pay = Payment {
+            additional: vec![AdditionalCost::Discard(s.player(P1).hand[0])],
+            ..Payment::default()
+        };
+        let s = activate(&s, P1, edge, 0, vec![Target::Player(P0)], pay).unwrap();
+        assert_eq!(resolve_top(&s).player(P0).life, life);
+    }
+}

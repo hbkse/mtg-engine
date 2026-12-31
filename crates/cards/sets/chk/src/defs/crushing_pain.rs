@@ -10,7 +10,7 @@ pub fn card() -> CardDefinition {
         .with_subtypes(&["Arcane"])
         .spell(
             vec![TargetSpec::object(
-                ObjectFilter::creature().dealt_damage_this_turn(),
+                ObjectFilter::creature().was_dealt_damage_this_turn(),
             )],
             Effect::damage(6, 0),
         )

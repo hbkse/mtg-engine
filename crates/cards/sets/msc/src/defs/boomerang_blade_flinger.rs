@@ -14,7 +14,9 @@ pub fn card() -> CardDefinition {
         3,
     )
     .legendary()
-    .with_ability(Ability::when_attacks(drain_each_opponent()).with_text(
-        "Whenever Boomerang attacks, he deals 1 damage to each opponent and you gain 1 life.",
-    ))
+    .with_ability(
+        Ability::when_attacks(ping_each_opponent_and_gain()).with_text(
+            "Whenever Boomerang attacks, he deals 1 damage to each opponent and you gain 1 life.",
+        ),
+    )
 }

@@ -16,7 +16,11 @@ pub fn card() -> CardDefinition {
     )
     .with_keywords(&[Keyword::Vigilance])
     .with_ability(
-        Ability::activated(vec![mana("{2}"), Cost::Tap], vec![], draw_then_discard(1))
-            .with_text("{2}, {T}: Draw a card, then discard a card."),
+        Ability::activated(
+            vec![mana("{2}"), Cost::Tap],
+            vec![],
+            draw_then_discard(1, 1),
+        )
+        .with_text("{2}, {T}: Draw a card, then discard a card."),
     )
 }

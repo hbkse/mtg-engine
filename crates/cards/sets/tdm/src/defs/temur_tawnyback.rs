@@ -14,7 +14,7 @@ pub fn card() -> CardDefinition {
         3,
     )
     .with_ability(
-        Ability::when_enters(draw_then_discard(1))
+        Ability::when_enters(draw_then_discard(1, 1))
             .with_text("When this creature enters, draw a card, then discard a card."),
     )
 }

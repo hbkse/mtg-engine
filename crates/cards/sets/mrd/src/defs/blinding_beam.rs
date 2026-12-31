@@ -3,6 +3,7 @@ use mtg_engine_core::ability::Ability;
 use mtg_engine_core::ability::Restriction;
 use mtg_engine_core::ability::StaticAbility;
 use mtg_engine_core::card::CardDefinition;
+use mtg_engine_core::effect::Condition;
 use mtg_engine_core::effect::Effect;
 use mtg_engine_core::effect::ForAsLongAs;
 use mtg_engine_core::effect::Objects;
@@ -25,16 +26,20 @@ pub fn card() -> CardDefinition {
                 ],
                 Effect::Tap(Objects::EachTarget),
             ),
-            // Rule 611.2c: creatures that arrive later are held too.
+            // Rule 611.2c: creatures that arrive later are held too, and
+            // only in that player's untap step, whoever's step comes first.
             (
                 vec![TargetSpec::player()],
                 Effect::ForAsLongAs {
                     condition: ForAsLongAs::ThroughNextUntapStep(Some(PlayerRef::Target(0))),
                     effect: Box::new(Effect::player_gets(
-                        PlayerRef::Controller,
-                        StaticAbility::Restriction {
-                            filter: ObjectFilter::creature(),
-                            restriction: Restriction::DoesntUntap,
+                        PlayerRef::Target(0),
+                        StaticAbility::Conditional {
+                            condition: Condition::YourTurn,
+                            ability: Box::new(StaticAbility::Restriction {
+                                filter: ObjectFilter::creature(),
+                                restriction: Restriction::DoesntUntap,
+                            }),
                         },
                     )),
                 },

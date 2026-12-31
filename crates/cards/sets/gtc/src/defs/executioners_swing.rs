@@ -7,7 +7,7 @@ use mtg_engine_core::target::*;
 pub fn card() -> CardDefinition {
     CardDefinition::instant(EXECUTIONERS_SWING, "Executioner's Swing", "{W}{B}").spell(
         vec![TargetSpec::object(
-            ObjectFilter::creature().dealt_damage_this_turn(),
+            ObjectFilter::creature().that_dealt_damage_this_turn(),
         )],
         Effect::pump(0, -5, -5),
     )

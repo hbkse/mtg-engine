@@ -20,7 +20,7 @@ pub fn card() -> CardDefinition {
                 vec![],
                 // Rule 608.2h: it deals the damage as it last existed.
                 Effect::DealDamage {
-                    from: Objects::PaidForCost,
+                    from: Objects::This,
                     to: DamageTo::Each(ObjectFilter::creature().without_keyword(Keyword::Flying)),
                     amount: Amount::X,
                 },

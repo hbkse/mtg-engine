@@ -15,7 +15,7 @@ use mtg_engine_core::target::ObjectFilter;
 // Slumbering Tora: {2}, Discard a Spirit or Arcane card: This artifact becomes an X/X Cat artifact creature until end of turn, where X is the discarded card's mana value.
 pub fn card() -> CardDefinition {
     let discarded = || Amount::Aggregate {
-        over: Objects::DiscardedForCost,
+        over: Objects::PaidForCost,
         what: Aggregate::TotalManaValue,
     };
     CardDefinition::artifact(SLUMBERING_TORA, "Slumbering Tora", "{3}")

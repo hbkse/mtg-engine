@@ -401,7 +401,7 @@ fn what_happened_to_an_object_this_turn() {
         .build();
     let pinger = named(&s, P1, "pinger");
     let lions = s.find_on_battlefield(P0, &SAVANNAH_LIONS).unwrap();
-    let dealt = ObjectFilter::creature().dealt_damage_this_turn();
+    let dealt = ObjectFilter::creature().that_dealt_damage_this_turn();
     assert!(s.objects_matching(&dealt, P0, None).is_empty());
     let s = activate(
         &s,

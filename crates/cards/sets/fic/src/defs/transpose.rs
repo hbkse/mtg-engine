@@ -13,7 +13,7 @@ pub fn card() -> CardDefinition {
         .spell(
             vec![],
             Effect::seq(vec![
-                draw_then_discard(1),
+                draw_then_discard(1, 1),
                 lose(1, PlayerRef::Controller),
                 Effect::when(
                     Condition::CastFromHand,

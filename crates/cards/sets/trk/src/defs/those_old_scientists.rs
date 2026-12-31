@@ -12,7 +12,7 @@ use mtg_engine_core::target::{ObjectFilter, TargetSpec};
 pub fn card() -> CardDefinition {
     CardDefinition::saga(THOSE_OLD_SCIENTISTS, "Those Old Scientists", "{2}{U}")
         .with_ability(
-            Ability::chapter(&[1], vec![], draw_then_discard(2))
+            Ability::chapter(&[1], vec![], draw_then_discard(2, 2))
                 .with_text("I — Draw two cards, then discard two cards."),
         )
         .with_ability(

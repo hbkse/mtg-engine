@@ -47,7 +47,7 @@ pub fn card() -> CardDefinition {
             Ability::activated(
                 vec![mana("{2}"), Cost::Tap],
                 vec![],
-                draw_then_discard(1),
+                draw_then_discard(1, 1),
             )
             .with_text("{2}, {T}: Draw a card, then discard a card."),
         )

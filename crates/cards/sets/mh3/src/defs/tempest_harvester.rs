@@ -23,7 +23,7 @@ pub fn card() -> CardDefinition {
         Ability::activated(
             vec![Cost::Tap, Cost::PayEnergy(1)],
             vec![],
-            draw_then_discard(1),
+            draw_then_discard(1, 1),
         )
         .with_text("{T}, Pay {E}: Draw a card, then discard a card."),
     )

@@ -30,6 +30,6 @@ pub fn card() -> CardDefinition {
     .with_adventure(
         CardDefinition::instant(TEMPEST_HART_SCAN_THE_CLOUDS, "Scan the Clouds", "{1}{U}")
             .with_subtypes(&["Adventure"])
-            .spell(vec![], draw_then_discard(2)),
+            .spell(vec![], draw_then_discard(2, 2)),
     )
 }

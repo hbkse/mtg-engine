@@ -2155,10 +2155,17 @@ impl ObjectFilter {
         })
     }
     /// "That dealt damage this turn" (rule 120.1: it was the source).
-    pub fn dealt_damage_this_turn(self) -> Self {
+    pub fn that_dealt_damage_this_turn(self) -> Self {
         self.events_this_turn(
             crate::event::EventFilter::new(crate::event::EventKind::DamageDealt),
             EventRole::Source,
+        )
+    }
+    /// "That was dealt damage this turn" (rule 120.1: it was dealt to it).
+    pub fn was_dealt_damage_this_turn(self) -> Self {
+        self.events_this_turn(
+            crate::event::EventFilter::new(crate::event::EventKind::DamageDealt),
+            EventRole::Object,
         )
     }
     /// "That were put there from the battlefield this turn" (rule 400.7: a

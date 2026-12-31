@@ -1224,6 +1224,15 @@ fn sidewinder_sliver_gives_every_sliver_flanking() {
     assert_eq!(pt(&s, blocker), (Some(1), Some(1)));
 }
 
+/// A Sliver that blocks a Sliver has flanking too, so it gets nothing
+/// (702.25a).
+#[test]
+fn sidewinder_sliver_leaves_a_blocking_sliver_alone() {
+    let (s, _) = blocked_by(WATCHER_SLIVER, SIDEWINDER_SLIVER, &[]);
+    let blocker = bf(&s, P1, &SIDEWINDER_SLIVER);
+    assert_eq!(pt(&s, blocker), (Some(1), Some(3)));
+}
+
 /// Watcher Sliver: all Sliver creatures get +0/+2, whoever controls them.
 #[test]
 fn watcher_sliver_pumps_every_sliver() {

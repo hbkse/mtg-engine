@@ -10,7 +10,11 @@ pub fn card() -> CardDefinition {
         .with_supertype(Supertype::Snow)
         .with_keywords(&[Flying])
         .with_ability(
-            Ability::activated(vec![mana("{S}"), Cost::Tap], vec![], draw_then_discard(1))
-                .with_text("{S}, {T}: Draw a card, then discard a card."),
+            Ability::activated(
+                vec![mana("{S}"), Cost::Tap],
+                vec![],
+                draw_then_discard(1, 1),
+            )
+            .with_text("{S}, {T}: Draw a card, then discard a card."),
         )
 }

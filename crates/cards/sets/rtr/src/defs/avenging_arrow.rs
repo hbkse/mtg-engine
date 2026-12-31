@@ -7,7 +7,7 @@ use mtg_engine_core::target::*;
 pub fn card() -> CardDefinition {
     CardDefinition::instant(AVENGING_ARROW, "Avenging Arrow", "{2}{W}").spell(
         vec![TargetSpec::object(
-            ObjectFilter::creature().dealt_damage_this_turn(),
+            ObjectFilter::creature().that_dealt_damage_this_turn(),
         )],
         Effect::Destroy(Objects::Target(0)),
     )

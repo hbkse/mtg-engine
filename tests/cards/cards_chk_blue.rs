@@ -231,3 +231,31 @@ fn keep_order(s: &GameState) -> GameState {
         other => panic!("expected an order, got {other:?}"),
     }
 }
+
+/// Hisoka, Minamo Sensei counters a spell only if the card discarded for the
+/// ability has its mana value.
+#[test]
+fn hisoka_counters_a_spell_of_the_discarded_cards_mana_value() {
+    for (discarded, countered) in [(LIGHTNING_BOLT, true), (GRIZZLY_BEARS, false)] {
+        let s = Scenario::new()
+            .battlefield(P1, &[HISOKA_MINAMO_SENSEI])
+            .hand(P1, std::slice::from_ref(&discarded))
+            .hand(P0, &[GIANT_GROWTH])
+            .battlefield(P0, &[HILL_GIANT])
+            .mana(P0, ManaType::Green, 1)
+            .mana(P1, ManaType::Blue, 3)
+            .build();
+        let giant = s.find_on_battlefield(P0, &HILL_GIANT).unwrap();
+        let s = go(&s, P0, &GIANT_GROWTH, vec![Target::Object(giant)]);
+        let spell = spell_at(&s, 0);
+        let s = act(&s, GameAction::pass(P0));
+        let hisoka = s.find_on_battlefield(P1, &HISOKA_MINAMO_SENSEI).unwrap();
+        let pay = Payment {
+            additional: vec![AdditionalCost::Discard(s.player(P1).hand[0])],
+            ..Payment::from_pool()
+        };
+        let s = activate(&s, P1, hisoka, 0, vec![Target::Object(spell)], pay).unwrap();
+        let s = resolve_top(&s);
+        assert_eq!(s.stack.is_empty(), countered);
+    }
+}

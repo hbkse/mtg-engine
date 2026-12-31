@@ -25,7 +25,7 @@ pub fn card() -> CardDefinition {
         Ability::triggered(
             Trigger::targeted(ObjectFilter::creature(), Who::Any),
             vec![],
-            Effect::Destroy(Objects::Triggering),
+            Effect::Destroy(Objects::TriggeringOther),
         )
         .with_text(
             "Whenever a creature becomes the target of a spell or ability, destroy that creature.",

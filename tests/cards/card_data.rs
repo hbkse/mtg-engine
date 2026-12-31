@@ -837,6 +837,44 @@ fn cards_refer_to_what_was_done_by_name() {
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }
 
+/// Rule 602.2b: what paid an activated ability's cost ("the discarded card")
+/// is `Objects::PaidForCost` or `PermanentsPaidForCost`. The objects that
+/// paid for the spell its source was are none of its own.
+#[test]
+fn activated_abilities_name_what_paid_for_them() {
+    fn activated(v: &serde_json::Value, found: &mut Vec<String>) {
+        match v {
+            serde_json::Value::Object(fields) => {
+                if let Some(ability) = fields.get("Activated") {
+                    found.push(ability.to_string());
+                }
+                fields.values().for_each(|v| activated(v, found));
+            }
+            serde_json::Value::Array(items) => items.iter().for_each(|v| activated(v, found)),
+            _ => {}
+        }
+    }
+    let mut wrong = vec![];
+    for (id, _) in cards::implemented() {
+        let card = cards::card(&id).unwrap();
+        let mut abilities = vec![];
+        activated(&serde_json::to_value(&card).unwrap(), &mut abilities);
+        for register in ["DiscardedForCost", "SacrificedForCost", "ReturnedForCost"] {
+            if abilities.iter().any(|a| a.contains(register)) {
+                wrong.push(format!("{} reads {register}", card.name));
+            }
+        }
+        // What pays for it may be more than the source: the cards revealed too.
+        if abilities
+            .iter()
+            .any(|a| a.contains("\"SacrificeThis\"") && a.contains("\"from\":\"PaidForCost\""))
+        {
+            wrong.push(format!("{}: `This` deals the damage", card.name));
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
 /// Rule 122.1: every named counter kind a card or token writes (a
 /// `CounterKind::Named`, `{"Named": "<kind>"}` in its JSON) has its words
 /// in the catalog (`counter-<kind>`), so the log and the board can name it.
@@ -1322,6 +1360,115 @@ fn abilities_do_what_their_text_says() {
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }
 
+/// How many cards are discarded or milled, how much life is lost, and
+/// whether it's damage at all: a card's effects say what its text says
+/// (rules 119.3, 120.1: losing life isn't being dealt damage).
+#[test]
+fn effects_have_the_numbers_of_their_text() {
+    use serde_json::Value;
+    /// The effects and the words before their number.
+    const COUNTED: [(&str, &str, &str); 4] = [
+        ("Discard", "count", "discard"),
+        ("DiscardAtRandom", "count", "discard"),
+        ("Mill", "count", "mill"),
+        ("LoseLife", "amount", "lose"),
+    ];
+    const NUMBERS: [&str; 21] = [
+        "no",
+        "one",
+        "two",
+        "three",
+        "four",
+        "five",
+        "six",
+        "seven",
+        "eight",
+        "nine",
+        "ten",
+        "eleven",
+        "twelve",
+        "thirteen",
+        "fourteen",
+        "fifteen",
+        "sixteen",
+        "seventeen",
+        "eighteen",
+        "nineteen",
+        "twenty",
+    ];
+    /// The number a word is.
+    fn number(word: &str) -> Option<i64> {
+        let word = word.replace(',', "");
+        match word.as_str() {
+            "a" | "an" | "another" => Some(1),
+            _ => word.parse().ok().or_else(|| {
+                NUMBERS
+                    .iter()
+                    .position(|n| *n == word)
+                    .map(|n| n.try_into().unwrap())
+            }),
+        }
+    }
+    /// Each effect with its fixed number (`DealDamage` with none), but not
+    /// those of the tokens it makes, whose text isn't the card's.
+    fn effects(v: &Value, found: &mut Vec<(&'static str, i64)>) {
+        match v {
+            Value::Object(m) => {
+                if m.contains_key("DealDamage") {
+                    found.push(("damage", 0));
+                }
+                for (effect, field, verb) in COUNTED {
+                    if let Some(n) = m
+                        .get(effect)
+                        .and_then(|e| e[field]["Fixed"].as_i64())
+                        .filter(|n| *n > 0)
+                    {
+                        found.push((verb, n));
+                    }
+                }
+                m.iter()
+                    .filter(|(k, _)| *k != "token")
+                    .for_each(|(_, v)| effects(v, found));
+            }
+            Value::Array(a) => a.iter().for_each(|v| effects(v, found)),
+            _ => {}
+        }
+    }
+    /// One opponent dealt damage, of the one there is in this game.
+    const COUNTS_OPPONENTS: [&str; 1] = ["Hordewing Skaab"];
+    let texts = oracle_texts();
+    let mut wrong = vec![];
+    for (id, name) in cards::implemented() {
+        let mut found = vec![];
+        effects(
+            &crate::common::definition_json(&cards::card(&id).unwrap()),
+            &mut found,
+        );
+        let text = texts[id.as_str()].to_lowercase();
+        let words: Vec<&str> = text.split_whitespace().collect();
+        found.sort_unstable();
+        found.dedup();
+        for (verb, n) in found {
+            let said = if verb == "damage" {
+                text.contains(verb)
+            } else {
+                // "Discards a card", "lose an additional 2 life".
+                words.windows(2).enumerate().any(|(i, w)| {
+                    w[0].contains(verb)
+                        && words[i + 1..]
+                            .iter()
+                            .take(3)
+                            .any(|w| number(w.trim_end_matches(['.', ','])) == Some(n))
+                })
+            };
+            if !said && !COUNTS_OPPONENTS.contains(&name.as_str()) {
+                wrong.push(format!("{name}: {verb} {n}"));
+            }
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
 /// Rule 109.2: "Goblins you control" are the Goblin permanents you control,
 /// creatures or not (a kindred enchantment, a creature that stopped being
 /// one). Only "Goblin creature" asks for a creature, or what only a creature
@@ -1401,6 +1548,52 @@ fn a_creature_type_alone_is_any_permanent_of_it() {
                 })
             {
                 wrong.push(format!("{name}: {subtype}"));
+            }
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+/// Rule 109.2: an "artifact creature" is both, and a filter's list of types
+/// (`any_type`, `with_type` twice) is any one of them ("artifact or
+/// creature"). The other type is `.with(Predicate::Type(..))`.
+#[test]
+fn an_artifact_creature_is_both() {
+    use serde_json::Value;
+    fn type_lists(v: &Value, found: &mut Vec<Vec<String>>) {
+        match v {
+            Value::Object(m) => {
+                if let Some(types) = m.get("Type").and_then(Value::as_array) {
+                    let types = types.iter().filter_map(Value::as_str);
+                    let types: Vec<String> = types.map(str::to_lowercase).collect();
+                    // "Permanent card" is every type of permanent.
+                    if types.len() < 4 {
+                        found.push(types);
+                    }
+                }
+                m.values().for_each(|v| type_lists(v, found));
+            }
+            Value::Array(a) => a.iter().for_each(|v| type_lists(v, found)),
+            _ => {}
+        }
+    }
+    let texts = oracle_texts();
+    let mut wrong = vec![];
+    for (id, name) in cards::implemented() {
+        let mut found = vec![];
+        let def = crate::common::definition_json(&cards::card(&id).unwrap());
+        type_lists(&def, &mut found);
+        let text = texts[id.as_str()].to_lowercase();
+        for types in found {
+            for (a, b) in types.iter().flat_map(|a| types.iter().map(move |b| (a, b))) {
+                let both = format!("{a} {b}");
+                let apart = text.replace(&both, "");
+                if a != b
+                    && text.contains(&both)
+                    && !(apart.contains(a.as_str()) && apart.contains(b.as_str()))
+                {
+                    wrong.push(format!("{name}: {both}"));
+                }
             }
         }
     }

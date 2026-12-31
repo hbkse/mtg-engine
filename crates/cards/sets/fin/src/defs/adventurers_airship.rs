@@ -12,7 +12,7 @@ pub fn card() -> CardDefinition {
         .with_pt(3, 2)
         .with_keywords(&[Flying])
         .with_ability(
-            Ability::triggered(Trigger::this_attacks(), vec![], draw_then_discard(1))
+            Ability::triggered(Trigger::this_attacks(), vec![], draw_then_discard(1, 1))
                 .with_text("Whenever this Vehicle attacks, draw a card, then discard a card."),
         )
         .with_ability(Ability::crew(2))

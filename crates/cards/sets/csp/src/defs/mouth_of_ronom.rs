@@ -18,7 +18,7 @@ pub fn card() -> CardDefinition {
                 vec![TargetSpec::creature()],
                 // Rule 608.2h: it deals the damage as it last existed.
                 Effect::DealDamage {
-                    from: Objects::PaidForCost,
+                    from: Objects::This,
                     to: DamageTo::Target(0),
                     amount: 4.into(),
                 },

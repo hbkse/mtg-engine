@@ -164,3 +164,18 @@ fn thran_weaponry_lasts_while_tapped() {
     let s = option(&option(&s, P0, 1), P0, 1);
     assert_eq!(s.power(bear), Some(2));
 }
+
+/// Jhoira's Toolbox: an artifact creature, not a creature or an artifact.
+#[test]
+fn jhoiras_toolbox_mends_only_artifact_creatures() {
+    let s = Scenario::new()
+        .battlefield(P0, &[JHOIRAS_TOOLBOX, ORNITHOPTER, BEAR_CUB, SOL_RING])
+        .mana(P0, ManaType::Colorless, 2)
+        .build();
+    let it = s.find_on_battlefield(P0, &JHOIRAS_TOOLBOX).unwrap();
+    let mend = |card: &OracleId| {
+        let target = Target::Object(s.find_on_battlefield(P0, card).unwrap());
+        activate(&s, P0, it, 0, vec![target], Payment::from_pool()).is_ok()
+    };
+    assert!(mend(&ORNITHOPTER) && !mend(&BEAR_CUB) && !mend(&SOL_RING));
+}

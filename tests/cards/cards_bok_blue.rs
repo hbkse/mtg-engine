@@ -172,3 +172,24 @@ fn threads_of_disloyalty_takes_only_small_creatures() {
     let s = resolve_top(&go(&s, P0, &THREADS_OF_DISLOYALTY, vec![bears]));
     assert!(s.find_on_battlefield(P0, &GRIZZLY_BEARS).is_some());
 }
+
+/// Genju of the Falls returns to its owner's hand from the graveyard it was
+/// put into with nothing left to enchant (400.7f), if they want it.
+#[test]
+fn genju_returns_as_its_land_dies() {
+    let s = Scenario::new()
+        .battlefield(P0, &[ISLAND])
+        .hand(P0, &[GENJU_OF_THE_FALLS, STONE_RAIN])
+        .mana(P0, ManaType::Blue, 1)
+        .mana(P0, ManaType::Red, 3)
+        .build();
+    let island = Target::Object(on(&s, P0, &ISLAND));
+    let s = resolve_top(&go(&s, P0, &GENJU_OF_THE_FALLS, vec![island]));
+    let s = resolve_top(&go(&s, P0, &STONE_RAIN, vec![island]));
+    assert!(s.find_in_graveyard(P0, &GENJU_OF_THE_FALLS).is_some());
+    let s = resolve_top(&s);
+    let no = option(&s, P0, 0);
+    assert!(no.find_in_graveyard(P0, &GENJU_OF_THE_FALLS).is_some());
+    let yes = option(&s, P0, 1);
+    assert!(yes.find_in_hand(P0, &GENJU_OF_THE_FALLS).is_some());
+}

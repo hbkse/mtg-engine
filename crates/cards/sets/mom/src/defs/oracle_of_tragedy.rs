@@ -22,7 +22,7 @@ pub fn card() -> CardDefinition {
             Trigger::AnyOf(vec![Trigger::this_enters(), Trigger::this_dies()]),
             None,
             vec![
-                (vec![], draw_then_discard(1)),
+                (vec![], draw_then_discard(1, 1)),
                 (
                     vec![TargetSpec::object(
                         ObjectFilter::card_in_graveyard()

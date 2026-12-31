@@ -37,3 +37,25 @@ fn umezawas_jitte_counts_and_spends() {
     assert_eq!(mode(1, vec![Target::Object(bears)]).power(bears), Some(1));
     assert_eq!(mode(2, vec![]).player(P0).life, 22);
 }
+
+/// Slumbering Tora is as big as the mana value of the Spirit or Arcane card
+/// discarded for it, until end of turn; no other card pays.
+#[test]
+fn slumbering_tora_is_as_big_as_the_discarded_card() {
+    let s = Scenario::new()
+        .battlefield(P0, &[SLUMBERING_TORA])
+        .hand(P0, &[KODAMA_OF_THE_CENTER_TREE, SHIVAN_DRAGON])
+        .mana(P0, ManaType::Green, 2)
+        .build();
+    let tora = s.find_on_battlefield(P0, &SLUMBERING_TORA).unwrap();
+    let with = |card: &OracleId| {
+        let pay = Payment {
+            additional: vec![AdditionalCost::Discard(s.find_in_hand(P0, card).unwrap())],
+            ..Payment::from_pool()
+        };
+        activate(&s, P0, tora, 0, vec![], pay)
+    };
+    assert!(with(&SHIVAN_DRAGON).is_err());
+    let s = resolve_top(&with(&KODAMA_OF_THE_CENTER_TREE).unwrap());
+    assert_eq!((s.power(tora), s.toughness(tora)), (Some(5), Some(5)));
+}

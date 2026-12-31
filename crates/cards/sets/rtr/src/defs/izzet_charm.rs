@@ -23,6 +23,6 @@ pub fn card() -> CardDefinition {
             },
         ),
         (vec![TargetSpec::creature()], Effect::damage(2, 0)),
-        (vec![], draw_then_discard(2)),
+        (vec![], draw_then_discard(2, 2)),
     ])
 }

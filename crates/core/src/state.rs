@@ -6573,7 +6573,7 @@ impl GameState {
 
     /// Abilities that resolved effects give objects (rules 611.2c, 611.2e,
     /// 611.2f).
-    fn granted_abilities(&self) -> impl Iterator<Item = &Ability> + '_ {
+    pub(crate) fn granted_abilities(&self) -> impl Iterator<Item = &Ability> + '_ {
         let effects = self.continuous_effects.iter().flat_map(|e| match &e.kind {
             ContinuousEffectKind::GainAbility(a) => std::slice::from_ref(&**a),
             ContinuousEffectKind::Characteristics(c) => c.add_abilities.as_slice(),

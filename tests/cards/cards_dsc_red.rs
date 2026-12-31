@@ -55,7 +55,7 @@ fn barbflare_gremlin_affects_an_opponents_land_too() {
     let s = tap(&s, P1, &MOUNTAIN);
     assert_eq!(s.player(P1).mana_pool.total(), 2);
     assert_eq!((s.player(P0).life, s.player(P1).life), (20, 19));
-    let by_the_land = ObjectFilter::permanent().dealt_damage_this_turn();
+    let by_the_land = ObjectFilter::permanent().that_dealt_damage_this_turn();
     assert_eq!(s.objects_matching(&by_the_land, P0, None), vec![mountain]);
 }
 

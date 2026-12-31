@@ -907,7 +907,7 @@ fn underworld_coinsmith_ignores_an_opponents_enchantment() {
 }
 
 #[test]
-fn underworld_coinsmith_pays_life_to_drain_each_opponent() {
+fn underworld_coinsmith_pays_life_to_ping_each_opponent_and_gain() {
     let s = pool_for(
         Scenario::new().battlefield(P0, &[UNDERWORLD_COINSMITH]),
         P0,

@@ -12,8 +12,12 @@ pub fn card() -> CardDefinition {
         .with_pt(3, 3)
         .with_keywords(&[Keyword::Menace])
         .with_ability(
-            Ability::triggered(Trigger::attack(Who::You, 1), vec![], draw_then_discard(1))
-                .with_text("Whenever you attack, draw a card, then discard a card."),
+            Ability::triggered(
+                Trigger::attack(Who::You, 1),
+                vec![],
+                draw_then_discard(1, 1),
+            )
+            .with_text("Whenever you attack, draw a card, then discard a card."),
         )
         .with_ability(Ability::crew(1))
 }

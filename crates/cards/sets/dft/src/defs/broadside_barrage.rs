@@ -8,6 +8,6 @@ use mtg_engine_core::target::TargetSpec;
 pub fn card() -> CardDefinition {
     CardDefinition::instant(BROADSIDE_BARRAGE, "Broadside Barrage", "{1}{U}{R}").spell(
         vec![TargetSpec::object(creature_or_planeswalker())],
-        Effect::seq(vec![Effect::damage(5, 0), draw_then_discard(1)]),
+        Effect::seq(vec![Effect::damage(5, 0), draw_then_discard(1, 1)]),
     )
 }

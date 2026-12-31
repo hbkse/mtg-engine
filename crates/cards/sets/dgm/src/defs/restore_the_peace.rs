@@ -8,7 +8,7 @@ pub fn card() -> CardDefinition {
     CardDefinition::instant(RESTORE_THE_PEACE, "Restore the Peace", "{1}{W}{U}").spell(
         vec![],
         Effect::ReturnToHand(Objects::Matching(
-            ObjectFilter::creature().dealt_damage_this_turn(),
+            ObjectFilter::creature().that_dealt_damage_this_turn(),
         )),
     )
 }

@@ -12,7 +12,7 @@ pub fn card() -> CardDefinition {
             vec![mana("{2}"), Cost::Tap],
             vec![],
             Effect::seq(vec![
-                draw_then_discard(1),
+                draw_then_discard(1, 1),
                 Effect::create_tokens(token("woe", token_ids::TREASURE), 1),
             ]),
         )

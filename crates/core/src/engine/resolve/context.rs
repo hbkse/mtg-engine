@@ -1273,6 +1273,17 @@ fn card_it_is<'a>(
         // sacrificed creature's toughness").
         Objects::PaidForCost | Objects::PermanentsPaidForCost => None,
         Objects::Called(n) if ctx.known(*n).is_some_and(|o| o.moved) => None,
+        // Rule 400.7: "the exiled card", "a card exiled with this": the card
+        // there, not the permanent it was before ("the exiled card's power"
+        // counts no counter that permanent had).
+        Objects::ExiledWithThis
+        | Objects::LinkedToThis
+        | Objects::Matching(_)
+        | Objects::TopOfLibrary { .. }
+        | Objects::BottomOfLibrary { .. } => s
+            .object(id)
+            .filter(|o| !o.is_on_battlefield())
+            .or_else(|| s.last_known_off_battlefield(id)),
         _ => s.last_known_off_battlefield(id),
     }
 }
@@ -1338,12 +1349,12 @@ pub(crate) fn amount(s: &GameState, ctx: &ResolutionContext, value: &Amount) -> 
             let Some((o, chars)) = judged_as(s, ctx, of, id) else {
                 return 0;
             };
-            let in_graveyard_now = card.is_some() && s.object(id).is_some();
+            let there_now = card.is_some() && s.object(id).is_some();
             match what {
-                Quantity::Power if in_graveyard_now => s.power(id).unwrap_or(0),
-                Quantity::Toughness if in_graveyard_now => s.toughness(id).unwrap_or(0),
-                Quantity::BasePower if in_graveyard_now => s.base_power(id).unwrap_or(0),
-                Quantity::BaseToughness if in_graveyard_now => s.base_toughness(id).unwrap_or(0),
+                Quantity::Power if there_now => s.power(id).unwrap_or(0),
+                Quantity::Toughness if there_now => s.toughness(id).unwrap_or(0),
+                Quantity::BasePower if there_now => s.base_power(id).unwrap_or(0),
+                Quantity::BaseToughness if there_now => s.base_toughness(id).unwrap_or(0),
                 Quantity::Power | Quantity::BasePower if card.is_some() => {
                     o.card.power.unwrap_or(0)
                 }

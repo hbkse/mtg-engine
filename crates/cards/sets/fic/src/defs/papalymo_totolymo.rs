@@ -15,7 +15,7 @@ pub fn card() -> CardDefinition {
             Ability::triggered(
                 Trigger::you_cast(noncreature_spell()),
                 vec![],
-                drain_each_opponent(),
+                ping_each_opponent_and_gain(),
             )
             .with_text("Whenever you cast a noncreature spell, Papalymo Totolymo deals 1 damage to each opponent and you gain 1 life."),
         )

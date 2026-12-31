@@ -17,7 +17,7 @@ pub fn card() -> CardDefinition {
                     mana: cost("{1}"),
                     life: 0,
                 },
-                then: Some(Box::new(draw_then_discard(1))),
+                then: Some(Box::new(draw_then_discard(1, 1))),
                 otherwise: None,
             },
         )

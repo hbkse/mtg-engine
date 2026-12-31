@@ -23,7 +23,7 @@ pub fn card() -> CardDefinition {
             vec![TargetSpec::object(
                 ObjectFilter::creature()
                     .opponent_controls()
-                    .dealt_damage_this_turn(),
+                    .that_dealt_damage_this_turn(),
             )],
             Effect::Destroy(Objects::Target(0)),
         )

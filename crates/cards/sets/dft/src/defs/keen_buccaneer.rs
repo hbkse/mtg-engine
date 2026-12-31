@@ -21,7 +21,7 @@ pub fn card() -> CardDefinition {
             vec![Cost::Mana(cost("{1}{U}"))],
             vec![],
             Effect::seq(vec![
-                draw_then_discard(1),
+                draw_then_discard(1, 1),
                 Effect::plus_one_counters_on_self(1),
             ]),
             false,

@@ -14,7 +14,7 @@ pub fn card() -> CardDefinition {
         1,
     )
     .with_ability(
-        Ability::activated(vec![Cost::SacrificeThis], vec![], draw_then_discard(1))
+        Ability::activated(vec![Cost::SacrificeThis], vec![], draw_then_discard(1, 1))
             .with_text("Sacrifice this creature: Draw a card, then discard a card."),
     )
 }

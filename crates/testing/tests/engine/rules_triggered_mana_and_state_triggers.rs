@@ -111,6 +111,38 @@ fn emperor_crocodile_state_trigger() {
     assert!(s.find_in_graveyard(P0, &EMPEROR_CROCODILE).is_some());
 }
 
+/// Rule 603.8: a state trigger triggers as soon as the game matches it, even
+/// for a moment while a spell resolves.
+#[test]
+fn a_state_trigger_sees_a_moment_between_two_instructions() {
+    let flicker = CardDefinition::sorcery(OracleId::new("test-flicker"), "Flicker", "{0}").spell(
+        vec![TargetSpec::creature()],
+        Effect::seq(vec![
+            Effect::exile(Objects::Target(0)).named("it"),
+            Effect::PutOntoBattlefield {
+                what: Objects::named("it"),
+                owner_controls: true,
+                under: None,
+                attached_to: None,
+                tapped: false,
+                counters: vec![],
+            },
+        ]),
+    );
+    let s = Scenario::new()
+        .battlefield(P0, &[EMPEROR_CROCODILE, BEAR_CUB])
+        .card_in_hand(P0, flicker)
+        .build();
+    let bear = s.find_on_battlefield(P0, &BEAR_CUB).unwrap();
+    let card = s.find_in_hand_named(P0, "Flicker").unwrap();
+    let s = cast_from(&s, P0, card, vec![Target::Object(bear)], Payment::default()).unwrap();
+    let s = resolve_top(&s);
+    assert!(s.find_on_battlefield(P0, &BEAR_CUB).is_some());
+    assert_eq!(s.stack.len(), 1, "no other creature for a moment");
+    let s = resolve_top(&s);
+    assert!(s.find_in_graveyard(P0, &EMPEROR_CROCODILE).is_some());
+}
+
 #[test]
 fn tyvar_counts_the_mana_a_creatures_mana_ability_produced() {
     // Rule 608.2p: the granted ability triggers once the mana ability has

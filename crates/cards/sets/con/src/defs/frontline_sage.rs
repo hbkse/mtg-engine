@@ -16,7 +16,11 @@ pub fn card() -> CardDefinition {
     )
     .with_ability(Ability::exalted())
     .with_ability(
-        Ability::activated(vec![mana("{U}"), Cost::Tap], vec![], draw_then_discard(1))
-            .with_text("{U}, {T}: Draw a card, then discard a card."),
+        Ability::activated(
+            vec![mana("{U}"), Cost::Tap],
+            vec![],
+            draw_then_discard(1, 1),
+        )
+        .with_text("{U}, {T}: Draw a card, then discard a card."),
     )
 }

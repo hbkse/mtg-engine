@@ -18,7 +18,7 @@ pub fn card() -> CardDefinition {
         Trigger::attacks(ObjectFilter::attached()),
         None,
         vec![
-            (vec![], draw_then_discard(1)),
+            (vec![], draw_then_discard(1, 1)),
             // "That creature" is the one that attacked, wherever the
             // Equipment is by then (608.2k).
             (vec![], plus_one_counter_on(Objects::Triggering)),

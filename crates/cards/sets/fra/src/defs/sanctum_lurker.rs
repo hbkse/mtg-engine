@@ -27,7 +27,7 @@ pub fn card() -> CardDefinition {
     .with_ability(Ability::Static(StaticAbility::GrantAbility {
         filter: planeswalkers_you_control(),
         ability: Box::new(
-            Ability::loyalty(2, vec![], drain_each_opponent()).with_text(
+            Ability::loyalty(2, vec![], ping_each_opponent_and_gain()).with_text(
                 "[+2]: This planeswalker deals 1 damage to each opponent and you gain 1 life.",
             ),
         ),

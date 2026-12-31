@@ -151,13 +151,13 @@ fn custodi_lich_takes_a_creature_with_the_crown() {
 }
 
 /// Garrulous Sycophant: 1 life from each opponent to you at the monarch's
-/// end step.
+/// end step, lost and not dealt as damage.
 #[test]
 fn garrulous_sycophant_drains_for_the_monarch() {
     for (monarch, lives) in [(P0, (21, 19)), (P1, (20, 20))] {
         let s = Scenario::new()
             .monarch(monarch)
-            .battlefield(P0, &[GARRULOUS_SYCOPHANT])
+            .battlefield(P0, &[GARRULOUS_SYCOPHANT, FURNACE_OF_RATH])
             .unknown_library(P0, 3)
             .build();
         let s = through_end_step(&s);

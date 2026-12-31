@@ -20,7 +20,7 @@ pub fn card() -> CardDefinition {
     )
     .with_keywords(&[Flying])
     .with_ability(
-        Ability::activated(vec![Cost::Tap], vec![], draw_then_discard(1))
+        Ability::activated(vec![Cost::Tap], vec![], draw_then_discard(1, 1))
             .with_text("{T}: Draw a card, then discard a card."),
     )
     .with_ability(

@@ -53,8 +53,10 @@ Effects
 - "Destroyed this way" is `EventKind::Destroyed`, not what was put into a graveyard: a card may go elsewhere.
 - "Each player may [effect]" is `Effect::EachPlayerMay`: with `ForEachPlayer` and `Optional`, the first player acts before the second decides (608.2e). "Each player may search their library" isn't: each searches before the next decides, and the cards move together (`each_player_may_find`; Veteran Explorer's and Borderland Explorer's rulings).
 - "Attacks this turn if able" is one attack (`Restriction::attacks_this_turn_if_able()`), not `AttacksEachCombatIfAble` (508.1d).
+- "Each opponent loses N life" is `drain` or `lose`, never damage (119.3): "deals 1 damage to each opponent and you gain 1 life" is `ping_each_opponent_and_gain`.
+- "Artifact creature" is `.with(Predicate::Type(..))` after `creature()`: `with_type` twice is "artifact or creature".
 - "Doesn't untap" and "can't block" effects that change the rules also cover permanents that arrive later (611.2c).
-- "Was dealt damage this turn" is an object-role damage event, not `.dealt_damage_this_turn()`.
+- "Was dealt damage this turn" is `.was_dealt_damage_this_turn()`, "dealt damage this turn" `.that_dealt_damage_this_turn()`.
 - A keyword gained with no duration lasts (611.2a): `gains_keyword_indefinitely`.
 - "It" in an Aura's or Equipment's trigger is the creature the trigger was about (`Objects::Triggering`), not whatever it's attached to by then (608.2k).
 - "Creatures that player controls don't untap" is a rule for that player and covers later arrivals, too: copy Misstep. "Those creatures" are locked in.

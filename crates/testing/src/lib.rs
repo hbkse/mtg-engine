@@ -145,7 +145,7 @@
 //!   `gain_keyword`) always fixes its set.
 //! - `StackEntry` has no `id`; a spell's object is `stack[i].source_object()`.
 //!   The library's top is `first()`, its bottom `last()`.
-//! - `.dealt_damage_this_turn()` is "dealt damage" (a source); "was dealt
+//! - `.that_dealt_damage_this_turn()` is "dealt damage" (a source); "was dealt
 //!   damage this turn" is `.events_this_turn(EventFilter::new(EventKind::DamageDealt),
 //!   EventRole::Object)`. `GameState::power` / `toughness` are `Option<i32>`.
 //! - Divided damage lists one target entry per point (`[Player(P1); 3]`).

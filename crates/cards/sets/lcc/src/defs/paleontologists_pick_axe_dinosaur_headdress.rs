@@ -24,7 +24,7 @@ pub fn card() -> CardDefinition {
         Ability::triggered(
             Trigger::attacks(ObjectFilter::attached()),
             vec![],
-            draw_then_discard(1),
+            draw_then_discard(1, 1),
         )
         .with_text("Whenever equipped creature attacks, draw a card, then discard a card."),
     )

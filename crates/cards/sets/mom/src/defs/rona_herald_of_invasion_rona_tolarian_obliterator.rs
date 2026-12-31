@@ -38,7 +38,7 @@ pub fn card() -> CardDefinition {
         .with_text("Whenever you cast a legendary spell, untap Rona."),
     )
     .with_ability(
-        Ability::activated(vec![Cost::Tap], vec![], draw_then_discard(1))
+        Ability::activated(vec![Cost::Tap], vec![], draw_then_discard(1, 1))
             .with_text("{T}: Draw a card, then discard a card."),
     )
     .with_ability(transform_ability(

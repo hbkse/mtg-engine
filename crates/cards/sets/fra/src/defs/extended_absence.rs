@@ -10,7 +10,7 @@ pub fn card() -> CardDefinition {
         vec![TargetSpec::creature_or_planeswalker()],
         Effect::seq(vec![
             Effect::exile(Objects::Target(0)),
-            drain_each_opponent(),
+            ping_each_opponent_and_gain(),
         ]),
     )
 }

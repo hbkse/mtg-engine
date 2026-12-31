@@ -13,7 +13,7 @@ pub fn card() -> CardDefinition {
         .with_ability(Ability::Static(StaticAbility::GrantAbility {
             filter: ObjectFilter::attached(),
             ability: Box::new(
-                Ability::when_attacks(draw_then_discard(1))
+                Ability::when_attacks(draw_then_discard(1, 1))
                     .with_text("Whenever this creature attacks, draw a card, then discard a card."),
             ),
         }))

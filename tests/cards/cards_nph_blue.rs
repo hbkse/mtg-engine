@@ -581,12 +581,14 @@ fn numbing_dose_enchants_artifacts_and_creatures_only() {
 
 /// Phyrexian Ingester: "Imprint — When this creature enters, you may exile
 /// target nontoken creature. This creature gets +X/+Y, where X is the exiled
-/// creature card's power and Y is its toughness."
+/// creature card's power and Y is its toughness." The card's: a counter the
+/// permanent had isn't counted.
 #[test]
 fn phyrexian_ingester_gets_the_exiled_creatures_size() {
     let s = Scenario::new()
         .hand(P0, &[PHYREXIAN_INGESTER])
         .battlefield(P1, &[HILL_GIANT])
+        .counters(P1, &HILL_GIANT, CounterKind::PlusOnePlusOne, 2)
         .mana(P0, ManaType::Blue, 1)
         .mana(P0, ManaType::Colorless, 6)
         .build();

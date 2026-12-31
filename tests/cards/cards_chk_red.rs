@@ -264,3 +264,29 @@ fn tide_of_war_takes_one_side() {
     }
     assert_eq!(seen, [true, true]);
 }
+
+/// Crushing Pain and Initiate of Blood: a creature that was dealt damage
+/// this turn, not one that dealt it.
+#[test]
+fn crushing_pain_and_the_initiate_strike_what_was_hurt() {
+    let s = Scenario::new()
+        .battlefield(P0, &[INITIATE_OF_BLOOD_GOKA_THE_UNJUST, HILL_GIANT])
+        .battlefield(P1, &[AIR_ELEMENTAL])
+        .hand(P0, &[SHOCK, CRUSHING_PAIN])
+        .mana(P0, ManaType::Red, 3)
+        .build();
+    let giant = on(&s, P0, &HILL_GIANT);
+    let hurt = vec![Target::Object(on(&s, P1, &AIR_ELEMENTAL))];
+    let pain = |s: &GameState, at| {
+        let pay = Payment::from_pool();
+        try_cast(s, P0, &CRUSHING_PAIN, at, pay)
+    };
+    let initiate = on(&s, P0, &INITIATE_OF_BLOOD_GOKA_THE_UNJUST);
+    let tap = |s: &GameState, at| activate(s, P0, initiate, 0, at, Payment::default());
+    assert!(pain(&s, hurt.clone()).is_err() && tap(&s, hurt.clone()).is_err());
+    let s = resolve_top(&go(&s, P0, &SHOCK, hurt.clone()));
+    assert!(pain(&s, vec![Target::Object(giant)]).is_err());
+    assert!(tap(&s, hurt.clone()).is_ok());
+    let s = resolve_top(&pain(&s, hurt).unwrap());
+    assert!(s.find_on_battlefield(P1, &AIR_ELEMENTAL).is_none());
+}

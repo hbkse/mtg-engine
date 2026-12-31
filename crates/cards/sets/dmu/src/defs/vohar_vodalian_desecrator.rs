@@ -23,7 +23,7 @@ pub fn card() -> CardDefinition {
             vec![Cost::Tap],
             vec![],
             Effect::seq(vec![
-                draw_then_discard(1),
+                draw_then_discard(1, 1),
                 Effect::when(
                     Condition::Happened {
                         event: EventFilter::discarded(Who::You).object(

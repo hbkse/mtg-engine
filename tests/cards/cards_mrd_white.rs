@@ -83,3 +83,39 @@ fn second_sunrise_undoes_the_turn() {
     let s = resolve_top(&go(&s, P0, &SECOND_SUNRISE, vec![]));
     assert!(has(&s, P1, &HILL_GIANT) && !has(&s, P1, &GRIZZLY_BEARS));
 }
+
+/// Blinding Beam: creatures stay tapped in the target player's next untap
+/// step, whoever controls them, and untap in the other player's before it.
+#[test]
+fn blinding_beam_holds_creatures_in_that_players_untap_step() {
+    let s = Scenario::new()
+        .battlefield_tapped(P0, &[GRIZZLY_BEARS])
+        .battlefield_tapped(P1, &[HILL_GIANT])
+        .unknown_library(P0, 5)
+        .unknown_library(P1, 5)
+        .hand(P0, &[BLINDING_BEAM])
+        .mana(P0, ManaType::White, 3)
+        .build();
+    let bears = on(&s, P0, &GRIZZLY_BEARS);
+    let giant = on(&s, P1, &HILL_GIANT);
+    let card = s.find_in_hand(P0, &BLINDING_BEAM).unwrap();
+    let s = act(
+        &s,
+        GameAction::cast(P0, card)
+            .mode(1)
+            .targets(vec![Target::Player(P0)])
+            .payment(Payment::from_pool())
+            .build(),
+    );
+    let s = resolve_top(&s);
+    let turn = |s: &GameState, n| {
+        let main = |s: &GameState| s.turn.number == n && s.turn.step == Step::PrecombatMain;
+        advance_until(s, main)
+    };
+    let s = turn(&s, 2);
+    assert!(!s.object(giant).unwrap().tapped, "not that player's step");
+    let s = turn(&s, 3);
+    assert!(s.object(bears).unwrap().tapped);
+    let s = turn(&s, 5);
+    assert!(!s.object(bears).unwrap().tapped, "only the next one");
+}

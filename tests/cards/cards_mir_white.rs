@@ -346,3 +346,20 @@ fn mangaras_blessing_comes_back_from_a_discard() {
     let s = resolve_top(&s);
     assert!(s.find_in_hand(P1, &MANGARAS_BLESSING).is_some());
 }
+
+/// Wall of Resistance: grows for damage it was dealt, not for damage it
+/// dealt.
+#[test]
+fn wall_of_resistance_grows_as_it_is_hurt() {
+    let s = Scenario::new()
+        .battlefield(P0, &[WALL_OF_RESISTANCE])
+        .hand(P1, &[SHOCK])
+        .mana(P1, ManaType::Red, 1)
+        .build();
+    let wall = s.find_on_battlefield(P0, &WALL_OF_RESISTANCE).unwrap();
+    let s = act(&s, GameAction::pass(P0));
+    let shock = vec![Target::Object(wall)];
+    let s = resolve_top(&cast(&s, P1, &SHOCK, shock, Payment::from_pool()));
+    let s = advance_until(&s, |s| s.turn.step == Step::End && s.stack.len() == 1);
+    assert_eq!(resolve_top(&s).toughness(wall), Some(4));
+}

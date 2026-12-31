@@ -27,7 +27,7 @@ pub fn card() -> CardDefinition {
             Ability::triggered(
                 Trigger::becomes_tapped(ObjectFilter::attached_self()),
                 vec![],
-                draw_then_discard(1),
+                draw_then_discard(1, 1),
             )
             .with_text("Whenever this creature becomes tapped, draw a card, then discard a card."),
         ),

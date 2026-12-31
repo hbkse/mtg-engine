@@ -29,7 +29,7 @@ pub fn card() -> CardDefinition {
         },
     ))
     .with_ability(
-        Ability::loyalty(1, vec![], draw_then_discard(1))
+        Ability::loyalty(1, vec![], draw_then_discard(1, 1))
             .with_text("+1: Draw a card, then discard a card."),
     )
     .with_ability(

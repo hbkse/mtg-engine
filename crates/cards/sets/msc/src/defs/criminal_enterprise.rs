@@ -18,7 +18,7 @@ pub fn card() -> CardDefinition {
             Ability::triggered(
                 Trigger::dies(ObjectFilter::permanent().subtype("Villain").you_control()),
                 vec![],
-                drain_each_opponent(),
+                ping_each_opponent_and_gain(),
             )
             .with_text("Whenever a Villain you control dies, this enchantment deals 1 damage to each opponent and you gain 1 life."),
         )

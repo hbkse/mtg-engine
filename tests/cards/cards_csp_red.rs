@@ -574,7 +574,7 @@ fn lovisa_coldeyes_boosts_warriors() {
 fn martyr_of_ashes_damages_each_creature_without_flying() {
     let s = Scenario::new()
         .battlefield(P0, &[MARTYR_OF_ASHES])
-        .battlefield(P1, &[GRIZZLY_BEARS, SERRA_ANGEL])
+        .battlefield(P1, &[GRIZZLY_BEARS, SERRA_ANGEL, HILL_GIANT])
         .hand(P0, &[SHOCK, LIGHTNING_BOLT, GRIZZLY_BEARS])
         .mana(P0, ManaType::Colorless, 2)
         .build();
@@ -595,6 +595,9 @@ fn martyr_of_ashes_damages_each_creature_without_flying() {
         resolve_top(&activate_x(&s, P0, martyr, i, vec![], reveal(vec![shock, bolt]), 2).unwrap());
     assert!(s.find_in_graveyard(P1, &GRIZZLY_BEARS).is_some());
     assert!(s.find_on_battlefield(P1, &SERRA_ANGEL).is_some(), "flying");
+    // The Martyr deals it, once: the cards revealed deal none.
+    let giant = bf(&s, P1, &HILL_GIANT);
+    assert_eq!(s.object(giant).unwrap().damage, 2);
     assert!(s.find_in_graveyard(P0, &MARTYR_OF_ASHES).is_some());
 }
 

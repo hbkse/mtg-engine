@@ -14,7 +14,7 @@ pub fn card() -> CardDefinition {
         4,
     )
     .with_keywords(&[Flying])
-    .with_ability(Ability::when_attacks(drain_each_opponent()).with_text(
+    .with_ability(Ability::when_attacks(ping_each_opponent_and_gain()).with_text(
         "Whenever this creature attacks, it deals 1 damage to each opponent and you gain 1 life.",
     ))
 }

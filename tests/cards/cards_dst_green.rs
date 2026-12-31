@@ -53,3 +53,24 @@ fn reap_and_sow_does_both() {
     let s = choose(&s, P0, vec![swamp]);
     assert!(!has(&s, P1, &FOREST) && has(&s, P0, &SWAMP));
 }
+
+/// Tanglewalker: only a player with an artifact land can't block.
+#[test]
+fn tanglewalker_slips_past_artifact_lands() {
+    for (land, blocks) in [(TREE_OF_TALES, false), (FOREST, true), (SOL_RING, true)] {
+        let s = Scenario::new()
+            .step(Step::DeclareAttackers)
+            .battlefield(P0, &[TANGLEWALKER])
+            .battlefield(P1, &[GRIZZLY_BEARS, land])
+            .build();
+        let it = on(&s, P0, &TANGLEWALKER);
+        let bears = on(&s, P1, &GRIZZLY_BEARS);
+        let s = attack(&s, P0, &[it], P1);
+        let s = advance_until(&s, |s| {
+            matches!(s.pending, Some(Decision::DeclareBlockers { .. }))
+                || s.turn.step == Step::PostcombatMain
+        });
+        let can = s.pending.is_some() && try_declare_blocks(&s, P1, &[(bears, it)]).is_ok();
+        assert_eq!(can, blocks);
+    }
+}

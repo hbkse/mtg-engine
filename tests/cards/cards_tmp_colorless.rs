@@ -363,3 +363,20 @@ fn flowstone_sculpture_keeps_what_it_gains() {
     let s = advance_until(&s, |s| s.turn.number == 2 && s.turn.step == Step::Draw);
     assert!(s.has_keyword(it, Keyword::Trample));
 }
+
+/// Two cards come and one goes.
+#[test]
+fn emmessi_tome_draws_two_and_discards_one() {
+    let s = plenty(Scenario::new(), P0)
+        .battlefield(P0, &[EMMESSI_TOME])
+        .hand(P0, &[BEAR_CUB])
+        .library(P0, &[SWAMP, ISLAND, FOREST])
+        .build();
+    let tome = s.find_on_battlefield(P0, &EMMESSI_TOME).unwrap();
+    let s = resolve_top(&activate(&s, P0, tome, 0, vec![], Payment::from_pool()).unwrap());
+    assert_eq!(s.player(P0).hand.len(), 3);
+    let bear = s.find_in_hand(P0, &BEAR_CUB).unwrap();
+    let s = choose(&s, P0, vec![bear]);
+    assert!(s.pending.is_none());
+    assert_eq!(s.player(P0).hand.len(), 2);
+}

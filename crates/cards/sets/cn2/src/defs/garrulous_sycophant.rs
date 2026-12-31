@@ -19,7 +19,7 @@ pub fn card() -> CardDefinition {
             Trigger::your_end_step(),
             Condition::you_are_the_monarch(),
             vec![],
-            drain_each_opponent(),
+            drain(1),
         )
         .with_text("At the beginning of your end step, if you're the monarch, each opponent loses 1 life and you gain 1 life."),
     )

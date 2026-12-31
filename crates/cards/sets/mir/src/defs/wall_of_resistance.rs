@@ -24,7 +24,7 @@ pub fn card() -> CardDefinition {
             Trigger::step_begins(Step::End, Who::Any),
             Condition::Matches {
                 what: Objects::This,
-                filter: ObjectFilter::permanent().dealt_damage_this_turn(),
+                filter: ObjectFilter::permanent().was_dealt_damage_this_turn(),
             },
             vec![],
             Effect::PutCounters {

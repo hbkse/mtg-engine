@@ -22,7 +22,7 @@ pub fn card() -> CardDefinition {
     .legendary()
     .with_ability(Ability::enters_prepared())
     .with_ability(
-        Ability::when_enters(draw_then_discard(2))
+        Ability::when_enters(draw_then_discard(2, 2))
             .with_text("When Jadzi enters, draw two cards, then discard two cards."),
     )
     .with_prepare_spell(

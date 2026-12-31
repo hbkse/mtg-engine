@@ -6403,6 +6403,19 @@ impl KeywordAbility {
 impl KeywordAbility {
     /// Whether `ability` is an instance of this keyword.
     pub fn is(self, ability: &Ability) -> bool {
+        // One granted by another object is the same keyword (702.1): who
+        // granted it is only for its text to name (201.5a).
+        if let Ability::Triggered(TriggeredAbility {
+            granted_by: Some(_),
+            ..
+        })
+        | Ability::Activated(ActivatedAbility {
+            granted_by: Some(_),
+            ..
+        }) = ability
+        {
+            return self.is(&ability.without_granter());
+        }
         match self {
             KeywordAbility::Flashback => matches!(ability, Ability::Flashback(_)),
             KeywordAbility::Warp => matches!(ability, Ability::Warp { .. }),

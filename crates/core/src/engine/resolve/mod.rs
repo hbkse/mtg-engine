@@ -503,6 +503,9 @@ fn run_instructions(
         };
         // Rules 608.2c / 603.2c: each instruction is a new event.
         if !one_instruction(done.as_ref(), &effect) {
+            if done.is_some() {
+                crate::engine::triggers::check_state_triggers_between_instructions(s);
+            }
             crate::engine::history::new_group(s);
         }
         let progress = step(s, &effect, &mut ctx, &mut queue);

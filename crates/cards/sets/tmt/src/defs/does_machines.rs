@@ -24,7 +24,7 @@ pub fn card() -> CardDefinition {
                         player: PlayerRef::Controller,
                         count: Amount::Fixed(2),
                     },
-                    draw_then_discard(2),
+                    draw_then_discard(2, 2),
                 ]),
             )
             .with_text("When this Class enters, mill two cards, draw two cards, then discard two cards."),

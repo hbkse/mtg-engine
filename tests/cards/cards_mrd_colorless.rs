@@ -282,6 +282,27 @@ fn duplicant_becomes_what_it_took() {
     }
 }
 
+/// Duplicant has the size of the card in exile, not of the permanent it
+/// was: no counter counts.
+#[test]
+fn duplicant_counts_no_counter_of_what_it_took() {
+    let s = Scenario::new()
+        .battlefield(P1, &[HILL_GIANT])
+        .counters(P1, &HILL_GIANT, CounterKind::PlusOnePlusOne, 2)
+        .hand(P0, &[DUPLICANT])
+        .mana(P0, ManaType::Blue, 6)
+        .build();
+    let target = Target::Object(on(&s, P1, &HILL_GIANT));
+    let s = choose_targets(
+        &resolve_top(&go(&s, P0, &DUPLICANT, vec![])),
+        P0,
+        vec![target],
+    );
+    let it = on(&s, P0, &DUPLICANT);
+    let s = option(&resolve_top(&s), P0, 1);
+    assert_eq!((s.power(it), s.toughness(it)), (Some(3), Some(3)));
+}
+
 /// Spellweaver Helix: casting a card named as one exiled card copies the
 /// other.
 #[test]

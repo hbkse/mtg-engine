@@ -16,7 +16,7 @@ pub fn card() -> CardDefinition {
         "{1}{U}",
     )
     .with_ability(
-        Ability::chapter(&[1, 2], vec![], draw_then_discard(1))
+        Ability::chapter(&[1, 2], vec![], draw_then_discard(1, 1))
             .with_text("I, II — Draw a card, then discard a card."),
     )
     .with_ability(

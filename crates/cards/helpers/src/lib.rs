@@ -572,7 +572,7 @@ pub fn drain(n: i32) -> Effect {
 }
 
 /// "[This] deals 1 damage to each opponent and you gain 1 life."
-pub fn drain_each_opponent() -> Effect {
+pub fn ping_each_opponent_and_gain() -> Effect {
     Effect::seq(vec![damage_each_opponent(1), Effect::gain_life(1)])
 }
 
@@ -591,9 +591,9 @@ pub fn drain_that_much(n: i32) -> Effect {
     ])
 }
 
-/// "Draw N cards, then discard N cards."
-pub fn draw_then_discard(n: i32) -> Effect {
-    Effect::seq(vec![Effect::draw(n), discard(n)])
+/// "Draw N cards, then discard M cards."
+pub fn draw_then_discard(draws: i32, discards: i32) -> Effect {
+    Effect::seq(vec![Effect::draw(draws), discard(discards)])
 }
 
 /// "[As long as] you've drawn two or more cards this turn" (rule 121.1).
@@ -3645,15 +3645,14 @@ pub fn genju_animates(changes: CharacteristicChanges, text: &str) -> Ability {
 }
 
 /// A Genju: "When enchanted land is put into a graveyard, you may return this
-/// card from your graveyard to your hand."
+/// card from your graveyard to your hand." The card this Aura became as it
+/// was put there with nothing to enchant (rule 400.7f).
 pub fn genju_returns(text: &str) -> Ability {
     Ability::triggered(
         Trigger::dies(ObjectFilter::attached()),
         vec![],
         Effect::Optional {
-            effect: Box::new(Effect::ReturnToHand(Objects::Matching(
-                ObjectFilter::card_in_graveyard().this(),
-            ))),
+            effect: Box::new(Effect::ReturnToHand(Objects::This)),
         },
     )
     .with_text(text)

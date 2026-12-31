@@ -2864,6 +2864,37 @@ pub(crate) fn lost_control(s: &mut GameState, object: ObjectId, previous: Player
     }
 }
 
+/// Rule 603.8: a state trigger triggers as soon as the game matches it, even
+/// if only for a moment between two instructions of a spell or ability that
+/// is resolving.
+pub(crate) fn check_state_triggers_between_instructions(s: &mut GameState) {
+    fn has_one(a: &Ability) -> bool {
+        match a {
+            Ability::Triggered(t) => {
+                matches!(t.trigger, Trigger::State(_) | Trigger::StateOfEach(_))
+            }
+            Ability::Static(StaticAbility::GrantAbility { ability, .. }) => has_one(ability),
+            Ability::Static(StaticAbility::SetCharacteristics { changes, .. }) => {
+                changes.add_abilities.iter().any(has_one)
+            }
+            _ => false,
+        }
+    }
+    // Few permanents have one: the layers aren't worked out without it.
+    let possible = s
+        .battlefield
+        .iter()
+        .filter_map(|id| s.object(*id))
+        .any(|o| {
+            let copied = o.chosen_copy_values.iter().flat_map(|c| &c.abilities);
+            o.card.abilities.iter().chain(copied).any(has_one)
+        })
+        || s.granted_abilities().any(has_one);
+    if possible {
+        check_state_triggers(s);
+    }
+}
+
 /// Rule 603.8: state triggers of permanents whose condition is true now
 /// trigger, unless the same ability of the same object is already waiting
 /// to go on the stack or on it. Returns whether any triggered.
@@ -2889,7 +2920,7 @@ pub(crate) fn check_state_triggers(s: &mut GameState) -> bool {
                         Some(was) => *was == identity,
                         None => index == Some(i),
                     };
-                    s.stack.iter().any(|e| {
+                    s.abilities_on_stack().any(|e| {
                         e.source_object() == id
                             && this(&e.ability_identity, e.ability_index)
                             && (about.is_none() || e.roles.object == about)

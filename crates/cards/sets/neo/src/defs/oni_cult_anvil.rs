@@ -26,7 +26,7 @@ pub fn card() -> CardDefinition {
             Ability::activated(
                 vec![Cost::Tap, Cost::SacrificeMatching(artifact())],
                 vec![],
-                drain_each_opponent(),
+                ping_each_opponent_and_gain(),
             )
             .with_text("{T}, Sacrifice an artifact: This artifact deals 1 damage to each opponent. You gain 1 life."),
         )
