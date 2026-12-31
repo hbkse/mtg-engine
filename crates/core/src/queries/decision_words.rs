@@ -89,8 +89,9 @@ fn legend_notes(state: &GameState, player: PlayerId, legends: &[ObjectId]) -> Ve
 /// The labels of the pending decision's options: for a decision answered
 /// with `ChooseOption`, label `i` is option `i`'s; for one answered with
 /// `ChooseName` among listed names, the names in words (answered with the
-/// name the decision lists). Empty when its options are objects, cards,
-/// players, numbers or targets the decision lists itself.
+/// name the decision lists). Blank for an option that's an object, a card or
+/// a player the decision lists itself, or that it doesn't offer; empty when
+/// none has words.
 pub(crate) fn labels(state: &GameState) -> Vec<String> {
     labelled(state).0
 }
@@ -117,20 +118,20 @@ fn labelled(state: &GameState) -> (Vec<String>, Vec<usize>) {
             written.push((*option, label.clone()));
         }
     }
-    let mut options = written.clone();
-    options.sort_by_key(|(i, _)| *i);
-    // Only a full run of options from 0 is labelled; the order leaves out
-    // those the decision refuses (`Prompt::refused`).
-    if !options.is_empty() && options.iter().enumerate().all(|(i, (o, _))| i == *o) {
+    if !written.is_empty() {
+        // Label `i` is option `i`'s, so one without words of its own (a card
+        // the decision lists, a mode it doesn't offer any more) is blank.
+        let count = written.iter().map(|(o, _)| o + 1).max().unwrap_or(0);
+        let mut labels = vec![String::new(); count];
+        for (option, label) in &written {
+            labels[*option] = label.clone();
+        }
         let order = written
             .into_iter()
             .map(|(o, _)| o)
             .filter(|o| !out.refused.contains(o))
             .collect();
-        return (options.into_iter().map(|(_, l)| l).collect(), order);
-    }
-    if !options.is_empty() {
-        return (vec![], vec![]);
+        return (labels, order);
     }
     let order = (0..out.names.len()).collect();
     (out.names, order)

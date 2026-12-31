@@ -610,9 +610,10 @@ impl Asked {
 /// `count` options when it labels none.
 fn labelled(state: &GameState, count: usize) -> Asked {
     let labels = choice_labels(state);
-    let options = match labels.is_empty() {
-        true => (0..count).collect(),
-        false => choice_order(state),
+    let worded = !labels.is_empty() && labels.iter().all(|l| !l.is_empty());
+    let options = match worded {
+        true => choice_order(state),
+        false => (0..count).collect(),
     };
     Asked::Option {
         options,

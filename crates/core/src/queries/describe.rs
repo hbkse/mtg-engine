@@ -195,6 +195,11 @@ pub fn describe_resolution_cost(
             mana = mana.to_string(),
             life = *life
         ),
+        // A computed amount of life or mana is a number by the time it's
+        // offered.
+        C::Life {
+            amount: crate::effect::Amount::Fixed(n),
+        } => tr!("resolution-pay-life", life = *n),
         C::Life { .. } => tr!("resolution-pay-some-life"),
         C::Waterbend { mana } => tr!("resolution-waterbend", mana = mana.to_string()),
         C::Discard { count } => tr!("resolution-discard", count = *count),
@@ -223,6 +228,9 @@ pub fn describe_resolution_cost(
             discard = describe_filter_a(discard)
         ),
         C::Behold { filter } => tr!("resolution-behold", what = describe_quality_a(filter)),
+        C::ManaAmount {
+            amount: crate::effect::Amount::Fixed(n),
+        } => tr!("resolution-pay-mana", mana = format!("{{{n}}}")),
         C::ManaAmount { .. } => tr!("resolution-pay-mana-any"),
         C::ManaAnyNumberOfTimes(mana) => tr!(
             "resolution-pay-any-number-of-times",

@@ -532,3 +532,88 @@ fn the_legend_rule_tells_its_candidates_apart() {
         ["Already on the battlefield, tapped", "Just became Hero"]
     );
 }
+
+/// Rules 119.4 / 118.12a: a cost of a number of life says the number, both
+/// as one amount of "any amount of life" and as one of two costs.
+#[test]
+fn a_cost_of_life_says_how_much() {
+    let asks = |cost: ResolutionCost| {
+        let spell = CardDefinition::sorcery(OracleId::new("test-toll"), "Test Toll", "{0}").spell(
+            vec![],
+            Effect::PayOrElse {
+                payer: PlayerRef::Controller,
+                cost,
+                then: None,
+                otherwise: None,
+            },
+        );
+        let s = Scenario::new().life(P0, 3).card_in_hand(P0, spell).build();
+        let spell = s.find_in_hand_named(P0, "Test Toll").unwrap();
+        let s = cast_from(&s, P0, spell, vec![], Payment::default()).unwrap();
+        labels(&resolve_top(&s))
+    };
+    assert_eq!(
+        asks(ResolutionCost::AnyAmountOfLife),
+        ["Pay 1 life", "Pay 2 life", "Pay 3 life", "Don't pay"]
+    );
+    let amount = Amount::Fixed(2);
+    let two = || {
+        vec![
+            ResolutionCost::ManaAmount {
+                amount: amount.clone(),
+            },
+            ResolutionCost::Life {
+                amount: amount.clone(),
+            },
+        ]
+    };
+    assert_eq!(
+        asks(ResolutionCost::OneOf(two())),
+        ["Pay {2}", "Pay 2 life", "Don't pay"]
+    );
+}
+
+/// Rules 700.2b / 700.2d: a modal ability that can't take every mode any
+/// more (one is chosen, or has no target) still says what each option left
+/// is, and that it may stop.
+#[test]
+fn the_modes_left_to_choose_keep_their_words() {
+    let gain = |n: i32| (vec![], Effect::gain_life(n));
+    let mut each = Ability::triggered_modal(
+        Trigger::this_enters(),
+        None,
+        vec![gain(1), gain(2), gain(3)],
+        false,
+    )
+    .choosing_up_to();
+    if let Ability::Triggered(t) = &mut each {
+        t.choose = 3;
+    }
+    let herald = CardDefinition::creature(
+        OracleId::new("test-herald"),
+        "Test Herald",
+        "{0}",
+        &["Bird"],
+        1,
+        1,
+    )
+    .with_ability(each.with_text("When this creature enters, choose any number —\n• You gain 1 life.\n• You gain 2 life.\n• You gain 3 life."));
+    let s = Scenario::new().card_in_hand(P0, herald).build();
+    let card = s.find_in_hand_named(P0, "Test Herald").unwrap();
+    let s = resolve_top(&cast_from(&s, P0, card, vec![], Payment::default()).unwrap());
+    let offered = |s: &GameState| -> Vec<String> {
+        let labels = labels(s);
+        let order = queries::choice_order(s);
+        order.iter().map(|o| labels[*o].clone()).collect()
+    };
+    let all = [
+        "You gain 1 life.",
+        "You gain 2 life.",
+        "You gain 3 life.",
+        "No more modes",
+    ];
+    assert_eq!(offered(&s), all);
+    let s = option(&s, P0, 1);
+    assert_eq!(offered(&s), [all[0], all[2], all[3]]);
+    assert_state_readable("one mode chosen", &s);
+}

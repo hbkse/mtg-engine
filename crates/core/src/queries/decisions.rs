@@ -45,7 +45,9 @@ pub fn pending_description_for(
 /// decision is pending or its options are objects, cards, players, numbers
 /// or targets the decision lists itself. A name listed for `ChooseName` is
 /// labelled in words: answer with the name the decision lists at the same
-/// position. Built with the
+/// position. Where only some options have words ("Stop revealing" after the
+/// cards), or some aren't offered any more (a mode already chosen), the
+/// labels of the others are blank. Built with the
 /// decision's own words ([`pending_description`]).
 pub fn choice_labels(state: &GameState) -> Vec<String> {
     match &state.pending {

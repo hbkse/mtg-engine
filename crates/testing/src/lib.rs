@@ -1810,9 +1810,6 @@ pub fn assert_state_readable(what: &str, s: &GameState) {
         let json = serde_json::to_value(d).expect("a decision serializes");
         assert_json_readable(&format!("{what}: pending decision"), &json);
     }
-    for label in mtg_engine::queries::choice_labels(s) {
-        assert_readable(&format!("{what}: choice label"), &label);
-    }
     assert_prompt_readable(what, s);
     for item in mtg_engine::queries::stack_view(s, None) {
         assert_item_readable(&format!("{what}: stack"), &item);
@@ -1876,9 +1873,34 @@ pub fn assert_prompt_readable(what: &str, s: &GameState) {
     let json = serde_json::to_value(&description).expect("a description serializes");
     assert_json_readable(&format!("{what}: decision description"), &json);
     for label in mtg_engine::queries::choice_labels(s) {
-        assert_readable(&format!("{what}: choice label"), &label);
+        // One without words is of something the decision lists itself.
+        if !label.is_empty() {
+            assert_readable(&format!("{what}: choice label"), &label);
+        }
     }
+    assert_every_option_shown(what, s);
     assert_prompt_from_catalog(what, s);
+}
+
+/// Panics unless every option the pending decision offers has words or
+/// something to show for it.
+pub fn assert_every_option_shown(what: &str, s: &GameState) {
+    use mtg_engine::queries::Asked;
+    let Some(Asked::Option {
+        options,
+        labels,
+        shows,
+    }) = mtg_engine::queries::request(s).map(|r| r.asked)
+    else {
+        return;
+    };
+    for o in options {
+        assert!(
+            shows.get(o).is_some() || labels.get(o).is_some_and(|l| !l.is_empty()),
+            "{what}: option {o} has no words: {:?}",
+            s.pending
+        );
+    }
 }
 
 /// Panics unless the pending decision's description (for the
@@ -1910,8 +1932,11 @@ pub fn assert_prompt_from_catalog(what: &str, s: &GameState) {
                 check("decision detail", detail);
             }
         }
+        // An option without words has a blank label.
         for label in mtg_engine::queries::choice_labels(s) {
-            check("choice label", &label);
+            if !label.is_empty() {
+                check("choice label", &label);
+            }
         }
     });
 }
