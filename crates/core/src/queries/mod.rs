@@ -116,8 +116,8 @@ pub use casting::{
     HandAbility, InsetKind, KeywordCostOption, ModesToChoose, OptionalCostInfo, PendingCast,
     PermissionInfo, PrototypeInfo, SpliceOption, bestow_action, can_cast, can_cast_as_adventure,
     can_cast_from_outside, can_cast_prototyped, cast_action, cast_action_from_outside, cast_info,
-    cast_info_from_outside, cleave_action, converted_action, disturb_action, fused_action,
-    modes_to_choose, mutate_action, overload_action, pending_cast,
+    cast_info_alone, cast_info_from_outside, cleave_action, converted_action, disturb_action,
+    fused_action, modes_to_choose, mutate_action, overload_action, pending_cast,
 };
 pub(crate) use casting::{casts, only_a_land};
 pub use combat::{

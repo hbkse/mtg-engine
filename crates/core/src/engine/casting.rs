@@ -808,6 +808,22 @@ pub(crate) fn casting_cost<R>(try_it: impl FnOnce() -> R) -> (R, Option<CastingC
 }
 
 thread_local! {
+    /// What `with_life_payable` is told by the action it tries; `None` when
+    /// it isn't trying one.
+    static LIFE_PAYABLE: std::cell::RefCell<Option<Option<Vec<ManaSymbol>>>> =
+        const { std::cell::RefCell::new(None) };
+}
+
+/// `try_it` (one action), and the symbols of its mana cost that the player
+/// may pay with life (`symbols_paid_with_life`), if it got as far as
+/// determining that.
+pub(crate) fn with_life_payable<R>(try_it: impl FnOnce() -> R) -> (R, Option<Vec<ManaSymbol>>) {
+    let before = LIFE_PAYABLE.replace(Some(None));
+    let tried = try_it();
+    (tried, LIFE_PAYABLE.replace(before).flatten())
+}
+
+thread_local! {
     /// Whether `total_cost_of` is trying a cast.
     static ASKS_TOTAL: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
@@ -1667,8 +1683,9 @@ pub(crate) fn grant_for_the_game(s: &mut GameState, object: ObjectId, abilities:
 fn for_the_game(s: &mut GameState, object: ObjectId, kind: crate::state::ContinuousEffectKind) {
     let timestamp = s.next_timestamp;
     s.next_timestamp += 1;
+    let origin = s.resolving_origin();
     s.continuous_effects.push(crate::state::ContinuousEffect {
-        origin: s.resolving_origin(),
+        origin,
         kind,
         affected: vec![object],
         duration: crate::state::Duration::Permanent,
@@ -4835,6 +4852,12 @@ pub(crate) fn symbols_paid_with_life(
     cost: &ManaCost,
     payment: &Payment,
 ) -> Result<Vec<ManaSymbol>, InvalidAction> {
+    LIFE_PAYABLE.with_borrow_mut(|told| {
+        // The action's own cost is the first asked about.
+        if let Some(told @ None) = told {
+            *told = Some(cost.life_symbols(&s.life_for_mana(player)));
+        }
+    });
     let n = payment.phyrexian_life as usize;
     if n == 0 && payment.life_for.is_empty() {
         return Ok(vec![]);

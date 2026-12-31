@@ -94,6 +94,14 @@ impl<'a, T> IntoIterator for &'a Shared<Vec<T>> {
     }
 }
 
+impl<'a, T: Clone> IntoIterator for &'a mut Shared<Vec<T>> {
+    type Item = &'a mut T;
+    type IntoIter = std::slice::IterMut<'a, T>;
+    fn into_iter(self) -> Self::IntoIter {
+        (**self).iter_mut()
+    }
+}
+
 impl<'a, K, V> IntoIterator for &'a Shared<BTreeMap<K, V>> {
     type Item = (&'a K, &'a V);
     type IntoIter = btree_map::Iter<'a, K, V>;

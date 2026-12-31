@@ -231,8 +231,9 @@ fn begin(s: &mut GameState, what: &[ObjectId], player: PlayerId, duration: Durat
     }
     let timestamp = s.next_timestamp;
     s.next_timestamp += 1;
+    let origin = s.resolving_origin();
     s.continuous_effects.push(ContinuousEffect {
-        origin: s.resolving_origin(),
+        origin,
         kind: ContinuousEffectKind::ControlChange { player },
         affected,
         duration,

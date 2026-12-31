@@ -263,8 +263,9 @@ pub(crate) fn gain_suspend(s: &mut GameState, card: ObjectId) {
     for a in abilities {
         let timestamp = s.next_timestamp;
         s.next_timestamp += 1;
+        let origin = s.resolving_origin();
         s.continuous_effects.push(crate::state::ContinuousEffect {
-            origin: s.resolving_origin(),
+            origin,
             kind: crate::state::ContinuousEffectKind::GainAbility(Box::new(a)),
             affected: vec![card],
             duration: crate::state::Duration::Permanent,

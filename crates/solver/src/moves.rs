@@ -19,7 +19,7 @@ use mtg_engine_core::card::SplitHalf;
 use mtg_engine_core::lookups::Kinds;
 use mtg_engine_core::queries::{
     self, AbilityKind, Asked, CastInfo, CastingCost, DivisionAnswer, Least, Reach, TargetQuery,
-    abilities_for, activation_action, attack_options, can_activate, cast_info, mana_sources,
+    abilities_for, activation_action, attack_options, can_activate, cast_info_alone, mana_sources,
     without_words,
 };
 use mtg_engine_core::state::Decision;
@@ -32,7 +32,7 @@ use crate::play::apply;
 use crate::canon::Key;
 use crate::costs;
 use crate::gaps::{Gaps, permutations_capped, product, subsets, subsets_capped};
-use crate::payments::{Read, Sources, payment_mut, payments};
+use crate::payments::{Attempt, Read, Sources, payment_mut, payments, unaided};
 use crate::play::{YOU, flags};
 use crate::targets::target_vectors;
 
@@ -85,6 +85,18 @@ pub struct Context {
     pub events: Kinds,
 }
 
+impl Default for Context {
+    fn default() -> Context {
+        Context {
+            you: YOU,
+            one_payment: false,
+            full_floats: false,
+            canon: Default::default(),
+            events: Kinds::default(),
+        }
+    }
+}
+
 impl Context {
     /// The context of a puzzle starting at `s`.
     pub fn of(s: &GameState) -> Context {
@@ -111,11 +123,9 @@ impl Context {
             }
         }
         Context {
-            you: YOU,
-            one_payment: false,
             full_floats,
             canon,
-            events: Kinds::NONE,
+            ..Default::default()
         }
     }
 
@@ -495,19 +505,19 @@ impl<'a> Gen<'a> {
 
     /// Adds every payment of `action` (its other choices set).
     fn paid(&mut self, action: GameAction) {
-        self.paid_at(action, None);
+        self.paid_at(action, None, None);
     }
 
     /// `paid`, with what's known of the cost of the spell it casts, whatever
-    /// its targets.
-    fn paid_at(&mut self, action: GameAction, cost: Option<&CastingCost>) {
+    /// its targets, and what trying it `unaided` gave.
+    fn paid_at(&mut self, action: GameAction, cost: Option<&CastingCost>, tried: Option<Attempt>) {
         if self.one_payment {
             let paid = queries::auto_payment(self.s, &action).ok();
             self.out.extend(paid.map(Move::untried));
             return;
         }
         let srcs = self.sources();
-        for (a, after) in payments(self.s, &srcs, &action, cost, self.gaps) {
+        for (a, after) in payments(self.s, &srcs, &action, cost, tried, self.gaps) {
             self.out.push(Move {
                 action: a,
                 applied: Some(after),
@@ -653,7 +663,7 @@ impl<'a> Gen<'a> {
             return;
         };
         let Some(object) = card.object() else { return };
-        let Ok(info) = without_words(|| cast_info(self.s, object, *back_face)) else {
+        let Ok(info) = without_words(|| cast_info_alone(self.s, object, *back_face)) else {
             return;
         };
         // Rule 601.3: by each permission there is to choose; from hand, also
@@ -1130,7 +1140,7 @@ impl<'a> Gen<'a> {
         for (alt, instance, alt_costs) in &alts {
             // Refused whatever the choices (when it may be cast, from where,
             // by whom): skip this way of casting it.
-            {
+            let mut plain = {
                 let mut b = GameAction::cast(self.you, object)
                     .back_face(back_face)
                     .permission(permission)
@@ -1147,9 +1157,10 @@ impl<'a> Gen<'a> {
                     Way::Normal | Way::Special(_) => {}
                 }
                 use mtg_engine_core::InvalidAction as I;
-                let (probed, _) = crate::payments::unaided(s, &b.build());
-                let probed = probed.map(drop);
-                if let Err(
+                let plain = b.build();
+                let tried = unaided(s, &plain);
+                let refused = tried.0.as_ref().err();
+                if let Some(
                     I::WrongZone { .. }
                     | I::CannotCastLand { .. }
                     | I::NotController { .. }
@@ -1158,14 +1169,15 @@ impl<'a> Gen<'a> {
                     | I::WrongPlayer { .. }
                     | I::DecisionPending { .. }
                     | I::GameOver,
-                ) = probed
+                ) = refused
                 {
                     continue;
                 }
-                if flash_surcharge.is_none() && matches!(probed, Err(I::SorceryTiming)) {
+                if flash_surcharge.is_none() && matches!(refused, Some(I::SorceryTiming)) {
                     continue;
                 }
-            }
+                Some((plain, tried))
+            };
             for &x in &x_values {
                 let mut found_at_x = false;
                 // Required costs (the card's and the alternative's).
@@ -1245,8 +1257,11 @@ impl<'a> Gen<'a> {
                                 // What it costs is known before its targets
                                 // are: too much, whatever they are, and
                                 // there's no need to choose them.
-                                let (_, taken) = crate::payments::unaided(s, &base);
-                                if self.sources().too_costly(s, &base, &taken) {
+                                let tried = match plain.take_if(|(plain, _)| *plain == base) {
+                                    Some((_, tried)) => tried,
+                                    None => unaided(s, &base),
+                                };
+                                if self.sources().too_costly(s, &base, &tried.1) {
                                     continue;
                                 }
                                 let mut q = TargetQuery::spell(object)
@@ -1290,13 +1305,16 @@ impl<'a> Gen<'a> {
                                     false => target_vectors(s, self.you, &q, Some(x), self.gaps),
                                 };
                                 let Some(vectors) = vectors else { continue };
+                                let cost = tried.1.casting;
+                                let mut tried = Some(tried);
                                 for targets in vectors {
+                                    let tried = tried.take_if(|_| targets.is_empty());
                                     let mut a = base.clone();
                                     if let GameAction::CastSpell { targets: t, .. } = &mut a {
                                         *t = targets;
                                     }
                                     let before = self.out.len();
-                                    self.paid_at(a, taken.casting.as_ref());
+                                    self.paid_at(a, cost.as_ref(), tried);
                                     if self.out.len() > before {
                                         found_at_x = true;
                                     }
@@ -1334,13 +1352,7 @@ impl<'a> Gen<'a> {
                     continue;
                 }
                 let before = self.out.len();
-                self.activations_of(
-                    id,
-                    info.index,
-                    info.has_x,
-                    info.modes.len(),
-                    info.alternative.is_some(),
-                );
+                self.activations_of(id, &info);
                 if self.out.len() == before {
                     self.gaps
                         .add("an ability that can be activated, but no way was found");
@@ -1377,36 +1389,44 @@ impl<'a> Gen<'a> {
         }
     }
 
-    fn activations_of(
-        &mut self,
-        id: ObjectId,
-        index: usize,
-        has_x: bool,
-        modes: usize,
-        alternative: bool,
-    ) {
+    /// The ways to activate the ability `info` tells of (with X not chosen).
+    fn activations_of(&mut self, id: ObjectId, info: &queries::AbilityInfo) {
         let s = self.s;
+        let (index, has_x) = (info.index, info.has_x);
         let xs: Vec<u32> = if has_x {
             (0..=self.mana_bound() + X_SLACK).collect()
         } else {
             vec![0]
         };
-        let modes: Vec<Option<usize>> = if modes == 0 {
+        let modes: Vec<Option<usize>> = if info.modes.is_empty() {
             vec![None]
         } else {
-            (0..modes).map(Some).collect()
+            (0..info.modes.len()).map(Some).collect()
         };
-        let alts: Vec<Option<AlternativeCost>> = if alternative {
+        let alts: Vec<Option<AlternativeCost>> = if info.alternative.is_some() {
             vec![None, Some(AlternativeCost::Allowed)]
         } else {
             vec![None]
         };
         for &x in &xs {
             let mut found_at_x = false;
-            let infos = without_words(|| abilities_for(s, id, self.you, Some(x)));
-            let Some(info) = infos.iter().find(|i| i.index == index) else {
-                continue;
+            let with_x = if has_x {
+                without_words(|| abilities_for(s, id, self.you, Some(x)))
+            } else {
+                vec![]
             };
+            // Only what an ability with X costs hangs on the number.
+            let info = match with_x.iter().find(|i| i.index == index) {
+                Some(with_x) => with_x,
+                None if has_x => continue,
+                None => info,
+            };
+            debug_assert!(
+                has_x
+                    || without_words(|| abilities_for(s, id, self.you, Some(x)))
+                        .iter()
+                        .any(|i| i.index == index && i.costs == info.costs)
+            );
             let per: Vec<Vec<Vec<AdditionalCost>>> = info
                 .costs
                 .iter()
@@ -1511,7 +1531,7 @@ impl<'a> Gen<'a> {
                     };
                     let paid = match alone {
                         Some(after) => vec![(a, after.clone())],
-                        None => payments(s, &srcs, &a, None, self.gaps),
+                        None => payments(s, &srcs, &a, None, None, self.gaps),
                     };
                     for (a, after) in paid {
                         let keep = ctx.full_floats
@@ -1544,32 +1564,20 @@ impl<'a> Gen<'a> {
         // Foretell, from hand, and plot, from there or where an effect lets
         // it (rule 702.170f).
         for (card, zone) in queries::candidates(s, self.you) {
-            let held = zone == Zone::Hand(self.you);
-            if !held && mtg_engine_core::mechanics::plot::plot_costs(s, self.you, card).is_empty() {
-                continue;
-            }
-            if self.beyond_reach(self.reach.casting(card)) {
-                continue;
-            }
-            let Ok(info) = without_words(|| cast_info(s, card, false)) else {
-                continue;
-            };
-            for (i, _) in info.plots.iter().enumerate() {
+            for i in 0..mtg_engine_core::mechanics::plot::plot_costs(s, self.you, card).len() {
                 let a = GameAction::plot(self.you, card).ability(i).build();
                 self.paid(a);
             }
-            if !held {
-                continue;
+            // Its own, or one an effect gives it (rule 702.143d).
+            let foretell =
+                |a: &mtg_engine_core::Ability| matches!(a, mtg_engine_core::Ability::Foretell(_));
+            if zone == Zone::Hand(self.you) && s.ability_list(card).iter().any(foretell) {
+                self.paid(GameAction::Foretell {
+                    player: self.you,
+                    card,
+                    payment: Payment::default(),
+                });
             }
-            // Foretell may be granted (a "Foretelling" static): tried for
-            // every card in hand.
-            let a = GameAction::Foretell {
-                player: self.you,
-                card,
-                payment: Payment::default(),
-            };
-            let _ = &info.foretell;
-            self.paid(a);
         }
         for o in queries::suspend_options(s, self.you) {
             if o.count.is_none() {
@@ -2374,7 +2382,7 @@ fn attack_declarations(s: &GameState, ctx: &Context, gaps: &mut Gaps) -> Vec<Mov
                     Err(_) if !attackers.is_empty() => {
                         // A cost to attack (rules 508.1h-j): every payment.
                         let srcs = Sources::of(s, ctx.you, ctx.read(), gaps);
-                        for (a, after) in payments(s, &srcs, &action, None, gaps) {
+                        for (a, after) in payments(s, &srcs, &action, None, None, gaps) {
                             out.push(Move {
                                 action: a,
                                 applied: Some(after),

@@ -180,11 +180,20 @@ pub(crate) fn resolve(s: &mut GameState, entry: StackEntry) {
 
     // Rule 611.2a: it resolves: "while that spell is resolving" effects
     // apply.
-    for e in &mut s.continuous_effects {
-        if let crate::state::Duration::WhileResolving { spell, began } = &mut e.duration
-            && StackSource::Spell(*spell) == entry.source
-        {
-            *began = true;
+    let while_it_resolves = |d: &crate::state::Duration| {
+        matches!(d, crate::state::Duration::WhileResolving { spell, .. }
+            if StackSource::Spell(*spell) == entry.source)
+    };
+    if s.continuous_effects
+        .iter()
+        .any(|e| while_it_resolves(&e.duration))
+    {
+        for e in &mut s.continuous_effects {
+            if while_it_resolves(&e.duration)
+                && let crate::state::Duration::WhileResolving { began, .. } = &mut e.duration
+            {
+                *began = true;
+            }
         }
     }
     let ctx = ResolutionContext::for_entry(&entry, source, legal);

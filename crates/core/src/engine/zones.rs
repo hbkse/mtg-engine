@@ -1275,8 +1275,9 @@ fn apply_entering_with(
     for (_, changes) in with {
         let timestamp = s.next_timestamp;
         s.next_timestamp += 1;
+        let origin = s.resolving_origin();
         s.continuous_effects.push(crate::state::ContinuousEffect {
-            origin: s.resolving_origin(),
+            origin,
             kind: ContinuousEffectKind::Characteristics(changes),
             affected: vec![permanent],
             duration: Duration::Permanent,
@@ -7651,8 +7652,13 @@ fn forget_effects_on(s: &mut GameState, id: ObjectId) {
                 if sh.source == Some(id)
                     && (!sh.players.is_empty() || sh.any_recipient || !sh.matching.is_empty()))
     });
-    for effect in &mut s.continuous_effects {
-        effect.affected.retain(|a| *a != id);
+    if s.continuous_effects
+        .iter()
+        .any(|e| e.affected.contains(&id))
+    {
+        for effect in &mut s.continuous_effects {
+            effect.affected.retain(|a| *a != id);
+        }
     }
 }
 

@@ -3791,7 +3791,7 @@ pub struct GameState {
     /// simultaneous events to know whether they trigger (`HeldTrigger`).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub held_triggers: Vec<HeldTrigger>,
-    pub continuous_effects: Vec<ContinuousEffect>,
+    pub continuous_effects: crate::shared::Shared<Vec<ContinuousEffect>>,
     /// Delayed triggered abilities waiting for their moment (rule 603.7).
     pub delayed_triggers: Vec<DelayedTrigger>,
     /// Rule 116.2c: actions effects let a player take later ("until end of
@@ -4400,7 +4400,7 @@ impl GameState {
             paused_resolution: None,
             pending_triggers: vec![],
             held_triggers: vec![],
-            continuous_effects: vec![],
+            continuous_effects: Default::default(),
             delayed_triggers: vec![],
             special_actions: vec![],
             play_permissions: vec![],

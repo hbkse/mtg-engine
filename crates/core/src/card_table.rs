@@ -60,6 +60,8 @@ struct Definitions {
     adds_to_mana: OnceLock<bool>,
     /// `CardTable::asks_what_made_mana`, likewise.
     asks_what_made_mana: OnceLock<bool>,
+    /// `CardTable::has_target_of_opponents_choice`, likewise.
+    has_target_of_opponents_choice: OnceLock<bool>,
     /// `CardTable::says`, likewise.
     abilities: OnceLock<BTreeSet<&'static str>>,
 }
@@ -107,6 +109,7 @@ impl CardTable {
             table.asks_upkeeps_this_game = OnceLock::new();
             table.adds_to_mana = OnceLock::new();
             table.asks_what_made_mana = OnceLock::new();
+            table.has_target_of_opponents_choice = OnceLock::new();
             table.abilities = OnceLock::new();
         }
     }
@@ -161,6 +164,18 @@ impl CardTable {
                 let mut walk = Walk::default();
                 let _ = card.serialize(&mut walk);
                 walk.adds_to_mana
+            })
+        })
+    }
+
+    /// Whether anything in any of the definitions has a target "of an
+    /// opponent's choice" (`TargetSpec::chosen_by_opponent`).
+    pub(crate) fn has_target_of_opponents_choice(&self) -> bool {
+        *self.0.has_target_of_opponents_choice.get_or_init(|| {
+            self.0.by_id.values().any(|card| {
+                let mut walk = Walk::default();
+                let _ = card.serialize(&mut walk);
+                walk.target_of_opponents_choice
             })
         })
     }
@@ -456,8 +471,9 @@ pub(crate) const ORACLE_ID: &str = "OracleId";
 /// holds (each `OracleId` serializes as a newtype struct of that name), and
 /// the cards the rules bring in for the enum variants it passes
 /// (`mechanics::brings_in`); and whether anything in it looks at the order
-/// of a graveyard, this whole game's events, damage dealt, or steps, or adds
-/// to the mana another object's mana ability makes.
+/// of a graveyard, this whole game's events, damage dealt, or steps, adds to
+/// the mana another object's mana ability makes, or has a target of an
+/// opponent's choice.
 #[derive(Default)]
 struct Walk {
     found: BTreeSet<OracleId>,
@@ -472,6 +488,7 @@ struct Walk {
     produces_mana: bool,
     asks_what_made_mana: bool,
     asks_for_any_card: bool,
+    target_of_opponents_choice: bool,
     abilities: BTreeSet<&'static str>,
 }
 
@@ -706,8 +723,9 @@ impl ser::SerializeStruct for &mut Walk {
     type Ok = ();
     type Error = Stop;
     fn serialize_field<T: ?Sized + Serialize>(&mut self, name: &'static str, value: &T) -> Done {
-        // Written only when it's set.
+        // Written only when they're set.
         self.asks_for_any_card |= name == "all_nonlegendary_creature_names";
+        self.target_of_opponents_choice |= name == "chosen_by_opponent";
         value.serialize(&mut **self)
     }
     fn end(self) -> Done {

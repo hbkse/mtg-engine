@@ -48,7 +48,7 @@ use mtg_engine_core::ability::{Ability, Cost};
 use mtg_engine_core::action::{AdditionalCost, ManaSource, Payment};
 use mtg_engine_core::card::CardType;
 use mtg_engine_core::lookups::Kinds;
-use mtg_engine_core::mana::{ManaUnit, MaySpend, UnpaidMana, life_choices};
+use mtg_engine_core::mana::{ManaSymbol, ManaUnit, MaySpend, UnpaidMana, life_choices};
 use mtg_engine_core::queries::{
     CastingCost, ManaNeeded, ManaSourceOption, ManaTaken, ManaWay, life_payable_symbols,
     mana_sources, mana_taken, paying_life_for, total_cost, with_triggered_mana,
@@ -766,12 +766,14 @@ fn activated(
 /// actions `apply` accepts, with the states it returns. The symbols of its
 /// cost that may be paid with 2 life (rule 107.4f) are paid so in every way.
 /// `srcs`: the acting player's sources in `s`. `cost`: what's known of the
-/// cost of the spell it casts, whatever its targets.
+/// cost of the spell it casts, whatever its targets. `tried`: `action`
+/// `unaided`, if that was tried already.
 pub fn payments(
     s: &GameState,
     srcs: &Sources,
     action: &GameAction,
     cost: Option<&CastingCost>,
+    tried: Option<Attempt>,
     gaps: &mut Gaps,
 ) -> Vec<(GameAction, GameState)> {
     let _t = crate::prof::time(9);
@@ -780,11 +782,19 @@ pub fn payments(
     let classes = &srcs.classes;
     let left_out = sources.iter().any(ManaSourceOption::names_objects);
     let pool_total = s.player(player).mana_pool.total() as usize;
+    let first = tried.unwrap_or_else(|| unaided(s, action));
     let payable = match cost {
         Some(c) if !c.by_targets && c.payable_with_life == 0 => vec![],
-        _ => life_payable_symbols(s, action),
+        _ => first.1.life_payable.clone().unwrap_or_default(),
     };
+    debug_assert_eq!(payable, life_payable_symbols(s, action));
     let lifes = life_choices(&payable);
+    // Paying no life, it's that action.
+    let mut first = Some(first);
+    let mut try_unaided = |life: &[ManaSymbol], action: &GameAction| {
+        let tried = first.take_if(|_| life.is_empty());
+        tried.unwrap_or_else(|| unaided(s, action))
+    };
     let mut out: Vec<(GameAction, GameState)> = vec![];
     // With no mana and nothing to make any, what's payable needs none.
     if sources.is_empty() && pool_total == 0 {
@@ -792,7 +802,7 @@ pub fn payments(
             let mut a = paying_life_for(action, life, &payable);
             let p = payment_mut(&mut a).expect("an action with a payment");
             p.mana_sources.clear();
-            if let Ok(after) = apply(s, a.clone(), &flags()) {
+            if let (Ok(after), _) = try_unaided(life, &a) {
                 out.push((a, after));
             }
         }
@@ -807,7 +817,7 @@ pub fn payments(
         // First with no source tapped. A refusal for any reason but the
         // payment, or for more mana than there is, means no payment makes
         // the action legal.
-        let (unaided, taken) = unaided(s, &a0);
+        let (unaided, taken) = try_unaided(life, &a0);
         let hopeless = match &unaided {
             Ok(_) => false,
             Err(e) if !is_unpaid(e) => matches!(
@@ -1155,12 +1165,11 @@ fn enumerate<'a>(
     }
 }
 
-/// `action` tried with what's in the pool, and what that told of the mana
-/// it takes.
-pub fn unaided(
-    s: &GameState,
-    action: &GameAction,
-) -> (Result<GameState, InvalidAction>, ManaTaken) {
+/// What trying an action gave, and what that told of the mana it takes.
+pub type Attempt = (Result<GameState, InvalidAction>, ManaTaken);
+
+/// `action` tried with what's in the pool.
+pub fn unaided(s: &GameState, action: &GameAction) -> Attempt {
     let a = without_sources(action);
     mana_taken(|| apply(s, a, &flags()))
 }

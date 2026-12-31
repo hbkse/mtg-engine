@@ -997,6 +997,15 @@ fn opponents_choice_targets(
     s: &GameState,
     action: &GameAction,
 ) -> Result<Vec<usize>, InvalidAction> {
+    if !s.card_table.has_target_of_opponents_choice() {
+        debug_assert_eq!(opponents_choice_of(s, action), Ok(vec![]));
+        return Ok(vec![]);
+    }
+    opponents_choice_of(s, action)
+}
+
+/// `opponents_choice_targets`, read from the spell or ability itself.
+fn opponents_choice_of(s: &GameState, action: &GameAction) -> Result<Vec<usize>, InvalidAction> {
     let (specs, given) = match action {
         GameAction::CastSpell {
             card,

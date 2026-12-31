@@ -501,8 +501,9 @@ pub(crate) fn add_continuous_with(
     for (kind, affected) in parts {
         let timestamp = s.next_timestamp;
         s.next_timestamp += 1;
+        let origin = s.resolving_origin();
         s.continuous_effects.push(ContinuousEffect {
-            origin: s.resolving_origin(),
+            origin,
             kind,
             affected,
             duration: duration.clone(),
@@ -3765,8 +3766,9 @@ fn create_damage_shields(s: &mut GameState, ctx: &mut ResolutionContext, spec: &
         s.next_timestamp += 1;
         // Rule 400.7: the shield is about these objects; it's forgotten
         // once none of them exists any more.
+        let origin = Some(s.origin_in(ctx));
         s.continuous_effects.push(crate::state::ContinuousEffect {
-            origin: Some(s.origin_in(ctx)),
+            origin,
             kind: ContinuousEffectKind::PreventionShield(shield),
             affected: source.into_iter().chain(objects).collect(),
             duration: Duration::UntilEndOfTurn,

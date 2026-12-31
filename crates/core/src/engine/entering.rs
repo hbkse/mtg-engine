@@ -278,8 +278,9 @@ fn put_there(before: GameState, id: ObjectId, controller: PlayerId) -> GameState
     for changes in is {
         let timestamp = there.next_timestamp;
         there.next_timestamp += 1;
+        let origin = there.resolving_origin();
         there.continuous_effects.push(ContinuousEffect {
-            origin: there.resolving_origin(),
+            origin,
             kind: ContinuousEffectKind::Characteristics(changes),
             affected: vec![id],
             duration: Duration::Permanent,
