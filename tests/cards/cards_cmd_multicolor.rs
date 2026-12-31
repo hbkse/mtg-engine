@@ -48,35 +48,36 @@ fn basandra_stops_spells_during_combat() {
     assert!(bolt(&after, P0).is_ok());
 }
 
-/// Basandra: "attacks this turn" is met by one attack: the creature may stay
-/// home in the turn's second combat (rule 508.1d).
+/// Basandra, Battle Seraph: a creature that attacked "this turn if able"
+/// has done so, and needn't attack again in an additional combat phase
+/// (rule 508.1d).
 #[test]
-fn basandra_asks_for_one_attack_a_turn() {
+fn basandra_makes_a_creature_attack_once() {
     let s = Scenario::new()
-        .battlefield(P0, &[BASANDRA_BATTLE_SERAPH, HILL_GIANT])
-        .battlefield(P0, &[MOUNTAIN])
+        .battlefield(P0, &[BASANDRA_BATTLE_SERAPH, GRIZZLY_BEARS])
+        .battlefield(P0, &[MOUNTAIN, MOUNTAIN, MOUNTAIN, MOUNTAIN])
         .hand(P0, &[RELENTLESS_ASSAULT])
-        .unknown_library(P0, 5)
-        .unknown_library(P1, 5)
+        .mana(P0, ManaType::Red, 1)
         .build();
-    let giant = bf(&s, P0, &HILL_GIANT);
     let basandra = bf(&s, P0, &BASANDRA_BATTLE_SERAPH);
+    let bears = bf(&s, P0, &GRIZZLY_BEARS);
     let i = ability_index(&s, basandra, "attacks this turn");
-    let pay = Payment::tap(&[bf(&s, P0, &MOUNTAIN)]);
-    let s = activate(&s, P0, basandra, i, vec![Target::Object(giant)], pay).unwrap();
-    let attackers = |s: &GameState| {
-        advance_until(s, |s| {
-            matches!(s.pending, Some(Decision::DeclareAttackers { .. }))
-        })
-    };
-    let s = attackers(&resolve_top(&s));
+    let target = vec![Target::Object(bears)];
+    let s = resolve_top(&activate(&s, P0, basandra, i, target, Payment::from_pool()).unwrap());
+    let s = to_declare_attackers(&s);
     assert!(try_declare_attack(&s, P0, &[], P1).is_err());
-    let s = attack(&s, P0, &[giant], P1);
+    let s = attack(&s, P0, &[bears], P1);
     let s = advance_until(&s, |s| s.turn.step == Step::PostcombatMain);
-    let s = Scenario::new().mana(P0, ManaType::Red, 4).add_to(&s);
-    let pay = Payment::from_pool();
-    let s = cast(&s, P0, &RELENTLESS_ASSAULT, vec![], pay);
-    let s = attackers(&resolve_top(&s));
+    let mountains = s.find_all_on_battlefield(P0, &MOUNTAIN);
+    let s = resolve_top(&cast(
+        &s,
+        P0,
+        &RELENTLESS_ASSAULT,
+        vec![],
+        Payment::tap(&mountains),
+    ));
+    let s = to_declare_attackers(&s);
+    assert!(!s.object(bears).unwrap().tapped);
     assert!(try_declare_attack(&s, P0, &[], P1).is_ok());
 }
 

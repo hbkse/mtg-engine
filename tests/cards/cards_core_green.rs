@@ -5231,6 +5231,33 @@ fn johtull_wurm_shrinks_for_each_blocker_beyond_the_first() {
     assert_eq!((power(&single, wurm), toughness(&single, wurm)), (6, 6));
 }
 
+/// Johtull Wurm whose only blocker is gone as the ability resolves: no
+/// creature is beyond the first, and it doesn't grow (rule 107.1b).
+#[test]
+fn johtull_wurm_stays_as_it_is_with_no_blocker_left() {
+    let s = Scenario::new()
+        .step(Step::DeclareAttackers)
+        .battlefield(P0, &[JOHTULL_WURM, MOUNTAIN])
+        .battlefield(P1, &[BEAR_CUB])
+        .hand(P0, &[SHOCK])
+        .build();
+    let wurm = s.find_on_battlefield(P0, &JOHTULL_WURM).unwrap();
+    let mountain = s.find_on_battlefield(P0, &MOUNTAIN).unwrap();
+    let cub = s.find_on_battlefield(P1, &BEAR_CUB).unwrap();
+    let s = to_blockers(&attack(&s, P0, &[wurm], P1));
+    let s = blocks(&s, &[(cub, wurm)]);
+    let s = resolve_top(&cast(
+        &s,
+        P0,
+        &SHOCK,
+        vec![Target::Object(cub)],
+        Payment::tap(&[mountain]),
+    ));
+    let s = resolve_top(&s);
+    assert!(s.stack.is_empty());
+    assert_eq!((power(&s, wurm), toughness(&s, wurm)), (6, 6));
+}
+
 #[test]
 fn joiner_adept_lets_your_lands_tap_for_any_color() {
     let s = Scenario::new()

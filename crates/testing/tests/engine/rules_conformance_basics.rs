@@ -2376,7 +2376,8 @@ fn a_cards_wording_is_its_oracle_text() {
 
 /// Rules 107.1b / 701.10c: "gets +X/+0 where X is its power" and "gets
 /// -X/-0 where X is its power" change nothing when the power is negative,
-/// but doubling a negative power lowers it further.
+/// nor does "gets -X/-0 where X is 1 minus 3", but doubling a negative power
+/// lowers it further.
 #[test]
 fn a_pump_by_a_negative_power_is_zero_but_doubling_lowers_it() {
     let power = || Amount::Quantity {
@@ -2402,6 +2403,20 @@ fn a_pump_by_a_negative_power_is_zero_but_doubling_lowers_it() {
         )
         .card_in_hand(
             P0,
+            instant(
+                "Difference",
+                target(),
+                pump(Amount::Scaled(
+                    Box::new(Amount::Minus(
+                        Box::new(Amount::Fixed(1)),
+                        Box::new(Amount::Fixed(3)),
+                    )),
+                    -1,
+                )),
+            ),
+        )
+        .card_in_hand(
+            P0,
             instant("Double", target(), Effect::double_power(Objects::Target(0))),
         )
         .build();
@@ -2409,6 +2424,7 @@ fn a_pump_by_a_negative_power_is_zero_but_doubling_lowers_it() {
     let after = |name| cast_resolve(&s, P0, name, vec![Target::Object(shrimp)]).power(shrimp);
     assert_eq!(after("Add"), Some(-2));
     assert_eq!(after("Subtract"), Some(-2));
+    assert_eq!(after("Difference"), Some(-2));
     assert_eq!(after("Double"), Some(-4));
 }
 

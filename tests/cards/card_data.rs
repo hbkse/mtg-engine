@@ -1286,6 +1286,13 @@ fn says_otherwise(kind: &str, text: &str, ability: &serde_json::Value) -> Option
     {
         return Some("\"this or another\" asks what this one is");
     }
+    // Rule 508.1d: "attacks this turn if able" asks for one attack, not one
+    // in every combat phase.
+    if text.contains("attacks this turn if able")
+        && has(&ability["effect"], &["\"AttacksEachCombatIfAble\""])
+    {
+        return Some("it attacks in every combat, not once");
+    }
     // Rule 701.23: who may search and doesn't has no library to shuffle.
     if text.contains("you may search your library for")
         && has(&ability["effect"], &["\"Search\""])
