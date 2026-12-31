@@ -1664,22 +1664,30 @@ pub(crate) fn cant_pay_life(s: &GameState, player: PlayerId, paying: CostFor) ->
         }
 }
 
+/// What players can't sacrifice for what `paying` names, as its costs begin
+/// to be paid (`StaticAbility::PlayersCantPayForCosts`): the permanent that
+/// says so can't be sacrificed for them either.
+pub(crate) fn sacrifice_bans(
+    s: &GameState,
+    paying: CostFor,
+) -> Vec<(ObjectFilter, PlayerId, ObjectId)> {
+    match paying {
+        CostFor::SpellOrAbility => s.cant_sacrifice_for_costs(false),
+        CostFor::ManaAbility => s.cant_sacrifice_for_costs(true),
+        CostFor::Other => vec![],
+    }
+}
+
 /// Rules 101.2 / 118.3 / 603.10a: refuses when a permanent `player`
-/// sacrificed paying a cost for what `paying` names (the sacrifices
-/// recorded since the turn's event `since`) is one an effect says players
-/// can't sacrifice for that (`StaticAbility::PlayersCantPayForCosts`),
-/// judged as it last existed.
+/// sacrificed paying a cost (the sacrifices recorded since the turn's event
+/// `since`) is one the `bans` that held as they began paying say players
+/// can't sacrifice for that ([`sacrifice_bans`]), judged as it last existed.
 pub(crate) fn check_sacrifice_ban(
     s: &GameState,
     player: PlayerId,
     since: usize,
-    paying: CostFor,
+    bans: &[(ObjectFilter, PlayerId, ObjectId)],
 ) -> Result<(), InvalidAction> {
-    let bans = match paying {
-        CostFor::SpellOrAbility => s.cant_sacrifice_for_costs(false),
-        CostFor::ManaAbility => s.cant_sacrifice_for_costs(true),
-        CostFor::Other => return Ok(()),
-    };
     if bans.is_empty() {
         return Ok(());
     }
@@ -1696,7 +1704,7 @@ pub(crate) fn check_sacrifice_ban(
         if *by != player {
             continue;
         }
-        for (filter, controller, source) in &bans {
+        for (filter, controller, source) in bans {
             if targets::matches_characteristics_then(
                 s,
                 filter,

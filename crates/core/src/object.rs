@@ -823,6 +823,12 @@ pub struct GameObject {
     /// or permanent (708).
     #[serde(default)]
     pub face_down: bool,
+    /// Rule 406.3a: a card exiled face down that was turned face up just
+    /// before a player announced they were playing it
+    /// (`mechanics::face_down::turn_up_to_play`): it's still one that only
+    /// what lets them look at it and play it lets them play (406.3b).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub turned_up_to_play: bool,
     /// Rules 708.2 / 708.6: for a face-down spell or permanent (or a card
     /// being turned face down to become one), which ability or rule made it
     /// face down: that decides its face-down characteristics and how it may

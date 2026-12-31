@@ -129,6 +129,8 @@ pub fn cast_action(
     half: Option<SplitHalf>,
 ) -> Option<GameAction> {
     let id = object;
+    let turned = turned_up(state, id);
+    let state = turned.as_ref().unwrap_or(state);
     let split = state
         .object(id)
         .is_some_and(|o| o.card.split.is_some() && !o.face_down);
@@ -199,10 +201,24 @@ pub(crate) fn casts(state: &GameState, object: ObjectId) -> impl Iterator<Item =
         .flatten()
 }
 
+/// Rule 406.3a: the state with `id`, a card exiled face down, turned face up
+/// as the player it lets play it would begin to; `None` for any other card.
+fn turned_up(state: &GameState, id: ObjectId) -> Option<GameState> {
+    use crate::mechanics::face_down;
+    let player = caster(state, id);
+    face_down::turns_up_to_play(state, player, id).then(|| {
+        let mut turned = state.clone();
+        face_down::turn_up_to_play(&mut turned, player, id);
+        turned
+    })
+}
+
 /// Rules 300.2a / 712.9: whether `object` can never be cast, only played as
 /// a land: a land card without an Adventure (716.3d), a face that isn't a
 /// land, or an ability letting it be cast face down (708.4).
 pub(crate) fn only_a_land(state: &GameState, object: ObjectId) -> bool {
+    let turned = turned_up(state, object);
+    let state = turned.as_ref().unwrap_or(state);
     let Some(o) = state.object(object) else {
         return false;
     };
@@ -898,6 +914,8 @@ pub(crate) fn try_to_cast(
 /// Adventure or Omen, as a modal double-faced card's back face, as that
 /// half of a split card (rule 709.3), or prototyped (719.3).
 fn castable(state: &GameState, id: ObjectId, way: Way) -> Option<GameAction> {
+    let turned = turned_up(state, id);
+    let state = turned.as_ref().unwrap_or(state);
     let each =
         |state: &GameState| Attempt::each(|attempt| castable_as_is(state, id, way, attempt, None));
     let any = || {
@@ -2516,6 +2534,8 @@ pub fn cast_info(state: &GameState, object: ObjectId, back_face: bool) -> Result
 /// [`cast_info`] by the permission the state names, if any, else the one
 /// the engine picks.
 fn cast_info_by(state: &GameState, object: ObjectId, back_face: bool) -> Result<CastInfo, String> {
+    let up = turned_up(state, object);
+    let state = up.as_ref().unwrap_or(state);
     let turned;
     let state = if back_face {
         turned = back_face_up(state, object)?;

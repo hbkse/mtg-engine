@@ -67,8 +67,10 @@ fn imprison_unblocks_what_the_creature_was_blocking() {
     assert!(s.object(bears).unwrap().is_on_battlefield());
 }
 
+/// Once the costs are paid (602.2b) it's no longer the enchanted creature, as
+/// Illusionist's Bracers' ruling says of the equipped one.
 #[test]
-fn imprison_counters_the_ability_of_a_creature_sacrificed_for_it() {
+fn imprison_misses_a_creature_sacrificed_for_its_ability() {
     let s = Scenario::new()
         .active_player(P1)
         .battlefield(P1, &[ELVISH_LYRIST])
@@ -88,9 +90,12 @@ fn imprison_counters_the_ability_of_a_creature_sacrificed_for_it() {
         Payment::from_pool(),
     )
     .unwrap();
-    assert_eq!(s.stack.len(), 2);
-    let s = resolve_stack(&pay(&resolve_top(&s), P0, Some(Payment::from_pool())));
-    assert!(s.find_on_battlefield(P0, &HAUNTING_WIND).is_some());
+    assert_eq!(s.stack.len(), 1);
+    assert!(
+        resolve_stack(&s)
+            .find_on_battlefield(P0, &HAUNTING_WIND)
+            .is_none()
+    );
 }
 
 #[test]

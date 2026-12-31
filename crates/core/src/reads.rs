@@ -1354,6 +1354,7 @@ pub(crate) fn object_changes(a: &GameObject, b: &GameObject) -> Parts {
         remembered,
         crewed_by,
         face_down,
+        turned_up_to_play,
         face_down_as,
         flipped,
         plotted_turn,
@@ -1525,6 +1526,7 @@ pub(crate) fn object_changes(a: &GameObject, b: &GameObject) -> Parts {
         && *venture_room == b.venture_room
         && *remembered == b.remembered
         && *face_down == b.face_down
+        && *turned_up_to_play == b.turned_up_to_play
         && *face_down_as == b.face_down_as
         && *flipped == b.flipped
         && *plotted_turn == b.plotted_turn

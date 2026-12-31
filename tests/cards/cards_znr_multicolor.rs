@@ -1441,6 +1441,9 @@ fn yasharn_stops_both_ways_to_pay_for_final_payment() {
     assert!(with(vec![AdditionalCost::OneOf(1), sacrifice.clone()]).is_err());
     assert!(with(vec![sacrifice]).is_err());
     assert!(with(vec![]).is_err());
+    // Yasharn itself neither: it says so as the costs begin to be paid.
+    let itself = AdditionalCost::Sacrifice(bf(&s, P0, &YASHARN_IMPLACABLE_EARTH));
+    assert!(with(vec![AdditionalCost::OneOf(1), itself]).is_err());
     let card = s.find_in_hand(P0, &FINAL_PAYMENT).unwrap();
     assert!(!queries::can_cast(&s, card, false, None));
 }

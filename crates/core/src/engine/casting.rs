@@ -33,7 +33,9 @@ use crate::card::{CardDefinition, CardType};
 use crate::effect::{Effect, Objects};
 use crate::engine::ask::{Shown, ask, option_of};
 use crate::engine::asker::Asker;
-use crate::engine::costs::{CostFor, CostPayer, cant_pay_life, check_sacrifice_ban};
+use crate::engine::costs::{
+    CostFor, CostPayer, cant_pay_life, check_sacrifice_ban, sacrifice_bans,
+};
 use crate::engine::resolve::{condition_holds, condition_holds_with, execute};
 use crate::engine::{history, status, tap_to_pay, targets, triggers, zones};
 use crate::error::InvalidAction;
@@ -5086,7 +5088,9 @@ fn own_permission(s: &GameState, player: PlayerId, obj: &GameObject) -> Option<V
         Zone::Graveyard(_) if s.in_graveyard_to_play_from(player, obj.zone) => {
             FilterZone::Graveyard
         }
-        Zone::Exile if obj.owner == player && !obj.face_down => FilterZone::Exile,
+        Zone::Exile if obj.owner == player && !obj.face_down && !obj.turned_up_to_play => {
+            FilterZone::Exile
+        }
         Zone::Command if obj.owner == player => FilterZone::Command,
         _ => return None,
     };
@@ -5357,8 +5361,7 @@ fn cast_from(
     // characteristics.
     // A card turned face down only to be cast that way (708.4) was face up
     // there.
-    if obj.face_down
-        && obj.face_down_as.is_none()
+    if (obj.turned_up_to_play || (obj.face_down && obj.face_down_as.is_none()))
         && zone == Zone::Exile
         && permission.is_none()
         && mechanic.is_none()
@@ -5656,6 +5659,7 @@ pub(crate) fn cast_spell(
     );
     // Rule 118.8b: the optional additional cost is paid.
     let optional_cost = payment.additional.contains(&AdditionalCost::OptionalCost);
+    crate::mechanics::face_down::turn_up_to_play(s, player, card);
     // Rules 712.8b-c: the caster chose the back face of a modal
     // double-faced card; only that face is evaluated from here on (an
     // illegal cast is undone with everything else, 734.1).
@@ -6248,6 +6252,7 @@ pub(crate) fn cast_spell(
     history::new_group(s);
     let before_costs = s.history.this_turn.len();
     let since = before_costs;
+    let sacrifice_bans = sacrifice_bans(s, CostFor::SpellOrAbility);
     // Rules 601.2h / 118.3: what the mana abilities used can't pay these (a
     // Treasure sacrificed for mana is gone).
     let mut sacrificed_for_cost = payer.pay(s, &extra_costs)?;
@@ -6271,7 +6276,7 @@ pub(crate) fn cast_spell(
             })
         })
         .collect();
-    check_sacrifice_ban(s, player, since, CostFor::SpellOrAbility)?;
+    check_sacrifice_ban(s, player, since, &sacrifice_bans)?;
     // Rules 601.2h / 400.7d: the permanents sacrificed for them.
     let sacrificed: Vec<ObjectId> = s
         .history
@@ -7569,9 +7574,10 @@ fn activate_ability_through(
     history::new_group(s);
     let before_costs = s.history.this_turn.len();
     let since = before_costs;
+    let sacrifice_bans = sacrifice_bans(s, cost_for);
     let sacrificed_for_cost = payer.pay(s, &ability_costs)?;
     let x = crate::mechanics::dice::result_paid(s, &ability_costs, since).unwrap_or(x);
-    check_sacrifice_ban(s, player, since, cost_for)?;
+    check_sacrifice_ban(s, player, since, &sacrifice_bans)?;
     // Rules 701.21a / 119.4: the permanents sacrificed and the life paid.
     let mut taken = PaidToActivate {
         mana: 0,

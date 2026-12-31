@@ -7356,6 +7356,7 @@ impl GameState {
                 remembered: vec![],
                 crewed_by: vec![],
                 face_down: false,
+                turned_up_to_play: false,
                 face_down_as: None,
                 flipped,
                 plotted_turn: None,

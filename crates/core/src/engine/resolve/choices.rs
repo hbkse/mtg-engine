@@ -1997,8 +1997,15 @@ pub(crate) fn answer_option(
                         };
                     }
                 };
+                // Rule 118.1: the player paying it does what it says (puts the
+                // counters, 122.6).
+                let paid = [
+                    Effect::BindPerformer(Some(_player)),
+                    paying,
+                    Effect::BindPerformer(paused.ctx.performer),
+                ];
                 Some(Effect::Sequence(
-                    std::iter::once(paying).chain(then.map(|e| *e)).collect(),
+                    paid.into_iter().chain(then.map(|e| *e)).collect(),
                 ))
             };
             if let Some(next) = next {

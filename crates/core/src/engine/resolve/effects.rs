@@ -12458,8 +12458,10 @@ pub(super) fn step(
                 let mut bound = ctx.clone();
                 bound.that_player = Some(p);
                 let count = amount(s, &bound, count).max(0) as u32;
-                // Rule 122.6: the effect's controller puts them.
-                s.give_player_counters(p, counter, count, ctx.controller);
+                // Rule 122.6: the player performing the instruction puts them:
+                // the effect's controller, or who pays a cost of getting them.
+                let by = ctx.performer.unwrap_or(ctx.controller);
+                s.give_player_counters(p, counter, count, by);
             }
         }
         // Rules 122.1 / 107.14: counters removed from players (paying

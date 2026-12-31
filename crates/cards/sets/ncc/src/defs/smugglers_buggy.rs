@@ -18,7 +18,8 @@ pub fn card() -> CardDefinition {
                 Trigger::this_deals_combat_damage_to_player(),
                 vec![],
                 Effect::one_by_one(Objects::ExiledWithThis, Effect::seq(vec![
-                    Effect::may_cast(Objects::LastChosen, true).named("cast"),
+                    Effect::call("hidden", Objects::LastChosen),
+                    Effect::may_cast(Objects::named("hidden"), true).named("cast"),
                     Effect::when(
                         Condition::AmountAtLeast {
                             amount: Amount::named("cast"),

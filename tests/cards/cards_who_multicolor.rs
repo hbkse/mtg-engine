@@ -3544,11 +3544,9 @@ fn rassilon_gives_a_foretold_fireball_conspire() {
         card: s.find_in_hand(P0, &DELAYED_BLAST_FIREBALL).unwrap(),
         payment: Payment::tap(&mountains[..2]),
     };
-    let mut g = Game {
-        s: resolve_stack(&act(&s, foretell)),
-    };
-    g.advance_to(2, Step::PrecombatMain);
-    let s = g.s;
+    let s = advance_until(&act(&s, foretell), |s| {
+        s.turn.number == 2 && s.turn.step == Step::PrecombatMain && s.priority == Some(P0)
+    });
     let card = s
         .exile
         .iter()

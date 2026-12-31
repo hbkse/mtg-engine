@@ -353,6 +353,26 @@ impl Ability {
     }
 }
 
+/// Rule 406.3a: whether `card`, exiled face down, is turned face up just
+/// before `player` announces they're playing it: they may look at it (406.3b)
+/// or an effect lets them play it.
+pub(crate) fn turns_up_to_play(s: &GameState, player: PlayerId, card: ObjectId) -> bool {
+    s.object(card)
+        .is_some_and(|o| o.face_down && o.face_down_as.is_none() && o.zone == Zone::Exile)
+        && (s.visible_to(card, player) || s.permissions_to_play(player, card).next().is_some())
+}
+
+/// Rule 406.3a: turns it face up, if [`turns_up_to_play`] says so. An illegal
+/// play is undone with everything else (734.1).
+pub(crate) fn turn_up_to_play(s: &mut GameState, player: PlayerId, card: ObjectId) {
+    if turns_up_to_play(s, player, card)
+        && let Some(o) = s.object_mut(card)
+    {
+        o.face_down = false;
+        o.turned_up_to_play = true;
+    }
+}
+
 /// Rules 708.4 / 702.37c / 702.168b: the card `card` is being cast face
 /// down with the alternative cost in the payment (`Morph` or `Disguise`),
 /// which its ability must allow: it's turned face down before anything
