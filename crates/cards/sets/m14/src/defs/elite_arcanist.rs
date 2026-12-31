@@ -1,5 +1,6 @@
 use crate::helpers::cost;
 use crate::ids::ELITE_ARCANIST;
+use mtg_engine_core::Name;
 use mtg_engine_core::ability::{Ability, ActivatedAbility, Cost};
 use mtg_engine_core::card::{CardDefinition, CardType};
 use mtg_engine_core::effect::{
@@ -41,11 +42,10 @@ pub fn card() -> CardDefinition {
             ..ActivatedAbility::new(
                 vec![Cost::Mana(cost("{X}")), Cost::Tap],
                 vec![],
-
-Effect::one_by_one(
-Objects::ExiledWithThis,
-Effect::cast_copy_of(Objects::LastChosen, true),
-),
+                Effect::one_by_one(
+                    Objects::ExiledWithThis,
+                    Effect::cast_copy_of(Objects::Called(Name::IN_TURN), true),
+                ),
             )
         })
         .with_text("{X}, {T}: Copy the exiled card. You may cast the copy without paying its mana cost. X is the mana value of the exiled card."),

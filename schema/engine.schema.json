@@ -22022,7 +22022,7 @@
             "OneByOne"
           ],
           "additionalProperties": false,
-          "description": "`doing` with each of these objects (`Objects::LastChosen` in it), one\nat a time in the order the controller chooses (rule 607.3: an\ninstruction about \"the exiled card\" is followed for each, if there are\nseveral)."
+          "description": "`doing` with each of these objects (`Name::IN_TURN` in it), one at a\ntime in the order the controller chooses (rule 607.3: an\ninstruction about \"the exiled card\" is followed for each, if there are\nseveral)."
         },
         {
           "type": "object",

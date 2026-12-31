@@ -2905,7 +2905,7 @@ type Effect =
   | { CastCopyOfCardNotYetChosen: { among: OracleId[] } }  // "Choose a card name that hasn't been chosen from among [these].
   | "CastCopyOfNotedCard"  // "You may create a copy of the card with the noted name.
   | { CastCopyInExile: Objects }  // "Create a copy of this object in exile.
-  | { OneByOne: { what: Objects, doing: Effect, chosen?: boolean } }  // `doing` with each of these objects (`Objects::LastChosen` in it), one at a time in the order the controller chooses (rule 607.3: an instruction about "the exiled card" is followed for each, if there are several).
+  | { OneByOne: { what: Objects, doing: Effect, chosen?: boolean } }  // `doing` with each of these objects (`Name::IN_TURN` in it), one at a time in the order the controller chooses (rule 607.3: an instruction about "the exiled card" is followed for each, if there are several).
   | { CastCopyOfCard: { card: OracleId } }  // "Create a copy of the card named [name].
   | { CastCopiesWithTotalManaValue: { what: Objects, max_total: Amount } }  // "Copy [these cards].
   | { CastCopiesUpTo: { what: Objects, max: u32, paying_costs?: boolean } }  // "Copy [these cards].

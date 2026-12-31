@@ -5343,8 +5343,8 @@ pub enum Effect {
     /// paying its mana cost" (rules 702.192a, 707.12), of the spell named: as
     /// it is, or as it last existed, wherever its card is now.
     CastCopyInExile(Objects),
-    /// `doing` with each of these objects (`Objects::LastChosen` in it), one
-    /// at a time in the order the controller chooses (rule 607.3: an
+    /// `doing` with each of these objects (`Name::IN_TURN` in it), one at a
+    /// time in the order the controller chooses (rule 607.3: an
     /// instruction about "the exiled card" is followed for each, if there are
     /// several).
     OneByOne {
@@ -8585,7 +8585,7 @@ impl Effect {
     /// them, rule 607.3): a land is played as the land play, if able, and
     /// anything else cast (406.3a, 305.9).
     pub fn may_play_the_exiled_card() -> Effect {
-        let card = || Objects::LastChosen;
+        let card = || Objects::Called(Name::IN_TURN);
         Effect::one_by_one(
             Objects::ExiledWithThis,
             Effect::if_else(
@@ -8609,7 +8609,7 @@ impl Effect {
         Effect::one_by_one(
             Objects::ExiledWithThis,
             Effect::Optional {
-                effect: Box::new(Effect::cast_copy_of(Objects::LastChosen, true)),
+                effect: Box::new(Effect::cast_copy_of(Objects::Called(Name::IN_TURN), true)),
             },
         )
     }

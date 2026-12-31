@@ -6014,7 +6014,7 @@ pub(super) fn step(
                 // chooses as it enters (303.4g: with none, it stays).
                 let among = match attached_to {
                     Some(Objects::Matching(f)) if is_aura => Some(ctx.capture(s, f)),
-                    // The cards of a melded creature (712.21) or the like:
+                    // The cards of a melded creature (713.8c) or the like:
                     // one of them that it can enchant.
                     Some(o) if is_aura => {
                         let they = object_ids(s, ctx, o);
@@ -12961,6 +12961,7 @@ pub(super) fn step(
             let Some(now) = ctx.last_chosen.first().copied() else {
                 return Progress::Continue;
             };
+            ctx.call(Name::IN_TURN, Outcome::of(vec![now]));
             left.retain(|id| *id != now);
             if !left.is_empty() {
                 queue.push_front(next(left, false));

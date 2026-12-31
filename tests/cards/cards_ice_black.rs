@@ -801,7 +801,7 @@ fn spoils_of_war_counts_the_opponents_graveyard() {
 fn a_reduction_leaves_other_mana_to_pay_beside_x() {
     use ManaType::*;
     let life = |card: &OracleId, medallions: usize, mana: &[(ManaType, u32)], x: u32| {
-        let mut sc = Scenario::new().hand(P0, &[card.clone()]);
+        let mut sc = Scenario::new().hand(P0, std::slice::from_ref(card));
         for _ in 0..medallions {
             sc = sc.battlefield(P0, &[JET_MEDALLION]);
         }

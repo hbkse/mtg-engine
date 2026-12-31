@@ -38,9 +38,12 @@ impl Name {
     pub const ALL_REVEALED: Name = Name("all revealed");
     /// "Those cards", left in exile as the game restarted (rule 728.4).
     pub const KEPT: Name = Name("kept");
+    /// "The exiled card" and the like, where there may be several: the one
+    /// `Effect::OneByOne` is doing now.
+    pub const IN_TURN: Name = Name("in turn");
 
     /// The names the engine gives.
-    pub const GIVEN: [Name; 7] = [
+    pub const GIVEN: [Name; 8] = [
         Name::GROUP,
         Name::CHOSEN,
         Name::EXILED,
@@ -48,6 +51,7 @@ impl Name {
         Name::BLIGHTED,
         Name::ALL_REVEALED,
         Name::KEPT,
+        Name::IN_TURN,
     ];
 
     pub const fn new(name: &'static str) -> Name {
@@ -239,6 +243,7 @@ impl Visitor for Names {
             Effect::ExileAsItResolves { .. } => Some(Name::EXILED),
             Effect::RevealUntil { .. } => Some(Name::ALL_REVEALED),
             Effect::RestartGame { .. } => Some(Name::KEPT),
+            Effect::OneByOne { .. } => Some(Name::IN_TURN),
             // "Whenever one or more [objects] ... this turn" (603.7a).
             Effect::Delayed { .. } => Some(Name::GROUP),
             _ => None,

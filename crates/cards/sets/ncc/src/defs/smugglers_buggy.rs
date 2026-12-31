@@ -1,5 +1,6 @@
 use crate::helpers::*;
 use crate::ids::SMUGGLERS_BUGGY;
+use mtg_engine_core::Name;
 use mtg_engine_core::ability::*;
 use mtg_engine_core::card::*;
 use mtg_engine_core::effect::*;
@@ -18,8 +19,7 @@ pub fn card() -> CardDefinition {
                 Trigger::this_deals_combat_damage_to_player(),
                 vec![],
                 Effect::one_by_one(Objects::ExiledWithThis, Effect::seq(vec![
-                    Effect::call("hidden", Objects::LastChosen),
-                    Effect::may_cast(Objects::named("hidden"), true).named("cast"),
+                    Effect::may_cast(Objects::Called(Name::IN_TURN), true).named("cast"),
                     Effect::when(
                         Condition::AmountAtLeast {
                             amount: Amount::named("cast"),

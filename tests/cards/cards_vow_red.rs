@@ -792,7 +792,7 @@ fn chandra_plus_one_lets_you_cast_a_red_card_from_the_top() {
 fn chandra_minus_seven_exiles_five_and_makes_the_emblem() {
     let s = Scenario::new()
         .battlefield(P0, &[CHANDRA_DRESSED_TO_KILL])
-        .counters(P0, &CHANDRA_DRESSED_TO_KILL, CounterKind::Loyalty, 3)
+        .counters(P0, &CHANDRA_DRESSED_TO_KILL, CounterKind::Loyalty, 4)
         .library(P0, &[SHOCK, FOREST, FOREST, FOREST, FOREST, FOREST])
         .hand(P0, &[LIGHTNING_BOLT])
         .mana(P0, ManaType::Red, 2)
