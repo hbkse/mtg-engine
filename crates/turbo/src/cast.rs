@@ -1639,8 +1639,8 @@ impl<'a> Game<'a> {
     fn pay_price(&mut self, item: &mut Item, price: &Price) {
         let (i, p) = (item.source, item.controller);
         let chosen = self.s.pick.taken;
-        self.s.life[p as usize] -= price.life as i32;
-        self.s.dirty |= self.s.life[p as usize] <= 0;
+        // Rule 119.4.
+        self.lose(p, price.life as i32);
         if price.life_x {
             self.lose(p, item.x as i32);
         }
@@ -1712,6 +1712,8 @@ impl<'a> Game<'a> {
         if price.return_this {
             self.send(&[i], Zone::Hand);
         }
+        // Rule 400.7j: its ability finds it where that put it.
+        item.looks_back |= item.kind != Kind::Spell && self.s.obj(i).generation != item.generation;
     }
 
     // Costs paid as something resolves.

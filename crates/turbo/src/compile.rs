@@ -62,6 +62,19 @@ fn mentions(v: &Value, word: &str) -> bool {
     }
 }
 
+/// Whether it asks if this card is in a graveyard.
+fn in_graveyard(v: &Value) -> bool {
+    match v {
+        Value::Array(all) => all.iter().any(in_graveyard),
+        Value::Object(o) => {
+            let it = &v["Matches"];
+            it["what"] == "This" && it["filter"]["zone"] == "Graveyard"
+                || o.values().any(in_graveyard)
+        }
+        _ => false,
+    }
+}
+
 /// Speaks of what is `called` so as of what it's about.
 fn about_it(v: &mut Value, called: &str) -> Res<()> {
     if let Some(name) = v.get("Called") {
@@ -1085,6 +1098,9 @@ impl Table {
                 },
             };
             let divided = total(&t["divide_total"])?;
+            if divided as usize > crate::state::TARGETS {
+                return Err("divided among too many targets".into());
+            }
             let up_to_x = t["max_count"] == "X";
             // Each gets one or more, so there can't be more of them.
             if !up_to_x && !t["max_count"].is_null() && total(&t["max_count"])? != divided {
@@ -1174,6 +1190,9 @@ impl Table {
         let lands = self.subtypes(&v["add_subtypes"])? | self.subtypes(&v["set_subtypes"])?;
         if lands & self.basic_types != 0 {
             return Err("is made a basic land type".into());
+        }
+        if list(&v["set_subtypes"]).any(|x| x == "Aura") {
+            return Err("is made an Aura".into());
         }
         let c = Change {
             add_types: types(&v["add_types"])?,
@@ -2684,6 +2703,9 @@ impl Table {
         let mut from_hand = false;
         for k in list(costs) {
             match variant(k)? {
+                (kind, f) if kind.ends_with("Matching") && says_x(f) => {
+                    return Err("a cost of something that {X} says".into());
+                }
                 ("Mana", m) => p.mana = cost(m)?,
                 ("Tap", _) => p.tap = true,
                 ("SacrificeThis", _) => p.sacrifice_this = true,
@@ -2938,6 +2960,9 @@ impl Table {
             self.mana_of_types(&mut c, v)?;
         }
         self.phyrexian(&mut c, &v["mana_cost"])?;
+        if list(&v["subtypes"]).any(|x| x == "Fortification") {
+            return Err("attached to a land".into());
+        }
         if list(&v["subtypes"]).any(|x| x == "Role") {
             c.rules |= rule::ROLE;
             self.roles = true;
@@ -2957,6 +2982,11 @@ impl Table {
         if std::mem::take(&mut self.chooses_type) {
             return Err("an ability that chooses a creature type".into());
         }
+        let moment = is::TAPPED | is::ATTACKING | is::IN_COMBAT;
+        c.for_a_moment = c.statics.iter().any(|x| {
+            let f = &self.filters[x.filter as usize];
+            x.toughness != Num::Fixed(0) && (f.is | f.isnt) & moment != 0
+        });
         let i = self.cards.len() as u16;
         self.cards.push(c);
         if let Some(id) = id {
@@ -3088,7 +3118,10 @@ impl Table {
                     }
                     let less = &t["costs_less"];
                     let less = (!less.is_null()).then(|| self.num(less)).transpose()?;
-                    let (price, from_hand) = self.price_from(&t["costs"])?;
+                    let (price, mut from_hand) = self.price_from(&t["costs"])?;
+                    // "Put this card from your hand onto the battlefield."
+                    let what = &t["effect"]["PutOntoBattlefield"]["what"]["Matching"];
+                    from_hand |= what["zone"] == "Hand" && mentions(what, "Source");
                     if says_x(&t["costs"]) && price.mana.x == 0 && !price.minus_x {
                         return Err("X as what pays for it says".into());
                     }
@@ -3544,6 +3577,9 @@ impl Table {
                 only(e, &["condition", "ability"])?;
                 if condition.is_some() {
                     return Err("two conditions".into());
+                }
+                if in_graveyard(&e["condition"]) {
+                    return Err("does something from a graveyard".into());
                 }
                 let cond = self.cond(&e["condition"])?;
                 if let Ok(("EntersTapped", t)) = variant(&e["ability"]) {

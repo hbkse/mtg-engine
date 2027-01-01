@@ -582,7 +582,7 @@ impl<'a> Game<'a> {
                 is::GRANTER => i == asks.item.granter,
                 is::P1_COUNTER => o.counters > 0,
                 is::FROM_HAND => match o.zone {
-                    Zone::Stack => o.from_hand,
+                    Zone::Stack | Zone::Battlefield => o.from_hand,
                     zone => zone == Zone::Hand,
                 },
                 // Rules 723.3a, 723.3d.

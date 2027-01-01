@@ -138,6 +138,12 @@ impl Position<'_> {
             Ok(x) => x,
             Err(e) => return Some(e),
         };
+        // The main engine looks for what should die only once someone has acted.
+        let g = self.here(&table, &places);
+        let dead = |i: &u8| g.is_creature(*i) && g.size(*i).1 <= 0;
+        if g.s.battlefield.iter().any(dead) {
+            return None;
+        }
         let line = |seed: u64| {
             let mut both = Both::new(self.here(&table, &places), self.there());
             let mut by = Any(Random(seed.wrapping_mul(0x9E3779B97F4A7C15) | 1));
@@ -228,8 +234,10 @@ fn find(dir: &str, seconds: f64, seed: u64) {
             let c = &table.cards[i as usize];
             let once = c.is(ty::INSTANT) || c.is(ty::SORCERY);
             let of = (c.colors | c.cost.mask) & 31;
-            // An Aura is on nothing there, and nothing has counters.
-            let dies = def.toughness.is_some_and(|n| n <= 0) || c.sized.is_some();
+            // There, an Aura is on nothing, nothing has counters, and nothing was
+            // chosen as it entered.
+            let dies =
+                def.toughness.is_some_and(|n| n <= 0) || c.sized.is_some() || c.as_enters.is_some();
             let aura = table.subtype_names.iter().position(|x| x == "Aura");
             let stays = !once && !dies && aura.is_none_or(|i| c.subtypes >> i & 1 == 0);
             cards.push((&**name, if c.is(ty::LAND) { 0 } else { of }, stays));

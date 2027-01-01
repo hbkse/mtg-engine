@@ -1244,6 +1244,8 @@ pub struct Card {
     pub toughness: i32,
     /// Characteristic-defining, in every zone (604.3).
     pub sized: Option<(Num, Num)>,
+    /// It adds to the toughness of those that are tapped, or attack, or don't.
+    pub for_a_moment: bool,
     pub loyalty: u8,
     pub kw: u32,
     pub rules: u32,
@@ -1351,6 +1353,7 @@ impl Card {
     pub fn varies(&self) -> bool {
         let fixed = |n: Num| matches!(n, Num::Fixed(_));
         self.sized.is_some()
+            || self.for_a_moment
             || self.statics.iter().any(|x| {
                 let sizes = (x.power, x.toughness) != (Num::Fixed(0), Num::Fixed(0));
                 sizes && (x.condition.is_some() || !fixed(x.power) || !fixed(x.toughness))

@@ -290,7 +290,12 @@ impl<'a> Game<'a> {
                 };
                 // Rule 608.2h: what the ability is of or about, or what was
                 // sacrificed for it, still deals it when it's gone.
-                if !matches!(from, One::This | One::Triggering | One::Paid) && d.was.is_some() {
+                // So does what it has just destroyed or moved.
+                let moved = self.s.moved >> d.slot & 1 != 0;
+                if d.was.is_some()
+                    && !moved
+                    && !matches!(from, One::This | One::Triggering | One::Paid)
+                {
                     return Next;
                 }
                 let at = on(self, to);
@@ -980,7 +985,10 @@ impl<'a> Game<'a> {
                     if to == Place::Graveyard && rest == Rest::Graveyard {
                         others |= hit;
                     } else {
+                        // Under the control of who revealed it.
+                        let that = std::mem::replace(&mut self.s.that, p);
                         self.place(hit, to, item);
+                        self.s.that = that;
                     }
                     self.leave(others, rest, p);
                 }
@@ -1012,9 +1020,14 @@ impl<'a> Game<'a> {
             Op::Attach(to) => {
                 if let Seen::Now(i) = self.seen(item, self.who_is(One::This, &asks))
                     && let Seen::Now(to) = self.seen(item, self.who_is(to, &asks))
-                    && self.is_creature(to)
                     && self.s.obj(i).zone == Zone::Battlefield
                     && !self.is_creature(i)
+                    // Rules 701.3a, 303.4.
+                    && if self.s.card(self.table, i).enchants.is_some() {
+                        self.may_enchant(i, to, self.s.obj(i).controller)
+                    } else {
+                        self.is_creature(to)
+                    }
                     && self.rules(to) & rule::PROTECTED == 0
                 {
                     self.attach(i, to);
@@ -1795,6 +1808,10 @@ impl<'a> Game<'a> {
             Place::There => self.chose(set),
             Place::Top => {
                 for &i in these.iter() {
+                    if self.s.obj(i).zone != Zone::Library {
+                        self.send(&[i], Zone::Library);
+                        continue;
+                    }
                     let owner = self.s.obj(i).owner as usize;
                     self.s.library[owner].remove(i);
                     self.s.library[owner].push(i);
