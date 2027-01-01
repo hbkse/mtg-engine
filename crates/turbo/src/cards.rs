@@ -166,6 +166,18 @@ pub mod is {
     /// With a counter of any kind.
     pub const ANY_COUNTER: u32 = 1 << 28;
     pub const MULTICOLORED: u32 = 1 << 29;
+    /// Those that are about the object alone, whoever asks.
+    pub const BY_ITSELF: u32 = TAPPED
+        | ATTACKING
+        | IN_COMBAT
+        | TOKEN
+        | NEW_HERE
+        | P1_COUNTER
+        | FROM_HAND
+        | PREPARED
+        | DEALT_COMBAT_DAMAGE
+        | TOUGHER
+        | ATTACKED;
 }
 
 /// Which objects something is about; everything stated must hold.
@@ -701,7 +713,9 @@ pub enum Op {
     /// be put into a graveyard after.
     CastTarget(u8, bool),
     Retarget(u8),
-    Reflexive(u16),
+    /// "When you do": this text triggers at once. What it's about is this, if
+    /// stated, and otherwise what this is about.
+    Reflexive(u16, Option<One>),
     Mana([u8; 6], bool),
     /// So much mana of this colour.
     ManaOf(u8, Num),
@@ -751,6 +765,8 @@ pub struct Text {
     /// It asks how many times it has resolved this turn; an object has one
     /// such ability at most.
     pub counts: bool,
+    /// {X} is part of what it can target.
+    pub aims_by_x: bool,
 }
 
 /// What activating an ability, or a choice as something resolves, costs.
@@ -766,7 +782,7 @@ pub struct Price {
     pub return_this: bool,
     pub discard_this: bool,
     pub sacrifice: Option<F>,
-    /// More than one of them: only to a spell or ability that resolves.
+    /// So many of them, at least one.
     pub sacrifices: u8,
     /// So many of these, exiled.
     pub exile: Option<F>,
@@ -846,6 +862,19 @@ pub const NO_PRICE: Price = Price {
 impl Default for Price {
     fn default() -> Self {
         NO_PRICE
+    }
+}
+
+impl Price {
+    /// Whether what has the ability must be there still to pay it.
+    pub fn is_paid_by_this(&self) -> bool {
+        self.tap
+            || self.sacrifice_this
+            || self.exile_this
+            || self.return_this
+            || self.remove.is_some()
+            || self.put.is_some()
+            || self.loyalty.is_some()
     }
 }
 
@@ -1339,6 +1368,8 @@ impl Card {
 pub struct Table {
     pub cards: Vec<Card>,
     pub texts: Vec<Text>,
+    /// That of a permanent spell where no card has any.
+    pub(crate) blank: Text,
     pub filters: Vec<Filter>,
     pub nums: Vec<Num>,
     pub conds: Vec<Cond>,
@@ -1350,8 +1381,10 @@ pub struct Table {
     pub subtypes_of: [u128; 8],
     /// Those a basic land type is (205.3i).
     pub(crate) basic_types: u128,
-    /// Equipment.
+    /// Those that let an artifact be attached to something (301.5, 301.6).
     pub(crate) equipment: u128,
+    /// The kind of counter that is a hone counter, if any card has them.
+    pub(crate) hone: Option<u8>,
     /// How many of `changes` make something lose its abilities.
     pub(crate) losers: usize,
     pub(crate) by_id: HashMap<String, u16>,
@@ -1387,6 +1420,7 @@ impl Default for Table {
             cards: vec![Card::default()],
             changes: vec![Change::default()],
             texts: vec![],
+            blank: Text::default(),
             filters: vec![],
             nums: vec![],
             conds: vec![],
@@ -1396,6 +1430,7 @@ impl Default for Table {
             subtypes_of: [0; 8],
             basic_types: 0,
             equipment: 0,
+            hone: None,
             losers: 0,
             by_id: HashMap::new(),
             names: HashMap::new(),
@@ -1421,7 +1456,15 @@ impl Table {
     }
     /// The oracle ids of the cards and tokens that have one, with their places.
     pub fn ids(&self) -> impl Iterator<Item = (&str, u16)> {
-        self.by_id.iter().map(|(id, i)| (id.as_str(), *i))
+        let alone = |id: &'_ String| id.find(' ').unwrap_or(id.len());
+        (self.by_id.iter()).map(move |(id, i)| (&id[..alone(id)], *i))
+    }
+    /// Whether `f` is about what a spell targets.
+    pub(crate) fn aims(&self, f: F) -> bool {
+        let x = &self.filters[f as usize];
+        x.targets.is_some()
+            || x.targets_player.is_some()
+            || (0..x.any_of.1 as u16).any(|k| self.aims(x.any_of.0 + k))
     }
     pub fn counter_name(&self, kind: u8) -> &str {
         self.counters.get(kind as usize).map_or("", |c| c)

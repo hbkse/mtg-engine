@@ -86,6 +86,68 @@ pub(crate) struct Dealer {
     pub you: u8,
 }
 
+/// What changes how many counters are put on something, or how much damage it
+/// is dealt.
+#[derive(Copy, Clone)]
+enum Change {
+    /// It enters with so many.
+    Add(i32),
+    /// So many more, if there are any.
+    More(i32),
+    /// Twice as many.
+    Twice,
+}
+
+/// A change, with when what makes it came, and which of some numbers it's
+/// about (a bit each).
+type Changed = (u16, u8, Change);
+
+/// What some numbers (of counters of each kind, or the damage) come to by all
+/// of these: always the oldest that applies, as in the main engine, and each
+/// once, for all the numbers there are by then (614.5, 616.1f). And whether
+/// they'd come to something else in another order.
+fn one_by_one(n: [i32; 4], mut by: Vec<Changed>) -> ([i32; 4], bool) {
+    by.sort_by_key(|x| x.0);
+    let (mut to, mut left) = (n, by.clone());
+    while let Some(k) = left.iter().position(|x| applies(&to, x)) {
+        to = after(to, &left.remove(k));
+    }
+    let changed = by.iter().any(|x| !matches!(x.2, Change::Add(_)));
+    // The main engine doesn't try more than so many either.
+    (to, changed && (by.len() > 5 || may_differ(n, &by, to)))
+}
+
+fn applies(n: &[i32; 4], x: &Changed) -> bool {
+    matches!(x.2, Change::Add(_)) || (0..4).any(|k| x.1 >> k & 1 != 0 && n[k] > 0)
+}
+
+fn after(mut n: [i32; 4], x: &Changed) -> [i32; 4] {
+    for (k, n) in n.iter_mut().enumerate() {
+        match x.2 {
+            _ if x.1 >> k & 1 == 0 => {}
+            Change::Add(more) => *n += more,
+            Change::More(more) if *n > 0 => *n = (*n + more).max(0),
+            Change::More(_) => {}
+            Change::Twice => *n *= 2,
+        }
+    }
+    n
+}
+
+/// Whether some order of these leads elsewhere than `to`.
+fn may_differ(n: [i32; 4], by: &[Changed], to: [i32; 4]) -> bool {
+    let next: Vec<usize> = (0..by.len()).filter(|k| applies(&n, &by[*k])).collect();
+    let without = |k: usize| [&by[..k], &by[k + 1..]].concat();
+    match next[..] {
+        [] => n != to,
+        _ => (next.iter()).any(|k| may_differ(after(n, &by[*k]), &without(*k), to)),
+    }
+}
+
+/// What is on its way: which, and the +1/+1 counters, those of its own kind and
+/// the loyalty it enters with.
+type Entering = (u8, i32, (u8, i32), i32);
+
 impl<'a> Game<'a> {
     // Triggers.
 
@@ -126,6 +188,12 @@ impl<'a> Game<'a> {
 
     /// The abilities of `src` that trigger on `e`.
     pub(crate) fn fire_at(&mut self, e: Event, src: u8) {
+        self.fire_on(std::iter::once(e), src);
+    }
+
+    /// The abilities of `src` that trigger on what happens at once, in the
+    /// main engine's order (603.3b): one ability for all of it, then the next.
+    pub(crate) fn fire_on(&mut self, all: impl Iterator<Item = Event> + Clone, src: u8) {
         let o = self.s.obj(src);
         let there = o.zone == Zone::Graveyard;
         // Most have none of the kind.
@@ -136,26 +204,33 @@ impl<'a> Game<'a> {
         {
             return;
         }
-        let mut found = [(0u16, 0u8, 0u8, NONE); 8];
+        let mut found = [(0u16, 0u8, 0u8, NONE); 16];
         let mut len = 0;
         let mut number = 0;
         self.holders(src, does::TRIGGERED, |card, granter| {
             for (n, t) in self.table.cards[card as usize].triggered.iter().enumerate() {
-                let on = |w: When| w.kind() == e.kind();
-                if (on(t.when) || t.or.is_some_and(on))
-                    && t.from_graveyard == there
-                    && len < found.len()
-                {
-                    found[len] = (card, n as u8, number, granter);
-                    len += 1;
+                let on = |w: When| all.clone().any(|e| w.kind() == e.kind());
+                if (on(t.when) || t.or.is_some_and(on)) && t.from_graveyard == there {
+                    if len < found.len() {
+                        found[len] = (card, n as u8, number, granter);
+                        len += 1;
+                    } else {
+                        self.no_room();
+                    }
                 }
                 number += 1;
             }
         });
-        for &(card, n, number, granter) in &found[..len] {
+        let found = found[..len].iter();
+        for (&(card, n, number, granter), e) in found.flat_map(|x| all.clone().map(move |e| (x, e)))
+        {
             let t = &self.table.cards[card as usize].triggered[n as usize];
-            if t.once_per_turn && self.s.obj(src).fired >> (number & 7) & 1 != 0 {
-                continue;
+            if t.once_per_turn {
+                // There's a bit for each of eight.
+                self.s.full |= number > 7;
+                if self.s.obj(src).fired >> (number & 7) & 1 != 0 {
+                    continue;
+                }
             }
             let mut item = self.about(e);
             let o = self.s.obj(src);
@@ -428,9 +503,41 @@ impl<'a> Game<'a> {
         }
     }
 
-    /// Moves these to `to` at once. Abilities that trigger on dying look back
-    /// at the battlefield as it was (603.10a).
+    /// Everything that triggers on the last of `gone` going, after the others:
+    /// what stays, then those gone before it, then what's in a graveyard
+    /// already, and itself.
+    fn fire_leaving(&mut self, e: Event, gone: &[u8]) {
+        let (itself, before) = gone.split_last().unwrap();
+        for k in 0..self.s.battlefield.len() {
+            let src = self.s.battlefield[k];
+            if !gone.contains(&src) {
+                self.fire_at(e, src);
+            }
+        }
+        for k in 0..self.s.command.len() {
+            self.fire_at(e, self.s.command[k]);
+        }
+        for &src in before {
+            self.fire_at(e, src);
+        }
+        for p in 0..2 {
+            if self.s.undead[p] > 0 {
+                for k in 0..self.s.graveyard[p].len() {
+                    self.fire_at(e, self.s.graveyard[p][k]);
+                }
+            }
+        }
+        self.fire_at(e, *itself);
+    }
+
+    /// Moves these to `to` at once.
     pub(crate) fn send(&mut self, these: &[u8], to: Zone) {
+        self.go(these, to, false);
+    }
+
+    /// Abilities that trigger on dying or on a sacrifice look back at the
+    /// battlefield as it was (603.10a).
+    fn go(&mut self, these: &[u8], to: Zone, sacrificed: bool) {
         let mut going = [(0u8, Zone::Nowhere); OBJECTS];
         let mut dying = All::default();
         self.leave_graveyards(these);
@@ -456,28 +563,36 @@ impl<'a> Game<'a> {
                 self.off_the_stack(i);
             }
         }
-        if self.s.listeners[3] > 0 {
-            // For each: the ones that stay, those gone before it, then its
-            // own.
-            for (n, &i) in dying.iter().enumerate() {
-                let e = Event::Dies(i);
-                for k in 0..self.s.battlefield.len() {
-                    let src = self.s.battlefield[k];
-                    if !dying[..=n].contains(&src) {
-                        self.fire_at(e, src);
+        let (on_dying, sacrificed) = (
+            self.s.listeners[3] > 0,
+            sacrificed && self.s.listeners[18] > 0,
+        );
+        if on_dying || sacrificed {
+            // Their controller orders these (603.3b). As on the main engine, for
+            // each of them what triggers on its dying goes first.
+            let mut died = 0;
+            for (n, &i) in these.iter().enumerate() {
+                if dying.get(died) == Some(&i) {
+                    died += 1;
+                    if on_dying {
+                        self.fire_leaving(Event::Dies(i), &dying[..died]);
                     }
                 }
-                for k in 0..self.s.command.len() {
-                    self.fire_at(e, self.s.command[k]);
-                }
-                for &src in &dying[..=n] {
-                    self.fire_at(e, src);
+                if sacrificed {
+                    self.fire_leaving(Event::Sacrificed(i), &these[..=n]);
                 }
             }
         }
         let mut shuffles = [false; 2];
         for &(i, went) in &going[..these.len()] {
             let o = *self.s.obj(i);
+            if o.zone == Zone::Stack {
+                // It isn't a spell any more.
+                let on_it = |x: &Item| x.kind == Kind::Spell && x.source == i;
+                if let Some(at) = self.s.stack.iter().position(on_it) {
+                    self.s.stack.remove(at);
+                }
+            }
             self.s.put(self.table, i, went);
             if o.zone == Zone::Library && went == Zone::Graveyard {
                 self.s.log[o.owner as usize].milled += 1;
@@ -490,11 +605,15 @@ impl<'a> Game<'a> {
             }
             shuffles[o.owner as usize] |= went == Zone::Library && to == Zone::Graveyard;
             // Rule 610.3c.
-            if o.holds
-                && let Some(x) = self.s.found(o.held)
-            {
-                self.s.at(x).under = self.s.obj(x).owner;
-                self.s.entering.push(x);
+            if o.zone == Zone::Battlefield {
+                for k in 0..self.s.exile.len() {
+                    let x = self.s.exile[k];
+                    if self.s.obj(x).held == Tgt::Object(i, o.generation) {
+                        self.s.at(x).under = self.s.obj(x).owner;
+                        self.s.entering.push(x);
+                        self.s.back |= 1 << x;
+                    }
+                }
             }
         }
         for p in 0..2 {
@@ -508,12 +627,7 @@ impl<'a> Game<'a> {
         for &i in these {
             self.s.named.players |= 1 << self.s.obj(i).controller;
         }
-        if self.s.listeners[18] > 0 {
-            for &i in these {
-                self.fire(Event::Sacrificed(i));
-            }
-        }
-        self.send(these, Zone::Graveyard);
+        self.go(these, Zone::Graveyard, true);
     }
 
     /// Rule 701.8b.
@@ -540,7 +654,7 @@ impl<'a> Game<'a> {
                 AsEnters::Behold(f) => self.beheld(f, you, i),
                 _ => true,
             };
-            if card.as_enters.is_some_and(asks) && o.chosen == UNCHOSEN {
+            if card.as_enters.is_some_and(asks) && o.chosen == UNCHOSEN && !self.enters_blank(i) {
                 self.s.player = you;
                 self.s.pending = Pending::EnterChoice(i);
                 return false;
@@ -558,6 +672,7 @@ impl<'a> Game<'a> {
                 }
                 // Rule 303.4g.
                 self.s.entering.remove(i);
+                self.s.back &= !(1 << i);
                 return self.arrive();
             }
         }
@@ -565,13 +680,20 @@ impl<'a> Game<'a> {
             return true;
         }
         let these = std::mem::take(&mut self.s.entering);
-        let mut put = [(0u8, 0i32, (0u8, 0i32), 0i32); OBJECTS];
-        for (n, &i) in these.iter().enumerate() {
-            put[n] = self.enters_with(i);
+        let mut put = [Entering::default(); OBJECTS];
+        let put = &mut put[..these.len()];
+        for (x, &i) in put.iter_mut().zip(these.iter()) {
+            // They don't have those yet, for one that asks how large the
+            // creature cards in a graveyard are.
+            let o = self.s.at(i);
+            let (p1, own) = (std::mem::take(&mut o.counters), std::mem::take(&mut o.own));
+            *x = (i, p1, (own.0, own.1 as i32), 0);
+        }
+        for x in put.iter_mut() {
+            *x = self.enters_with(*x);
         }
         self.leave_graveyards(&these);
-        for (n, &i) in these.iter().enumerate() {
-            let (_, p1, own, loyalty) = put[n];
+        for &(i, p1, own, loyalty) in put.iter() {
             self.s.put(self.table, i, Zone::Battlefield);
             self.s.moved |= 1 << i;
             let o = self.s.at(i);
@@ -582,17 +704,20 @@ impl<'a> Game<'a> {
                 let by = o.controller as usize;
                 self.s.grew[by] |= 1 << i;
             }
-            if self.s.card(self.table, i).enters_prepared {
+            self.s.full |= own.1.max(loyalty) > u16::MAX as i32;
+            if self.s.card(self.table, i).enters_prepared && self.lost(i).is_none() {
                 self.s.prepare(self.table, i);
             }
-            if self.s.naming {
+            // What comes back as something else leaves isn't what was done.
+            if self.s.naming && self.s.back >> i & 1 == 0 {
                 self.s.next.objects |= 1 << i;
                 self.s.next.n += 1;
             }
+            self.s.back &= !(1 << i);
         }
         // Rule 603.3b leaves the order of what triggers to its controller.
         // Here what a choice was made for as it entered comes last.
-        let asked = |g: &Self, i: u8| g.s.card(g.table, i).as_enters.is_some();
+        let asked = |g: &Self, i: u8| g.s.obj(i).chosen != UNCHOSEN;
         let all = [false, true].into_iter();
         for (last, &i) in all.flat_map(|last| these.iter().map(move |i| (last, i))) {
             if asked(self, i) != last {
@@ -620,74 +745,144 @@ impl<'a> Game<'a> {
         true
     }
 
-    /// The counters `i` enters with (122.6a), as it's about to; taps it if
-    /// it enters tapped.
-    fn enters_with(&mut self, i: u8) -> (u8, i32, (u8, i32), i32) {
-        let card = self.s.card(self.table, i);
+    /// Whether it will have lost its abilities on the battlefield, so that none
+    /// of them changes how it enters (614.12).
+    fn enters_blank(&self, i: u8) -> bool {
+        let loses = |n: u16| self.table.changes[n as usize].lose_abilities;
+        let o = self.s.obj(i);
+        let lasting = &self.s.lasting[..self.s.lasting_len as usize];
+        let may = self.table.losers > 0
+            && (o.except.into_iter().any(loses)
+                || loses(o.enters_as)
+                || lasting
+                    .iter()
+                    .any(|l| l.on & (1 << i) != 0 && loses(l.change))
+                || (self.s.does | self.s.card(self.table, i).does) & does::LOSES != 0);
+        may && {
+            let mut g = self.clone_for_costs();
+            g.s.put(self.table, i, Zone::Battlefield);
+            g.lost(i).is_some()
+        }
+    }
+
+    /// The counters it enters with (122.6a), as it's about to, and with those
+    /// it's given; taps it if it enters tapped.
+    fn enters_with(&mut self, (i, p1, given, _): Entering) -> Entering {
+        let card = match self.enters_blank(i) {
+            true => &self.table.cards[0],
+            false => self.s.card(self.table, i),
+        };
         let o = *self.s.obj(i);
         let mut asks = self.says(i);
         asks.you = o.under;
         let own_item = Item { x: o.x, ..NO_ITEM };
         asks.item = &own_item;
-        let mut p1 = o.counters;
-        let mut own = (o.own.0, o.own.1 as i32);
-        let mut stun = o.stun as i32;
+        // Each effect that has it enter with some, and since when there is one:
+        // its own are the last.
+        let loyalty = self.s.card(self.table, i).loyalty as i32;
+        let mut with = vec![(Counter::Loyalty, u16::MAX, loyalty)];
         // What it says itself, and what an effect has it say.
         let lasting = self.s.lasting[..self.s.lasting_len as usize].iter();
-        let given = lasting
+        let said = lasting
             .filter(|l| l.on & (1 << i) != 0)
-            .map(|l| self.table.changes[l.change as usize].holder);
-        for holder in given.chain([o.card]) {
-            for &(kind, n, condition) in &self.table.cards[holder as usize].enters_with {
+            .map(|l| &self.table.cards[self.table.changes[l.change as usize].holder as usize]);
+        for says in said.chain([card]) {
+            for &(kind, n, condition) in &says.enters_with {
                 if condition.is_none_or(|c| self.holds(c, &asks)) {
-                    let n = self.num(n, &asks).max(0);
-                    match kind {
-                        Counter::P1 => p1 += n,
-                        Counter::Own(k) => own = (k, own.1 + n),
-                        Counter::Stun => stun += n,
-                        Counter::Loyalty => {}
-                    }
+                    with.push((kind, u16::MAX, self.num(n, &asks)));
                 }
             }
         }
+        let its_own = with.iter().filter(|x| x.0 == Counter::P1);
+        let its_own: i32 = its_own.map(|x| x.2).sum();
         let mut tapped = o.tapped
             || card.enters_tapped
             || matches!(card.as_enters, Some(AsEnters::Behold(_))) && o.chosen != 1
             || card.enters_tapped_if.is_some_and(|c| self.holds(c, &asks));
-        // As it will be there.
-        let before = o.controller;
-        self.s.at(i).controller = o.under;
-        for (src, m) in self.mods() {
+        // Rule 614.12: what else changes how it enters goes by what it will be
+        // there, with what was chosen for it, but counts what's there now.
+        let does = |(_, m): (u8, &Mod)| {
+            matches!(
+                m,
+                Mod::EntersTapped(_)
+                    | Mod::EntersWith(..)
+                    | Mod::MoreCounters(..)
+                    | Mod::DoubleCounters { .. }
+            )
+        };
+        let there = self.mods().any(does).then(|| {
+            let mut g = self.clone_for_costs();
+            g.s.at(i).counters = p1 + its_own;
+            g.s.put(self.table, i, Zone::Battlefield);
+            g
+        });
+        let fits = |src: u8, f: F| {
             let asks = Asks {
                 affected: i,
                 ..self.says(src)
             };
-            match m {
-                Mod::EntersTapped(f) if self.fits(*f, i, &asks) => tapped = true,
-                Mod::EntersWith(f, kind, n) if self.fits(*f, i, &asks) => {
-                    let n = self.num(*n, &asks);
-                    match kind {
-                        Counter::P1 => p1 += n,
-                        Counter::Own(k) => own = (*k, own.1 + n),
-                        _ => {}
-                    }
+            there.as_ref().is_some_and(|g| g.fits(f, i, &asks))
+        };
+        for (src, m) in self.mods() {
+            match *m {
+                Mod::EntersTapped(f) if fits(src, f) => tapped = true,
+                Mod::EntersWith(f, kind, n) if fits(src, f) => {
+                    let asks = Asks {
+                        affected: i,
+                        ..self.says(src)
+                    };
+                    with.push((kind, self.s.obj(src).stamp, self.num(n, &asks)));
                 }
                 _ => {}
             }
         }
-        let twice = self.doubled(i, false);
-        if p1 > 0 {
-            p1 += self.more_counters(i, Counter::P1);
+        with.retain(|x| x.2 > 0);
+        // There's room for counters of one kind beside those.
+        let (mut own, mut full) = (given.0, false);
+        for x in &with {
+            if let Counter::Own(k) = x.0 {
+                full |= own != k && (given.1 > 0 || with.iter().any(|x| x.0 == Counter::Own(own)));
+                own = k;
+            }
         }
-        self.s.at(i).controller = before;
+        let given = if own == given.0 { given.1 } else { 0 };
+        let mut put = [
+            (Counter::P1, p1),
+            (Counter::Own(own), given),
+            (Counter::Loyalty, 0),
+            (Counter::Stun, o.stun as i32),
+        ];
+        // Of which kinds each says something.
+        let of = |kind: Counter| {
+            let is = put.map(|x| x.0 == kind);
+            (0..4).fold(0, |m, k| m | (is[k] as u8) << k)
+        };
+        let changes = |m: &Mod, applies: &dyn Fn(F) -> bool| match *m {
+            Mod::MoreCounters(f, kind, n) if applies(f) => Some((of(kind), Change::More(n))),
+            Mod::DoubleCounters { on, .. } if applies(on) => Some((0b1111, Change::Twice)),
+            _ => None,
+        };
+        let by = self.mods().filter_map(|(src, m)| {
+            let (kinds, change) = changes(m, &|f| fits(src, f))?;
+            Some((self.s.obj(src).stamp, kinds, change))
+        });
+        let with = with.iter().map(|x| (x.1, of(x.0), Change::Add(x.2)));
+        // Rule 614.12: what it says of itself alone applies too.
+        let itself = |f: F| self.table.filters[f as usize].is & is::ITSELF != 0;
+        let own_changes = card.mods.iter().filter_map(|m| {
+            let (kinds, change) = changes(m, &itself)?;
+            Some((u16::MAX, kinds, change))
+        });
+        let by: Vec<_> = by.chain(with).chain(own_changes).collect();
+        let (n, ordered) = one_by_one(put.map(|x| x.1), by);
+        for (put, n) in put.iter_mut().zip(n) {
+            put.1 = n;
+        }
+        self.s.ordered |= ordered;
+        self.s.full |= full;
         self.s.at(i).tapped = tapped;
-        self.s.at(i).stun = (stun << twice) as u8;
-        (
-            i,
-            p1 << twice,
-            (own.0, own.1 << twice),
-            (card.loyalty as i32) << twice,
-        )
+        self.s.at(i).stun = put[3].1 as u8;
+        (i, put[0].1, (own, put[1].1), put[2].1)
     }
 
     /// Whether `p` can behold one of these (701.4a), other than `not`.
@@ -707,26 +902,39 @@ impl<'a> Game<'a> {
             .find(|i| *i != not && self.fits(f, *i, &asks))
     }
 
-    /// How many more counters of the kind are put on `i`, when any are.
-    fn more_counters(&self, i: u8, kind: Counter) -> i32 {
-        self.mods()
-            .filter_map(|(src, m)| match m {
-                Mod::MoreCounters(f, k, n) if *k == kind && self.fits(*f, i, &self.says(src)) => {
-                    Some(*n)
+    /// What changes how many counters of the kind are put on something that
+    /// `fits`, as a cost or by an effect, each with its timestamp.
+    fn more_counters(
+        &self,
+        kind: Counter,
+        as_cost: bool,
+        fits: impl Fn(u8, F) -> bool,
+    ) -> Vec<(u16, Change)> {
+        let changes = self.mods().filter_map(|(src, m)| {
+            let change = match *m {
+                Mod::MoreCounters(f, k, n) if k == kind && fits(src, f) => Change::More(n),
+                Mod::DoubleCounters { on, by_effect }
+                    if !(as_cost && by_effect) && fits(src, on) =>
+                {
+                    Change::Twice
                 }
-                _ => None,
-            })
-            .sum()
+                _ => return None,
+            };
+            Some((self.s.obj(src).stamp, change))
+        });
+        changes.collect()
     }
 
-    /// How often counters put on `i`, as a cost or by an effect, are doubled.
-    fn doubled(&self, i: u8, as_cost: bool) -> u32 {
-        self.mods()
-            .filter(|(src, m)| {
-                matches!(m, Mod::DoubleCounters { on, by_effect }
-                    if !(as_cost && *by_effect) && self.fits(*on, i, &self.says(*src)))
-            })
-            .count() as u32
+    /// What `n` comes to by all of these, one after the other. A player would
+    /// say in what order, where that matters (616.1e).
+    fn in_turn(&mut self, n: i32, by: Vec<(u16, Change)>) -> i32 {
+        if by.is_empty() {
+            return n;
+        }
+        let by = by.into_iter().map(|(since, change)| (since, 1, change));
+        let (n, ordered) = one_by_one([n, 0, 0, 0], by.collect());
+        self.s.ordered |= ordered;
+        n[0]
     }
 
     /// Rules 303.4c, 702.16c: whether the Aura `a`, controlled by `you`, may
@@ -811,12 +1019,19 @@ impl<'a> Game<'a> {
             return;
         }
         let n = if self.s.obj(i).zone == Zone::Battlefield {
-            (n + self.more_counters(i, kind)) << self.doubled(i, as_cost)
+            let by = self.more_counters(kind, as_cost, |src, f| self.fits(f, i, &self.says(src)));
+            self.in_turn(n, by)
         } else {
             n
         };
+        let had = self.counters(i, kind);
         self.count(i, kind, n);
+        self.s.full |= self.counters(i, kind) != had + n;
         self.s.dirty = true;
+        if self.s.naming {
+            self.s.next.objects |= 1 << i;
+            self.s.next.n += n;
+        }
         if self.s.obj(i).zone == Zone::Battlefield {
             self.s.grew[by as usize] |= 1 << i;
             self.fire(Event::Counters(i, kind, by, n));
@@ -827,6 +1042,9 @@ impl<'a> Game<'a> {
         let n = self.counters(i, kind).min(n as i32);
         self.count(i, kind, -n);
         self.s.dirty = true;
+        if self.s.naming {
+            self.s.next.n += n;
+        }
     }
 
     fn count(&mut self, i: u8, kind: Counter, n: i32) {
@@ -874,7 +1092,7 @@ impl<'a> Game<'a> {
 
     /// Rule 614 / 615: what the damage would be after what replaces or
     /// prevents it. `to`: a permanent, or a player.
-    fn amount(&self, d: Dealer, to: Result<u8, u8>, n: i32, combat: bool) -> i32 {
+    fn amount(&mut self, d: Dealer, to: Result<u8, u8>, n: i32, combat: bool) -> i32 {
         let sure = self.s.unpreventable;
         if let Ok(i) = to
             && !sure
@@ -893,7 +1111,7 @@ impl<'a> Game<'a> {
         {
             return 0;
         }
-        let (mut n, mut twice) = (n, 0);
+        let mut changes = vec![];
         for (src, m) in self.mods() {
             if let Mod::DoubleDamage { by, to_opponents }
             | Mod::MoreDamage {
@@ -913,23 +1131,24 @@ impl<'a> Game<'a> {
                     affected: NONE,
                 };
                 if (!to_opponents || whose != you) && self.by(*by, d, &asks) {
-                    match m {
+                    let change = match m {
                         Mod::MoreDamage {
                             combat: Some(c), ..
-                        } if *c != combat => {}
-                        Mod::MoreDamage { n: more, .. } => n += more,
-                        _ => twice += 1,
-                    }
+                        } if *c != combat => continue,
+                        Mod::MoreDamage { n, .. } => Change::More(*n),
+                        _ => Change::Twice,
+                    };
+                    changes.push((self.s.obj(src).stamp, change));
                 }
             }
         }
-        n << twice
+        self.in_turn(n, changes)
     }
 
-    /// Whether `f` is about what deals the damage.
+    /// Whether `f` is about what deals the damage: a spell is no permanent.
     fn by(&self, f: F, d: Dealer, asks: &Asks) -> bool {
         match d.was {
-            None => self.fits(f, d.slot, asks),
+            None => self.matches(f, d.slot, asks),
             Some(past) => self.was(f, past, asks),
         }
     }
@@ -977,6 +1196,7 @@ impl<'a> Game<'a> {
                     }
                     self.s.next.excess += (n - enough).max(0);
                     self.s.next.n += n;
+                    self.s.next.objects |= 1 << i;
                 }
                 if self.s.listeners[25] > 0 {
                     match self.received.iter_mut().find(|x| x.0 == i) {

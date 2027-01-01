@@ -278,6 +278,15 @@ enum Tally {
     Sum,
 }
 
+/// Whether some amount in it is X.
+fn says_x(v: &Value) -> bool {
+    match v {
+        Value::Array(all) => all.iter().any(says_x),
+        Value::Object(all) => all.values().any(says_x),
+        v => v == "X",
+    }
+}
+
 fn intern<T: PartialEq + Copy>(list: &mut Vec<T>, x: T) -> u16 {
     match list.iter().position(|y| *y == x) {
         Some(i) => i as u16,
@@ -324,8 +333,8 @@ impl Table {
                     if mana_of(t).is_some() {
                         self.basic_types |= 1 << i;
                     }
-                    if t == "Equipment" {
-                        self.equipment = 1 << i;
+                    if matches!(t, "Equipment" | "Fortification") {
+                        self.equipment |= 1 << i;
                     }
                     for (bit, k) in [
                         T::Creature,
@@ -371,10 +380,14 @@ impl Table {
                 }
                 name => {
                     let i = self.counters.iter().position(|c| c == name);
-                    Counter::Own(i.unwrap_or_else(|| {
+                    let i = i.unwrap_or_else(|| {
                         self.counters.push(name.to_string());
                         self.counters.len() - 1
-                    }) as u8)
+                    }) as u8;
+                    if name == "hone" {
+                        self.hone = Some(i);
+                    }
+                    Counter::Own(i)
                 }
             },
             (other, _) => return Err(format!("counter {other}")),
@@ -1137,6 +1150,11 @@ impl Table {
         )?;
         let (kw, holder) = self.holder(&list(&v["add_abilities"]).collect::<Vec<_>>())?;
         let given = |k: &str| !v[k].is_null();
+        // Rule 305.7: it would lose its abilities, and make that mana.
+        let lands = self.subtypes(&v["add_subtypes"])? | self.subtypes(&v["set_subtypes"])?;
+        if lands & self.basic_types != 0 {
+            return Err("is made a basic land type".into());
+        }
         let c = Change {
             add_types: types(&v["add_types"])?,
             set_types: given("set_types")
@@ -1198,6 +1216,54 @@ impl Table {
             "Name" => {
                 self.called = e.as_str().unwrap_or("").into();
                 let from = ops.iter().rposition(|o| *o == Op::Name).unwrap_or(0);
+                // Of nothing else is it kept how much was done, and to what.
+                let kept = |o: &Op| {
+                    matches!(
+                        o,
+                        Op::Name
+                            | Op::If(..)
+                            | Op::Skip(_)
+                            | Op::May(_)
+                            | Op::Damage { .. }
+                            | Op::DamageEach(_)
+                            | Op::Destroy(_)
+                            | Op::Exile(_)
+                            | Op::ExileUntil(_)
+                            | Op::ExileTop(..)
+                            | Op::ToHand(_)
+                            | Op::PutOnTop(_)
+                            | Op::Draw(..)
+                            | Op::Discard(..)
+                            | Op::DiscardAtRandom(..)
+                            | Op::DiscardHand(_)
+                            | Op::Mill(..)
+                            | Op::Lose(..)
+                            | Op::Counters(..)
+                            | Op::Uncounter(..)
+                            | Op::UncounterAny(..)
+                            | Op::Tokens { .. }
+                            | Op::Copies { .. }
+                            | Op::Enter(..)
+                            | Op::Choose { .. }
+                            | Op::Search { .. }
+                            | Op::RevealUntil { .. }
+                            | Op::Sacrifice(..)
+                            | Op::SacrificeThese(_)
+                            | Op::Pick(..)
+                            | Op::PickBy(..)
+                            | Op::DiscardAny(_)
+                            | Op::ExileUntilFound(..)
+                            | Op::ExileUntilValue(..)
+                            | Op::FlipCoins(..)
+                            | Op::Surveil(_)
+                            | Op::CopyTarget(..)
+                            | Op::CastIt
+                            | Op::That(_)
+                    )
+                };
+                if let Some(o) = ops[from..].iter().find(|o| !kept(o)) {
+                    return Err(format!("refers to what this did: {o:?}"));
+                }
                 if ops[from..].iter().any(|o| matches!(o, Op::Damage { .. })) {
                     self.damage_called.clone_from(&self.called);
                     self.damages += 1;
@@ -2021,7 +2087,7 @@ impl Table {
                             && e["effect"]["CopySpell"]["count"]
                                 == serde_json::json!({"Fixed": 1}) =>
                     {
-                        self.texts.push(Text {
+                        self.add_text(Text {
                             ops: [Op::CopySpell(Num::Fixed(1))].into(),
                             ..Text::default()
                         });
@@ -2175,7 +2241,17 @@ impl Table {
                     return Err("a reflexive trigger about what was named".into());
                 }
                 only(e, &["targets", "effect"])?;
-                Op::Reflexive(self.text(&e["targets"], &e["effect"], None)?)
+                // What its targets go by is asked again as it resolves, when
+                // something else may have been named.
+                let mut targets = e["targets"].clone();
+                let about = mentions(&targets, "Called").then_some(One::Named);
+                if about.is_some() {
+                    if mentions(e, "Triggering") {
+                        return Err("when you do, about two things".into());
+                    }
+                    about_it(&mut targets, &self.called)?;
+                }
+                Op::Reflexive(self.text(&targets, &e["effect"], None)?, about)
             }
             "ProduceMana" => {
                 only(e, &["mana", "persistent", "restriction"])?;
@@ -2259,22 +2335,32 @@ impl Table {
         Ok(p)
     }
 
-    fn text(&mut self, targets: &Value, effect: &Value, condition: Option<Cond>) -> Res<u16> {
-        let targets = self.specs(targets)?;
-        let mut ops = vec![];
-        let damages = std::mem::take(&mut self.damages);
-        self.effect(effect, &mut ops, &mut None)?;
-        self.damages = damages;
-        let counts = std::mem::take(&mut self.counting);
+    fn add_text(&mut self, text: Text) {
         // The first one is that of permanent spells too: it asks nothing.
-        if self.texts.is_empty() && (counts || condition.is_some() || !targets.is_empty()) {
+        if self.texts.is_empty()
+            && (text.counts || text.condition.is_some() || !text.targets.is_empty())
+        {
             self.texts.push(Text::default());
         }
-        self.texts.push(Text {
+        self.texts.push(text);
+    }
+
+    fn text(&mut self, targets: &Value, effect: &Value, condition: Option<Cond>) -> Res<u16> {
+        let aims_by_x = says_x(targets);
+        let targets = self.specs(targets)?;
+        let mut ops = vec![];
+        // It may be part of another's.
+        let outer = (self.damages, self.counting);
+        (self.damages, self.counting) = (0, false);
+        self.effect(effect, &mut ops, &mut None)?;
+        let counts = self.counting;
+        (self.damages, self.counting) = outer;
+        self.add_text(Text {
             targets,
             ops: ops.into(),
             condition,
             counts,
+            aims_by_x,
         });
         Ok(self.texts.len() as u16 - 1)
     }
@@ -2571,8 +2657,8 @@ impl Table {
                 ("ExileThis", _) => p.exile_this = true,
                 ("ReturnThisToHand", _) => p.return_this = true,
                 ("DiscardThis", _) => p.discard_this = true,
-                ("DiscardCard", _) => p.discard = 1,
-                ("DiscardMatching", f) => {
+                ("DiscardCard", _) if p.discard_of.is_none() => p.discard += 1,
+                ("DiscardMatching", f) if p.discard == 0 => {
                     p.discard = 1;
                     p.discard_of = Some(self.filter(f)?);
                 }
@@ -2584,8 +2670,8 @@ impl Table {
                     p.loyalty = Some(0);
                     p.minus_x = true;
                 }
-                ("SacrificeMatching", f) => p.sacrifice = Some(self.filter(f)?),
-                ("ExileMatching", f) => {
+                ("SacrificeMatching", f) => self.sacrifice_too(&mut p, f)?,
+                ("ExileMatching", f) if p.exile.is_none() => {
                     p.exile = Some(self.filter(f)?);
                     p.exiles = 1;
                 }
@@ -2604,7 +2690,7 @@ impl Table {
                     p.returns = true;
                 }
                 ("PayLife", n) => p.life = index(n)?,
-                ("TapMatching", t) => {
+                ("TapMatching", t) if p.tap_others.is_none() => {
                     only(t, &["filter", "count"])?;
                     p.tap_others = Some((self.filter(&t["filter"])?, index(&t["count"])?));
                 }
@@ -2629,6 +2715,17 @@ impl Table {
             }
         }
         Ok((p, from_hand || p.discard_this))
+    }
+
+    /// One more permanent such as `f` is about to sacrifice.
+    fn sacrifice_too(&mut self, p: &mut Price, f: &Value) -> Res<()> {
+        let f = self.filter(f)?;
+        if p.sacrifice.is_some_and(|x| x != f) {
+            return Err("sacrifices things of two kinds".into());
+        }
+        p.sacrifice = Some(f);
+        p.sacrifices += 1;
+        Ok(())
     }
 
     fn mana_ability(&mut self, index: usize, t: &Value) -> Res<ManaAbility> {
@@ -2703,7 +2800,7 @@ impl Table {
                 ("CopySpell", c) => {
                     only(c, &["spells"])?;
                     let spells = self.filter(&c["spells"])?;
-                    self.texts.push(Text {
+                    self.add_text(Text {
                         ops: [Op::CopySpell(Num::Fixed(1))].into(),
                         ..Text::default()
                     });
@@ -2739,8 +2836,17 @@ impl Table {
         })
     }
 
-    pub(crate) fn add_json(&mut self, v: &Value) -> Res<u16> {
-        let id = v["oracle_id"].as_str().map(str::to_string);
+    pub fn add_json(&mut self, v: &Value) -> Res<u16> {
+        let id = v["oracle_id"].as_str().map(|id| {
+            if v["is_token"] != true {
+                return id.to_string();
+            }
+            // Tokens of one name can share theirs and say different things: a
+            // Goblin, and one with haste.
+            let mut what = v.clone();
+            what["printing"] = Value::Null;
+            format!("{id} {what}")
+        });
         if let Some(i) = id.as_ref().and_then(|id| self.by_id.get(id)) {
             return Ok(*i);
         }
@@ -2847,6 +2953,7 @@ impl Table {
         let (mut activated, mut triggered, mut mana) = (vec![], vec![], vec![]);
         let (mut or_life, mut overload) = (None, None);
         let (mut statics, mut mods, mut with, mut less) = (vec![], vec![], vec![], vec![]);
+        let mut with_flashback = vec![];
         let filters = self.filters.len();
         for (index, a) in abilities.iter().enumerate() {
             match variant(a)? {
@@ -2924,6 +3031,9 @@ impl Table {
                     let less = &t["costs_less"];
                     let less = (!less.is_null()).then(|| self.num(less)).transpose()?;
                     let (price, from_hand) = self.price_from(&t["costs"])?;
+                    if says_x(&t["costs"]) && price.mana.x == 0 && !price.minus_x {
+                        return Err("X as what pays for it says".into());
+                    }
                     activated.push(Activated {
                         index,
                         price,
@@ -2948,7 +3058,7 @@ impl Table {
                             ..SAME
                         },
                     );
-                    self.texts.push(Text {
+                    self.add_text(Text {
                         targets: [spec(Target::Object(yours))].into(),
                         ops: [Op::Attach(One::Target(0))].into(),
                         ..Text::default()
@@ -3006,7 +3116,7 @@ impl Table {
                         },
                         Some(other) => return Err(format!("{other}cycling")),
                     };
-                    self.texts.push(Text {
+                    self.add_text(Text {
                         ops: [op].into(),
                         ..Text::default()
                     });
@@ -3032,7 +3142,7 @@ impl Table {
                 ("Enchant", f) => {
                     let f = self.filter(f)?;
                     c.enchants = Some(f);
-                    self.texts.push(Text {
+                    self.add_text(Text {
                         targets: [spec(Target::Object(f))].into(),
                         ..Text::default()
                     });
@@ -3045,9 +3155,7 @@ impl Table {
                     };
                     c.flashback = Some(cost(m)?);
                 }
-                ("FlashbackAdditionalCost", x) => {
-                    c.flashback_price = Some(self.price(&Value::Array(vec![x.clone()]))?)
-                }
+                ("FlashbackAdditionalCost", x) => with_flashback.push(x.clone()),
                 ("FlashIfPaying", m) => c.flash_for = Some(cost(m)?),
                 ("AlternativeCost", x) => {
                     only(x, &["cost", "condition", "additional"])?;
@@ -3070,10 +3178,14 @@ impl Table {
                     ));
                 }
                 ("AdditionalCost", x) => {
-                    let mut p = Price::default();
-                    match variant(x)? {
-                        ("DiscardCard", _) => p.discard = 1,
-                        ("SacrificeMatching", f) => p.sacrifice = Some(self.filter(f)?),
+                    let mut p = c.additional.unwrap_or_default();
+                    let (kind, x) = variant(x)?;
+                    if c.or_pay.is_some() || p != Price::default() && kind.ends_with("OrPay") {
+                        return Err("several additional costs".into());
+                    }
+                    match (kind, x) {
+                        ("DiscardCard", _) => p.discard += 1,
+                        ("SacrificeMatching", f) => self.sacrifice_too(&mut p, f)?,
                         ("PayXLife", _) => p.life_x = true,
                         ("ExileOrPay", x) => {
                             only(x, &["filter", "count", "mana"])?;
@@ -3088,7 +3200,7 @@ impl Table {
                         }
                         ("SacrificeOrPay", x) => {
                             only(x, &["filter", "mana"])?;
-                            p.sacrifice = Some(self.filter(&x["filter"])?);
+                            self.sacrifice_too(&mut p, &x["filter"])?;
                             c.or_pay = Some(cost(&x["mana"])?);
                         }
                         (other, _) => return Err(format!("additional cost {other}")),
@@ -3106,7 +3218,6 @@ impl Table {
                         _ => return Err("costs less".into()),
                     });
                 }
-                ("Affinity", f) => less.push(Extra::LessPer(1, self.filter(f)?)),
                 ("CostsLessMana", x) => {
                     only(x, &["mana", "times"])?;
                     let less_of = cost(&x["mana"])?;
@@ -3114,6 +3225,15 @@ impl Table {
                         return Err("costs less mana of some kinds".into());
                     }
                     less.push(Extra::LessMana(less_of, self.num(&x["times"])?));
+                }
+                // Of what you control (702.41a), whether the card's filter says so or not.
+                ("Affinity", f) => {
+                    let what = self.filter(f)?;
+                    let yours = Filter {
+                        controller: Who::You,
+                        ..self.filters[what as usize]
+                    };
+                    less.push(Extra::LessPer(1, intern(&mut self.filters, yours)));
                 }
                 ("CostsLessBy", n) => less.push(Extra::LessBy(self.num(n)?)),
                 ("HexproofFrom", f) => {
@@ -3186,6 +3306,9 @@ impl Table {
                 .contains(&Op::ChooseLandName)
         }) {
             c.chooses = Some(AsEnters::LandName);
+        }
+        if !with_flashback.is_empty() {
+            c.flashback_price = Some(self.price(&Value::Array(with_flashback))?);
         }
         if c.flashback_price.is_some() && c.additional.is_some() {
             return Err("costs added to flashback's and others".into());
@@ -3272,7 +3395,7 @@ impl Table {
 
     /// A card for a triggered ability that something else has trigger.
     fn by_hand(&mut self, op: Op) -> u16 {
-        self.texts.push(Text {
+        self.add_text(Text {
             ops: [op].into(),
             ..Text::default()
         });
@@ -3306,7 +3429,7 @@ impl Table {
             effect: true,
             ..Card::default()
         };
-        self.texts.push(Text {
+        self.add_text(Text {
             ops: [Op::CastCopyOf].into(),
             ..Text::default()
         });
@@ -3686,7 +3809,13 @@ impl Table {
                 only(e, &["kind", "look_at_opponents_hand"])?;
                 c.as_enters = Some(match e["kind"].as_str() {
                     Some("Color") => AsEnters::Color,
-                    Some("CreatureType") => AsEnters::CreatureType,
+                    Some("CreatureType") => {
+                        // There's one to choose, whatever else is there.
+                        if self.creature_types() == 0 {
+                            self.subtypes(&serde_json::json!(["Shapeshifter"]))?;
+                        }
+                        AsEnters::CreatureType
+                    }
                     Some("CardName") => AsEnters::CardName,
                     _ => return Err(format!("chooses {}", e["kind"])),
                 });
@@ -3819,10 +3948,13 @@ impl Table {
             }
             "CostReduction" => {
                 only(e, &["spells", "amount"])?;
-                mods.push(Mod::CostsLess(
-                    self.filter(&e["spells"])?,
-                    index(&e["amount"])?,
-                ));
+                let (spells, less) = (self.filter(&e["spells"])?, index(&e["amount"])?);
+                // One with more {X} could then be cheaper than with less, which
+                // `stage::X` doesn't look for.
+                if less > 1 && self.filters[spells as usize].mana_value != SAME.mana_value {
+                    return Err("{2} less by mana value".into());
+                }
+                mods.push(Mod::CostsLess(spells, less));
             }
             "CastAsThoughFlash" => {
                 only(e, &["spells"])?;

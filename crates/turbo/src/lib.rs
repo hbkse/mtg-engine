@@ -37,8 +37,9 @@
 //! - Who proliferates always gives an opponent with poison counters another,
 //!   and never themselves.
 //! - Nobody has cards outside the game.
-//! - Damage that is both increased and doubled is increased first, whatever
-//!   the player it's dealt to would choose (616.1).
+//! - Of the effects that make damage or counters more, or twice as many, the
+//!   oldest goes first, as in the main engine. `State::ordered` says where a
+//!   player could have chosen something else (616.1e).
 //! - Of a card's own flashback cost and its mana cost, when an effect lets
 //!   it be cast for that too, the engine takes the lower.
 //! - "Until the end of your next turn" counts on no turn being skipped

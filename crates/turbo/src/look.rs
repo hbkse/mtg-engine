@@ -81,15 +81,16 @@ impl<'a> Game<'a> {
         let mut out: Changes = ([(0, 0, NONE); 24], 0);
         let about = |c: &Change| c.of_kind() == kinds || !kinds && c.gives();
         let mut add = |stamp: u16, n: u16, by: u8| {
-            // More than there is room for never comes up.
             if out.1 < out.0.len() {
                 out.0[out.1] = (stamp, n, by);
                 out.1 += 1;
+            } else {
+                self.no_room();
             }
         };
         let o = self.s.obj(i);
         let own = o.except.into_iter().map(|n| (0, n));
-        let own = own.chain([(o.stamp, o.enters_as)]);
+        let own = own.chain([(o.stamp, o.entered_as())]);
         let lasting = self.s.lasting[..self.s.lasting_len as usize].iter();
         let lasting = lasting.filter(|l| l.on & (1 << i) != 0);
         for (stamp, n) in own.chain(lasting.map(|l| (l.stamp, l.change))) {
@@ -101,7 +102,10 @@ impl<'a> Game<'a> {
             for (src, st) in self.statics(if kinds { does::KIND } else { does::GIVES }) {
                 let Some(n) = st.change else { continue };
                 let change = &self.table.changes[n as usize];
-                if about(change) && self.applies(st, src, i, !change.lose_abilities) {
+                // Rule 613.6: what changes types or colours has begun to apply
+                // by the time its source loses its abilities.
+                let may_be_lost = !change.lose_abilities && !change.of_kind();
+                if about(change) && self.applies(st, src, i, may_be_lost) {
                     add(self.s.obj(src).stamp, n, src);
                 }
             }
@@ -161,15 +165,24 @@ impl<'a> Game<'a> {
             supers: c.supers,
             colors: c.colors,
         };
-        let creatures = self.table.creature_types();
         // Rule 702.73a.
         if c.kw & kw::Changeling != 0 {
-            k.subtypes |= creatures;
+            k.subtypes |= self.table.creature_types();
         }
-        if !self.changed(i, does::KIND) {
-            return k;
+        if self.changed(i, does::KIND) {
+            self.looks_changed(i, k)
+        } else {
+            k
         }
+    }
+
+    /// `k` with what changes it.
+    #[inline(never)]
+    fn looks_changed(&self, i: u8, mut k: Looks) -> Looks {
+        let creatures = self.table.creature_types();
         let (all, n) = self.changes(i, true);
+        let had = k.subtypes;
+        let mut fits = false;
         for &(_, n, by) in &all[..n] {
             let c = &self.table.changes[n as usize];
             k.types = c.set_types.unwrap_or(k.types) | c.add_types;
@@ -189,18 +202,16 @@ impl<'a> Game<'a> {
             if c.chosen_type && by != NONE && self.s.obj(by).chosen != UNCHOSEN {
                 k.subtypes |= 1 << self.s.obj(by).chosen;
             }
-            if c.set_types.is_some() {
-                // Rule 205.1a: a subtype goes with its card type.
-                let mut fit = 0;
-                for (bit, of) in self.table.subtypes_of.iter().enumerate() {
-                    if k.types & (1 << bit) != 0 {
-                        fit |= of;
-                    }
-                }
-                k.subtypes &= fit;
-            }
+            fits |= c.set_types.is_some();
             k.colors = c.set_colors.unwrap_or(k.colors);
             k.name = c.set_name.unwrap_or(k.name);
+        }
+        if fits || k.subtypes & !had != 0 {
+            // Rules 205.1a, 205.3d: a subtype goes with its card type, for as
+            // long as it hasn't that type.
+            let of = self.table.subtypes_of.iter().enumerate();
+            let its = of.filter(|(bit, _)| k.types >> bit & 1 != 0);
+            k.subtypes &= its.fold(0, |all, (_, of)| all | of);
         }
         k
     }
@@ -227,7 +238,7 @@ impl<'a> Game<'a> {
         // As it was made or entered: what follows it gives it more.
         let o = self.s.obj(i);
         o.except.into_iter().for_each(|n| by(0, n));
-        by(o.stamp, o.enters_as);
+        by(o.stamp, o.entered_as());
         for l in &self.s.lasting[..self.s.lasting_len as usize] {
             if l.on & (1 << i) != 0 {
                 by(l.stamp, l.change);
@@ -310,7 +321,7 @@ impl<'a> Game<'a> {
         let lasting = &self.s.lasting[..self.s.lasting_len as usize];
         if !(self.s.does & kind != 0
             || o.except.into_iter().any(given)
-            || given(o.enters_as)
+            || given(o.entered_as())
             || lasting
                 .iter()
                 .any(|l| l.on & (1 << i) != 0 && given(l.change)))
@@ -336,6 +347,15 @@ impl<'a> Game<'a> {
                 f(holder, by);
             }
         }
+    }
+
+    /// Its power and toughness for what counts them: a permanent that's no
+    /// creature has none (208.3).
+    fn strength_of(&self, i: u8) -> (i32, i32) {
+        if self.s.obj(i).zone == Zone::Battlefield && !self.is_creature(i) {
+            return (0, 0);
+        }
+        self.size(i)
     }
 
     /// Rules 613.4a-c: power and toughness.
@@ -365,7 +385,7 @@ impl<'a> Game<'a> {
         }
         // Rule 122.1a.
         let fewer = if o.own.0 == MINUS { o.own.1 as i32 } else { 0 };
-        p += o.counters - fewer + o.power;
+        p += o.counters - fewer + o.power + self.honed(i);
         t += o.counters - fewer + o.toughness;
         if o.zone == Zone::Battlefield {
             for (src, st) in self.statics(does::SIZE) {
@@ -382,6 +402,19 @@ impl<'a> Game<'a> {
             }
         }
         (p, t)
+    }
+
+    /// Rule 122.1j: the hone counters on Equipment attached to `i`.
+    fn honed(&self, i: u8) -> i32 {
+        let Some(hone) = self.table.hone else {
+            return 0;
+        };
+        let on = |e: &&u8| {
+            let o = self.s.obj(**e);
+            o.host == i && o.own.0 == hone && self.s.card(self.table, **e).enchants.is_none()
+        };
+        let all = self.s.battlefield.iter().filter(on);
+        all.map(|e| self.s.obj(*e).own.1 as i32).sum()
     }
 
     /// Rules 202.3b, 202.3e.
@@ -427,6 +460,12 @@ impl<'a> Game<'a> {
 
     /// The same, whichever zone it's in.
     pub(crate) fn fits(&self, f: F, i: u8, asks: &Asks) -> bool {
+        self.fits_as(f, i, asks, None)
+    }
+
+    /// The same of a spell being cast: `cast` has its targets and its {X}, as
+    /// far as they're chosen (601.2f).
+    pub(crate) fn fits_as(&self, f: F, i: u8, asks: &Asks, cast: Option<&Item>) -> bool {
         let f = &self.table.filters[f as usize];
         let o = self.s.obj(i);
         self.is_who(f.controller, o.controller, asks)
@@ -450,15 +489,19 @@ impl<'a> Game<'a> {
                 x => theirs && self.is_who(w, self.s.obj(x).controller, asks),
             })
             && (f.targets.is_none() && f.targets_player.is_none()
-                || (self.s.stack.iter())
-                    .filter(|x| x.kind == Kind::Spell && x.source == i)
-                    .any(|x| self.is_aimed(f, x, asks)))
+                || match cast {
+                    Some(x) => self.is_aimed(f, x, asks),
+                    None => (self.s.stack.iter())
+                        .filter(|x| x.kind == Kind::Spell && x.source == i)
+                        .any(|x| self.is_aimed(f, x, asks)),
+                })
             && (f.power == SAME.power && f.toughness == SAME.toughness || {
                 let (p, t) = self.size(i);
                 (f.power.0..=f.power.1).contains(&p) && (f.toughness.0..=f.toughness.1).contains(&t)
             })
             && (f.mana_value == SAME.mana_value && f.mana_value_of == (None, None) || {
-                let n = self.mana_value(i);
+                let x = cast.map_or(0, |x| x.x as i32);
+                let n = self.mana_value(i) + self.s.card(self.table, i).cost.x as i32 * x;
                 (f.mana_value.0..=f.mana_value.1).contains(&n)
                     && f.mana_value_of.0.is_none_or(|m| n >= self.num(m, asks))
                     && f.mana_value_of.1.is_none_or(|m| n <= self.num(m, asks))
@@ -469,7 +512,7 @@ impl<'a> Game<'a> {
                     // "Spell or creature": what tells them apart is the zone.
                     match f.zone {
                         In::Any => self.matches(k, i, asks),
-                        _ => self.fits(k, i, asks),
+                        _ => self.fits_as(k, i, asks, cast),
                     }
                 }))
     }
@@ -509,12 +552,14 @@ impl<'a> Game<'a> {
                 is::TOKEN => o.token,
                 is::HOST => self.host(asks) == self.s.target(i),
                 is::CHOSEN_TYPE => {
-                    source.chosen != UNCHOSEN && self.looks(i).subtypes >> source.chosen & 1 != 0
+                    let k = self.chosen(asks);
+                    k != UNCHOSEN && self.looks(i).subtypes >> k & 1 != 0
                 }
                 is::CHOSEN_COLOR => {
-                    source.chosen != UNCHOSEN && self.looks(i).colors >> source.chosen & 1 != 0
+                    let k = self.chosen(asks);
+                    k != UNCHOSEN && self.looks(i).colors >> k & 1 != 0
                 }
-                is::CHOSEN_NAME => self.looks(i).name == source.chosen,
+                is::CHOSEN_NAME => self.looks(i).name == self.chosen(asks),
                 is::NAMED => self.s.named.objects >> i & 1 != 0,
                 is::AFFECTED => i == asks.affected,
                 is::TARGETS_IT => self
@@ -532,7 +577,7 @@ impl<'a> Game<'a> {
                     .s
                     .stack
                     .iter()
-                    .any(|x| x.kind == Kind::Spell && x.source == i && x.single_target()),
+                    .any(|x| x.kind == Kind::Spell && x.source == i && self.single_target(x)),
                 is::NEW_HERE => o.since == self.s.turn,
                 is::GRANTER => i == asks.item.granter,
                 is::P1_COUNTER => o.counters > 0,
@@ -546,7 +591,7 @@ impl<'a> Game<'a> {
                     _ => self.s.card(self.table, i).prepare_spell,
                 },
                 is::DEALT_COMBAT_DAMAGE => o.dealt_combat_damage,
-                is::HELD => source.held == self.s.target(i),
+                is::HELD => source.held == self.s.target(i) || o.held == self.s.target(asks.source),
                 is::TOUGHER => {
                     let (p, t) = self.size(i);
                     t > p
@@ -571,33 +616,53 @@ impl<'a> Game<'a> {
         out
     }
 
-    /// Whether a permanent that has left was what `f` is about (608.2h).
+    /// Whether what has left was what `f` is about, where it was (608.2h).
     pub(crate) fn was(&self, f: F, past: Past, asks: &Asks) -> bool {
         let f = &self.table.filters[f as usize];
         let (i, w) = self.past(past);
+        let chosen = match f.is | f.isnt {
+            x if x & (is::CHOSEN_TYPE | is::CHOSEN_COLOR) != 0 => self.chosen(asks),
+            _ => UNCHOSEN,
+        };
         let state = [
-            (is::TAPPED, w.tapped),
-            (is::ATTACKING, w.attacking),
-            (is::TOKEN, self.s.obj(i).token),
-            (is::P1_COUNTER, w.counters > 0),
             (is::ITSELF, i == asks.source),
             (is::HAS_X, self.s.card(self.table, i).cost.x > 0),
             (is::ANY_COUNTER, w.counters > 0 || w.own.1 > 0 || w.stun > 0),
             (is::MULTICOLORED, w.looks.colors.count_ones() > 1),
+            (
+                is::CHOSEN_TYPE,
+                chosen != UNCHOSEN && w.looks.subtypes >> chosen & 1 != 0,
+            ),
+            (
+                is::CHOSEN_COLOR,
+                chosen != UNCHOSEN && w.looks.colors >> chosen & 1 != 0,
+            ),
         ];
-        let state = state.iter().fold(0, |m, x| m | if x.1 { x.0 } else { 0 });
+        let state = state
+            .iter()
+            .fold(w.is, |m, x| m | if x.1 { x.0 } else { 0 });
         let n = w.mana_value as i32;
-        self.is_who(f.controller, w.controller, asks)
+        let there = match f.zone {
+            In::Any => true,
+            In::Battlefield => w.zone == Zone::Battlefield,
+            In::Stack => w.zone == Zone::Stack,
+            _ => false,
+        };
+        there
+            && self.is_who(f.controller, w.controller, asks)
             && self.is_who(f.owner, self.s.obj(i).owner, asks)
             && state & f.is == f.is
             && state & f.isnt == 0
             && f.attacks.is_none()
+            && f.own.is_none_or(|k| w.own.0 == k && w.own.1 > 0)
             && looks_like(f, &w.looks)
             && w.kw & f.kw == f.kw
             && w.kw & f.not_kw == 0
             && (f.power.0..=f.power.1).contains(&w.power)
             && (f.toughness.0..=f.toughness.1).contains(&w.toughness)
             && (f.mana_value.0..=f.mana_value.1).contains(&n)
+            && f.mana_value_of.0.is_none_or(|m| n >= self.num(m, asks))
+            && f.mana_value_of.1.is_none_or(|m| n <= self.num(m, asks))
             && (f.any_of.1 == 0
                 || (0..f.any_of.1 as u16).any(|k| self.was(f.any_of.0 + k, past, asks)))
     }
@@ -624,6 +689,10 @@ impl<'a> Game<'a> {
                     on(&[x.source]);
                 }
             }
+            // Wherever it went.
+            In::Any if filter.is & is::NAMED != 0 => {
+                (0..OBJECTS as u8).for_each(|i| on(&[i]));
+            }
             In::Any => {
                 on(&s.battlefield);
                 s.graveyard.iter().for_each(|l| on(l));
@@ -643,10 +712,14 @@ impl<'a> Game<'a> {
         match t {
             Tgt::Object(i, g) => {
                 let now = self.s.obj(i).generation;
-                let follows = item.looks_back || self.s.moved >> i & 1 != 0;
+                // Chosen as two targets, it's gone from where the other one is.
+                let once = || item.chosen().iter().filter(|x| **x == t).count() < 2;
+                let moved = self.s.moved >> i & 1 != 0 && once();
+                // It may have died, and come back by this very effect.
+                let follows = item.looks_back as u8 + moved as u8;
                 // Rule 111.7: a token goes nowhere.
                 let gone = self.s.obj(i).zone == Zone::Nowhere;
-                (!gone && (now == g || follows && now == g.wrapping_add(1))).then_some(i)
+                (!gone && now.wrapping_sub(g) <= follows).then_some(i)
             }
             _ => None,
         }
@@ -705,6 +778,15 @@ impl<'a> Game<'a> {
         }
     }
 
+    /// What was chosen for the source as it entered, whether or not it's still
+    /// there (608.2h).
+    fn chosen(&self, asks: &Asks) -> u16 {
+        match self.seen(asks.item, self.who_is(One::This, asks)) {
+            Seen::Was(t) => self.past(t).1.chosen,
+            _ => self.s.obj(asks.source).chosen,
+        }
+    }
+
     /// What the source is attached to, or was as it left the battlefield
     /// (608.2h).
     fn host(&self, asks: &Asks) -> Tgt {
@@ -750,6 +832,18 @@ impl<'a> Game<'a> {
 
     // How much.
 
+    /// How much "+X" or "-X" changes a power or toughness: an X read off what
+    /// there is, a power, is 0 when it's negative (107.1b), unless that
+    /// doubles what it's added to.
+    pub(crate) fn change_by(&self, n: Num, asks: &Asks) -> i32 {
+        match n {
+            Num::Times(x, times) => self.change_by(self.table.nums[x as usize], asks) * times,
+            Num::Power(One::Affected) | Num::Toughness(One::Affected) => self.num(n, asks),
+            Num::Power(_) | Num::Toughness(_) | Num::TotalPower(_) => self.num(n, asks).max(0),
+            _ => self.num(n, asks),
+        }
+    }
+
     pub(crate) fn num(&self, n: Num, asks: &Asks) -> i32 {
         let of = |one: One| self.seen(asks.item, self.who_is(one, asks));
         match n {
@@ -767,7 +861,7 @@ impl<'a> Game<'a> {
             }
             Num::TotalPower(f) => {
                 let mut n = 0;
-                self.each(f, asks, |i| n += self.size(i).0);
+                self.each(f, asks, |i| n += self.strength_of(i).0);
                 n
             }
             Num::TotalToughness(f) => {
@@ -777,12 +871,12 @@ impl<'a> Game<'a> {
             }
             Num::GreatestPower(f) => {
                 let mut n = 0;
-                self.each(f, asks, |i| n = n.max(self.size(i).0));
+                self.each(f, asks, |i| n = n.max(self.strength_of(i).0));
                 n
             }
             Num::GreatestToughness(f) => {
                 let mut n = 0;
-                self.each(f, asks, |i| n = n.max(self.size(i).1));
+                self.each(f, asks, |i| n = n.max(self.strength_of(i).1));
                 n
             }
             Num::GreatestManaValue(f) => {
@@ -829,9 +923,12 @@ impl<'a> Game<'a> {
                 let mut n = 0;
                 self.each(f, asks, |i| {
                     let name = self.looks(i).name;
-                    if n < seen.len() && !seen[..n].contains(&name) {
+                    if seen[..n].contains(&name) {
+                    } else if n < seen.len() {
                         seen[n] = name;
                         n += 1;
+                    } else {
+                        self.no_room();
                     }
                 });
                 n as i32
@@ -842,12 +939,12 @@ impl<'a> Game<'a> {
                 seen.count_ones() as i32
             }
             Num::Power(one) => match of(one) {
-                Seen::Now(i) => self.size(i).0,
+                Seen::Now(i) => self.strength_of(i).0,
                 Seen::Was(i) => self.past(i).1.power,
                 Seen::Gone => 0,
             },
             Num::Toughness(one) => match of(one) {
-                Seen::Now(i) => self.size(i).1,
+                Seen::Now(i) => self.strength_of(i).1,
                 Seen::Was(i) => self.past(i).1.toughness,
                 Seen::Gone => 0,
             },
@@ -906,7 +1003,11 @@ impl<'a> Game<'a> {
                 .sum(),
             Num::Named => self.s.named.n,
             Num::Excess => self.s.named.excess,
-            Num::Resolutions => self.s.obj(asks.source).resolved as i32,
+            Num::Resolutions => match of(One::This) {
+                Seen::Now(i) => self.s.obj(i).resolved as i32,
+                Seen::Was(i) => self.past(i).1.resolved as i32,
+                Seen::Gone => 0,
+            },
             Num::Times(n, k) => self.num(self.table.nums[n as usize], asks) * k,
             Num::Plus(n, k) => self.num(self.table.nums[n as usize], asks) + k,
             Num::Over(n, k) => self.num(self.table.nums[n as usize], asks).div_euclid(k),
@@ -1006,11 +1107,14 @@ impl<'a> Game<'a> {
             Sel::Triggering => add(asks.item.triggering),
             Sel::Each(f) => self.each(f, asks, |i| out.push(i)),
             Sel::Named => {
-                for i in 0..OBJECTS as u8 {
-                    if self.s.named.objects >> i & 1 != 0 && self.s.obj(i).zone != Zone::Nowhere {
-                        out.push(i);
-                    }
-                }
+                // Those in exile lie as they were put there.
+                let named = |i: &u8| self.s.named.objects >> *i & 1 != 0;
+                let exiled = self.s.exile.iter().copied().filter(named);
+                exiled.for_each(|i| out.push(i));
+                let elsewhere = |i: &u8| !out.contains(i) && self.s.obj(*i).zone != Zone::Nowhere;
+                let others = (0..OBJECTS as u8).filter(|i| named(i) && elsewhere(i));
+                let others: Vec<u8> = others.collect();
+                others.into_iter().for_each(|i| out.push(i));
             }
             Sel::Host => add(self.host(asks)),
             Sel::Held => add(asks.item.held),
@@ -1032,24 +1136,30 @@ impl<'a> Game<'a> {
     /// of its own costs it.
     pub(crate) fn remember(&mut self, i: u8) {
         let o = *self.s.obj(i);
-        let before = Tgt::Object(i, o.was.generation);
-        let asks = |x: &Item| {
-            Tgt::Object(x.source, x.generation) == before
-                || [x.triggering, x.paid].contains(&before)
-                || x.chosen().contains(&before)
+        let asked = |s: &State, i: u8, g: u8| {
+            let t = Tgt::Object(i, g);
+            let asks = |x: &Item| {
+                Tgt::Object(x.source, x.generation) == t
+                    || [x.triggering, x.paid].contains(&t)
+                    || x.chosen().contains(&t)
+            };
+            (s.stack.iter().chain(s.triggers.iter()))
+                .chain(s.delayed.iter())
+                .chain(s.mains.iter())
+                .chain(s.resolving.iter().map(|x| &x.0))
+                .any(asks)
         };
-        let s = &self.s;
-        let mut asking = (s.stack.iter().chain(s.triggers.iter()))
-            .chain(s.delayed.iter())
-            .chain(s.mains.iter())
-            .chain(s.resolving.iter().map(|x| &x.0));
-        if asking.any(asks) {
+        if asked(&self.s, i, o.was.generation) {
             let at = self.s.older_at as usize;
+            let (of, was) = self.s.older[at];
+            self.s.full |= of != NONE && asked(&self.s, of, was.generation);
             self.s.older[at] = (i, o.was);
             self.s.older_at = ((at + 1) % self.s.older.len()) as u8;
         }
-        let (power, toughness) = self.size(i);
+        let (power, toughness) = self.strength_of(i);
+        let is = self.relations(is::BY_ITSELF, i, &self.says(i));
         self.s.at(i).was = Was {
+            zone: o.zone,
             looks: self.looks(i),
             power,
             toughness,
@@ -1058,10 +1168,11 @@ impl<'a> Game<'a> {
             own: o.own,
             generation: o.generation,
             controller: o.controller,
-            attacking: o.attacking != NONE,
-            tapped: o.tapped,
+            is,
             stun: o.stun,
             mana_value: self.mana_value(i) as u8,
+            resolved: o.resolved,
+            chosen: o.chosen,
             came: o.came(),
             host: match o.host {
                 NONE => Tgt::None,

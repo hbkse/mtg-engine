@@ -1,0 +1,197 @@
+# Small positions on which this engine and core agree, line after line at random
+# (`positions check`), each under the rule it's about. What you have on the battlefield | in hand |
+# in the graveyard | what they have on the battlefield | in the graveyard.
+
+# A creature that comes back without its abilities.
+Xu-Ifit, Osteoharmonist; Haywire Mite; Moonsilver Spear; Skateboard; 2 Forest | | |
+# The only attacker dies before blocks: there are blocks and damage to come all the same (508.8).
+Goblin Arsonist; Mountain | Shock | |
+# Affinity counts the artifacts you control (702.41a), not theirs.
+Skateboard; 4 Plains | Myr Enforcer | | Skateboard; Haywire Mite
+# One of the two Goblin tokens has haste.
+Ardoz, Cobbler of War; 6 Mountain | Krenko's Command | |
+# What a spell costs depends on its targets and its {X} (601.2f).
+Killian, Ink Duelist; 3 Swamp | Blight Rot | | Grizzly Bears
+Killian, Ink Duelist; 3 Swamp | Death Wind | | Grizzly Bears
+Thryx, the Sudden Storm; 5 Plains | United Front | |
+# One that's sacrificed as the cost makes no mana for it.
+Food Fight; Lotus Petal; 2 Mountain | Shock | |
+# It gives its type all the same without its abilities (613.6).
+4 Island; Grizzly Bears | Metallic Mimic; Kasmina's Transmutation | |
+# A copy's damage stays divided as it was (601.2d).
+Island; 4 Mountain | Teach by Example; Flames of the Firebrand | | Grizzly Bears; Furnace Whelp
+# From the graveyard, it sees a creature die.
+Grizzly Bears; 2 Plains; Mountain | Shock | Furious Forebear |
+# The creature dealt damage this way is destroyed.
+3 Mountain | The Black Arrow | | Furnace Whelp
+# Being sacrificed triggers both, and dying one of them.
+Juri, Master of the Revue; Body Dropper; Swamp; Mountain | | |
+# It has left, and deals its damage all the same (608.2h).
+Spawning Pit; Grizzly Bears; 4 Mountain | Pyrogoyf | |
+Grizzly Bears; Ninja's Kunai; Mountain; 2 Forest | | |
+# A creature type is chosen, and no card has one.
+2 Island | Rimefire Torque | |
+4 Plains | Kindred Boon | |
+# A card is named, and the opponent has none.
+2 Island | Sorcerous Spyglass | |
+# One card is both targets, and moves once.
+3 Swamp; 2 Forest | Badlands Revival | Grizzly Bears |
+# It has room for no more than one such kind of counters, and says so.
+7 Swamp | Necrosquito; Spitting Dilophosaurus | |
+# Larger while it attacks, it dies as combat ends (511.3).
+Kitesail Corsair; Empyrean Eagle | | | Swooping Lookout
+# What's left of mana that's only for some spells is only for those.
+Fíli and Kíli, Joyous | Skateboard; Shock | |
+# {G}{U} from one land, of which one pays.
+Frostburn Weird; Arixmethes, Slumbering Isle; 2 Island; 3 Forest | Mm'menon, the Right Hand | |
+
+# What it was as it left says whether it comes back (603.10a): with a -1/-1 counter persist doesn't
+# (702.79a), nor does one that was a Spirit.
+Kitchen Finks; 2 Mountain | Shock; Shock | |
+Grizzly Bears; 2 Plains; Mountain | Rhys, the Evermore; Shock | |
+Fang, Roku's Companion; 2 Mountain | Shock; Shock | |
+Fang, Roku's Companion; 7 Mountain | Star of Extinction | |
+# A cost that taps creatures can tap the one it's of, unless it has {T}.
+Sunshot Militia; Grizzly Bears | | |
+# Power below 0 takes from what a crew has (107.1b).
+Goliath Truck; Boggart Prankster; Grizzly Bears; Swamp | Disfigure | |
+# "Sacrifice three creatures" is one cost.
+3 Grizzly Bears | | Dread Return; Furnace Whelp |
+# It has flash for {2} more.
+5 Island; Mountain | Harbinger of the Tides; Shock | |
+# A legendary sorcery needs a legendary creature or planeswalker (205.4e).
+7 Swamp; Grizzly Bears | Yawgmoth's Vile Offering | |
+7 Swamp; Killian, Ink Duelist | Yawgmoth's Vile Offering | Grizzly Bears |
+# One "target" takes no object twice (115.3), and a second one can be about the first.
+Grizzly Bears; 4 Forest; Mountain | Epic Fight | | Grizzly Bears
+Grizzly Bears; Plains; Mountain; Forest | Pit Fight | |
+Grizzly Bears; Furnace Whelp; Plains; Mountain; Forest | Pit Fight | | Grizzly Bears
+# {X} says what can be its target (601.2b).
+6 Island | Entrancing Melody | | Grizzly Bears
+# Kicked, it has another target (702.33g).
+4 Swamp; 2 Forest; Grizzly Bears | Tear Asunder | |
+# A spell that's no longer on the stack doesn't resolve.
+4 Island; Mountain | Venser, Shaper Savant; Shock | | Grizzly Bears
+# The copy keeps a target that has left.
+Pyromancer's Goggles; Mountain | Shock; Shock | | Grizzly Bears
+# Each hone counter gives +1/+0 (122.1j).
+Grizzly Bears; 3 Mountain | Sting, Bilbo's Sword | | 2 Grizzly Bears
+Dwalin, Weaponmaster; Skateboard; 2 Plains | | |
+# Every player gets the token.
+Marching Duodrone | | |
+# "You may" isn't asked where it can't be done (608.2d).
+Forgehammer Centurion | | |
+# "This way" and "when you do" go by what was done: for {X}, for cards exiled, for counters put.
+Rose Room Treasurer; 4 Mountain | Goblin Arsonist; Fanatical Firebrand; Monastery Swiftspear | |
+5 Swamp | Canoptek Scarab Swarm | Island; Grizzly Bears; Skateboard |
+8 Swamp | Waste Management | Island; Grizzly Bears; Skateboard |
+Lockjaw, Slobbering Teleporter; Grizzly Bears; Mountain | Shock | |
+Lockjaw, Slobbering Teleporter; Rhys the Redeemed; 3 Plains; Mountain | Shock | |
+# What comes back as something else leaves (610.3c) doesn't come back "this way".
+Earth Kingdom Jailer; 4 Plains | Daydream | | Bone Picker
+# Of what makes damage more, or twice as much, the oldest goes first in core, though who's
+# dealt it could change that (616.1e).
+Gratuitous Violence; Thor, Asgard's Avenger; Grizzly Bears | | |
+Thor, Asgard's Avenger; Gratuitous Violence; Grizzly Bears | | |
+# A creature card that was discarded is no creature you control.
+Gratuitous Violence; 2 Mountain | Twinshot Sniper | |
+# What isn't a creature has no creature type, whatever gives it one (205.3d).
+Valkyrie's Call; Brute Suit; Grizzly Bears; 2 Plains | Impeccable Timing | |
+# No creature any more, it has no creature types (205.1a), and leaves combat (506.4).
+Grizzly Bears; Gigantosaurus; Plains | Swift Reconfiguration | |
+# An Aura that loses that type is attached to nothing (704.5p).
+Grizzly Bears; 3 Plains; 4 Island | Noggle the Mind; Minimus Containment | |
+# It adds to the counters that it enters with itself (614.12).
+4 Forest | Mowu, Loyal Companion | |
+Thunderous Velocipede; 4 Forest | Mowu, Loyal Companion | |
+# Those that enter at once are in an order that may matter (613.7m).
+3 Island; Forest; Grizzly Bears | Ghostly Flicker | |
+# An ability that was lost doesn't change which is which.
+3 Island; Beetle, Legacy Criminal | Sugar Coat | |
+# Triggers of one player go on the stack in core's order, which that player could change
+# (603.3b): one ability for all that attacks, and then the next.
+Stonehoof Chieftain; Blade of Selves; Grizzly Bears; 4 Mountain | | |
+# Both parts of what's divided go to one target: it has a single one (115.7a).
+Highborn Vampire; 5 Mountain | Bolt Bend; Chandra's Pyrohelix | | Grizzly Bears
+# How often an ability has resolved this turn counts those of a source that has left too.
+Bronze Cudgels; Vanguard of the Rose; 5 Plains | | |
+Soulbright Seeker; 4 Mountain | Shock | |
+# What is no creature has no power (208.3).
+War Machine, Legacy of Iron; Grizzly Bears; Plains | Swift Reconfiguration | |
+# What an ability sacrifices can be tapped for its mana first (601.2g), but not sacrificed for that too,
+# whoever gave it the ability to.
+Undergrowth Leopard; Lotus Ring; 3 Forest | | |
+Food Fight; Team Transmitter; Mountain | | |
+# A spell that deals damage is no permanent.
+Dissipation Field; 2 Mountain | Chandra's Pyrohelix | |
+# X, a power that's negative, adds nothing (107.1b).
+Firebird, Blazing Ranger; Grizzly Bears; 2 Island | Slimebind | |
+# What the mana spent on a spell does to it triggers after what its other costs did (601.2h-i).
+Cynette, Jelly Drover; Pyromancer's Goggles; Mountain | Fiery Conclusion | |
+# What dies triggers after what's in the graveyard, in core.
+Cynette, Jelly Drover; Mountain | Shock | Furious Forebear |
+# What makes a mana, or for one makes one of any colour, does only one of the two.
+Rootrider Faun; Mountain | Ballyrush Banneret | |
+# What was chosen for it as it enters is what it is, for what others say of how it enters (614.12).
+Slinza, the Spiked Stampede; 2 Mountain | Metallic Mimic | |
+# What dies of -1/-1 counters had all its +1/+1 counters still (704.5q).
+6 Swamp | Hangarback Walker; Darkness Descends | |
+# What an ability asks of what was chosen for its source is asked though that has left (608.2h).
+Grizzly Bears; 8 Plains | Kindred Boon; Destroy Evil | |
+# What makes it cheaper is a target: with none it costs too much, kicked.
+Killian, Ink Duelist; 2 Plains | Divine Resilience | |
+# Cast for nothing, its X is 0 (107.3b), and there's no creature for that.
+Omniscience; 2 Island | Entrancing Melody | | Grizzly Bears
+# What's no Equipment any more is attached to nothing (704.5p).
+Grizzly Bears; Mechanical Glider; 5 Plains | Minimus Containment | |
+# The flashback that it was given is one beside its own (118.9a).
+Backdraft Hellkite; 2 Mountain | | Ancient Grudge | Pyromancer's Goggles
+# There's room for counters of one kind beside +1/+1 ones: what enters with two is given up.
+2 Swamp | Persist | Atraxa's Skitterfang |
+Soulcoil Viper; Swamp | | Gnarlbark Elm |
+# What will have no abilities there has none that change how it enters (614.12).
+Xu-Ifit, Osteoharmonist | | Adaptive Automaton |
+Xu-Ifit, Osteoharmonist | | Gnarlbark Elm |
+# What changes how many counters are put on something is applied in core's order, the
+# oldest first, which a player could change (616.1e).
+Michelangelo, Weirdness to 11; Doubling Season; 3 Plains | Practiced Offense | |
+Doubling Season; Michelangelo, Weirdness to 11; 3 Plains | Practiced Offense | |
+# With no land tapped, "untap up to two lands" asks for nothing.
+Omniscience; 2 Island | Snap; Brineborn Cutthroat | |
+# A creature that entered this turn did so still once it has left (608.2h).
+Neriv, Heart of the Storm; Mountain | Fanatical Firebrand | |
+# What was exiled comes back in the order it was exiled in: so do their triggers.
+Murasa Ranger; Rooftop Percher; 3 Island | Ghostly Flicker | |
+# Counters that it enters with, by more than one effect, are made more or doubled one after the other too.
+Arwen, Weaver of Hope; Doubling Season; 5 Forest | Heroes' Bane | |
+Doubling Season; Arwen, Weaver of Hope; Mountain; 3 Forest | Viashino Branchrider | |
+# What a target is judged by is asked again as the ability resolves, whatever has happened since.
+2 Plains; 2 Mountain | Jailbreak; 2 Shock | 3 Skateboard | | 2 Monastery Swiftspear
+# Mana that's only for spells doesn't pay for another mana ability.
+2 Hydro-Channeler | Shock | |
+Hydro-Channeler; Salvaged Manaworker | Shock | |
+# What turns one mana into another makes only the colours it says.
+Sultai Devotee; 2 Island | Shock | |
+Sultai Devotee; Memnite; 2 Mountain | Final Vengeance; Shock | |
+Sultai Devotee; Rootrider Faun; 2 Forest | Final Vengeance; Shock | |
+# What doubles counters does it once, for all the kinds there are by then: not for its own, which come last.
+Doubling Season; Arwen, Weaver of Hope; 3 Forest | Atraxa's Skitterfang | |
+# What triggers on the damage of a fight does so for the one that began it first.
+Brash Taunter; Spiteful Sliver; 3 Mountain | | |
+# Everything that a permanent exiled until it leaves comes back as it does (610.3c), not the last of them alone.
+Memnite; Skateboard; 3 Plains; Swamp | Temporary Lockdown; Final Vengeance | | Furnace Whelp
+Fervor; Grizzly Bears; 5 Plains | Mysterious Limousine | | Haywire Mite; Monastery Swiftspear
+# Of several sacrificed at once, what triggers on each goes before what triggers on the next.
+Pawn of Ulamog; Lightless Evangel; Memnite | | Dread Return; Grizzly Bears |
+# It asks how large the creature cards in your graveyard are before it has the counter it's to get.
+Valkyrie's Call; 4 Forest | Ambitious Dragonborn | |
+# Nor are those cards there yet what they're to be on the battlefield.
+6 Plains | Storm of Souls | Ambitious Dragonborn; Furnace Whelp |
+# A Powerstone's mana made early is still for no spell but an artifact's, and for any ability.
+Amulet of Vigor; 6 Mountain | Stone Retrieval Unit; Giant Cindermaw | |
+Amulet of Vigor; 6 Mountain | Stone Retrieval Unit; Shock; Memnite | |
+# And mana for artifacts for theirs alone.
+Cargo Ship; Hydro-Channeler; 2 Island | Shock; Stone Retrieval Unit; Amulet of Vigor | |
+Galazeth Prismari; Memnite; Phyrexian Ghoul | Zuko's Conviction; Shock; Stone Retrieval Unit | |
+# A land played after the opponent has passed gives them priority again (117.4).
+Swamp | Plains; Island | | Rootrider Faun

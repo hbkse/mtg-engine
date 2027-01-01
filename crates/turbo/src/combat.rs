@@ -78,14 +78,11 @@ impl<'a> Game<'a> {
             // Rules 508.1m / 603.2c.
             let all = Event::PlayerAttacks(self.s.active, attack.len() as u8);
             if self.s.listeners[1] + self.s.listeners[2] > 0 {
+                let is_attacked = attacked.then_some(Event::IsAttacked(1 - self.s.active));
+                let each = attack.iter().map(|i| Event::Attacks(*i));
+                let all = std::iter::once(all).chain(is_attacked).chain(each);
                 for &src in self.listening().iter() {
-                    self.fire_at(all, src);
-                    if attacked {
-                        self.fire_at(Event::IsAttacked(1 - self.s.active), src);
-                    }
-                    for &i in attack.iter() {
-                        self.fire_at(Event::Attacks(i), src);
-                    }
+                    self.fire_on(all.clone(), src);
                 }
             }
         }
@@ -225,13 +222,15 @@ impl<'a> Game<'a> {
             }
         }
         if self.s.listeners[24] > 0 {
-            let all = self.s.battlefield;
-            for &src in all.iter() {
-                for &b in all.iter() {
-                    if self.s.obj(b).blocking != NONE {
-                        self.fire_at(Event::Blocks(b), src);
-                    }
+            let there = self.s.battlefield;
+            let mut blockers = All::default();
+            for &b in there.iter() {
+                if self.s.obj(b).blocking != NONE {
+                    blockers.push(b);
                 }
+            }
+            for &src in there.iter() {
+                self.fire_on(blockers.iter().map(|b| Event::Blocks(*b)), src);
             }
         }
         self.priority(self.s.active);
@@ -365,6 +364,8 @@ impl<'a> Game<'a> {
             if x.2 > 0 && len < events.len() {
                 events[len] = x;
                 len += 1;
+            } else if x.2 > 0 {
+                self.no_room();
             }
         };
         let chosen = &self.s.assigned[..self.s.assigned_len as usize];

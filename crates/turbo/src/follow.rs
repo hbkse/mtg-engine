@@ -469,7 +469,7 @@ impl Follows {
                 let ways: &[Way] = match payment.alternative {
                     None | Some(AlternativeCost::Overload) if flash => &[Way::Flash],
                     None | Some(AlternativeCost::Overload) => &[Way::Cost, Way::Graveyard],
-                    Some(AlternativeCost::Flashback) => &[Way::Flashback],
+                    Some(AlternativeCost::Flashback) => &[Way::Flashback, Way::GivenFlashback],
                     Some(AlternativeCost::WithoutPayingManaCost) => &[Way::Free],
                     _ => &[Way::Alternative],
                 };

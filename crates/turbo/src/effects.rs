@@ -3,8 +3,10 @@
 //! An instruction that needs a choice stops the game for it, and is come back
 //! to with `State::stage` one further.
 use crate::cards::*;
+use crate::cast::MOST_X;
 use crate::events::Event;
-use crate::look::Seen;
+use crate::look::{Past, Seen};
+use crate::mana::{Busy, Spent};
 use crate::play::{Choice, Game};
 use crate::state::*;
 
@@ -74,8 +76,14 @@ impl<'a> Game<'a> {
             self.finish(&item);
             return self.priority(self.s.active);
         }
-        if text.counts && self.s.obj(item.source).generation == item.generation {
-            self.s.at(item.source).resolved += 1;
+        if text.counts {
+            // Whether or not its source is still there (608.2h).
+            match self.seen(&item, Tgt::Object(item.source, item.generation)) {
+                Seen::Now(i) => self.s.at(i).resolved += 1,
+                Seen::Was(Past::Slot(i)) => self.s.at(i).was.resolved += 1,
+                Seen::Was(Past::Older(k)) => self.s.older[k as usize].1.resolved += 1,
+                Seen::Gone => {}
+            }
         }
         self.s.resolving = Some((item, 0));
         self.go_on();
@@ -239,6 +247,9 @@ impl<'a> Game<'a> {
                     return Skip(n);
                 }
                 if self.s.stage == 0 {
+                    if self.cant_begin(item) {
+                        return Skip(n);
+                    }
                     return self.ask(self.doer(item), Pending::May);
                 }
                 if self.s.answer == 0 {
@@ -277,8 +288,9 @@ impl<'a> Game<'a> {
                 let Some(d) = self.dealer(item, self.who_is(from, &asks)) else {
                     return Next;
                 };
-                // Rule 608.2i: only what's there deals damage.
-                if from != One::This && d.was.is_some() {
+                // Rule 608.2h: what the ability is of or about, or what was
+                // sacrificed for it, still deals it when it's gone.
+                if !matches!(from, One::This | One::Triggering | One::Paid) && d.was.is_some() {
                     return Next;
                 }
                 let at = on(self, to);
@@ -297,7 +309,14 @@ impl<'a> Game<'a> {
                 }
                 for p in players {
                     if named(self, to, p) {
-                        let n = amount(self, n);
+                        let n = match n {
+                            // Rule 601.2d: as often as they were chosen.
+                            Num::Listings => {
+                                let times = |t: &&Tgt| **t == Tgt::Player(p);
+                                item.chosen().iter().filter(times).count() as i32
+                            }
+                            n => amount(self, n),
+                        };
                         self.damage(d, Err(p), n, false);
                     }
                 }
@@ -329,15 +348,17 @@ impl<'a> Game<'a> {
             }
             Op::Exile(sel) => self.send(&on(self, sel), Zone::Exile),
             Op::ExileUntil(sel) => {
-                // Rule 611.2b: not if it has left already.
-                if let Seen::Now(source) = self.seen(item, self.who_is(One::This, &asks)) {
-                    for &i in on(self, sel).iter() {
+                // Rule 610.3a: not if it has left already.
+                let source = Tgt::Object(item.source, item.generation);
+                let there = |g: &Self| {
+                    let i = g.s.found(source);
+                    i.is_some_and(|i| g.s.obj(i).zone == Zone::Battlefield)
+                };
+                for &i in on(self, sel).iter() {
+                    if there(self) {
                         self.send(&[i], Zone::Exile);
                         if self.s.obj(i).zone == Zone::Exile {
-                            let t = self.s.target(i);
-                            let o = self.s.at(source);
-                            o.held = t;
-                            o.holds = true;
+                            self.s.at(i).held = source;
                         }
                     }
                 }
@@ -408,6 +429,9 @@ impl<'a> Game<'a> {
                         if self.s.obj(i).tapped && self.is_a(i, ty::LAND) {
                             from |= bit(i);
                         }
+                    }
+                    if from == 0 {
+                        return Next;
                     }
                     return self.pick(you, from, 0, n, op);
                 }
@@ -561,7 +585,7 @@ impl<'a> Game<'a> {
                         affected: i,
                         ..asks
                     };
-                    each[k] = (self.num(p, &asks), self.num(t, &asks));
+                    each[k] = (self.change_by(p, &asks), self.change_by(t, &asks));
                 }
                 for (k, &i) in these.iter().enumerate() {
                     let o = self.s.at(i);
@@ -677,8 +701,10 @@ impl<'a> Game<'a> {
                 if self.s.stage == 0 {
                     self.s.stage = 1;
                     let n = amount(self, n);
-                    if let Some(p) = self.first(item, of) {
-                        self.tokens(card, [0; 2], n, p, tapped);
+                    for p in players {
+                        if named(self, of, p) {
+                            self.tokens(card, [0; 2], n, p, tapped);
+                        }
                     }
                 }
                 if !self.arrive() {
@@ -996,8 +1022,9 @@ impl<'a> Game<'a> {
                 {
                     let (da, db) = (self.dealer_now(a), self.dealer_now(b));
                     let (na, nb) = (self.size(a).0, self.size(b).0);
-                    self.damage(da, Ok(b), na, false);
+                    // In the main engine's order, for what triggers on it.
                     self.damage(db, Ok(a), nb, false);
+                    self.damage(da, Ok(b), na, false);
                     self.dealt_at_once();
                     self.was_dealt();
                 }
@@ -1296,7 +1323,10 @@ impl<'a> Game<'a> {
             Op::Paradigm(k, card) => {
                 self.finish_paradigm(item, k, card);
             }
-            Op::Delay(text, _) | Op::DelayToMain(text) | Op::Watch(text) | Op::Reflexive(text) => {
+            Op::Delay(text, _)
+            | Op::DelayToMain(text)
+            | Op::Watch(text)
+            | Op::Reflexive(text, _) => {
                 let mut later = *item;
                 later.kind = Kind::Triggered;
                 later.text = text;
@@ -1317,7 +1347,7 @@ impl<'a> Game<'a> {
                         later.triggering = now;
                     }
                 }
-                if let Op::Delay(_, Some(about)) = op {
+                if let Op::Delay(_, Some(about)) | Op::Reflexive(_, Some(about)) = op {
                     later.triggering = self.who_is(*about, &asks);
                     if let Tgt::Object(i, _) = later.triggering
                         && self.s.obj(i).zone == Zone::Exile
@@ -1501,8 +1531,9 @@ impl<'a> Game<'a> {
                 self.s.pool[you as usize][self.s.answer as usize] += 1;
             }
             Op::ManaOf(color, n) => {
-                let n = amount(self, n).clamp(0, 99) as u8;
-                self.s.pool[you as usize][color as usize] += n;
+                let n = amount(self, n).max(0);
+                self.s.full |= n > MOST_X as i32;
+                self.s.pool[you as usize][color as usize] += n.min(MOST_X as i32) as u8;
             }
             Op::ManaFor(each, f) | Op::TapsForMore(f, each) => {
                 let kept = match op {
@@ -1640,7 +1671,7 @@ impl<'a> Game<'a> {
         } else {
             0
         };
-        self.pay(p, &price.mana.with_x(x), crate::mana::Spent::Other, 0);
+        self.pay(p, &price.mana.with_x(x), Spent::Other, Busy::default());
         if price.life > 0 {
             self.lose(p, price.life as i32);
         }
@@ -1810,6 +1841,32 @@ impl<'a> Game<'a> {
                 }
             }
             self.discard(p, &these, by);
+        }
+    }
+
+    /// Rule 608.2d: whether what may be done next can't be, so that nobody can
+    /// choose to: more counters removed than there are (122.1), or more cards
+    /// milled (701.17b).
+    fn cant_begin(&self, item: &Item) -> bool {
+        let Some((_, at)) = self.s.resolving else {
+            return false;
+        };
+        let asks = self.asks(item);
+        let mut next = self.text(item).ops[at as usize + 1..].iter();
+        match next.find(|o| **o != Op::Name) {
+            Some(Op::Uncounter(kind, n)) => {
+                let there = match self.seen(item, self.who_is(One::This, &asks)) {
+                    Seen::Now(i) => self.counters(i, *kind),
+                    _ => 0,
+                };
+                there < *n as i32
+            }
+            Some(Op::Mill(who, n)) => {
+                let n = self.num(*n, &asks);
+                let fewer = |p: &u8| (self.s.library[*p as usize].len() as i32) < n;
+                self.first(item, *who).iter().any(fewer)
+            }
+            _ => false,
         }
     }
 
@@ -2071,9 +2128,17 @@ impl<'a> Game<'a> {
 
     pub(crate) fn retarget(&mut self, at: u8, n: u8, t: Tgt) {
         let new = self.copying();
+        let divided = |g: &Self, x: &Item| g.spec(x, n).is_some_and(|s| s.divided > 0);
+        let divided = divided(self, &self.s.stack[at as usize]);
         let x = &mut self.s.stack.at[at as usize];
-        let changed = new || x.targets[n as usize] != t;
-        x.targets[n as usize] = t;
+        let was = std::mem::replace(&mut x.targets[n as usize], t);
+        let changed = new || was != t;
+        let mut last = n;
+        // Rule 601.2d: what is divided stays as it was divided.
+        while divided && last + 1 < x.chosen && x.targets[last as usize + 1] == was {
+            last += 1;
+            x.targets[last as usize] = t;
+        }
         let x = *x;
         let by = match x.kind {
             Kind::Spell => self.s.target(x.source),
@@ -2082,7 +2147,7 @@ impl<'a> Game<'a> {
         if changed && let Some(i) = self.s.found(t) {
             self.fire_at(crate::events::Event::Targeted(i, by, x.controller), i);
         }
-        let next = (n + 1..x.chosen).find(|k| x.targets[*k as usize] != Tgt::None);
+        let next = (last + 1..x.chosen).find(|k| x.targets[*k as usize] != Tgt::None);
         match next {
             Some(k) => self.s.pending = Pending::Retarget(at, k),
             None => {

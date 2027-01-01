@@ -97,11 +97,11 @@ pub struct Object {
     pub since: u16,
     /// Changes that are part of what a copy is (707.9).
     pub except: [u16; 2],
-    /// What it entered as.
+    /// What it enters as (`Object::entered_as`).
     pub enters_as: u16,
-    /// What it exiled, and whether only until it leaves.
+    /// What it exiled; of a card in exile, the permanent it's there until it
+    /// leaves (610.3).
     pub held: Tgt,
-    pub holds: bool,
     /// Who may play it from exile or a graveyard, and through which turn.
     pub may_play: u8,
     pub through: u16,
@@ -134,6 +134,8 @@ pub struct Looks {
 /// What effects may still ask of a permanent that has left.
 #[derive(Copy, Clone, Debug)]
 pub struct Was {
+    /// Where it was.
+    pub zone: Zone,
     pub looks: Looks,
     pub power: i32,
     pub toughness: i32,
@@ -142,10 +144,12 @@ pub struct Was {
     pub own: (u8, u16),
     pub generation: u8,
     pub controller: u8,
-    pub attacking: bool,
-    pub tapped: bool,
+    /// What was true of it by itself, of `cards::is`.
+    pub is: u32,
     pub stun: u8,
     pub mana_value: u8,
+    pub resolved: u8,
+    pub chosen: u16,
     pub came: Came,
     /// What it was attached to.
     pub host: Tgt,
@@ -216,12 +220,12 @@ const EMPTY: Object = Object {
     except: [0; 2],
     enters_as: 0,
     held: Tgt::None,
-    holds: false,
     may_play: NONE,
     through: 0,
     cast_only: false,
     flashback: false,
     was: Was {
+        zone: Zone::Nowhere,
         looks: Looks {
             subtypes: 0,
             name: 0,
@@ -236,10 +240,11 @@ const EMPTY: Object = Object {
         own: (0, 0),
         generation: 0,
         controller: 0,
-        attacking: false,
-        tapped: false,
+        is: 0,
         stun: 0,
         mana_value: 0,
+        resolved: 0,
+        chosen: UNCHOSEN,
         came: Came {
             kicked: false,
             cast: false,
@@ -333,6 +338,9 @@ pub enum Way {
     Free,
     /// From a graveyard, with costs added.
     Graveyard,
+    /// With the flashback that something gave it beside its own, for its mana
+    /// cost.
+    GivenFlashback,
 }
 
 pub const TARGETS: usize = 8;
@@ -398,13 +406,27 @@ pub const NO_ITEM: Item = Item {
     held: Tgt::None,
 };
 
-impl Item {
-    /// Whether it has just one target, chosen once (115.7a).
-    pub fn single_target(&self) -> bool {
-        self.chosen().iter().filter(|t| **t != Tgt::None).count() == 1
+impl Object {
+    /// The change it entered with: it isn't that before, wherever it's put onto the
+    /// battlefield from.
+    pub(crate) fn entered_as(&self) -> u16 {
+        match self.zone {
+            Zone::Battlefield => self.enters_as,
+            _ => 0,
+        }
     }
+}
+
+impl Item {
     pub fn chosen(&self) -> &[Tgt] {
         &self.targets[..self.chosen as usize]
+    }
+    /// The same with `t` chosen as target `n`, the last one so far.
+    pub(crate) fn aimed_at(&self, n: u8, t: Tgt) -> Item {
+        let mut item = *self;
+        item.targets[n as usize] = t;
+        item.chosen = n + 1;
+        item
     }
 }
 
@@ -721,6 +743,8 @@ pub struct State {
     pub pick: Pick,
     /// On their way onto the battlefield.
     pub entering: All,
+    /// Those of them that were exiled until something left (610.3c).
+    pub back: u128,
     pub lasting: [Lasting; LASTING],
     pub lasting_len: u8,
     pub step: Step,
@@ -780,6 +804,9 @@ pub struct State {
     pub varying: u8,
     /// Something had no room: what goes on from here isn't the game.
     pub full: bool,
+    /// Two effects that change how much of something there is have been in an
+    /// order that mattered, which nobody was asked for (616.1e).
+    pub ordered: bool,
     pub shuffled: [bool; 2],
     /// The cards in hands and libraries that each player has seen and could
     /// say where they are, by slot. Those they're looking at now come once
@@ -883,6 +910,7 @@ impl State {
                 why: For::Cleanup,
             },
             entering: List::default(),
+            back: 0,
             lasting: [Lasting::default(); LASTING],
             lasting_len: 0,
             step: Step::Untap,
@@ -916,6 +944,7 @@ impl State {
             dirty: false,
             varying: 0,
             full: false,
+            ordered: false,
             shuffled: [false; 2],
             known: [0; 2],
             at_random: false,

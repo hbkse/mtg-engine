@@ -20,6 +20,8 @@ cargo run --release --example export_cards -- /tmp/export
 cargo build --release -p mtg-engine-turbo --examples
 target/release/examples/accepted /tmp/export fdn                  # which cards of a set it plays, and why not the others
 target/release/examples/random_games compare /tmp/export fdn 60 1 # random games against core: seconds, seed
+target/release/examples/positions check /tmp/export crates/turbo/examples/positions.txt # small positions against core
+target/release/examples/positions find /tmp/export 60 1           # random ones of the cards of every set: seconds, seed
 target/release/examples/random_games speed /tmp/export fdn 10 1   # how fast it is alone
 target/release/examples/numbers /tmp/export fdn                   # the number each card has
 ```
@@ -28,5 +30,6 @@ It's most complete for Foundations (`fdn`), Reality Fracture (`fra`) and Secrets
 
 ## Changing it
 - Run `random_games compare` for each of those three sets, with a few seeds. A difference is a mistake in one of the two engines; the Comprehensive Rules say which.
+- Run `positions check`, which plays small positions of cards of every set. For a mistake you fix, add one that shows it, under its rule. `positions find` looks for more; `why` says what core makes of a play it accepts but does not list.
 - After a change to core or to the cards of those sets, run it too: CI only compiles this crate.
 - A card's number comes from the order the cards are added in and the tokens and texts they bring. Programs keep those numbers, so what `numbers` prints for a set stays as it was, with new ones at the end.

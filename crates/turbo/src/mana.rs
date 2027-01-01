@@ -1,11 +1,12 @@
 //! Paying mana: which sources there are, whether they pay for a cost, and
 //! which ones are tapped for it.
 use crate::cards::*;
+use crate::cast::MOST_X;
 use crate::look::Asks;
 use crate::play::{ByHand, Game};
 use crate::state::*;
 use std::sync::OnceLock;
-use std::sync::atomic::{AtomicI32, Ordering::Relaxed};
+use std::sync::atomic::{AtomicBool, AtomicI32, Ordering::Relaxed};
 
 /// What mana is spent on (106.6).
 #[derive(Copy, Clone, Debug, PartialEq)]
@@ -161,6 +162,8 @@ pub(crate) struct Known {
     /// The life that the rest of what's being paid for takes, which can't be
     /// paid for mana too (119.4).
     due: AtomicI32,
+    /// Whether something had no room.
+    full: AtomicBool,
 }
 
 /// A copy of a game may go another way.
@@ -205,6 +208,16 @@ const NO_SOURCES: Sources = Sources {
     filters: 0,
     unsure: false,
 };
+
+/// What pays for the same thing in another way.
+#[derive(Copy, Clone, Debug, Default, PartialEq)]
+pub(crate) struct Busy {
+    /// Tapped for it: none of these makes mana for it.
+    pub tapped: u128,
+    /// Sacrificed for it, or the like: mana is made first (601.2g-h), so
+    /// these can be tapped for some, but not sacrificed.
+    pub gone: u128,
+}
 
 /// A mana ability used: whose, which, the colour chosen, and how much.
 #[derive(Copy, Clone, Debug, PartialEq)]
@@ -299,6 +312,19 @@ fn enough(kinds: &[Alike], many: impl Fn(&Alike) -> i16, c: &Cost) -> bool {
 }
 
 impl<'a> Game<'a> {
+    /// `State::full`, where the state isn't to be changed.
+    pub(crate) fn no_room(&self) {
+        self.known.full.store(true, Relaxed);
+    }
+
+    /// Says so in the state after all, and if there's more mana than an {X} is
+    /// chosen for.
+    pub(crate) fn note_full(&mut self) {
+        self.s.full |= std::mem::take(self.known.full.get_mut());
+        let much = |pool: &[u8; 6]| pool.iter().map(|n| *n as u16).sum::<u16>() >= MOST_X as u16;
+        self.s.full |= self.s.pool.iter().any(much);
+    }
+
     /// Rule 302.6: whether a {T} cost can be paid, if it's untapped.
     pub(crate) fn can_tap(&self, i: u8) -> bool {
         !self.s.obj(i).sick || !self.is_creature(i) || self.has(i, kw::Haste)
@@ -308,16 +334,16 @@ impl<'a> Game<'a> {
         matches!(on, Spent::Spell(x) if self.s.card(self.table, x).convoke)
     }
 
-    /// Every mana source `p` has for `on`, but for what's in `not`: tapped or
-    /// sacrificed for the same cost.
-    fn each_source(&self, p: u8, on: Spent, not: u128, f: &mut dyn FnMut(Source)) {
+    /// Every mana source `p` has for `on`, but for those that are busy.
+    fn each_source(&self, p: u8, on: Spent, not: Busy, f: &mut dyn FnMut(Source)) {
+        let none = not.tapped;
         let convoke = self.has_convoke(on);
         let (more_of, more) = self.s.more[p as usize];
         // Each source that takes life leaves less for the others.
         let mut life = self.s.life[p as usize] - self.known.due.load(Relaxed);
         for &i in self.s.battlefield.iter() {
             let o = self.s.obj(i);
-            if o.controller != p || not >> i & 1 != 0 {
+            if o.controller != p || none >> i & 1 != 0 {
                 continue;
             }
             // Most have none, or are tapped.
@@ -339,8 +365,8 @@ impl<'a> Game<'a> {
                 for (k, a) in self.table.cards[holder as usize].mana.iter().enumerate() {
                     let used = 1 << (self.table.cards[holder as usize].activated.len() + k);
                     if a.price.tap && (o.tapped || !self.can_tap(i))
+                        || a.price.sacrifice_this && not.gone >> i & 1 != 0
                         || a.once_per_turn && o.used & used != 0
-                        || s.len as usize == s.ways.len()
                     {
                         continue;
                     }
@@ -398,9 +424,13 @@ impl<'a> Game<'a> {
                     } else {
                         s.order.min(order)
                     };
+                    if n > MOST_X as i32 || s.len as usize == s.ways.len() {
+                        self.no_room();
+                        continue;
+                    }
                     s.ways[s.len as usize] = Way1 {
                         colors,
-                        n: n.min(60) as u8,
+                        n: n as u8,
                         holder,
                         ability: k as u8,
                         more: if more != [0; 6] && a.price.tap && {
@@ -420,7 +450,9 @@ impl<'a> Game<'a> {
                 }
             });
             life -= takes;
-            if convokes && (s.len as usize) < s.ways.len() {
+            if convokes && s.len as usize == s.ways.len() {
+                self.no_room();
+            } else if convokes {
                 s.order = if s.len == 0 { 5 } else { s.order.min(5) };
                 s.ways[s.len as usize] = Way1 {
                     colors: self.looks(i).colors | 1 << 5,
@@ -450,7 +482,7 @@ impl<'a> Game<'a> {
         w.n == 1 && self.mana_ability(w).price.mana.total == 0
     }
 
-    pub(crate) fn sources(&self, p: u8, on: Spent, not: u128) -> Sources {
+    pub(crate) fn sources(&self, p: u8, on: Spent, not: Busy) -> Sources {
         self.gather(p, on, |f| self.each_source(p, on, not, f))
     }
 
@@ -465,7 +497,7 @@ impl<'a> Game<'a> {
     fn all_mana(&self, p: u8) -> Hads {
         let (mut slots, mut choosy) = (0, false);
         let all = self.gather(p, Spent::Anything, |f| {
-            self.each_source(p, Spent::Anything, 0, &mut |s| {
+            self.each_source(p, Spent::Anything, Busy::default(), &mut |s| {
                 slots |= 1 << s.slot;
                 let ways = &s.ways[..s.len as usize];
                 choosy |= ways.iter().any(|w| self.mana_ability(w).only_for.is_some());
@@ -482,7 +514,7 @@ impl<'a> Game<'a> {
     }
 
     /// All their mana, while a list is made and if it's the same for this.
-    fn listed(&self, p: u8, on: Spent, not: u128) -> Option<&Sources> {
+    fn listed(&self, p: u8, on: Spent, not: Busy) -> Option<&Sources> {
         // What's remembered is for no life due.
         if self.known.due.load(Relaxed) > 0 {
             return None;
@@ -490,7 +522,7 @@ impl<'a> Game<'a> {
         let had = self.had.as_deref().filter(|had| had.of == Some(p))?;
         let had = had.all.get_or_init(|| self.all_mana(p));
         let own = matches!(on, Spent::Spell(x) if self.s.card(self.table, x).convoke);
-        let same = !had.choosy && had.slots & not == 0 && !own;
+        let same = !had.choosy && had.slots & (not.tapped | not.gone) == 0 && !own;
         (same && self.s.kept[p as usize].1 == [0; 6]).then_some(&had.all)
     }
 
@@ -516,9 +548,10 @@ impl<'a> Game<'a> {
         let (mut limited, mut costly, mut both) = (0, 0, 0);
         // First each set of colours by itself, then those that overlap it.
         let mut exactly = [(0u8, 0i16); 24];
-        let mut len = 0;
+        let (room, mut len) = (exactly.len(), 0);
         let mut one = |colors: u8, n: i16| match exactly[..len].iter_mut().find(|x| x.0 == colors) {
             Some(x) => x.1 += n,
+            None if len == room => self.no_room(),
             None => {
                 exactly[len] = (colors, n);
                 len += 1;
@@ -543,8 +576,23 @@ impl<'a> Game<'a> {
                     m.fixed[c] += *n as i32;
                 }
             }
-            if self.mana_ability(w).price.mana.total > 0 {
+            let costs = |w: &Way1| self.mana_ability(w).price.mana.total > 0;
+            let ways = &s.ways[..s.len as usize];
+            if ways.iter().all(costs) {
                 m.filters += 1;
+                // What it makes is counted as mana of any colour.
+                let colors = ways.iter().fold(0, |all, w| all | w.colors);
+                m.unsure |= ways.len() > 1 || colors & 31 != 31;
+            } else if ways.iter().any(costs) {
+                if m.many_len < m.many.len() {
+                    let (mut some, len) = (s, s.len as usize);
+                    let paid = some.ways[..len].iter_mut().filter(|w| costs(w));
+                    paid.for_each(|w| w.n = 0);
+                    m.many[m.many_len] = some;
+                    m.many_len += 1;
+                } else {
+                    self.no_room();
+                }
             } else if let Makes::Fixed(each) = self.mana_ability(w).makes {
                 m.has_fixed = true;
                 for (c, n) in each.iter().enumerate() {
@@ -559,9 +607,13 @@ impl<'a> Game<'a> {
             } else if m.many_len < m.many.len() {
                 m.many[m.many_len] = s;
                 m.many_len += 1;
+            } else {
+                self.no_room();
             }
         });
-        m.unsure = costly > 0 && (kept != [0; 6] || limited > 1 || limited > both);
+        // One that's both pays only for itself.
+        let alone = limited == both && limited <= 1 && costly <= 1;
+        m.unsure |= costly > 0 && (kept != [0; 6] || limited > 0 && !alone);
         for (colors, n) in &exactly[..len] {
             let some = &MEET[*colors as usize & 63];
             m.of.iter_mut().zip(some).for_each(|(x, on)| *x += n & on);
@@ -570,7 +622,7 @@ impl<'a> Game<'a> {
     }
 
     /// What `p` spends to pay `cost`, unless it can't be paid.
-    fn payment(&mut self, p: u8, cost: &Cost, on: Spent, not: u128) -> bool {
+    fn payment(&mut self, p: u8, cost: &Cost, on: Spent, not: Busy) -> bool {
         self.paid.clear();
         if cost.total == 0 {
             return true;
@@ -585,6 +637,8 @@ impl<'a> Game<'a> {
             if n < all.len() {
                 all[n] = s;
                 n += 1;
+            } else {
+                self.no_room();
             }
         });
         let all = &mut all[..n];
@@ -603,6 +657,7 @@ impl<'a> Game<'a> {
             len += 1;
         }
         let colored = len;
+        self.s.full |= cost.total as usize > needs.len();
         len = (cost.total as usize).min(needs.len());
         needs[colored..len].fill(63);
         let kept = self.kept(p, on);
@@ -815,7 +870,7 @@ impl<'a> Game<'a> {
     /// Puts others in place of the sources in `paid`, if those left can then
     /// cast more of what `p` has. Only among sources of one mana each that
     /// are given up as easily.
-    fn pay_better(&mut self, p: u8, cost: &Cost, on: Spent, not: u128) {
+    fn pay_better(&mut self, p: u8, cost: &Cost, on: Spent, not: Busy) {
         let simple = |x: &Paid| x.n == 1 && !x.more && !x.convokes();
         if self.paid.is_empty()
             || cost.mono != 0
@@ -927,8 +982,12 @@ impl<'a> Game<'a> {
                 *from &= *from - 1;
             }
         }
+        let not = Busy {
+            tapped: not.tapped | keep,
+            ..not
+        };
         let before = self.paid.clone();
-        if !self.payment(p, cost, on, not | keep) {
+        if !self.payment(p, cost, on, not) {
             self.paid = before;
         }
     }
@@ -958,7 +1017,7 @@ impl<'a> Game<'a> {
     }
 
     /// It paid with mana of as many colours as can be.
-    pub(crate) fn colorful(&self, p: u8, cost: &Cost, on: Spent, not: u128) -> Cost {
+    pub(crate) fn colorful(&self, p: u8, cost: &Cost, on: Spent, not: Busy) -> Cost {
         if cost.mono != 0 || cost.generic == 0 {
             return *cost;
         }
@@ -979,7 +1038,7 @@ impl<'a> Game<'a> {
 
     /// Whether these `sources` of `p` pay `cost`: looked for, where they may
     /// only seem to.
-    fn can(&self, sources: &Sources, p: u8, cost: &Cost, on: Spent, not: u128) -> bool {
+    fn can(&self, sources: &Sources, p: u8, cost: &Cost, on: Spent, not: Busy) -> bool {
         sources.pays(cost)
             && (!sources.unsure || {
                 let mut other = self.clone();
@@ -989,7 +1048,7 @@ impl<'a> Game<'a> {
     }
 
     /// Whether `p` can pay `cost` for `on`.
-    pub(crate) fn payable(&self, p: u8, cost: &Cost, on: Spent, not: u128) -> bool {
+    pub(crate) fn payable(&self, p: u8, cost: &Cost, on: Spent, not: Busy) -> bool {
         cost.total == 0
             || match self.listed(p, on, not) {
                 Some(all) => self.can(all, p, cost, on, not),
@@ -1085,7 +1144,7 @@ impl<'a> Game<'a> {
 
     /// Pays `cost`, which can be: the mana abilities are used (601.2g), and
     /// what they made is spent.
-    pub(crate) fn pay(&mut self, p: u8, cost: &Cost, on: Spent, not: u128) {
+    pub(crate) fn pay(&mut self, p: u8, cost: &Cost, on: Spent, not: Busy) {
         let pool = self.s.pool[p as usize];
         let kept = self.s.kept[p as usize].1;
         let by_hand = self.by_hand.take();
@@ -1269,13 +1328,13 @@ impl Sources {
             }
             total += self.fixed.iter().sum::<i32>();
         }
-        self.with_many(0, &of, total, c)
+        self.with_many(0, &of, total, self.filters, c)
     }
 
-    fn with_many(&self, k: usize, of: &[i16; 64], total: i32, c: &Cost) -> bool {
+    fn with_many(&self, k: usize, of: &[i16; 64], total: i32, filters: i32, c: &Cost) -> bool {
         if k == self.many_len {
-            // Each of the others turns one mana into one of any colour.
-            return (0..=self.filters).any(|n| {
+            // Each of these turns one mana into one of any colour.
+            return (0..=filters).any(|n| {
                 let mut of = *of;
                 for (set, x) in of.iter_mut().enumerate().skip(1) {
                     if set & 31 != 0 {
@@ -1291,6 +1350,10 @@ impl Sources {
         }
         let s = &self.many[k];
         s.ways[..s.len as usize].iter().any(|w| {
+            // It costs mana itself.
+            if w.n == 0 {
+                return self.with_many(k + 1, of, total, filters + 1, c);
+            }
             // Only a colour the cost has can matter.
             let mut colors = w.colors & (c.mask | c.hybrid.0);
             if colors == 0 {
@@ -1307,7 +1370,7 @@ impl Sources {
                     let mut c = *c;
                     c.total += w.costs;
                     c.generic += w.costs;
-                    self.with_many(k + 1, &of, total + w.n as i32, &c)
+                    self.with_many(k + 1, &of, total + w.n as i32, filters, &c)
                 }
             })
         })

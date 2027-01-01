@@ -1,7 +1,7 @@
 //! A game played on this engine and the main one at once: the choices are made
 //! here, each is made there too, and what may be chosen and the whole state are
 //! compared at every one.
-use crate::cards::{Cond, Counter, Extra, MINUS, Makes, Modes, One, does, kw, ty};
+use crate::cards::{Counter, MINUS, Makes, Modes, does, kw, ty};
 use crate::mana::Paid;
 use crate::play::{Choice, Game};
 use crate::state::{For, GONE, Item, Kind, NONE, PLAYER, Pending, State, Tgt, Way, Zone as At};
@@ -191,7 +191,11 @@ fn compare(g: &Game, s: &GameState) -> Result<Same, String> {
             name => {
                 // There it has the name its source had, which an effect may
                 // have changed.
-                let was = g.table.name_of(t.obj(x.source).was.looks.name);
+                let was = &t.obj(x.source).was;
+                let was = match was.generation {
+                    0 => "",
+                    _ => g.table.name_of(was.looks.name),
+                };
                 let now = g.table.name_of(g.looks(x.source).name);
                 // Or it's a copy of something else by now.
                 let then = &*g.table.cards[x.card as usize].name;
@@ -387,8 +391,10 @@ pub struct Both<'a> {
     pub choices: Vec<Choice>,
     /// Spells the main engine accepts but doesn't list.
     pub missed: u64,
-    /// Which objects are the same, as last compared.
+    /// Which objects are the same, as last compared, and the last timestamp
+    /// there was then.
     pub same: Same,
+    stamp: u16,
     /// How many actions were made on the main engine: until the next, all
     /// choices are parts of one.
     pub made: u32,
@@ -396,6 +402,9 @@ pub struct Both<'a> {
     /// there: it's made there in place of what their choices here come to.
     pub person: Option<PlayerId>,
     pub given: VecDeque<GameAction>,
+    /// Whether the main engine has said that an order mattered, as
+    /// `State::ordered` does.
+    ordered: bool,
 }
 
 /// What was said as a spell was cast or an ability activated.
@@ -432,6 +441,7 @@ impl<'a> Both<'a> {
     /// `g` stops where there's one option too, and both are the same game.
     pub fn new(g: Game<'a>, s: GameState) -> Both<'a> {
         Both {
+            stamp: g.s.stamp,
             g,
             s,
             log: vec![],
@@ -441,6 +451,7 @@ impl<'a> Both<'a> {
             made: 0,
             person: None,
             given: VecDeque::new(),
+            ordered: false,
         }
     }
 
@@ -488,9 +499,11 @@ impl<'a> Both<'a> {
                 self.s = before.clone();
             }
         }
-        self.s = self
+        let next = self
             .accepted(&a)
             .map_err(|e| format!("the main engine refuses: {e}: {a:?}"))?;
+        self.ordered |= !next.replacement_choices.is_empty();
+        self.s = next;
         self.made += 1;
         Ok(())
     }
@@ -594,7 +607,7 @@ impl<'a> Both<'a> {
         let p = PlayerId(self.g.s.player);
         let n = chosen.len();
         let theirs = queries::target_options(&self.s, p, &q.clone().chosen(chosen.clone()))?;
-        let ours: Vec<full::Target> = (self.g.options.iter())
+        let mut ours: Vec<full::Target> = (self.g.options.iter())
             .map(|c| match c {
                 Choice::Target(t) => self.name(*t, same),
                 _ => unreachable!(),
@@ -602,9 +615,10 @@ impl<'a> Both<'a> {
             .collect();
         // It has as many as there could be of a last one there are any
         // number of.
-        if let Some(t) = theirs.get(n)
-            && self.log.last().is_some()
-        {
+        if let Some(t) = theirs.get(n) {
+            if t.optional && !ours.contains(&full::Target::Unchosen) {
+                ours.push(full::Target::Unchosen);
+            }
             // It leaves it to the client that one instance of "target" can't
             // take one thing twice (`TargetOptions::word`).
             let mut legal = t.legal.clone();
@@ -623,26 +637,13 @@ impl<'a> Both<'a> {
                 legal.retain(|x| ours.contains(x));
             }
             // It lists those that the spell can't be paid for with, too.
-            let depends = |x: &Extra| {
-                matches!(
-                    x,
-                    Extra::LessIf(_, Cond::Matches(One::Target(_), _)) | Extra::LessMana(..)
-                )
-            };
-            let it = &self.g.s.casting;
-            let less = match it.kind {
-                Kind::Spell => (self.g.table.cards[it.card as usize].less.iter()).any(depends),
-                _ => (self.g.activated(it.source, it.number)).is_some_and(|a| a.0.less.is_some()),
-            };
-            if matches!(self.g.s.pending, Pending::Target(_)) && less {
+            if matches!(self.g.s.pending, Pending::Target(_))
+                && self.g.cheaper_by_target(&self.g.s.casting)
+            {
                 legal.retain(|x| ours.contains(x));
             }
             if !divided {
                 let text = |v: Vec<full::Target>| v.iter().map(|t| format!("{t:?}")).collect();
-                let mut ours = ours.clone();
-                if t.optional && !ours.contains(&full::Target::Unchosen) {
-                    ours.push(full::Target::Unchosen);
-                }
                 differ("targets", text(ours), text(legal))?;
             }
         } else if theirs.is_empty() {
@@ -833,13 +834,16 @@ impl<'a> Both<'a> {
 
     /// Where the `k`-th activated ability of `i` is among the main engine's.
     pub fn place(&self, g: &Game, i: u8, k: u8, same: &Same) -> usize {
-        let own = &g.table.cards[g.s.obj(i).card as usize];
+        let own = match g.lost(i) {
+            Some(_) => &[][..],
+            None => &g.table.cards[g.s.obj(i).card as usize].activated,
+        };
         let theirs = self.s.abilities_of(same.id[&i]);
         // What a card itself says keeps its place; what's given comes after.
         let printed = &self.s.object(same.id[&i]).unwrap().card.abilities;
-        match own.activated.get(k as usize) {
+        match own.get(k as usize) {
             Some(a) => a.index,
-            None => self.given(&theirs, printed, k as usize - own.activated.len(), false),
+            None => self.given(&theirs, printed, k as usize - own.len(), false),
         }
     }
 
@@ -915,7 +919,7 @@ impl<'a> Both<'a> {
             mana_sources,
             additional,
             alternative: match way {
-                Way::Flashback => Some(AlternativeCost::Flashback),
+                Way::Flashback | Way::GivenFlashback => Some(AlternativeCost::Flashback),
                 Way::Alternative => Some(match at(g, before).instruction() {
                     Some(crate::cards::Op::CastFor(_)) => AlternativeCost::Miracle,
                     _ => AlternativeCost::Printed,
@@ -925,7 +929,7 @@ impl<'a> Both<'a> {
             },
             phyrexian_life: said.life,
             pool: (g.s.pool[p.0 as usize] != [0; 6] || g.s.kept[p.0 as usize].1 != [0; 6])
-                .then(|| self.spent(g, p))
+                .then(|| self.spent(g, before, p, same))
                 .flatten(),
             ..Payment::default()
         }
@@ -933,11 +937,11 @@ impl<'a> Both<'a> {
 
     /// Which mana of the main engine's pool was spent here, once the mana
     /// abilities have been used: X is how much of it there is.
-    fn spent(&self, g: &Game, p: PlayerId) -> Option<Vec<usize>> {
+    fn spent(&self, g: &Game, before: &State, p: PlayerId, same: &Same) -> Option<Vec<usize>> {
         let units = &self.s.players[p.0 as usize].mana_pool.units;
-        // And whether it's only for some spells.
-        let mut pool: Vec<(ManaType, bool)> = (units.iter())
-            .map(|u| (u.kind, u.restriction.is_some()))
+        // And whether it's only for some spells, and lasts longer than a step.
+        let mut pool: Vec<(ManaType, bool, bool)> = (units.iter())
+            .map(|u| (u.kind, u.restriction.is_some(), u.persistent))
             .collect();
         for x in g.paid.iter().filter(|x| !x.convokes()) {
             let a = &g.table.cards[x.holder as usize].mana[x.ability as usize];
@@ -946,33 +950,42 @@ impl<'a> Both<'a> {
             }
             let only = a.only_for.is_some();
             match a.makes {
-                Makes::Fixed(of) => {
-                    for (k, n) in of.iter().enumerate() {
-                        pool.extend(std::iter::repeat_n((MANA[k], only), *n as usize));
+                // In the order it says.
+                Makes::Fixed(_) => {
+                    let index = self.mana_place(g, before, x, same);
+                    if let Some(Ability::Activated(a)) =
+                        self.s.abilities_of(same.id[&x.slot]).get(index)
+                        && let Some(ManaProduce::Fixed(each)) = a.effect.mana_produced()
+                    {
+                        pool.extend(each.iter().map(|kind| (*kind, only, false)));
                     }
                 }
                 _ => pool.extend(std::iter::repeat_n(
-                    (MANA[x.color as usize], only),
+                    (MANA[x.color as usize], only, false),
                     x.n as usize,
                 )),
             }
             if x.more {
                 for (k, n) in g.s.more[p.0 as usize].1.iter().enumerate() {
-                    pool.extend(std::iter::repeat_n((MANA[k], false), *n as usize));
+                    pool.extend(std::iter::repeat_n((MANA[k], false, false), *n as usize));
                 }
             }
         }
         let mut left = [g.s.pool[p.0 as usize], g.s.kept[p.0 as usize].1];
-        // The first of each colour stay.
+        // Of each colour what lasts stays, then the first.
+        let mut all: Vec<usize> = (0..pool.len()).collect();
+        all.sort_by_key(|i| !pool[*i].2);
         let mut spent = vec![];
-        for (i, (kind, kept)) in pool.iter().enumerate() {
-            let left = &mut left[*kept as usize][MANA.iter().position(|x| x == kind).unwrap()];
+        for i in all {
+            let (kind, kept, _) = pool[i];
+            let left = &mut left[kept as usize][MANA.iter().position(|x| *x == kind).unwrap()];
             if *left > 0 {
                 *left -= 1;
             } else {
                 spent.push(i);
             }
         }
+        spent.sort();
         Some(spent)
     }
 
@@ -994,11 +1007,8 @@ impl<'a> Both<'a> {
         match c {
             Choice::Cast(i, way) => {
                 let mut paid = self.payment(g, before, &said, way, same);
-                let (o, card) = (before.obj(i), before.card(g.table, i));
-                if let (Way::Flashback, true, Some(own)) = (way, o.flashback, card.flashback)
-                    && card.cost.total < own.total
-                {
-                    // The one it was given, after its own.
+                if way == Way::GivenFlashback {
+                    // After its own.
                     paid.alternative_instance = Some(1);
                 }
                 // Which type it counts as, where that's asked.
@@ -1143,6 +1153,35 @@ impl<'a> Both<'a> {
         Ok(())
     }
 
+    /// Rule 613.7m: those that have entered since lie in the order they do on
+    /// the main engine, if they're the same ones.
+    fn entered(&mut self) {
+        let t = &self.g.s;
+        let since = std::mem::replace(&mut self.stamp, t.stamp);
+        let new = |i: &u8| t.obj(*i).stamp > since;
+        let Some(first) = t.battlefield.iter().position(new) else {
+            return;
+        };
+        let mut left = t.battlefield[first..].to_vec();
+        let stamps: Vec<u16> = left.iter().map(|i| t.obj(*i).stamp).collect();
+        let mut there = vec![];
+        for id in self.s.battlefield.iter().skip(first) {
+            let name = &self.s.object(*id).unwrap().card.name;
+            let is = |i: &u8| t.card(self.g.table, *i).name == *name;
+            let Some(k) = left.iter().position(is) else {
+                return;
+            };
+            there.push(left.remove(k));
+        }
+        if !left.is_empty() || there == t.battlefield[first..] {
+            return;
+        }
+        for (k, (i, stamp)) in there.into_iter().zip(stamps).enumerate() {
+            self.g.s.battlefield[first + k] = i;
+            self.g.s.at(i).stamp = stamp;
+        }
+    }
+
     /// One choice on both; `false` when the game is over.
     pub fn step(&mut self, by: &mut dyn Chooser) -> Result<bool, String> {
         let mut same = self.same.clone();
@@ -1277,8 +1316,15 @@ impl<'a> Both<'a> {
             self.g.s.pending,
             Pending::EnterChoice(_) | Pending::Enchant(_)
         ) {
+            self.entered();
             *same = compare(&self.g, &self.s)?;
             self.same = same.clone();
+            if self.g.s.ordered != self.ordered && !self.g.over() {
+                return Err(match self.ordered {
+                    true => "an order matters on the main engine alone".into(),
+                    false => "an order matters here alone".into(),
+                });
+            }
             // Cards put there at once lie in any order (404.3), and what
             // returns them all goes by when they were put there.
             if !self.g.over() {

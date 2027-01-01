@@ -228,7 +228,13 @@ impl<'a> Game<'a> {
                 let item = self.s.triggers[0];
                 self.list_targets(&item, n, &mut out);
             }
-            Pending::Kick => self.list_kick(&mut out),
+            Pending::Kick => {
+                for (c, kicked) in [(Choice::No, false), (Choice::Yes, true)] {
+                    if self.can_go_on(&self.if_kicked(kicked), false) {
+                        out.push(c);
+                    }
+                }
+            }
             Pending::Damage(..)
             | Pending::Scry(..)
             | Pending::Surveil(..)
@@ -236,7 +242,18 @@ impl<'a> Game<'a> {
             | Pending::Begin(_)
             | Pending::Top(_)
             | Pending::Pile => out.extend([Choice::No, Choice::Yes]),
-            Pending::X(most) => out.extend((0..=most).map(|n| Choice::Number(n as u16))),
+            Pending::X(most) => {
+                let item = self.s.casting;
+                // With modes, those come next.
+                let aims = |t: &u16| self.table.texts[*t as usize].aims_by_x;
+                let modes = &self.table.cards[item.card as usize].modes;
+                let by_x = aims(&item.text) || item.kind == Kind::Spell && modes.iter().any(aims);
+                for x in 0..=most {
+                    if !by_x || self.can_go_on(&Item { x, ..item }, true) {
+                        out.push(Choice::Number(x as u16));
+                    }
+                }
+            }
             Pending::Mode => self.list_modes(&mut out),
             Pending::SacrificeOrPay => self.list_sacrifice_or_pay(&mut out),
             Pending::TriggerMode => {
@@ -284,6 +301,7 @@ impl<'a> Game<'a> {
                 self.list_free(p, &mut out);
             }
         }
+        self.note_full();
         self.options = out;
     }
 
@@ -305,11 +323,9 @@ impl<'a> Game<'a> {
     fn list_pick(&self, out: &mut Vec<Choice>) {
         let pick = &self.s.pick;
         let taken = |i: u8| pick.taken.iter().filter(|x| **x == i).count();
+        let crew = pick.taken.iter().fold(0u128, |s, i| s | 1 << i);
         let done = match pick.why {
-            For::CrewCost => {
-                let set = pick.taken.iter().fold(0u128, |s, i| s | 1 << i);
-                self.crew_power(set) >= self.crew_needs()
-            }
+            For::CrewCost => self.crew_power(crew).0 >= self.crew_needs(),
             _ => pick.taken.len() >= pick.min as usize,
         };
         if done {
@@ -331,7 +347,13 @@ impl<'a> Game<'a> {
             // Rule 701.23i: with different names.
             let again = matches!(pick.why, For::Op(Op::Search { apart: true, .. }))
                 && (pick.taken.iter()).any(|x| self.looks(*x).name == self.looks(i).name);
-            if taken(i) < most && !again {
+            // One with negative power leaves the others to make up for it.
+            let short = pick.why == For::CrewCost && {
+                let with = crew | 1 << i;
+                let others = self.crew_power(pick.from & !with).1;
+                self.crew_power(with).0 + others < self.crew_needs()
+            };
+            if taken(i) < most && !again && !short {
                 out.push(Choice::Take(i));
             }
         }
@@ -373,6 +395,10 @@ impl<'a> Game<'a> {
                         out.push(name);
                     }
                 }
+                // They have no card: any other name is as good.
+                if out.is_empty() {
+                    out.push(Choice::Number(self.s.card(self.table, i).name_id));
+                }
             }
             // Of the other's lands, those that have been seen.
             AsEnters::LandName => {
@@ -405,6 +431,11 @@ impl<'a> Game<'a> {
     // What a choice does.
 
     fn make(&mut self, c: Choice) {
+        self.choose_now(c);
+        self.note_full();
+    }
+
+    fn choose_now(&mut self, c: Choice) {
         let p = self.s.player;
         let yes = c == Choice::Yes;
         match (self.s.pending, c) {
@@ -424,7 +455,7 @@ impl<'a> Game<'a> {
             (Pending::CastFree, _) => self.answered(0),
             (Pending::Priority, Choice::Activate(i, k)) => self.begin_activate(i, k, p),
             (Pending::Kick, _) => {
-                self.s.casting.kicked = yes;
+                self.s.casting = self.if_kicked(yes);
                 self.proceed();
             }
             (Pending::X(_), Choice::Number(n)) => {
@@ -775,18 +806,15 @@ impl<'a> Game<'a> {
         let mut dying = All::default();
         let mut destroyed = All::default();
         let mut attached = All::default();
+        // Those with counters of two kinds that take each other away.
+        let mut both = All::default();
         for k in 0..self.s.battlefield.len() {
             let i = self.s.battlefield[k];
             let o = *self.s.obj(i);
             let looks = self.looks(i);
             self.s.at(i).deathtouched = false;
-            // Rule 704.5q.
             if o.own.0 == MINUS && o.own.1 > 0 && o.counters > 0 {
-                let n = o.counters.min(o.own.1 as i32);
-                let o = self.s.at(i);
-                o.counters -= n;
-                o.own.1 -= n as u16;
-                self.s.dirty = true;
+                both.push(i);
             }
             if looks.types & ty::CREATURE != 0 {
                 let (_, t) = self.size(i);
@@ -803,7 +831,12 @@ impl<'a> Game<'a> {
                 dying.push(i);
                 continue;
             }
-            if self.s.card(self.table, i).enchants.is_some() {
+            // Rule 506.4: what's no creature any more is in no combat.
+            if looks.types & ty::CREATURE == 0 && (o.attacking != NONE || o.blocking != NONE) {
+                self.s.leave_combat(i);
+            }
+            let enchants = self.s.card(self.table, i).enchants.is_some();
+            if enchants && looks.types & ty::ENCHANTMENT != 0 {
                 // Rules 704.5m, 303.4d.
                 if o.host == NONE
                     || looks.types & ty::CREATURE != 0
@@ -850,12 +883,17 @@ impl<'a> Game<'a> {
                 dying.push(i);
             }
         }
-        if dying.is_empty() {
-            return Some(self.s.dirty);
-        }
         self.send(&dying, Zone::Graveyard);
-        self.s.dirty = true;
-        Some(true)
+        // Rule 704.5q: at the same time, so what dies had all its counters.
+        for &i in both.iter().filter(|i| !dying.contains(i)) {
+            let o = self.s.at(i);
+            let n = o.counters.min(o.own.1 as i32);
+            o.counters -= n;
+            o.own.1 -= n as u16;
+            self.s.dirty = true;
+        }
+        self.s.dirty |= !dying.is_empty();
+        Some(self.s.dirty)
     }
 
     /// Rule 704.5j: asks which of several legendary permanents of one name a
@@ -877,7 +915,7 @@ impl<'a> Game<'a> {
                     seen[n] = (name, p, 1 << i);
                     n += 1;
                 }
-                None => {}
+                None => self.no_room(),
             }
         }
         for p in [self.s.active, 1 - self.s.active] {

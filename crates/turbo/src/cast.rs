@@ -2,9 +2,12 @@
 use crate::cards::*;
 use crate::events::Event;
 use crate::look::{Asks, Seen};
-use crate::mana::Spent;
+use crate::mana::{Busy, Spent};
 use crate::play::{Choice, Game};
 use crate::state::*;
+
+/// The largest {X} there is room for.
+pub(crate) const MOST_X: u8 = 60;
 
 /// The steps of casting: where `State::casting_stage` starts each.
 mod stage {
@@ -26,7 +29,8 @@ impl<'a> Game<'a> {
     // Targets.
 
     pub(crate) fn text(&self, item: &Item) -> &'a Text {
-        &self.table.texts[item.text as usize]
+        let texts = &self.table.texts;
+        texts.get(item.text as usize).unwrap_or(&self.table.blank)
     }
 
     /// Rule 601.2c: what `item` asks for as targets, as it was kicked or not.
@@ -53,6 +57,17 @@ impl<'a> Game<'a> {
             .nth(n)
             .filter(|x| !x.up_to_x || most > 0)
             .or((last.any_number && n - (count - 1) < most && n < TARGETS).then_some(last))
+    }
+
+    /// Whether it has just one target, chosen once (115.7a). What's divided
+    /// has it chosen again for each part, and it's one target all the same.
+    pub(crate) fn single_target(&self, item: &Item) -> bool {
+        let chosen = (item.chosen().iter().zip(0..)).filter(|(t, _)| **t != Tgt::None);
+        let divided = |n| self.spec(item, n).is_some_and(|s| s.divided > 0);
+        let mut chosen = chosen.map(|(t, n)| (t, divided(n)));
+        chosen
+            .next()
+            .is_some_and(|(first, _)| chosen.all(|(t, divided)| divided && t == first))
     }
 
     /// Rule 115: whether `t` may be the target `spec` of `item`.
@@ -84,13 +99,14 @@ impl<'a> Game<'a> {
                 still(t).is_some_and(|i| self.matches(f, i, &asks))
             }
             (Target::OneTarget, Tgt::Ability(id)) => {
-                self.s.stack.iter().any(|x| x.id == id && x.single_target())
+                let on = |x: &Item| x.id == id && self.single_target(x);
+                self.s.stack.iter().any(on)
             }
             (Target::OneTarget, _) => still(t).is_some_and(|i| {
                 let on = |x: &&Item| x.kind == Kind::Spell && x.source == i;
                 self.still_there()
                     .find(on)
-                    .is_some_and(|x| x.single_target())
+                    .is_some_and(|x| self.single_target(x))
             }),
             _ => false,
         }) && match t {
@@ -210,10 +226,14 @@ impl<'a> Game<'a> {
 
     /// Rule 115.3: whether `t` was taken by the same instance of "target".
     fn taken(&self, item: &Item, n: u8, spec: &Spec, t: Tgt) -> bool {
-        spec.divided == 0
-            && (spec.same_word || spec.any_number)
-            && item.targets[..n as usize].contains(&t)
-            || spec.per_type && !self.of_different_types(&item.targets[..n as usize], t)
+        let same = || {
+            let specs = &self.text(item).targets;
+            let last = specs.len().saturating_sub(1).min(n as usize);
+            let from = (0..=last).rev().find(|k| !specs[*k].same_word);
+            &item.targets[from.unwrap_or(0)..n as usize]
+        };
+        spec.divided == 0 && (spec.same_word || spec.any_number) && same().contains(&t)
+            || spec.per_type && !self.of_different_types(same(), t)
     }
 
     /// Whether each of them can be there for a card type of its own.
@@ -254,7 +274,9 @@ impl<'a> Game<'a> {
         }
         // Only what's compared with this one makes a difference to it.
         let mut later = self.specs(item).skip(n as usize + 1);
-        let alone = !later.any(|x| x.same_word || x.other_controller || x.same_zone || x.attached);
+        let alone = !later.any(|x| {
+            x.same_word || x.other_controller || x.same_zone || x.attached || self.by_first(x)
+        });
         let mut any = false;
         self.each_legal(spec, item, |t| {
             any = !self.taken(item, n, spec, t)
@@ -268,13 +290,68 @@ impl<'a> Game<'a> {
         any && (!alone || self.rest_can(item, n + 1))
     }
 
+    /// Whether what it can be depends on what the first target is.
+    fn by_first(&self, spec: &Spec) -> bool {
+        let Target::Object(f) = spec.what else {
+            return false;
+        };
+        let f = &self.table.filters[f as usize];
+        (f.is | f.isnt) & (is::TARGET | is::NAMED_AS_TARGET) != 0
+    }
+
     /// Rule 601.2c: there is something to choose for each required target.
     pub(crate) fn can_target(&self, item: &Item) -> bool {
         self.text(item).targets.is_empty() || self.rest_can(item, 0)
     }
 
+    /// Whether it can be `paid` for and has targets, with some {X} if that's
+    /// part of what they can be.
+    fn can_be(&self, item: &Item, paid: impl Fn(&Item) -> bool) -> bool {
+        if !self.text(item).aims_by_x {
+            return self.can_target(item) && paid(item);
+        }
+        // Rule 107.3b.
+        let most = if item.way == Way::Free { 1 } else { MOST_X };
+        (0..most)
+            .map(|x| Item { x, ..*item })
+            .take_while(|x| paid(x))
+            .any(|x| self.can_target(&x))
+    }
+
+    /// The spell being cast, kicked or not.
+    pub(crate) fn if_kicked(&self, kicked: bool) -> Item {
+        let item = self.s.casting;
+        Item { kicked, ..item }
+    }
+
+    /// Whether the spell being cast can go on so, in some mode; or whether it
+    /// has targets then, at least.
+    pub(crate) fn can_go_on(&self, item: &Item, unpaid: bool) -> bool {
+        let card = &self.table.cards[item.card as usize];
+        let texts: &[u16] = if item.kind == Kind::Spell && card.modal {
+            &card.modes
+        } else {
+            &[item.text]
+        };
+        texts.iter().any(|t| {
+            let item = Item { text: *t, ..*item };
+            match unpaid {
+                true => self.can_target(&item),
+                false => self.can_be(&item, |x| self.affordable_somehow(x)),
+            }
+        })
+    }
+
     /// Whether the spell or ability asks for target `n`.
     pub(crate) fn wants(&self, item: &Item, n: u8) -> bool {
+        // Of any number of them there may be more.
+        let last = self.text(item).targets.last();
+        if n as usize == TARGETS
+            && last.is_some_and(|x| x.any_number && x.divided == 0)
+            && item.targets[TARGETS - 1] != Tgt::None
+        {
+            self.no_room();
+        }
         self.spec(item, n).is_some()
             // "Any number": the last one was the last.
             && !(n as usize >= self.specs(item).count()
@@ -288,9 +365,11 @@ impl<'a> Game<'a> {
         let count = self.specs(item).count();
         let first = n as usize + 1 == count;
         // All of what is divided has to be.
-        if spec.optional && (spec.divided == 0 || first)
-            || spec.any_number && spec.divided == 0 && n as usize >= count
-        {
+        let may_stop = match spec.divided {
+            0 => spec.optional || spec.any_number && n as usize >= count,
+            _ => spec.optional && first,
+        };
+        if may_stop && self.affordable_somehow(&item.aimed_at(n, Tgt::None)) {
             out.push(Choice::Target(Tgt::None));
         }
         let last = if spec.divided > 0 && !first {
@@ -303,9 +382,8 @@ impl<'a> Game<'a> {
             // In their order: any other gives the same division.
             from_here |= t == last;
             if from_here && !self.taken(item, n, spec, t) {
-                let mut next = *item;
-                next.targets[n as usize] = t;
-                if (first || self.rest_can(&next, n + 1)) && self.affordable(&next) {
+                let next = item.aimed_at(n, t);
+                if (first || self.rest_can(&next, n + 1)) && self.affordable_somehow(&next) {
                     out.push(Choice::Target(t));
                 }
             }
@@ -326,11 +404,8 @@ impl<'a> Game<'a> {
         }
         let card = &self.table.cards[item.card as usize];
         let mut c = match item.way {
-            Way::Cost | Way::Graveyard => card.cost,
-            Way::Flashback => match card.flashback {
-                Some(c) if !self.s.obj(i).flashback || c.total <= card.cost.total => c,
-                _ => card.cost,
-            },
+            Way::Cost | Way::Graveyard | Way::GivenFlashback => card.cost,
+            Way::Flashback => card.flashback.unwrap_or(card.cost),
             Way::Alternative => match self.instruction() {
                 Some(Op::CastFor(price)) => self.table.prices[*price as usize].mana,
                 _ => card.alternative.unwrap().0,
@@ -379,14 +454,16 @@ impl<'a> Game<'a> {
             for (src, m) in self.mods() {
                 if self.s.obj(src).controller == item.controller {
                     match m {
-                        Mod::CostsLess(f, n) if self.fits(*f, i, &self.says(src)) => {
+                        Mod::CostsLess(f, n)
+                            if self.fits_as(*f, i, &self.says(src), Some(item)) =>
+                        {
                             less += *n as i32
                         }
                         Mod::CostsLessBy(f, n) if self.fits(*f, i, &self.says(src)) => {
                             less += self.num(*n, &self.says(src)).max(0)
                         }
                         Mod::AnyMana(f, c)
-                            if self.fits(*f, i, &self.says(src))
+                            if self.fits_as(*f, i, &self.says(src), Some(item))
                                 && c.is_none_or(|c| self.holds(c, &self.says(src))) =>
                         {
                             any = true
@@ -395,7 +472,7 @@ impl<'a> Game<'a> {
                     }
                 }
                 if let Mod::CostsMore(f, n) = m
-                    && self.fits(*f, i, &self.says(src))
+                    && self.fits_as(*f, i, &self.says(src), Some(item))
                 {
                     more += *n;
                 }
@@ -418,24 +495,26 @@ impl<'a> Game<'a> {
         }
     }
 
-    /// What may not be tapped or sacrificed for mana, as it pays otherwise.
-    fn busy(&self, item: &Item) -> u128 {
-        let own = item.kind == Kind::Activated && {
-            let price = &self.activated(item.source, item.number).unwrap().0.price;
-            price.tap
+    /// What can't make all its mana for it, as it pays otherwise.
+    fn busy(&self, item: &Item, price: Option<&Price>) -> Busy {
+        let Some(price) = price else {
+            return Busy {
+                tapped: 0,
+                gone: self.s.paying,
+            };
         };
-        let mut paying = self.s.paying;
-        if paying != 0
-            && (self.s.casualty != NONE || self.price(item).is_some_and(|x| x.sacrifice.is_some()))
-        {
-            // What is sacrificed may be tapped for mana first (601.2g-h).
-            for i in 0..OBJECTS as u8 {
-                if paying >> i & 1 != 0 && !self.is_mana_once(i) {
-                    paying &= !(1 << i);
-                }
-            }
+        let mut busy = Busy::default();
+        if item.kind == Kind::Activated {
+            let its = 1 << (item.source & 127);
+            busy.tapped = if price.tap { its } else { 0 };
+            busy.gone = if price.is_paid_by_this() { its } else { 0 };
         }
-        paying | (own as u128) << (item.source & 127)
+        if price.tap_others.is_some() || price.crew > 0 {
+            busy.tapped |= self.s.paying;
+        } else {
+            busy.gone |= self.s.paying;
+        }
+        busy
     }
 
     /// Whether what `item` costs so far can be paid.
@@ -443,46 +522,54 @@ impl<'a> Game<'a> {
         // Triggered abilities cost nothing.
         item.kind == Kind::Triggered || {
             let cost = self.cost(item);
-            cost.total == 0
-                || self.known.owing(self.life_due(item), || {
-                    self.payable(item.controller, &cost, self.spent(item), self.busy(item))
+            cost.total == 0 || {
+                let price = self.price(item);
+                let busy = self.busy(item, price);
+                self.known.owing(life_due(item, price), || {
+                    self.payable(item.controller, &cost, self.spent(item), busy)
                 })
+            }
         }
     }
 
-    /// The life `item` costs besides its mana.
-    fn life_due(&self, item: &Item) -> i32 {
-        self.price(item).map_or(0, |x| {
-            x.life as i32 + if x.life_x { item.x as i32 } else { 0 }
-        })
-    }
-
-    /// Whether it can be paid for with some targets, if not with any.
+    /// Whether it can be paid for with the targets chosen so far and some of
+    /// those still to choose.
     fn affordable_somehow(&self, item: &Item) -> bool {
         if self.affordable(item) {
             return true;
         }
-        let card = &self.table.cards[item.card as usize];
-        let on_target = |x: &Extra| {
+        // One of them is enough for all that makes something cheaper.
+        let to_choose = item.chosen..self.specs(item).count() as u8;
+        self.cheaper_by_target(item)
+            && to_choose.into_iter().any(|n| {
+                let Some(spec) = self.spec(item, n) else {
+                    return false;
+                };
+                let mut any = false;
+                self.each_legal(spec, item, |t| {
+                    any = self.affordable(&item.aimed_at(n, t));
+                    !any
+                });
+                any
+            })
+    }
+
+    /// Whether what it costs can depend on what it targets.
+    pub(crate) fn cheaper_by_target(&self, item: &Item) -> bool {
+        let depends = |x: &Extra| {
             matches!(
                 x,
-                Extra::LessIf(_, Cond::Matches(One::Target(0), _)) | Extra::LessMana(..)
+                Extra::LessIf(_, Cond::Matches(One::Target(_), _)) | Extra::LessMana(..)
             )
         };
-        let less = match item.kind {
-            Kind::Spell => card.less.iter().any(on_target),
+        let aimed = |m: &Mod| matches!(m, Mod::CostsLess(f, _) if self.table.aims(*f));
+        match item.kind {
+            Kind::Spell => {
+                (self.table.cards[item.card as usize].less.iter()).any(depends)
+                    || self.mods().any(|(_, m)| aimed(m))
+            }
             _ => (self.activated(item.source, item.number)).is_some_and(|a| a.0.less.is_some()),
-        };
-        less && self.specs(item).next().is_some_and(|first| {
-            let mut any = false;
-            self.each_legal(first, item, |t| {
-                let mut item = *item;
-                item.targets[0] = t;
-                any = self.affordable(&item);
-                !any
-            });
-            any
-        })
+        }
     }
 
     /// Those of `price` that take choosing, beside mana: whether there's
@@ -492,7 +579,7 @@ impl<'a> Game<'a> {
         let i = item.source;
         price
             .sacrifice
-            .is_none_or(|f| self.to_sacrifice(item, f) != 0)
+            .is_none_or(|f| self.to_sacrifice(item, f).count_ones() >= price.sacrifices as u32)
             && (price.exile).is_none_or(|f| {
                 self.to_exile(item, f, price.returns).count_ones() >= price.exiles as u32
             })
@@ -503,10 +590,7 @@ impl<'a> Game<'a> {
             && price
                 .tap_others
                 .is_none_or(|(f, n)| self.to_tap(item, f).count_ones() >= n as u32)
-            && (price.crew == 0 || {
-                let all = self.crew(item);
-                self.crew_power(all) >= price.crew as i32
-            })
+            && (price.crew == 0 || self.crew_power(self.crew(item)).1 >= price.crew as i32)
             && price.remove_from.is_none_or(|(f, n)| {
                 let mut all = 0;
                 self.each(f, &self.asks(item), |x| all += self.how_many_counters(x));
@@ -564,26 +648,33 @@ impl<'a> Game<'a> {
     fn spare(&self, item: &Item, x: u8) -> bool {
         !self.is_mana_once(x) || {
             let cost = self.cost(item);
-            let busy = self.busy(item) | 1 << x;
-            cost.total == 0 || self.payable(item.controller, &cost, self.spent(item), busy)
+            let mut busy = self.busy(item, self.price(item));
+            busy.gone |= 1 << x;
+            self.payable(item.controller, &cost, self.spent(item), busy)
         }
     }
 
-    /// Whether it's sacrificed for mana.
+    /// Whether it can be sacrificed for mana.
     fn is_mana_once(&self, i: u8) -> bool {
-        let mana = &self.s.card(self.table, i).mana;
-        mana.iter().any(|a| a.price.sacrifice_this)
+        let mut once = false;
+        self.holders(i, does::MANA, |card, _| {
+            let mana = &self.table.cards[card as usize].mana;
+            once |= mana.iter().any(|a| a.price.sacrifice_this);
+        });
+        once
     }
 
     fn to_tap(&self, item: &Item, f: F) -> u128 {
         let asks = self.asks(item);
+        let itself = self.price(item).is_none_or(|x| !x.tap);
         let mut set = 0;
         self.each(f, &asks, |x| {
             let o = self.s.obj(x);
-            if o.controller == item.controller && !o.tapped && x != item.source {
+            if o.controller == item.controller && !o.tapped && (itself || x != item.source) {
                 let cost = self.cost(item);
-                let busy = self.busy(item) | 1 << x;
-                if cost.total == 0 || self.payable(item.controller, &cost, self.spent(item), busy) {
+                let mut busy = self.busy(item, self.price(item));
+                busy.tapped |= 1 << x;
+                if self.payable(item.controller, &cost, self.spent(item), busy) {
                     set |= 1 << x;
                 }
             }
@@ -607,14 +698,17 @@ impl<'a> Game<'a> {
         set
     }
 
-    pub(crate) fn crew_power(&self, set: u128) -> i32 {
-        let mut n = 0;
+    /// The total power of these creatures (107.1b), and that of those which
+    /// add to it.
+    pub(crate) fn crew_power(&self, set: u128) -> (i32, i32) {
+        let (mut all, mut most) = (0, 0);
         let mut left = set;
         while left != 0 {
-            n += self.size(left.trailing_zeros() as u8).0.max(0);
+            let n = self.size(left.trailing_zeros() as u8).0;
+            (all, most) = (all + n, most + n.max(0));
             left &= left - 1;
         }
-        n
+        (all, most)
     }
 
     /// The `k`-th activated ability of `i`: which, and where from.
@@ -665,6 +759,18 @@ impl<'a> Game<'a> {
                 return false;
             }
         }
+        // Rule 205.4e.
+        if card.supers & sup::LEGENDARY != 0 && card.is(ty::INSTANT | ty::SORCERY) {
+            let legend = |x: &u8| {
+                let k = self.looks(*x);
+                self.s.obj(*x).controller == p
+                    && k.supers & sup::LEGENDARY != 0
+                    && k.types & (ty::CREATURE | ty::PLANESWALKER) != 0
+            };
+            if !self.s.battlefield.iter().any(legend) {
+                return false;
+            }
+        }
         let extra = match way {
             Way::Flashback => card.flashback_price.as_ref().or(card.additional.as_ref()),
             Way::Alternative if card.alternative_price.is_some() => {
@@ -694,18 +800,17 @@ impl<'a> Game<'a> {
         if card.modes.is_empty() {
             return paid(&item);
         }
-        let some_mode = |mut item: Item| {
+        let some_mode = |kicked: bool| {
             card.modes.iter().any(|text| {
-                item.text = *text;
-                self.can_target(&item) && paid(&item) && self.mode_can_be_paid(&item)
+                let item = Item {
+                    text: *text,
+                    kicked,
+                    ..item
+                };
+                self.can_be(&item, paid) && self.mode_can_be_paid(&item)
             })
         };
-        some_mode(item)
-            || self.kicked_instead(item.card)
-                && some_mode(Item {
-                    kicked: true,
-                    ..item
-                })
+        some_mode(false) || self.kicked_instead(item.card) && some_mode(true)
     }
 
     /// Whether the card has targets only if it isn't kicked: kicked, it may
@@ -717,23 +822,6 @@ impl<'a> Game<'a> {
                 let specs = &self.table.texts[*text as usize].targets;
                 specs.iter().any(|x| x.kicked == Some(false))
             })
-    }
-
-    /// Rule 601.2b: whether to kick what's being cast.
-    pub(crate) fn list_kick(&self, out: &mut Vec<Choice>) {
-        let item = self.s.casting;
-        let modes = &self.table.cards[item.card as usize].modes;
-        let either = !self.kicked_instead(item.card);
-        for (kicked, choice) in [(false, Choice::No), (true, Choice::Yes)] {
-            let mut some_mode = modes.iter().map(|text| Item {
-                kicked,
-                text: *text,
-                ..item
-            });
-            if either || some_mode.any(|x| self.can_target(&x)) {
-                out.push(choice);
-            }
-        }
     }
 
     /// Itself, to ask what would be if its state were a little different.
@@ -785,8 +873,15 @@ impl<'a> Game<'a> {
             add(Way::Free);
         }
         if o.zone == Zone::Graveyard && o.owner == p {
-            if card.flashback.is_some() || o.flashback {
+            if card.flashback.is_some() {
                 add(Way::Flashback);
+            }
+            if o.flashback {
+                // Rule 118.9a: for either, if it has its own too.
+                add(match card.flashback {
+                    Some(_) => Way::GivenFlashback,
+                    None => Way::Flashback,
+                });
             }
             if card.from_graveyard_for.is_some() {
                 add(Way::Graveyard);
@@ -986,8 +1081,7 @@ impl<'a> Game<'a> {
         let item = self.activation(i, p, n, a, card, granter);
         a.condition.is_none_or(|c| self.holds(c, &self.asks(&item)))
             && (a.mana || !self.silenced(false) && !self.stopped(i))
-            && self.can_target(&item)
-            && self.affordable_somehow(&item)
+            && self.can_be(&item, |x| self.affordable_somehow(x))
             && self.other_costs(&item, price)
     }
 
@@ -1065,7 +1159,7 @@ impl<'a> Game<'a> {
             generation: o.generation,
             controller: p,
             way,
-            flashback: way == Way::Flashback,
+            flashback: matches!(way, Way::Flashback | Way::GivenFlashback),
             ..NO_ITEM
         };
         if (zone != Zone::Hand || way == Way::Free)
@@ -1154,15 +1248,12 @@ impl<'a> Game<'a> {
             };
             match now {
                 stage::KICK => {
-                    if item.kind == Kind::Spell && card.kicker.is_some() {
-                        let kicked = Item {
-                            kicked: true,
-                            ..item
-                        };
-                        if self.affordable_somehow(&kicked) {
-                            self.s.pending = Pending::Kick;
-                            return;
-                        }
+                    if item.kind == Kind::Spell
+                        && card.kicker.is_some()
+                        && self.can_go_on(&self.if_kicked(true), false)
+                    {
+                        self.s.pending = Pending::Kick;
+                        return;
                     }
                 }
                 stage::X => {
@@ -1178,16 +1269,18 @@ impl<'a> Game<'a> {
                         return;
                     }
                     if self.price(&item).is_some_and(|x| x.minus_x) {
-                        let most = self.s.obj(item.source).loyalty.min(60) as u8;
-                        self.s.pending = Pending::X(most);
+                        let loyalty = self.s.obj(item.source).loyalty;
+                        self.s.full |= loyalty > MOST_X as u16;
+                        self.s.pending = Pending::X(loyalty.min(MOST_X as u16) as u8);
                         return;
                     }
                     if self.cost(&item).x > 0 {
                         let mut most = item;
-                        while most.x < 60 && {
+                        while most.x < MOST_X && {
                             most.x += 1;
-                            self.affordable(&most)
+                            self.affordable_somehow(&most)
                         } {}
+                        self.s.full |= most.x == MOST_X;
                         self.s.pending = Pending::X(most.x - 1);
                         return;
                     }
@@ -1221,9 +1314,11 @@ impl<'a> Game<'a> {
                     }
                 }
                 stage::SACRIFICE => {
-                    if let Some(f) = self.price(&item).and_then(|x| x.sacrifice) {
+                    if let Some(price) = self.price(&item)
+                        && let Some(f) = price.sacrifice
+                    {
                         let from = self.to_sacrifice(&item, f);
-                        return ask(self, from, 1, For::SacrificeCost);
+                        return ask(self, from, price.sacrifices, For::SacrificeCost);
                     }
                 }
                 stage::EXILE => {
@@ -1346,9 +1441,9 @@ impl<'a> Game<'a> {
         let (i, p) = (item.source, item.controller);
         let cost = self.cost(&item);
         let price = self.price(&item).copied();
-        let (on, busy) = (self.spent(&item), self.busy(&item));
+        let (on, busy) = (self.spent(&item), self.busy(&item, price.as_ref()));
         self.s.had_len = 0;
-        *self.known.due() = self.life_due(&item);
+        *self.known.due() = life_due(&item, price.as_ref());
         if item.kind == Kind::Spell {
             self.s.paid[i as usize] = Paid::default();
         }
@@ -1424,14 +1519,19 @@ impl<'a> Game<'a> {
                 ..paid
             };
             by = self.s.target(i);
-            // Triggers of the mana spent on it are about it as a spell.
-            for t in &mut self.s.triggers.at[..self.s.triggers.len as usize] {
-                if t.triggering == Tgt::Object(i, item.generation.wrapping_sub(1)) {
-                    t.triggering = by;
-                }
+            // Triggers of the mana spent on it are about it as a spell, and
+            // come after those of its other costs (601.2h-i).
+            let was = Tgt::Object(i, item.generation.wrapping_sub(1));
+            let all = &mut self.s.triggers.at[..self.s.triggers.len as usize];
+            if all.iter().any(|t| t.triggering == was) {
+                all.sort_by_key(|t| t.triggering == was);
+            }
+            for t in all.iter_mut().filter(|t| t.triggering == was) {
+                t.triggering = by;
             }
         } else {
             let a = self.activated_of(&item);
+            self.s.full |= (a.once_per_turn || a.once_ever) && item.number > 7;
             let o = self.s.at(i);
             if o.generation == item.generation {
                 o.used |= (a.once_per_turn as u8) << (item.number & 7);
@@ -1613,7 +1713,7 @@ impl<'a> Game<'a> {
 
     /// Whether `p` can pay `price`.
     pub(crate) fn can_pay(&self, p: u8, price: &Price) -> bool {
-        self.payable(p, &price.mana.with_x(0), Spent::Other, 0)
+        self.payable(p, &price.mana.with_x(0), Spent::Other, Busy::default())
             && self.s.life[p as usize] >= price.life as i32
             && self.s.hand[p as usize].len() >= price.discard as usize
             && price
@@ -1630,4 +1730,11 @@ impl<'a> Game<'a> {
         });
         set
     }
+}
+
+/// The life `item`, whose price this is, costs besides its mana.
+fn life_due(item: &Item, price: Option<&Price>) -> i32 {
+    price.map_or(0, |x| {
+        x.life as i32 + if x.life_x { item.x as i32 } else { 0 }
+    })
 }
