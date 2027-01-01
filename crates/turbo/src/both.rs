@@ -511,9 +511,6 @@ impl<'a> Both<'a> {
     /// `a`, with its mana abilities in some order that works: which mana pays
     /// for one that costs mana depends on it there.
     fn accepted(&self, a: &GameAction) -> Result<GameState, InvalidAction> {
-        if std::env::var("DBG").is_ok() {
-            eprintln!("ACT {a:?} {:?}", self.s.pending);
-        }
         let flags = ApplyFlags::default();
         let mut end = full::apply(&self.s, a.clone(), &flags);
         let (mut a, mut r) = (a.clone(), Random(1));
