@@ -225,6 +225,19 @@ impl<'a> Game<'a> {
             }
             Op::Skip(n) => return Skip(n),
             Op::May(n) => {
+                // Rule 608.2d: nor may they take counters that aren't there.
+                let then = self.s.resolving.and_then(|(x, at)| {
+                    let ops = &self.text(&x).ops;
+                    ops.get(at as usize + 1)
+                });
+                if let Some(&Op::Uncounter(kind, k)) = then
+                    && !matches!(
+                        self.seen(item, self.who_is(One::This, &asks)),
+                        Seen::Now(i) if self.counters(i, kind) >= k as i32
+                    )
+                {
+                    return Skip(n);
+                }
                 if self.s.stage == 0 {
                     return self.ask(self.doer(item), Pending::May);
                 }

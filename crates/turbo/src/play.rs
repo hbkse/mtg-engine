@@ -2,7 +2,7 @@
 //! and priority, the stack and the turn.
 use crate::cards::*;
 use crate::events::Event;
-use crate::mana::{Had, Paid};
+use crate::mana::{Had, Known, Paid};
 use crate::state::*;
 
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
@@ -52,6 +52,7 @@ pub struct Game<'a> {
     /// The permanents it's dealt to, if anything triggers on that, and how
     /// much.
     pub(crate) received: Vec<(u8, i32)>,
+    pub(crate) known: Known,
     /// The mana of the player whose options are being listed.
     pub(crate) had: Option<Box<Had>>,
 }
@@ -80,6 +81,7 @@ impl Clone for Game<'_> {
             lost: self.lost,
             linked: self.linked.clone(),
             received: self.received.clone(),
+            known: self.known.clone(),
             had: None,
         }
     }
@@ -118,6 +120,7 @@ impl<'a> Game<'a> {
             lost: [0; 2],
             linked: Vec::new(),
             received: Vec::new(),
+            known: Known::default(),
             had: None,
         };
         g.ask_begin(None);
@@ -225,8 +228,8 @@ impl<'a> Game<'a> {
                 let item = self.s.triggers[0];
                 self.list_targets(&item, n, &mut out);
             }
-            Pending::Kick
-            | Pending::Damage(..)
+            Pending::Kick => self.list_kick(&mut out),
+            Pending::Damage(..)
             | Pending::Scry(..)
             | Pending::Surveil(..)
             | Pending::May
@@ -811,9 +814,10 @@ impl<'a> Game<'a> {
             } else if o.host != NONE
                 && (!self.is_creature(o.host)
                     || looks.types & ty::CREATURE != 0
+                    || looks.subtypes & self.table.equipment == 0
                     || self.rules(o.host) & rule::PROTECTED != 0)
             {
-                // Rule 704.5n.
+                // Rules 704.5n, 704.5p.
                 self.s.at(i).host = NONE;
                 self.s.dirty = true;
             }
@@ -944,9 +948,13 @@ impl<'a> Game<'a> {
     fn end_combat(&mut self) {
         for k in 0..self.s.battlefield.len() {
             let o = self.s.at(self.s.battlefield[k]);
+            // One that has flying, say, only while it attacks may have been
+            // more for it.
+            let was = o.attacking != NONE || o.blocking != NONE;
             o.attacking = NONE;
             o.blocked = false;
             o.blocking = NONE;
+            self.s.dirty |= was;
         }
     }
 

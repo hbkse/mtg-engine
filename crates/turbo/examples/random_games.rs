@@ -6,6 +6,8 @@
 //! one card, which is each card of the set in turn.
 //! `random_games speed <export dir> <set> <seconds> <seed>` times them on this
 //! engine alone.
+//! With `MISSED=<folder>`, `compare` keeps there the main engine's state as a
+//! game goes another way, and each play it accepts but doesn't list.
 //! With `ONLY=<file>`, decks have only the cards it names, one a line.
 //! With `STARS=<file>`, the four are only of the cards it names, start on top
 //! of the library, and are mostly played when they can be, as lands are. They
@@ -355,6 +357,10 @@ fn lockstep(pool: &Pool, seconds: f64, seed: u64, first: u64) {
         match end {
             None => alike += 1,
             Some(e) => {
+                if let Ok(to) = std::env::var("MISSED") {
+                    let kept = serde_json::to_string(&both.s).unwrap();
+                    std::fs::write(format!("{to}/game-{n}.json"), kept).unwrap();
+                }
                 let there = [0, 1].map(|p| {
                     let of = both.s.permanents_controlled_by(PlayerId(p));
                     let of: Vec<String> = of.into_iter().map(|i| both.called(i)).collect();

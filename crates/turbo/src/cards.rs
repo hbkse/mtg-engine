@@ -260,8 +260,8 @@ pub struct Spec {
     pub same_zone: bool,
     /// Attached to the first target.
     pub attached: bool,
-    /// Asked for only if the spell was kicked.
-    pub kicked: bool,
+    /// Asked for only if the spell was kicked, or only if it wasn't.
+    pub kicked: Option<bool>,
     pub any_number: bool,
     /// {X} of them at most.
     pub up_to_x: bool,
@@ -1313,7 +1313,9 @@ impl Card {
     /// Whether its owner may do something with it in their hand outside a main
     /// phase.
     pub fn quick_in_hand(&self) -> bool {
-        self.instant_speed() || self.activated.iter().any(|a| a.from_hand)
+        self.instant_speed()
+            || self.flash_for.is_some()
+            || self.activated.iter().any(|a| a.from_hand)
     }
     /// Whether the size it has or gives depends on something else in the
     /// game.
@@ -1348,6 +1350,8 @@ pub struct Table {
     pub subtypes_of: [u128; 8],
     /// Those a basic land type is (205.3i).
     pub(crate) basic_types: u128,
+    /// Equipment.
+    pub(crate) equipment: u128,
     /// How many of `changes` make something lose its abilities.
     pub(crate) losers: usize,
     pub(crate) by_id: HashMap<String, u16>,
@@ -1391,6 +1395,7 @@ impl Default for Table {
             subtype_names: vec![],
             subtypes_of: [0; 8],
             basic_types: 0,
+            equipment: 0,
             losers: 0,
             by_id: HashMap::new(),
             names: HashMap::new(),

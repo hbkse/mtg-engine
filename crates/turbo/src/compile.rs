@@ -2,8 +2,8 @@
 //! this engine can't do exactly.
 use crate::cards::*;
 use crate::state::{Step, TARGETS};
-use mtg_engine_core::CardDefinition;
 use mtg_engine_core::subtypes;
+use mtg_engine_core::{CardDefinition, Keyword};
 use serde_json::Value;
 
 type Res<T> = Result<T, String>;
@@ -324,6 +324,9 @@ impl Table {
                     if mana_of(t).is_some() {
                         self.basic_types |= 1 << i;
                     }
+                    if t == "Equipment" {
+                        self.equipment = 1 << i;
+                    }
                     for (bit, k) in [
                         T::Creature,
                         T::Land,
@@ -360,6 +363,12 @@ impl Table {
             ("Loyalty", _) => Counter::Loyalty,
             ("Named", n) => match n.as_str().ok_or("counter")? {
                 "stun" => Counter::Stun,
+                // Rules 122.1b-c: these do something by themselves.
+                name if ["shield", "exalted"].contains(&name)
+                    || Keyword::from_counter_name(name).is_some() =>
+                {
+                    return Err(format!("{name} counters"));
+                }
                 name => {
                     let i = self.counters.iter().position(|c| c == name);
                     Counter::Own(i.unwrap_or_else(|| {
@@ -1066,7 +1075,7 @@ impl Table {
                 other_controller: !t["different_controller_from"].is_null(),
                 same_zone: !t["same_zone_as"].is_null(),
                 attached: !t["attached_to_target"].is_null(),
-                kicked: t["kicked"] == true,
+                kicked: t["kicked"].as_bool(),
                 any_number: t["any_number"] == true && !single,
                 up_to_x,
                 divided,
@@ -2707,9 +2716,22 @@ impl Table {
                 (other, _) => return Err(format!("mana that {other}")),
             }),
         };
+        // What `use_source` pays; anything else would be mana for nothing.
+        let price = self.price(&t["costs"])?;
+        let paid = Price {
+            mana: price.mana,
+            life: price.life,
+            tap: price.tap,
+            sacrifice_this: price.sacrifice_this,
+            remove: price.remove,
+            ..Price::default()
+        };
+        if price != paid {
+            return Err("mana for more than mana, life, tapping, counters or itself".into());
+        }
         Ok(ManaAbility {
             index,
-            price: self.price(&t["costs"])?,
+            price,
             makes,
             only_for,
             rider,
@@ -3940,7 +3962,7 @@ fn spec(what: Target) -> Spec {
         other_controller: false,
         same_zone: false,
         attached: false,
-        kicked: false,
+        kicked: None,
         any_number: false,
         up_to_x: false,
         divided: 0,

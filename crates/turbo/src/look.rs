@@ -224,6 +224,10 @@ impl<'a> Game<'a> {
                 lost = lost.max(Some(stamp));
             }
         };
+        // As it was made or entered: what follows it gives it more.
+        let o = self.s.obj(i);
+        o.except.into_iter().for_each(|n| by(0, n));
+        by(o.stamp, o.enters_as);
         for l in &self.s.lasting[..self.s.lasting_len as usize] {
             if l.on & (1 << i) != 0 {
                 by(l.stamp, l.change);

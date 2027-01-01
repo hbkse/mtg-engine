@@ -860,10 +860,17 @@ impl<'a> Both<'a> {
     /// Where a mana ability is among the main engine's of the same object.
     pub(crate) fn mana_place(&self, g: &Game, before: &State, x: &Paid, same: &Same) -> usize {
         let own = before.obj(x.slot).card;
-        if x.holder == own {
-            return g.table.cards[own as usize].mana[x.ability as usize].index;
-        }
         let id = same.id[&x.slot];
+        if x.holder == own {
+            let index = g.table.cards[own as usize].mana[x.ability as usize].index;
+            // A copy with more to it than the card has the mana ability of its
+            // land types (305.6) after that.
+            let theirs = self.s.abilities_of(id);
+            return match theirs.get(index) {
+                Some(Ability::Activated(a)) if a.mana_ability => index,
+                _ => self.given(&theirs, &[], x.ability as usize, true),
+            };
+        }
         let printed = &self.s.object(id).unwrap().card.abilities;
         // How many given to it come before that one.
         let (mut nth, mut found) = (0, false);
@@ -937,14 +944,15 @@ impl<'a> Both<'a> {
             if a.price.mana.total > 0 {
                 return None;
             }
+            let only = a.only_for.is_some();
             match a.makes {
                 Makes::Fixed(of) => {
                     for (k, n) in of.iter().enumerate() {
-                        pool.extend(std::iter::repeat_n((MANA[k], false), *n as usize));
+                        pool.extend(std::iter::repeat_n((MANA[k], only), *n as usize));
                     }
                 }
                 _ => pool.extend(std::iter::repeat_n(
-                    (MANA[x.color as usize], false),
+                    (MANA[x.color as usize], only),
                     x.n as usize,
                 )),
             }
@@ -1910,6 +1918,19 @@ impl<'a> Both<'a> {
         Ok(true)
     }
 
+    /// The main engine accepts `a`, about the card `of`, which its queries
+    /// don't list. With `MISSED=<folder>` the position is kept there, for
+    /// `examples/why.rs`.
+    fn missed(&mut self, of: &str, a: &GameAction) {
+        self.missed += 1;
+        if let Ok(to) = std::env::var("MISSED") {
+            let at = format!("{to}/{}-{}.json", self.choices.len(), self.missed);
+            let kept = serde_json::to_string(&(of, a, &self.s)).unwrap();
+            std::fs::write(at, kept).unwrap();
+            println!("missed {of}: {a:?}");
+        }
+    }
+
     /// The same cards may be played, and the same abilities activated.
     fn same_plays(&mut self, p: PlayerId, same: &Same) -> Result<(), String> {
         let playable = queries::playable_cards(&self.s, p).cards;
@@ -1930,7 +1951,7 @@ impl<'a> Both<'a> {
             {
                 match self.accepted(&a) {
                     Ok(_) => {
-                        self.missed += 1;
+                        self.missed(&self.called(same.id[&i]), &a);
                         ours.retain(|x| *x != self.called(same.id[&i]));
                     }
                     Err(e) => ours.push(format!("which can't be: {e}: {a:?}")),
@@ -1956,8 +1977,10 @@ impl<'a> Both<'a> {
             .chain(held)
         {
             for x in queries::abilities(&self.s, id, None) {
-                if x.kind == queries::AbilityKind::Activated
-                    && queries::activation_action(&self.s, p, id, x.index).is_some()
+                if matches!(
+                    x.kind,
+                    queries::AbilityKind::Activated | queries::AbilityKind::Mana
+                ) && queries::activation_action(&self.s, p, id, x.index).is_some()
                 {
                     can.push((id, x.index));
                 }
@@ -1969,14 +1992,15 @@ impl<'a> Both<'a> {
             }
             _ => None,
         });
-        // Mana is made only as it's needed here.
+        // Mana is made only as it's needed here, unless the ability does more.
         let is_mana = |id: &ObjectId, k: usize| matches!(self.s.abilities_of(*id).get(k), Some(Ability::Activated(a)) if a.mana_ability);
+        let mut ours: Vec<(String, usize)> = ours.collect();
         let theirs = can
             .iter()
-            .filter(|(id, k)| !is_mana(id, *k))
-            .map(|(id, k)| (self.called(*id), *k));
+            .map(|(id, k)| (is_mana(id, *k), (self.called(*id), *k)))
+            .filter(|(mana, x)| !mana || ours.contains(x))
+            .map(|(_, x)| x);
         let theirs: Vec<(String, usize)> = theirs.collect();
-        let mut ours: Vec<(String, usize)> = ours.collect();
         for c in self.g.options.clone() {
             if let Choice::Activate(i, k) = c {
                 let of = (self.called(same.id[&i]), self.place(&self.g, i, k, same));
@@ -1984,7 +2008,7 @@ impl<'a> Both<'a> {
                     && let Ok(a) = self.somehow(c, same)
                     && self.accepted(&a).is_ok()
                 {
-                    self.missed += 1;
+                    self.missed(&of.0, &a);
                     ours.retain(|x| *x != of);
                 }
             }
