@@ -30,4 +30,4 @@ tikv-jemallocator = { version = "0.6", optional = true }
 # The facade: links the card store, so saved puzzles load.
 mtg-engine = { path = "../.." }
 # What reads as words and what does not (the `fuzz` example).
-mtg-engine-testing = { path = "../testing" }
+mtg-engine-words = { path = "../words" }

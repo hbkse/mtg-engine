@@ -17,6 +17,7 @@ doctest = false
 # program supplies the registry's compiled cards: the store in the card
 # suite (`mtg-engine-cards`), the fixtures in the engine suite.
 mtg-engine-core = { path = "../core", features = ["linked-cards"] }
+mtg-engine-words = { path = "../words" }
 serde.workspace = true
 serde_json.workspace = true
 

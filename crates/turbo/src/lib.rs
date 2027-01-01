@@ -6,7 +6,7 @@
 //! `effects`, `events` and `combat` the rest of the rules.
 //!
 //! It plays only the cards `cards::Table::add` accepts; it refuses any whose
-//! definition says something it can't do exactly. `examples/random_games.rs`
+//! definition says something it can't do exactly. `examples/turbo_games.rs`
 //! plays the same games on both engines and compares every choice.
 //!
 //! Choices are small steps, one at a time: a card, then each of its targets;

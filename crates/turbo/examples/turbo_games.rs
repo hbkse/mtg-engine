@@ -1,10 +1,10 @@
 //! Random games between random two-colour decks of a set's cards that this
 //! engine plays.
-//! `random_games compare <export dir> <set> <seconds> <seed>` plays each game
+//! `turbo_games compare <export dir> <set> <seconds> <seed>` plays each game
 //! on the main engine too, makes the same choices there, and compares what
 //! may be chosen and the whole state at every choice. Each deck has four of
 //! one card, which is each card of the set in turn.
-//! `random_games speed <export dir> <set> <seconds> <seed>` times them on this
+//! `turbo_games speed <export dir> <set> <seconds> <seed>` times them on this
 //! engine alone.
 //! With `MISSED=<folder>`, `compare` keeps there the main engine's state as a
 //! game goes another way, and each play it accepts but doesn't list.
@@ -190,7 +190,7 @@ impl Drop for Playing {
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let [mode, dir, set, seconds, seed, first @ ..] = &args[..] else {
-        panic!("random_games <compare | speed> <export dir> <set> <seconds> <seed> [first game]")
+        panic!("turbo_games <compare | speed> <export dir> <set> <seconds> <seed> [first game]")
     };
     let first: u64 = first.first().map_or(0, |n| n.parse().unwrap());
     let (seconds, seed): (f64, u64) = (seconds.parse().unwrap(), seed.parse().unwrap());

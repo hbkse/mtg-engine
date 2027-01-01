@@ -198,11 +198,14 @@ fn skipped_rules() -> BTreeSet<String> {
 
 /// Every crate's source directory: the facade's `src/` and each
 /// `src/` of a package under `crates/` (the card store's shards, under
-/// `crates/cards/sets/`, too), but the test harness's (`crates/testing`)
-/// and the card store's build support (`crates/cards/build`, tooling).
+/// `crates/cards/sets/`, too), but the tests' (`crates/testing`,
+/// `crates/words`) and the card store's build support (`crates/cards/build`, tooling).
 fn source_dirs() -> Vec<std::path::PathBuf> {
     fn packages(dir: &Path, out: &mut Vec<std::path::PathBuf>) {
-        if dir.ends_with("crates/testing") || dir.ends_with("crates/cards/build") {
+        if ["crates/testing", "crates/words", "crates/cards/build"]
+            .iter()
+            .any(|d| dir.ends_with(d))
+        {
             return;
         }
         if dir.join("Cargo.toml").is_file() && dir.join("src").is_dir() {

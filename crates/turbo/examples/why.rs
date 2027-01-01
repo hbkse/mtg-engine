@@ -1,5 +1,5 @@
 //! `why <position.json>...`: for plays that core accepts but doesn't list, as
-//! `random_games compare` keeps them with `MISSED=<folder>`, what core's
+//! `turbo_games compare` keeps them with `MISSED=<folder>`, what core's
 //! queries say of each.
 use mtg_engine_core::*;
 

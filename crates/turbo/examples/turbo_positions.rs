@@ -1,10 +1,10 @@
 //! Small positions played at random on this engine and on core, compared at
 //! every choice to the end of the turn. Any card will do, of whatever set.
-//! `positions check <export dir> <file> [lines]` plays those of a file, such as
-//! `positions.txt` beside this: one a line, with what one player has on the
+//! `turbo_positions check <export dir> <file> [lines]` plays those of a file, such as
+//! `turbo_positions.txt` beside this: one a line, with what one player has on the
 //! battlefield | in hand | in the graveyard, and what the other has on the
 //! battlefield | in the graveyard.
-//! `positions find <export dir> <seconds> <seed>` puts together positions of
+//! `turbo_positions find <export dir> <seconds> <seed>` puts together positions of
 //! the cards this engine plays, and prints those that go another way there,
 //! the same way. With `WITH=<file>`, one card of each is among those it names,
 //! one a line.
@@ -300,7 +300,7 @@ fn main() {
         ["check", dir, file, lines] => check(dir, file, lines.parse().unwrap()),
         ["find", dir, seconds, seed] => find(dir, seconds.parse().unwrap(), seed.parse().unwrap()),
         _ => panic!(
-            "positions check <export dir> <file> [lines], or find <export dir> <seconds> <seed>"
+            "turbo_positions check <export dir> <file> [lines], or find <export dir> <seconds> <seed>"
         ),
     }
 }

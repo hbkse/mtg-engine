@@ -26,8 +26,9 @@ members = [
     "crates/testing",
     "crates/solver",
     "crates/turbo",
+    "crates/words",
 ]
-default-members = [".", "crates/core", "crates/cards", "crates/testing", "crates/solver"]
+default-members = [".", "crates/core", "crates/cards", "crates/testing", "crates/solver", "crates/words"]
 # Built on its own, for wasm (see wasm/Cargo.toml).
 exclude = ["wasm"]
 

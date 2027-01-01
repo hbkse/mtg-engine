@@ -331,7 +331,7 @@ fn odd(text: &str) -> Option<String> {
 
 /// Reads what a player is shown in this state.
 fn words(s: &GameState, options: &[GameAction], found: &mut Found) {
-    use mtg_engine_testing::{assert_json_readable, assert_state_readable, json_not_from_catalog};
+    use mtg_engine_words::{assert_json_readable, assert_state_readable, json_not_from_catalog};
     let json = |v: serde_json::Result<serde_json::Value>| v.expect("serializes");
     let mut values: Vec<(String, serde_json::Value)> = vec![];
     let viewers = [Some(PlayerId(0)), Some(PlayerId(1))];
@@ -441,7 +441,7 @@ fn words(s: &GameState, options: &[GameAction], found: &mut Found) {
             && items.iter().all(|i| i.is_string())
         {
             for text in items.iter().filter_map(|i| i.as_str()) {
-                if let Some(why) = mtg_engine_testing::not_from_catalog(text) {
+                if let Some(why) = mtg_engine_words::not_from_catalog(text) {
                     tell(found, format!("{what}: {text:?} {why}"));
                 }
             }

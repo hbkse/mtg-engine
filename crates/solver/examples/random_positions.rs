@@ -4,7 +4,7 @@
 //! and the Comprehensive Rules say which.
 //!
 //! ```text
-//! cargo run --release -p mtg-engine-solver --example positions -- <count> <first seed> <data/sets/xxx.json>... > positions.jsonl
+//! cargo run --release -p mtg-engine-solver --example random_positions -- <count> <first seed> <data/sets/xxx.json>... > positions.jsonl
 //! ```
 //!
 //! One position a line. Cards are named by their front face, players `P0`
@@ -891,7 +891,7 @@ fn position(seed: u64, cards: &[Printed]) -> Value {
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let [count, seed, sets @ ..] = &args[..] else {
-        eprintln!("usage: positions <count> <first seed> <data/sets/xxx.json>...");
+        eprintln!("usage: random_positions <count> <first seed> <data/sets/xxx.json>...");
         std::process::exit(2);
     };
     let (count, seed): (u64, u64) = (
