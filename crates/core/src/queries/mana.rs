@@ -1756,11 +1756,13 @@ fn find_counted_payment(
                         let mut made =
                             may_be_spent(&kinds, &changes[i], way.mana_choice, cost, m.snow);
                         made.iter_mut().for_each(|mana| *mana &= of_sources[i]);
-                        if let Some(source) = taps[i] {
-                            let more = most_added_to_tapping(state, &adds, player, source)?;
-                            // (It's snow mana if the source adding it is.)
-                            made.extend(may_be_spent(&more, &changes_added[i], None, cost, true));
-                        }
+                        // (What replaces its mana may change the type.)
+                        let known = changes[i].is_empty().then_some(&kinds[..]);
+                        let tapped = taps[i].is_some();
+                        let more =
+                            most_added_to_tapping(state, &adds, player, m.object, tapped, known)?;
+                        // (It's snow mana if the source adding it is.)
+                        made.extend(may_be_spent(&more, &changes_added[i], None, cost, true));
                         Some(made)
                     }
                     // Each pays for one mana at most: generic mana, or

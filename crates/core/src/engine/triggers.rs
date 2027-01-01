@@ -3347,6 +3347,10 @@ pub(crate) struct AddsToTapping {
     /// Who must be the one tapping, if it says.
     who: Option<crate::ability::Who>,
     what: ObjectFilter,
+    /// The type of mana the permanent must make, if it says.
+    mana: Option<ManaType>,
+    /// It adds to any mana ability of theirs, {T} or not.
+    any_ability: bool,
     /// The most mana it adds each time ([`most_mana_added`]).
     most: Option<Vec<Option<ManaType>>>,
 }
@@ -3392,15 +3396,33 @@ pub(crate) fn adds_to_tapping(s: &GameState) -> Option<Vec<AddsToTapping>> {
             };
             // Rule 603.2d: it may trigger additional times.
             let times = 1 + doublers(s, o.id, None, None).len();
-            // (One that waits for a color its source hasn't chosen adds
-            // nothing, 607.5a: any color says what it's about.)
-            let color = o.chosen_color.or(Some(crate::mana::Color::White));
+            let Some(tapped) = t.trigger.tapped_for_mana(o.chosen_color) else {
+                // One that waits for a color its source hasn't chosen adds
+                // nothing (607.5a).
+                t.trigger.tapped_for_mana(Some(crate::mana::Color::White))?;
+                continue;
+            };
+            let of_chosen = matches!(
+                t.effect,
+                Effect::ProduceMana {
+                    mana: ManaProduce::ChosenColor { .. },
+                    ..
+                }
+            );
+            let chosen = (o.chosen_color.filter(|_| of_chosen)).map(ManaType::from_color);
+            let most = most_mana_added(&t.effect).map(|mut mana| {
+                mana.iter_mut().for_each(|kind| *kind = kind.or(chosen));
+                mana.repeat(times)
+            });
             out.push(AddsToTapping {
                 source: o.id,
                 controller: o.controller,
-                who: None,
-                what: t.trigger.tapped_for_mana(color)?.what.clone(),
-                most: most_mana_added(&t.effect).map(|mana| mana.repeat(times)),
+                // "Causes you to add ...".
+                who: tapped.by_any_ability.then_some(crate::ability::Who::You),
+                what: tapped.what.clone(),
+                mana: tapped.mana,
+                any_ability: tapped.by_any_ability,
+                most,
             });
         }
     }
@@ -3411,6 +3433,8 @@ pub(crate) fn adds_to_tapping(s: &GameState) -> Option<Vec<AddsToTapping>> {
                 controller: d.controller,
                 who: Some(taps.who),
                 what: taps.what.clone(),
+                mana: None,
+                any_ability: false,
                 most: most_mana_added(&d.effect),
             });
         } else if mana_said(d).0 {
@@ -3421,20 +3445,29 @@ pub(crate) fn adds_to_tapping(s: &GameState) -> Option<Vec<AddsToTapping>> {
     (!s.continuous_effects.iter().any(changes)).then_some(out)
 }
 
-/// The most mana these add as `player` taps `source` for mana
-/// ([`most_mana_added`]); the conditions they may have aside.
+/// The most mana these add ([`most_mana_added`]) as `player` activates a
+/// mana ability of `source`, `tapped` for it or not, that makes `made` (each
+/// with its type where that's known; `None` when what it makes isn't); the
+/// conditions they may have aside.
 pub(crate) fn most_added_to_tapping(
     s: &GameState,
     adds: &[AddsToTapping],
     player: PlayerId,
     source: ObjectId,
+    tapped: bool,
+    made: Option<&[Option<ManaType>]>,
 ) -> Option<Vec<Option<ManaType>>> {
+    let could_make = |mana: ManaType| {
+        made.is_none_or(|made| made.iter().any(|kind| kind.is_none_or(|k| k == mana)))
+    };
     let each: Option<Vec<_>> = adds
         .iter()
         .filter(|a| {
             let asker = Asker::new(a.controller, Some(a.source));
-            a.who
-                .is_none_or(|who| GameState::who_ok(who, player, a.controller))
+            (tapped || a.any_ability)
+                && a.who
+                    .is_none_or(|who| GameState::who_ok(who, player, a.controller))
+                && a.mana.is_none_or(could_make)
                 && targets::matches_now_or_last_known(s, &a.what, source, asker)
         })
         .map(|a| a.most.as_deref())

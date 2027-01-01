@@ -1162,6 +1162,89 @@ fn a_payment_is_found_with_mana_added() {
     assert!((25..60).contains(&paid), "{paid} of {asked} can be paid");
 }
 
+/// Rules 605.1b, 607.5a: "whenever a land's ability causes you to add one or
+/// more mana of the chosen color, add an additional one" adds to that color
+/// alone, to its controller's mana, and nothing while no color is chosen. A
+/// spell or ability the lands just pay for is found beside it all the same.
+#[test]
+fn a_payment_is_found_beside_mana_added_to_the_chosen_color() {
+    use ManaType::{Black, Blue, Green, Red, White};
+    let sun = || {
+        CardDefinition::artifact(OracleId::new("test-sun"), "Sun", "{6}").with_ability(
+            Ability::triggered(
+                Trigger::CausesYouToAddManaOfChosenColor(
+                    ObjectFilter::permanent().with_type(CardType::Land),
+                ),
+                vec![],
+                Effect::produce(ManaProduce::ChosenColor {
+                    count: Amount::Fixed(1),
+                }),
+            ),
+        )
+    };
+    let basics = |n: usize| -> Vec<CardDefinition> {
+        let kinds = [White, Blue, Black, Red, Green];
+        let land = |i: usize| land_for(i, &[kinds[i % 5]], false);
+        (0..n).map(land).collect()
+    };
+    let board = |lands: Vec<CardDefinition>, sun_of: PlayerId, color: Option<Color>, text: &str| {
+        let mut s = Scenario::new();
+        for land in lands {
+            s = s.permanent(P0, land);
+        }
+        let host = CardDefinition::creature_token("Host", &[], &["Elf"], 1, 1);
+        let cost = Cost::Mana(text.parse().unwrap());
+        let gain = Ability::activated(vec![cost], vec![], Effect::gain_life(1));
+        let s = s.permanent(sun_of, sun());
+        let mut s = s.permanent(P0, host.with_ability(gain)).build();
+        let sun = s.find_on_battlefield_named(sun_of, "Sun").unwrap();
+        s.object_mut(sun).unwrap().chosen_color = color;
+        let host = s.find_on_battlefield_named(P0, "Host").unwrap();
+        (s, host)
+    };
+    for (sun_of, color, text, pays) in [
+        (P1, Some(Color::White), "{8}{W}{W}", true),
+        (P1, Some(Color::White), "{9}{W}{W}", false),
+        (P0, None, "{8}{W}{W}", true),
+        (P0, None, "{9}{W}{W}", false),
+        (P0, Some(Color::White), "{10}{W}{W}", true),
+        (P0, Some(Color::White), "{11}{W}{W}", false),
+        (P0, Some(Color::White), "{W}{W}{W}{W}", true),
+        (P0, Some(Color::White), "{U}{U}{U}", false),
+    ] {
+        let (s, host) = board(basics(10), sun_of, color, text);
+        let can = queries::can_activate(&s, P0, host, 0);
+        assert_eq!(can, pays, "{text} beside {sun_of:?}'s, {color:?} chosen");
+    }
+    // Beside a source of any color that costs mana itself, too.
+    let stones = || {
+        let costs = vec![
+            Cost::Mana("{1}".parse().unwrap()),
+            Cost::Tap,
+            Cost::PayLife(1),
+        ];
+        let any = ManaProduce::Choice {
+            options: Color::ALL.map(ManaType::from_color).to_vec(),
+            count: 1,
+        };
+        CardDefinition::artifact(OracleId::new("test-stones"), "Stones", "{3}")
+            .with_ability(Ability::mana_ability(costs, Effect::produce(any)))
+    };
+    for (sun_of, color) in [(P1, Some(Color::White)), (P0, None), (P0, Some(Color::Red))] {
+        let mut sources = basics(10);
+        sources.push(stones());
+        let (s, host) = board(sources, sun_of, color, "{5}{W}{W}");
+        let can = queries::can_activate(&s, P0, host, 0);
+        assert!(can, "beside {sun_of:?}'s, {color:?} chosen");
+    }
+    // It isn't only about tapping: "a land's ability causes you to add".
+    let given_up = CardDefinition::land(OracleId::new("test-given-up"), "Given up").with_ability(
+        Ability::mana_ability(vec![Cost::SacrificeThis], Effect::add_mana(Green)),
+    );
+    let (s, host) = board(vec![given_up], P0, Some(Color::Green), "{G}{G}");
+    assert!(queries::can_activate(&s, P0, host, 0));
+}
+
 /// Whether activating some of the mana abilities of these permanents of P0's,
 /// one each at most and in this order, pays for the action.
 fn paid_by_hand(
