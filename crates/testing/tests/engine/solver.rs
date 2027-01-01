@@ -1305,6 +1305,55 @@ fn rule_118_3_a_cost_that_returns_two_lands_is_paid_every_way() {
     assert!(tried.iter().all(|named| named.len() == 2), "{tried:?}");
 }
 
+/// Five of nine Treasures are any five: of the ways to pay a cost that only
+/// differ in which of several equal permanents they name, one is tried, and it
+/// leaves those that pay the mana.
+#[test]
+fn which_of_equal_permanents_a_cost_takes_is_no_difference() {
+    let artifact = || {
+        ObjectFilter::permanent()
+            .with_type(CardType::Artifact)
+            .you_control()
+    };
+    let takes = |name: &str, count: i32, mana: &str| {
+        let mut costs = vec![Cost::sacrifice_permanents(artifact(), count, vec![])];
+        if !mana.is_empty() {
+            costs.push(Cost::Mana(ManaCost::parse(mana).unwrap()));
+        }
+        body(name, 1, 1).with_ability(Ability::activated(costs, vec![], Effect::gain_life(1)))
+    };
+    let treasure = || crate::cards::token(&crate::cards::token_ids::TREASURE).unwrap();
+    let nine = (0..9).fold(Scenario::new(), |s, _| s.permanent(P0, treasure()));
+    let s = nine
+        .permanent(P0, takes("five", 5, ""))
+        .battlefield(P0, &[SOL_RING])
+        .build();
+    // Five Treasures, or four and the other artifact.
+    assert_eq!(activated_naming(&s, P0, "five").len(), 2);
+
+    // The same as five costs, and with too few of them.
+    let one = || Cost::sacrifice_permanents(artifact(), 1, vec![]);
+    let apart = body("apart", 1, 1).with_ability(Ability::activated(
+        vec![one(), one(), one(), one(), one()],
+        vec![],
+        Effect::gain_life(1),
+    ));
+    let with = |treasures: usize| {
+        (0..treasures)
+            .fold(Scenario::new(), |s, _| s.permanent(P0, treasure()))
+            .permanent(P0, apart.clone())
+            .battlefield(P0, &[SOL_RING])
+            .build()
+    };
+    assert_eq!(activated_naming(&with(9), P0, "apart").len(), 2);
+    assert_eq!(activated_naming(&with(4), P0, "apart").len(), 1);
+    assert!(activated_naming(&with(3), P0, "apart").is_empty());
+
+    let three = (0..3).fold(Scenario::new(), |s, _| s.permanent(P0, treasure()));
+    let s = three.permanent(P0, takes("two", 2, "{1}")).build();
+    assert!(!activated_naming(&s, P0, "two").is_empty());
+}
+
 /// Rule 602.2a: whoever activates an ability pays its costs, with what's
 /// theirs, also when the permanent is the opponent's.
 #[test]

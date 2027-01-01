@@ -16,6 +16,9 @@
 //!   with their mana choices in one order.
 //!   One permanent's mana abilities are one member's (`Class`): of two that
 //!   tap it only one is used, and another permanent's may be used beside it.
+//! - **Equal permanents given up.** Of the ways to pay a cost that only differ
+//!   in which of several such permanents they name (sacrifice five Treasures),
+//!   one is tried (`one_of_each`).
 //! - **Minimal source sets.** A payment is listed only if no source in it
 //!   can be left out (with the others' choices kept) and the action still
 //!   be paid. Tapping an extra source as part of the payment only adds its
@@ -40,6 +43,7 @@
 //!   permanent that differ in nothing but the type (`Adds::kind`: each is
 //!   tried).
 
+use std::collections::HashMap;
 use std::ops::RangeInclusive;
 
 use std::cell::OnceCell;
@@ -53,7 +57,7 @@ use mtg_engine_core::queries::{
     CastingCost, ManaNeeded, ManaSourceOption, ManaTaken, ManaWay, life_payable_symbols,
     mana_sources, mana_taken, paying_life_for, total_cost, with_triggered_mana,
 };
-use mtg_engine_core::{GameAction, GameState, InvalidAction, ManaType, ObjectId, PlayerId};
+use mtg_engine_core::{GameAction, GameState, InvalidAction, ManaType, ObjectId, PlayerId, Zone};
 
 use crate::play::apply;
 
@@ -241,7 +245,12 @@ fn interchangeable(s: &GameState, a: &[&ManaSourceOption], b: &[&ManaSourceOptio
     if a.len() != b.len() || !a.iter().zip(b).all(same) {
         return false;
     }
-    let (a, b) = (a[0].object, b[0].object);
+    alike(s, a[0].object, b[0].object)
+}
+
+/// Whether two permanents are equal in everything but identity and not
+/// creatures, so that which of them is used can't matter.
+fn alike(s: &GameState, a: ObjectId, b: ObjectId) -> bool {
     let (Some(x), Some(y)) = (s.object(a), s.object(b)) else {
         return false;
     };
@@ -276,6 +285,110 @@ fn interchangeable(s: &GameState, a: &[&ManaSourceOption], b: &[&ManaSourceOptio
         && s.continuous_effects
             .iter()
             .all(|e| e.affected.contains(&a) == e.affected.contains(&b))
+}
+
+/// What one cost names, for comparing: which cost it is, and how it uses each permanent.
+type Named = (usize, Vec<(u8, ObjectId)>);
+
+/// The ways `combos` to name what an activation of `source` or a spell costs
+/// besides mana, one of each that only differ in which of several equal
+/// permanents (`alike`) they name: five of nine Treasures are any five. It's
+/// the one that names the last of them, as the first ones pay mana. Costs that
+/// ask for the same (`asks`, by their places: the first like each) may name
+/// theirs in any order ("Sacrifice five Treasures" can be five costs), and no way
+/// that gives up or taps one permanent twice is a way to pay. Only for
+/// costs that nothing else of the action is chosen before: a target is any of
+/// them still, one that's given up or one that's left.
+pub fn one_of_each(
+    s: &GameState,
+    source: Option<ObjectId>,
+    asks: &[usize],
+    combos: Vec<Vec<Vec<AdditionalCost>>>,
+) -> Vec<Vec<Vec<AdditionalCost>>> {
+    use AdditionalCost as A;
+    if combos.len() < 2 {
+        return combos;
+    }
+    // Each permanent named, with the first one named that's like it.
+    let mut first: Vec<(ObjectId, ObjectId)> = vec![];
+    let mut class = |id: ObjectId| -> ObjectId {
+        if let Some((_, of)) = first.iter().find(|(o, _)| *o == id) {
+            return *of;
+        }
+        let here = |o: ObjectId| {
+            Some(o) != source && s.object(o).is_some_and(|o| o.zone == Zone::Battlefield)
+        };
+        let of = first
+            .iter()
+            .find(|(o, of)| o == of && here(id) && here(*o) && alike(s, *o, id))
+            .map_or(id, |(o, _)| *o);
+        first.push((id, of));
+        of
+    };
+    let mut kept: Vec<Vec<Vec<A>>> = vec![];
+    let mut at: HashMap<Vec<Named>, usize> = HashMap::new();
+    for combo in combos {
+        if twice(&combo) {
+            continue;
+        }
+        let mut key = Some(vec![]);
+        for (place, answer) in combo.iter().enumerate() {
+            let asks = asks.get(place).copied().unwrap_or(place);
+            let mut named = Some(vec![]);
+            for entry in answer {
+                let one = match entry {
+                    A::Sacrifice(o) => vec![(0, *o)],
+                    A::Return(o) => vec![(1, *o)],
+                    A::Exile(o) => vec![(2, *o)],
+                    A::Tap(v) => v.iter().map(|o| (3, *o)).collect(),
+                    _ => {
+                        named = None;
+                        break;
+                    }
+                };
+                if let Some(named) = &mut named {
+                    named.extend(one.into_iter().map(|(how, o)| (how, class(o))));
+                }
+            }
+            match (&mut key, named) {
+                (Some(key), Some(mut named)) => {
+                    named.sort_unstable();
+                    key.push((asks, named));
+                }
+                _ => key = None,
+            }
+        }
+        if let Some(key) = &mut key {
+            key.sort_unstable();
+        }
+        if let Some(&i) = key.as_ref().and_then(|k| at.get(k)) {
+            kept[i] = combo;
+            continue;
+        }
+        if let Some(k) = key {
+            at.insert(k, kept.len());
+        }
+        kept.push(combo);
+    }
+    kept
+}
+
+/// Whether what's named gives up one object twice, or taps one twice.
+fn twice(combo: &[Vec<AdditionalCost>]) -> bool {
+    use AdditionalCost as A;
+    let (mut gone, mut tapped) = (vec![], vec![]);
+    for entry in combo.iter().flatten() {
+        match entry {
+            A::Sacrifice(o) | A::Return(o) | A::Exile(o) | A::Discard(o) => gone.push(*o),
+            A::Tap(v) => tapped.extend(v.iter().copied()),
+            _ => {}
+        }
+    }
+    let repeats = |mut named: Vec<ObjectId>| {
+        named.sort_unstable();
+        named.windows(2).any(|w| w[0] == w[1])
+    };
+    repeats(gone) || repeats(tapped)
 }
 
 /// A player's mana sources in a state, sorted into classes of

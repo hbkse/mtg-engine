@@ -1224,6 +1224,11 @@ impl<'a> Gen<'a> {
                             required_combos.iter().map(with).collect::<Vec<_>>()
                         })
                         .collect();
+                    // Unless an optional cost may name one of them too.
+                    let required_combos = match optional_combos.len() {
+                        1 => crate::payments::one_of_each(s, None, &[], required_combos),
+                        _ => required_combos,
+                    };
                     for ty in &types {
                         for req in &required_combos {
                             for opt in &optional_combos {
@@ -1436,7 +1441,13 @@ impl<'a> Gen<'a> {
                 .iter()
                 .map(|c| costs::answers(c, x, self.gaps))
                 .collect();
-            let cost_combos = product(&per);
+            // The first of the costs that asks for the same as each.
+            let asks: Vec<usize> = info
+                .costs
+                .iter()
+                .map(|c| info.costs.iter().position(|o| o == c).unwrap())
+                .collect();
+            let cost_combos = crate::payments::one_of_each(s, Some(id), &asks, product(&per));
             for mode in &modes {
                 let q = TargetQuery::ability(id, index).mode(*mode);
                 let Some(vectors) = target_vectors(s, self.you, &q, Some(x), self.gaps) else {
