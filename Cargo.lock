@@ -2494,6 +2494,7 @@ version = "0.1.0"
 dependencies = [
  "mtg-engine",
  "mtg-engine-core",
+ "mtg-engine-testing",
  "serde",
  "serde_json",
  "tikv-jemallocator",
