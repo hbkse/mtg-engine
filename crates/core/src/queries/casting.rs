@@ -35,7 +35,6 @@ use crate::target::{FilterZone, TargetSpec};
 use crate::zone::Zone;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
-use std::sync::Arc;
 
 /// How many candidates `can_cast` tries per way of casting.
 const CAN_CAST_BUDGET: usize = 2_000;
@@ -990,6 +989,15 @@ fn castable_as_is(
         // evaluated (the action names the card as it is).
         turned = transformed_up(original, id)?;
         &turned
+    } else if let Some(half) = half {
+        // Rule 709.3a: only the half being cast is evaluated.
+        turned = as_half(original, id, half)?;
+        &turned
+    } else if adventure {
+        // Rules 716.3a / 721.3a: only the Adventure's or Omen's
+        // characteristics are evaluated.
+        turned = as_adventure(original, id)?;
+        &turned
     } else {
         original
     };
@@ -1011,16 +1019,7 @@ fn castable_as_is(
     if !timing || (obj.card.is_land() && !adventure && !face_down_castable) {
         return None;
     }
-    let card = if adventure {
-        Arc::new(obj.card.inset_spell.as_deref()?.clone())
-    } else if let Some(half) = half {
-        // Rule 709.3a: only the half being cast is evaluated.
-        obj.card.split.as_ref()?;
-        Arc::new(obj.card.with_halves(&[half]))
-    } else {
-        obj.card.clone()
-    };
-    let card = crate::engine::text::as_cast(state, &card);
+    let card = crate::engine::text::as_cast(state, &obj.card);
     // Rule 700.2e: another player chooses the mode as it's cast (not an
     // Adventure's or a back face's).
     let opponent_chooses = !back_face

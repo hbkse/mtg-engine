@@ -845,6 +845,69 @@ fn allowed() -> Payment {
     }
 }
 
+/// Rules 709.3a / 716.3a: "you may pay {0} rather than pay the mana cost for
+/// a spell you cast with mana value 1 or less" (As Foretold) goes by the half
+/// or the Adventure that's cast, not by the card in hand: it's offered for
+/// those exactly when `apply` takes it.
+#[test]
+fn an_allowed_cost_goes_by_the_half_or_adventure_cast() {
+    let foretold = CardDefinition::enchantment(OracleId::new("test-foretold"), "Foretold", "{3}")
+        .with_ability(Ability::Static(StaticAbility::SpellAlternativeCost {
+            spells: ObjectFilter::in_zone(FilterZone::Any).max_mana_value(1),
+            cost: ManaCost::parse("{0}").unwrap(),
+            once_each_turn: true,
+            casters: mtg_engine::ability::Who::You,
+            x_is: None,
+            other: vec![],
+            as_though_flash: false,
+        }));
+    let s = Scenario::new()
+        .permanent(P0, foretold)
+        .hand(
+            P0,
+            &crate::queries_common::named_all(&[
+                "Reason // Believe",
+                "Fire // Ice",
+                "Bilbo Baggins, Burglar",
+                "Bofur, Reliable Guardian",
+            ]),
+        )
+        .build();
+    let in_hand = |name: &str| s.find_in_hand_named(P0, name).unwrap();
+    // {U} of {U} // {4}{G}; {1}{R} // {1}{U}.
+    let (reason, fire) = (in_hand("Reason // Believe"), in_hand("Fire // Ice"));
+    for (card, half, offered) in [
+        (reason, SplitHalf::Left, true),
+        (fire, SplitHalf::Left, false),
+        (fire, SplitHalf::Right, false),
+    ] {
+        let found = queries::cast_action(&s, card, false, Some(half));
+        assert_eq!(found.is_some(), offered, "{card:?} as its {half:?} half");
+        if let Some(found) = found {
+            assert!(apply(&s, found, &ApplyFlags::NONE).is_ok());
+        }
+    }
+    // A {2}{U} creature with a {U} Adventure, and a {W} one with a {1}{W}.
+    let (bilbo, bofur) = (
+        in_hand("Bilbo Baggins, Burglar"),
+        in_hand("Bofur, Reliable Guardian"),
+    );
+    assert!(queries::can_cast_as_adventure(&s, bilbo));
+    let as_adventure = |card| match queries::cast_action(&s, card, false, None) {
+        Some(GameAction::CastSpell { adventure, .. }) => Some(adventure),
+        _ => None,
+    };
+    assert_eq!(as_adventure(bilbo), Some(true));
+    assert_eq!(as_adventure(bofur), Some(false));
+    assert!(!queries::can_cast_as_adventure(&s, bofur));
+    let listed = queries::playable_cards(&s, P0).cards;
+    let listed: Vec<ObjectId> = listed.iter().map(|c| c.object).collect();
+    for card in [reason, bilbo, bofur] {
+        assert!(listed.contains(&card), "{card:?} isn't listed");
+    }
+    assert!(!listed.contains(&fire));
+}
+
 /// Rules 118.9 / 601.2b / 601.2f: a static ability of a permanent you
 /// control lets you pay another cost rather than a spell's mana cost; the
 /// spell's mana value doesn't change (118.9c). Without such a permanent,
