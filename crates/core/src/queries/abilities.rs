@@ -7,7 +7,7 @@ use super::costs::{Attempt, CostChoice, cost_choices_with_x, first_payment};
 use super::describe::{costs_list, describe_ability, short};
 use super::mana::find_payment_with_keyword_payers;
 use super::mana::{combination_count, combination_counts, combination_options};
-use super::targets::{first_legal_targets, first_legal_targets_preferring};
+use super::targets::{first_legal_targets, targets_it_costs_less_with};
 use crate::ability::{Ability, ActivatedAbility, Cost};
 use crate::action::{AdditionalCost, GameAction, Payment};
 use crate::i18n::{self, tr};
@@ -680,33 +680,12 @@ fn activation(
             // ("this ability costs {X} less to activate, where X is the
             // power of the creature it targets"): those it costs least with.
             let mana = |targets: &[Target]| {
-                crate::engine::casting::activation_mana_value(
+                Some(crate::engine::casting::activation_mana_value(
                     at_x, player, id, ability, &form, targets, x,
-                )
+                ))
             };
-            let with_one = |t: &Target| {
-                let mut with = targets.clone();
-                if let Some(first) = with.first_mut() {
-                    *first = *t;
-                }
-                mana(&with)
-            };
-            let least = specs.first().and_then(|spec| {
-                at_x.legal_targets(spec, player, Some(id))
-                    .iter()
-                    .map(with_one)
-                    .min()
-            });
-            if let Some(least) = least.filter(|n| !targets.is_empty() && *n < mana(&targets))
-                && let Some(cheaper) = first_legal_targets_preferring(
-                    at_x,
-                    &specs,
-                    player,
-                    id,
-                    Some(x),
-                    None,
-                    Some(&|t| with_one(t) == least),
-                )
+            if let Some(cheaper) =
+                targets_it_costs_less_with(at_x, &specs, player, id, Some(x), None, &targets, &mana)
                 && let Some(paid) = paid_with(&cheaper)
             {
                 return Some(paid);

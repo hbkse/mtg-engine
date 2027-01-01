@@ -18,7 +18,10 @@ use super::describe::{
     describe_filter_plural, uncapitalized,
 };
 use super::mana::find_payment_with_keyword_payers;
-use super::targets::{first_legal_targets_preferring, multi_mode_specs, names_x, spell_specs};
+use super::targets::{
+    Preference, first_legal_targets_preferring, multi_mode_specs, names_x, spell_specs,
+    targets_it_costs_less_with,
+};
 use super::{activated_form_of, as_adventure, as_half, back_face_up, combinations, transformed_up};
 use crate::ability::{Ability, Cost, Keyword};
 use crate::action::{AdditionalCost, AlternativeCost, ApplyFlags, GameAction, Payment};
@@ -1605,11 +1608,13 @@ fn castable_as_is(
                         )
                 };
                 let for_flash = needs_target(&[]);
-                let preferred = |t: &crate::target::Target| {
-                    avoids_increase(t) || (for_flash && !needs_target(&[*t]))
+                let preferred = |_: usize, t: &crate::target::Target| {
+                    -i64::from(avoids_increase(t) || (for_flash && !needs_target(&[*t])))
                 };
-                let prefer: Option<&dyn Fn(&crate::target::Target) -> bool> =
-                    (for_flash || !unless_targets.is_empty()).then_some(&preferred);
+                let prefer = (for_flash || !unless_targets.is_empty()).then_some(Preference {
+                    rank: &preferred,
+                    most: false,
+                });
                 let Some(targets) = first_legal_targets_preferring(
                     at_x,
                     &specs,
@@ -1690,31 +1695,16 @@ fn castable_as_is(
                             x.unwrap_or(0),
                         )
                     };
-                    let with_one = |t: &crate::target::Target| {
-                        let mut with = targets.clone();
-                        if let Some(first) = with.first_mut() {
-                            *first = *t;
-                        }
-                        mana(&with)
-                    };
-                    let least = specs
-                        .first()
-                        .filter(|_| !targets.is_empty())
-                        .and_then(|spec| {
-                            let legal = at_x.legal_targets(spec, player, Some(id));
-                            legal.iter().filter_map(with_one).min()
-                        });
-                    if let Some(least) = least.filter(|n| mana(&targets).is_none_or(|m| *n < m))
-                        && let Some(cheaper) = first_legal_targets_preferring(
-                            at_x,
-                            &specs,
-                            player,
-                            id,
-                            x,
-                            Some(&card),
-                            Some(&|t| with_one(t) == Some(least)),
-                        )
-                        && let Some(paid) = paid_with(&cheaper)
+                    if let Some(cheaper) = targets_it_costs_less_with(
+                        at_x,
+                        &specs,
+                        player,
+                        id,
+                        x,
+                        Some(&card),
+                        &targets,
+                        &mana,
+                    ) && let Some(paid) = paid_with(&cheaper)
                     {
                         return Some(paid);
                     }

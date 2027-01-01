@@ -1389,11 +1389,54 @@ pub fn first_legal_targets(
     first_legal_targets_preferring(state, specs, player, source, x, cast, None)
 }
 
-/// [`first_legal_targets`], each spec's legal targets that `prefer` holds
-/// for tried first (and, for a target that may be left unchosen, tried
-/// before leaving it unchosen): targets that change what casting costs
-/// (rules 601.2c / 601.2f: "if that spell doesn't target a creature you
-/// control, it costs {8} more").
+/// Which targets [`first_legal_targets_preferring`] tries first.
+pub(crate) struct Preference<'a> {
+    /// How a target does for the spec with this index (of those its
+    /// controller chooses): lower first. One below 0 is tried before leaving
+    /// a target that may be unchosen so.
+    pub rank: &'a dyn Fn(usize, &Target) -> i64,
+    /// Of "any number of targets", as many as there are below 0, instead of
+    /// one.
+    pub most: bool,
+}
+
+/// The legal targets for `specs` (as [`first_legal_targets`] has them) the
+/// spell or ability costs least with, when that's less than with `targets`
+/// (rules 601.2c / 601.2f: "this spell costs {3} less to cast if it targets
+/// a tapped creature"). `mana` is what it costs with some targets.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn targets_it_costs_less_with(
+    state: &GameState,
+    specs: &[TargetSpec],
+    player: PlayerId,
+    source: ObjectId,
+    x: Option<u32>,
+    cast: Option<&CardDefinition>,
+    targets: &[Target],
+    mana: &dyn Fn(&[Target]) -> Option<u32>,
+) -> Option<Vec<Target>> {
+    // (More than anything when it can't be said.)
+    let mana = |targets: &[Target]| mana(targets).map_or(i64::from(u32::MAX) + 1, i64::from);
+    let now = mana(targets);
+    // Each target in turn beside the others as they are.
+    let rank = |spec: usize, t: &Target| {
+        let mut with = targets.to_vec();
+        if with.len() <= spec {
+            with.resize(spec + 1, Target::Unchosen);
+        }
+        with[spec] = *t;
+        mana(&with) - now
+    };
+    let preference = Preference {
+        rank: &rank,
+        most: true,
+    };
+    first_legal_targets_preferring(state, specs, player, source, x, cast, Some(preference))
+        .filter(|found| mana(found) < now)
+}
+
+/// [`first_legal_targets`], those of a [`Preference`] first: targets that
+/// change what casting costs, or when it may be cast.
 pub(crate) fn first_legal_targets_preferring(
     state: &GameState,
     specs: &[TargetSpec],
@@ -1401,7 +1444,7 @@ pub(crate) fn first_legal_targets_preferring(
     source: ObjectId,
     x: Option<u32>,
     cast: Option<&CardDefinition>,
-    prefer: Option<&dyn Fn(&Target) -> bool>,
+    prefer: Option<Preference>,
 ) -> Option<Vec<Target>> {
     // Rules 601.2c / 602.2b: a target of an opponent's choice isn't named
     // by the caster (the opponent is asked as the action is taken).
@@ -1432,7 +1475,8 @@ pub(crate) fn first_legal_targets_preferring(
     // Each spec's choices, each the entries it puts in the target list.
     let choices: Vec<Vec<Vec<Target>>> = specs
         .iter()
-        .map(|spec| {
+        .enumerate()
+        .map(|(index, spec)| {
             let units = divided_units(state, spec, player, Some(source), x).filter(|n| *n > 0);
             let legal = || {
                 let mut legal = state.legal_targets(spec, player, Some(source));
@@ -1440,8 +1484,8 @@ pub(crate) fn first_legal_targets_preferring(
                 if let Some(card) = cast {
                     legal.retain(|t| state.allowed_as_cast_target(card, t, player, source));
                 }
-                if let Some(prefer) = prefer {
-                    legal.sort_by_key(|t| !prefer(t));
+                if let Some(prefer) = &prefer {
+                    legal.sort_by_cached_key(|t| (prefer.rank)(index, t));
                 }
                 if !required.is_empty() {
                     legal.sort_by_key(|t| !required.iter().any(|r| r.met_by(state, t)));
@@ -1464,13 +1508,21 @@ pub(crate) fn first_legal_targets_preferring(
                         .map(|c| c.into_iter().map(|i| legal[i]).collect())
                         .collect()
                 }
-                _ if spec.any_number || spec.optional => match prefer {
-                    Some(prefer) => legal()
-                        .into_iter()
-                        .filter(|t| prefer(t))
-                        .map(|t| vec![t])
-                        .chain(std::iter::once(vec![Target::Unchosen]))
-                        .collect(),
+                _ if spec.any_number || spec.optional => match &prefer {
+                    Some(prefer) => {
+                        let mut better = legal();
+                        better.retain(|t| (prefer.rank)(index, t) < 0);
+                        let most = match spec.any_number && prefer.most {
+                            true => better.len(),
+                            false => 1,
+                        };
+                        (2..=most)
+                            .rev()
+                            .map(|n| better[..n].to_vec())
+                            .chain(better.iter().map(|t| vec![*t]))
+                            .chain(std::iter::once(vec![Target::Unchosen]))
+                            .collect()
+                    }
                     None => vec![vec![Target::Unchosen]],
                 },
                 _ => legal().into_iter().map(|t| vec![t]).collect(),

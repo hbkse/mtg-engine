@@ -368,6 +368,63 @@ fn a_cast_with_x_takes_the_target_it_costs_least_with() {
     assert_eq!(after.stack.len(), 1);
 }
 
+/// Rules 601.2c / 601.2f: "this spell costs {3} less to cast if it targets a
+/// tapped creature" counts for any of its targets, for one that may be left
+/// unchosen and for each of "any number": with no mana but what it takes
+/// then, it's offered, with those targets.
+#[test]
+fn a_cast_takes_any_targets_it_costs_least_with() {
+    let less = |spells: ObjectFilter| {
+        CardDefinition::enchantment(OracleId::new("test-less"), "Less", "{0}").with_ability(
+            Ability::Static(StaticAbility::CostReduction {
+                spells,
+                amount: 3,
+                per: None,
+            }),
+        )
+    };
+    let if_tapped = || less(ObjectFilter::spell().targeting(ObjectFilter::creature().tapped(true)));
+    let for_each = || {
+        CardDefinition::enchantment(OracleId::new("test-each"), "Each", "{0}").with_ability(
+            Ability::Static(StaticAbility::CostReductionBy {
+                spells: ObjectFilter::spell(),
+                amount: Amount::Aggregate {
+                    over: Objects::Matching(ObjectFilter::creature().among_targets()),
+                    what: Aggregate::Count,
+                },
+            }),
+        )
+    };
+    let yours = || TargetSpec::creature().you_control();
+    let theirs = || TargetSpec::object(ObjectFilter::creature().opponent_controls());
+    let cases: [(CardDefinition, Vec<TargetSpec>, usize); 4] = [
+        (if_tapped(), vec![yours(), theirs()], 2),
+        (if_tapped(), vec![theirs().optional()], 1),
+        (if_tapped(), vec![yours(), theirs().optional()], 2),
+        (for_each(), vec![TargetSpec::creature().any_number()], 3),
+    ];
+    for (case, (reducer, specs, targeted)) in cases.into_iter().enumerate() {
+        let spell = CardDefinition::instant(OracleId::new("test-spell"), "Spell", "{3}{U}")
+            .spell(specs, Effect::gain_life(1));
+        let s = Scenario::new()
+            .permanent(P0, reducer)
+            .battlefield(P0, &named_all(&["Island", "Bear Cub"]))
+            .battlefield(P1, &named_all(&["Bear Cub"]))
+            .battlefield_tapped(P1, &named_all(&["Bear Cub"]))
+            .card_in_hand(P0, spell)
+            .build();
+        let card = s.find_in_hand_named(P0, "Spell").unwrap();
+        let cast = queries::cast_action(&s, card, false, None);
+        let cast = cast.unwrap_or_else(|| panic!("{{U}} is enough in case {case}"));
+        let GameAction::CastSpell { targets, .. } = &cast else {
+            panic!("a cast")
+        };
+        assert_eq!(targets.len(), targeted, "case {case}: {targets:?}");
+        let after = apply(&s, cast, &ApplyFlags::NONE).unwrap();
+        assert_eq!(after.stack.len(), 1);
+    }
+}
+
 #[test]
 fn a_spell_whose_target_names_x_is_castable() {
     // Spell Blast: "Counter target spell with mana value X." Llanowar
