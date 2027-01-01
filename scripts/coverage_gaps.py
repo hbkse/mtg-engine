@@ -74,9 +74,9 @@ def ability_words():
 
 
 def keyword_variants():
-    """`Keyword` enum variants (`crates/core/src/ability.rs`) as module names:
+    """`Keyword` enum variants (`crates/core/src/ability/keywords.rs`) as module names:
     keywords the engine knows without a mechanics module (`SplitSecond`)."""
-    src = Path("crates/core/src/ability.rs").read_text(encoding="utf-8")
+    src = Path("crates/core/src/ability/keywords.rs").read_text(encoding="utf-8")
     body = src.split("pub enum Keyword {", 1)[1].split("\n}", 1)[0]
     return {re.sub(r"(?<!^)(?=[A-Z])", "_", v).lower()
             for v in re.findall(r"^    ([A-Z][A-Za-z]*)\b", body, re.M)}

@@ -7,8 +7,9 @@
 - **What happened** is a `GameEvent`, fired at the one place it happens. Never a per-turn tracker field.
 - **"Can't" and "instead"** are written over the same `ProposedEvent`: `StaticAbility::Cant` forbids it (`GameState::cant_happen`), `StaticAbility::Replace` changes it.
 - **An effect that gives a rule** ("this turn, ...", "until your next turn, ...") is that static ability with a duration, never an effect of its own: `Effect::player_gets`, and `Effect::rule_about` for one about particular objects.
+- **What an instruction does** is in `engine/resolve/effects/<topic>.rs`; `engine/resolve/effects.rs` says which follows each `Effect`.
 - **A keyword or mechanic** is one module, `src/mechanics/<name>.rs`, citing its rule. Most are builders over existing primitives. One that changes how the game works uses the extension points in `mechanics/mod.rs`.
-- **What a trigger or replaced event is about** is `Roles` (state.rs), named `Triggering` and `TriggeringOther`, never a target number.
+- **What a trigger or replaced event is about** is `Roles` (`state/resolving.rs`), named `Triggering` and `TriggeringOther`, never a target number.
 - **What an instruction did** is read by name (`name.rs`: `Effect::named`, `Objects::named`, `Amount::named`), never as "the last thing moved". A new instruction whose result later text can refer to records it where `start_naming` clears it, and what the engine hands a `then` is a name in `Name::GIVEN`.
 - **References** (`IsTarget`, `Called`, "this") are judged with who asks (`engine/asker.rs`), never written into a copy of the filter first. In a debug build one asked with nothing to refer to panics.
 - **What outlives its resolution** (a delayed trigger, a duration, a permission) is stored through `ctx.capture`, the one place its references are fixed (608.2h, 603.7c, 611.2c; `engine/resolve/capture.rs`). Later arrivals are still covered (611.2c), and an object is a new one after each zone change (400.7). Test them there.
