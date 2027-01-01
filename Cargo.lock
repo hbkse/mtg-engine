@@ -2511,6 +2511,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "mtg-engine-turbo"
+version = "0.1.0"
+dependencies = [
+ "mtg-engine-core",
+ "serde_json",
+]
+
+[[package]]
 name = "proc-macro-hack"
 version = "0.5.20+deprecated"
 source = "registry+https://github.com/rust-lang/crates.io-index"

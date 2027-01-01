@@ -35,7 +35,8 @@ Usage:
                                      name its constant, plus cards_checks
                                      narrowed to the card's home set; a test
                                      file its binary; docs, CI, scripts, the
-                                     engine suite, wasm and the solver nothing;
+                                     engine suite, wasm, the solver and turbo
+                                     nothing;
                                      anything else (the engine, the harness, the
                                      helpers, the data) every binary with the
                                      full sweep (cards_set null).
@@ -179,7 +180,7 @@ def constant_users(constant):
 
 # What no card test binary is built from or reads.
 NOT_CARD_SUITE = re.compile(
-    r'\.md$|^(\.[a-z]+|scripts|examples|rules|schema|wasm|crates/solver'
+    r'\.md$|^(\.[a-z]+|scripts|examples|rules|schema|wasm|crates/(solver|turbo)'
     r'|crates/testing/tests)/|^tests/card_registry[a-z0-9_]*\.rs$')
 
 

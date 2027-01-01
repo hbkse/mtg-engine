@@ -25,6 +25,7 @@ members = [
     "crates/cards/sets/*",
     "crates/testing",
     "crates/solver",
+    "crates/turbo",
 ]
 default-members = [".", "crates/core", "crates/cards", "crates/testing", "crates/solver"]
 # Built on its own, for wasm (see wasm/Cargo.toml).
@@ -129,6 +130,7 @@ opt-level = 3
 # its time in these two, is a sixth faster.
 mtg-engine-core = { codegen-units = 1 }
 mtg-engine-solver = { codegen-units = 1 }
+mtg-engine-turbo = { codegen-units = 1 }
 # Build scripts build without optimizations in release builds too, unless
 # told otherwise.
 mtg-engine-card-build = { opt-level = 3 }

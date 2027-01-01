@@ -1,0 +1,16 @@
+[package]
+name = "mtg-engine-turbo"
+version = "0.1.0"
+edition = "2024"
+description = "A small, fast engine for self-play, for the cards simple enough for it, checked move by move against mtg-engine-core"
+license = "MIT"
+publish = false
+
+[lib]
+name = "mtg_engine_turbo"
+path = "src/lib.rs"
+doctest = false
+
+[dependencies]
+mtg-engine-core = { path = "../core" }
+serde_json.workspace = true
