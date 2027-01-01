@@ -78,21 +78,21 @@ impl Position<'_> {
         })
     }
 
-    fn table(&self) -> Result<Table, String> {
+    /// The tables, and the place there of each card.
+    fn table(&self) -> Result<(Table, Vec<u16>), String> {
         let mut table = Table::default();
-        for (def, ..) in self.cards() {
-            table
-                .add(def)
-                .map_err(|e| format!("{} isn't played: {e}", def.name))?;
-        }
-        Ok(table)
+        let mut add = |(def, ..): (&CardDefinition, u8, Zone)| {
+            let place = table.add(def);
+            place.map_err(|e| format!("{} isn't played: {e}", def.name))
+        };
+        let places = self.cards().map(&mut add).collect::<Result<_, _>>()?;
+        Ok((table, places))
     }
 
-    fn here<'t>(&self, table: &'t Table) -> Game<'t> {
+    fn here<'t>(&self, table: &'t Table, places: &[u16]) -> Game<'t> {
         let mut decks = [vec![], vec![]];
-        for (def, p, _) in self.cards() {
-            let card = table.cards.iter().position(|c| *c.name == *def.name);
-            decks[p as usize].push(card.unwrap() as u16);
+        for ((_, p, _), card) in self.cards().zip(places) {
+            decks[p as usize].push(*card);
         }
         let s = State::with_hands(table, [&decks[0], &decks[1]], 0, [0, 0]);
         let mut g = Game::new(table, s, true);
@@ -101,6 +101,9 @@ impl Position<'_> {
             let o = g.s.at(i as u8);
             o.sick = false;
             o.since = 0;
+            if zone == Zone::Battlefield {
+                o.loyalty = table.cards[places[i] as usize].loyalty as u16;
+            }
         }
         g.s.turn = TURN;
         g.s.step = Step::PrecombatMain;
@@ -131,12 +134,12 @@ impl Position<'_> {
     /// Plays so many lines, and says where the first that goes another way
     /// does: the shortest of those there are.
     fn apart(&self, lines: u64) -> Option<String> {
-        let table = match self.table() {
-            Ok(table) => table,
+        let (table, places) = match self.table() {
+            Ok(x) => x,
             Err(e) => return Some(e),
         };
         let line = |seed: u64| {
-            let mut both = Both::new(self.here(&table), self.there());
+            let mut both = Both::new(self.here(&table, &places), self.there());
             let mut by = Any(Random(seed.wrapping_mul(0x9E3779B97F4A7C15) | 1));
             let play = || -> Result<(), String> {
                 for _ in 0..400 {
@@ -225,9 +228,10 @@ fn find(dir: &str, seconds: f64, seed: u64) {
             let c = &table.cards[i as usize];
             let once = c.is(ty::INSTANT) || c.is(ty::SORCERY);
             let of = (c.colors | c.cost.mask) & 31;
-            // An Aura is on nothing there.
+            // An Aura is on nothing there, and nothing has counters.
+            let dies = def.toughness.is_some_and(|n| n <= 0) || c.sized.is_some();
             let aura = table.subtype_names.iter().position(|x| x == "Aura");
-            let stays = !once && aura.is_none_or(|i| c.subtypes >> i & 1 == 0);
+            let stays = !once && !dies && aura.is_none_or(|i| c.subtypes >> i & 1 == 0);
             cards.push((&**name, if c.is(ty::LAND) { 0 } else { of }, stays));
         }
     }

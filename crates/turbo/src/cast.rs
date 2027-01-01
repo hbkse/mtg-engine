@@ -216,9 +216,12 @@ impl<'a> Game<'a> {
             }
             _ => {
                 if on(&self.s.battlefield, &mut f) && zone == In::Any {
-                    self.still_there()
+                    let _ = self
+                        .still_there()
                         .filter(|x| x.kind == Kind::Spell)
-                        .all(|x| on(&[x.source], &mut f));
+                        .all(|x| on(&[x.source], &mut f))
+                        && on(&self.s.graveyard[0], &mut f)
+                        && on(&self.s.graveyard[1], &mut f);
                 }
             }
         }
@@ -1540,6 +1543,7 @@ impl<'a> Game<'a> {
             if a.mana {
                 self.s.paying = 0;
                 self.s.receives = p;
+                self.s.passes = 0;
                 return self.resolve(item);
             }
             by = Tgt::Ability(item.id);
@@ -1686,6 +1690,7 @@ impl<'a> Game<'a> {
         }
         if price.discard > 0 {
             self.discard(p, &chosen, p);
+            item.paid = self.s.target(chosen[0]);
         }
         if price.sacrifice_this {
             self.sacrifice(&[i]);

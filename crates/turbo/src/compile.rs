@@ -279,6 +279,22 @@ enum Tally {
 }
 
 /// Whether some amount in it is X.
+/// What was picked for a cost is kept for one of them.
+fn one_pick(p: &Price) -> Res<()> {
+    let picks = [
+        p.sacrifice.is_some(),
+        p.exile.is_some(),
+        p.discard > 0,
+        p.tap_others.is_some(),
+        p.crew > 0,
+        p.remove_from.is_some(),
+    ];
+    match picks.iter().filter(|x| **x).count() {
+        0 | 1 => Ok(()),
+        _ => Err("costs of two kinds to pick".into()),
+    }
+}
+
 fn says_x(v: &Value) -> bool {
     match v {
         Value::Array(all) => all.iter().any(says_x),
@@ -333,7 +349,7 @@ impl Table {
                     if mana_of(t).is_some() {
                         self.basic_types |= 1 << i;
                     }
-                    if matches!(t, "Equipment" | "Fortification") {
+                    if t == "Equipment" {
                         self.equipment |= 1 << i;
                     }
                     for (bit, k) in [
@@ -372,8 +388,9 @@ impl Table {
             ("Loyalty", _) => Counter::Loyalty,
             ("Named", n) => match n.as_str().ok_or("counter")? {
                 "stun" => Counter::Stun,
-                // Rules 122.1b-c: these do something by themselves.
+                // Rules 122.1a-c: these do something by themselves.
                 name if ["shield", "exalted"].contains(&name)
+                    || name.starts_with(['+', '-'])
                     || Keyword::from_counter_name(name).is_some() =>
                 {
                     return Err(format!("{name} counters"));
@@ -479,6 +496,9 @@ impl Table {
                 ("Type", true) => f.not_types |= types(x)?,
                 ("Supertype", false) => f.supers |= supers(x)?,
                 ("Supertype", true) => f.not_supers |= supers(x)?,
+                ("Color", _) if list(x).next().is_none() => {
+                    return Err("colours chosen some other way".into());
+                }
                 ("Color", false) if f.colors == 0 => f.colors = colors(x)?,
                 ("Color", true) => f.not_colors |= colors(x)?,
                 ("Controller", not) if f.controller == Who::Any => {
@@ -1272,6 +1292,9 @@ impl Table {
             }
             "BecomesCrewed" => return Ok(()),
             // Nobody's view of the game is kept here.
+            "Reveal" if ops.last() == Some(&Op::Name) => {
+                return Err("names what's revealed".into());
+            }
             "Reveal" => return Ok(()),
             // "Copy target spell or ability."
             "If" if e["otherwise"]["CopyAbility"].is_object() => {
@@ -1365,7 +1388,14 @@ impl Table {
                 only(e, &["payer", "cost", "then", "otherwise"])?;
                 let price = self.resolution_cost(&e["cost"])?;
                 let price = intern(&mut self.prices, price);
-                let (then, otherwise) = (self.block(&e["then"])?, self.block(&e["otherwise"])?);
+                // Only what was sacrificed or discarded for it has a name.
+                let p = &self.prices[price as usize];
+                let named = p.sacrifice.is_some() || p.discard > 0;
+                if named {
+                    self.called = "paid".into();
+                }
+                let then = self.block(&e["then"])?;
+                let otherwise = self.block(&e["otherwise"])?;
                 ops.push(Op::Pay(
                     player(&e["payer"])?,
                     price,
@@ -1383,6 +1413,9 @@ impl Table {
                 let p = player(&e["players"])?;
                 if p == Sel::EachPlayer {
                     return Err("instructions for each player".into());
+                }
+                if p == Sel::EachTarget {
+                    return Err("instructions for each target".into());
                 }
                 ops.push(Op::That(p));
                 // "You may" is asked of that player.
@@ -1404,12 +1437,12 @@ impl Table {
                     ("Optional", _) => {
                         let then = self.block(&e["effect"])?;
                         ops.extend(then);
-                        Op::That(Sel::You)
+                        Op::That(Sel::Nothing)
                     }
                     ("Sequence" | "Exile" | "If", _) => {
                         let then = self.block(&e["effect"])?;
                         ops.extend(then);
-                        Op::That(Sel::You)
+                        Op::That(Sel::Nothing)
                     }
                     (other, _) => return Err(format!("for each player: {other}")),
                 }
@@ -2714,6 +2747,7 @@ impl Table {
                 (other, _) => return Err(format!("cost {other}")),
             }
         }
+        one_pick(&p)?;
         Ok((p, from_hand || p.discard_this))
     }
 
@@ -2826,6 +2860,15 @@ impl Table {
         if price != paid {
             return Err("mana for more than mana, life, tapping, counters or itself".into());
         }
+        // Each way is only used once for a cost.
+        if !price.tap && !price.sacrifice_this && t["once_per_turn"] != true {
+            return Err("mana as often as they like".into());
+        }
+        // One mana for another is all that `spend` looks for.
+        let (costs, one) = (price.mana, matches!(makes, Makes::One(_, Num::Fixed(1))));
+        if costs.total > 0 && !(one && costs.total == 1 && costs.generic == 1) {
+            return Err("mana for more than {1}, or for more than one".into());
+        }
         Ok(ManaAbility {
             index,
             price,
@@ -2910,6 +2953,9 @@ impl Table {
         }
         if c.is(ty::INSTANT | ty::SORCERY) && c.modes.is_empty() {
             return Err("a spell without a text".into());
+        }
+        if std::mem::take(&mut self.chooses_type) {
+            return Err("an ability that chooses a creature type".into());
         }
         let i = self.cards.len() as u16;
         self.cards.push(c);
@@ -3001,6 +3047,9 @@ impl Table {
                         (c.modes, c.modal) = self.modes(s, None)?;
                     }
                     if std::mem::take(&mut self.chooses_type) {
+                        if self.creature_types() == 0 {
+                            self.subtypes(&serde_json::json!(["Shapeshifter"]))?;
+                        }
                         c.as_enters = Some(AsEnters::CreatureType);
                     }
                 }
@@ -3009,6 +3058,12 @@ impl Table {
                     if t["mana_ability"] == true && t["effect"]["Sequence"].is_null() =>
                 {
                     mana.push(self.mana_ability(index, t)?)
+                }
+                // Rule 605.3b: a colour is chosen as it's activated.
+                ("Activated", t)
+                    if t["mana_ability"] == true && mentions(&t["effect"], "options") =>
+                {
+                    return Err("mana of a chosen colour, and more".into());
                 }
                 ("Activated", t) => {
                     only(
@@ -3028,6 +3083,9 @@ impl Table {
                             "mana_ability",
                         ],
                     )?;
+                    if says_x(&t["condition"]) {
+                        return Err("an ability that asks what {X} is".into());
+                    }
                     let less = &t["costs_less"];
                     let less = (!less.is_null()).then(|| self.num(less)).transpose()?;
                     let (price, from_hand) = self.price_from(&t["costs"])?;
@@ -3163,6 +3221,9 @@ impl Table {
                         true => Cond::AtLeast(Num::Fixed(0), 0),
                         false => self.cond(&x["condition"])?,
                     };
+                    if says_x(&x["additional"]) {
+                        return Err("another cost that asks what {X} is".into());
+                    }
                     c.alternative = Some((cost(&x["cost"])?, condition));
                     if list(&x["additional"]).next().is_some() {
                         c.alternative_price = Some(self.price(&x["additional"])?.into());
@@ -3205,6 +3266,7 @@ impl Table {
                         }
                         (other, _) => return Err(format!("additional cost {other}")),
                     }
+                    one_pick(&p)?;
                     c.additional = Some(p);
                 }
                 ("CastOnly", x) => c.cast_only_if = Some(self.cond(x)?),
@@ -3807,6 +3869,9 @@ impl Table {
             }
             "AsEntersChoose" => {
                 only(e, &["kind", "look_at_opponents_hand"])?;
+                if c.as_enters.is_some() {
+                    return Err("two choices as it enters".into());
+                }
                 c.as_enters = Some(match e["kind"].as_str() {
                     Some("Color") => AsEnters::Color,
                     Some("CreatureType") => {

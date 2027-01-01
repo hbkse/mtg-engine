@@ -232,6 +232,7 @@ impl<'a> Game<'a> {
                 }
             }
             Op::Skip(n) => return Skip(n),
+            Op::May(n) if self.s.that == GONE => return Skip(n),
             Op::May(n) => {
                 // Rule 608.2d: nor may they take counters that aren't there.
                 let then = self.s.resolving.and_then(|(x, at)| {
@@ -264,10 +265,9 @@ impl<'a> Game<'a> {
                 return self.may_pay(p, price, n, op);
             }
             Op::That(sel) => {
-                self.s.that = match sel {
-                    Sel::You => NONE,
-                    _ => self.first(item, sel).unwrap_or(NONE),
-                }
+                // Nobody does what comes until the next of these.
+                let nobody = if sel == Sel::Nothing { NONE } else { GONE };
+                self.s.that = self.first(item, sel).unwrap_or(nobody);
             }
             Op::Name => {
                 // Until it's done, what was named before is.
@@ -715,15 +715,16 @@ impl<'a> Game<'a> {
                 if self.s.stage == 0 {
                     self.s.stage = 1;
                     // Rule 303.4i: it isn't made if it can't be on that.
-                    let to = on(self, to);
-                    if let Some(&to) = to.first()
-                        && self.s.obj(to).zone == Zone::Battlefield
-                        && self.is_creature(to)
-                        && self.rules(to) & rule::PROTECTED == 0
-                    {
-                        self.tokens(card, [0; 2], 1, you, false);
-                        for &i in &*self.s.entering {
-                            self.s.objects[i as usize].host = to;
+                    for &to in on(self, to).iter() {
+                        if self.s.obj(to).zone == Zone::Battlefield
+                            && self.is_creature(to)
+                            && self.rules(to) & rule::PROTECTED == 0
+                        {
+                            let before = self.s.entering.len();
+                            self.tokens(card, [0; 2], 1, you, false);
+                            for &i in &self.s.entering[before..] {
+                                self.s.objects[i as usize].host = to;
+                            }
                         }
                     }
                 }
@@ -812,6 +813,9 @@ impl<'a> Game<'a> {
                 if choose {
                     if self.s.stage == 0 {
                         let set = these.iter().fold(0, |s, i| s | bit(*i));
+                        if set == 0 {
+                            return Next;
+                        }
                         return self.pick(you, set, 1, 1, op);
                     }
                     these = slots(self.s.chosen);
@@ -888,7 +892,11 @@ impl<'a> Game<'a> {
                     let mut can = 0;
                     for &i in looked.iter() {
                         self.s.looked |= bit(i);
-                        if self.fits(what, i, &asks) {
+                        // Rule 303.4g: an Aura with nothing to enchant stays.
+                        let stays = matches!(to, Place::Battlefield | Place::BattlefieldTapped)
+                            && self.s.card(self.table, i).enchants.is_some()
+                            && !(self.s.battlefield.iter()).any(|x| self.may_enchant(i, *x, you));
+                        if !stays && self.fits(what, i, &asks) {
                             can |= bit(i);
                         }
                     }
@@ -1331,6 +1339,10 @@ impl<'a> Game<'a> {
                 later.kind = Kind::Triggered;
                 later.text = text;
                 later.chosen = 0;
+                if item.kind == Kind::Spell && matches!(op, Op::Reflexive(..)) {
+                    // The card, once the spell has resolved.
+                    later.generation = later.generation.wrapping_add(1);
+                }
                 // What it speaks of is what's there now (603.7c).
                 for t in &mut later.targets {
                     if let Some(i) = self.found(item, *t) {
@@ -1686,6 +1698,14 @@ impl<'a> Game<'a> {
         }
         if price.discard > 0 {
             self.discard(p, &these, p);
+        }
+        if !these.is_empty() {
+            self.s.named = Named {
+                objects: self.s.chosen,
+                n: these.len() as i32,
+                players: self.s.named.players,
+                ..Named::default()
+            };
         }
         Next
     }

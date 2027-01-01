@@ -195,3 +195,46 @@ Cargo Ship; Hydro-Channeler; 2 Island | Shock; Stone Retrieval Unit; Amulet of V
 Galazeth Prismari; Memnite; Phyrexian Ghoul | Zuko's Conviction; Shock; Stone Retrieval Unit | |
 # A land played after the opponent has passed gives them priority again (117.4).
 Swamp | Plains; Island | | Rootrider Faun
+
+# "That player" is you, as you amass (701.47a).
+8 Swamp; Grizzly Bears | Bleeding Edge | | Hill Giant |
+8 Swamp; 2 Forest; Mountain | Swarming of Moria | | |
+
+# One of no cards is no choice.
+8 Swamp; 2 Mountain | Heroes' Hangout | | |
+
+# No card in hand can be revealed, and the lands on the battlefield don't count.
+2 Island; 2 Forest | Frostboil Snarl; Shock | | |
+
+# The card discarded for it is what its ability asks about.
+4 Mountain; 2 Forest; Mercurial Chemister; Gates of Istfell | Frostboil Snarl; Shock | | Hill Giant |
+
+# A mana ability that does more than that is an action too: both have to pass again (117.4).
+4 Swamp; Cabal Pit | Shock | | Cabal Pit |
+
+# A Role for each target (303.7).
+4 Mountain | Become Brutes | | Grizzly Bears; Hill Giant |
+
+# What can be in a graveyard too.
+4 Forest; 2 Plains; 2 Island | Endless Detour | Grizzly Bears; Hill Giant | |
+
+# An instant deals its damage once it's in the graveyard, with a reflexive trigger (603.12a).
+4 Mountain; Grizzly Bears | Lithobraking; Shock | | Hill Giant |
+
+# A creature type is chosen, and no card has one.
+8 Swamp | Kindred Dominance | | |
+
+# Nobody is asked where there's no target.
+4 Forest | Disorienting Choice | | |
+
+# "That many" of the one or more that entered at once.
+Ingenious Artillerist; 3 Plains | Ornithopter | | |
+
+# What's counted as something dies is what is left (603.4).
+Lifeline; Grizzly Bears; 2 Mountain | Shock | | |
+
+# What was sacrificed as it resolves is what the rest asks about.
+Greven, Predator Captain; Hill Giant; 2 Mountain | Shock | | |
+
+# An Aura with nothing to enchant isn't put onto the battlefield (303.4g).
+3 Plains; 2 Island; Forest | Mind into Matter; Runner's Bane | | |

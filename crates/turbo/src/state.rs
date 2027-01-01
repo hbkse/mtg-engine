@@ -472,6 +472,12 @@ impl<const N: usize> Default for Items<N> {
     }
 }
 
+impl<const N: usize> std::ops::DerefMut for Items<N> {
+    fn deref_mut(&mut self) -> &mut [Item] {
+        &mut self.at[..self.len as usize]
+    }
+}
+
 impl<const N: usize> std::ops::Deref for Items<N> {
     type Target = [Item];
     fn deref(&self) -> &[Item] {

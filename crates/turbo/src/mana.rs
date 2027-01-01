@@ -584,6 +584,7 @@ impl<'a> Game<'a> {
                 let colors = ways.iter().fold(0, |all, w| all | w.colors);
                 m.unsure |= ways.len() > 1 || colors & 31 != 31;
             } else if ways.iter().any(costs) {
+                m.unsure = true;
                 if m.many_len < m.many.len() {
                     let (mut some, len) = (s, s.len as usize);
                     let paid = some.ways[..len].iter_mut().filter(|w| costs(w));

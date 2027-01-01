@@ -251,11 +251,12 @@ impl<'a> Game<'a> {
                 item: &item,
                 affected: NONE,
             };
+            // What's there to count is known once it has gone (`go`).
+            let leaves = matches!(e, Event::Dies(_) | Event::Sacrificed(_));
+            let text = self.table.texts[t.modes[0] as usize].condition;
+            let mut conditions = [t.condition, text].into_iter().flatten();
             if !(self.hits(t.when, e, &asks) || t.or.is_some_and(|w| self.hits(w, e, &asks)))
-                || !t.condition.is_none_or(|c| self.holds(c, &asks))
-                || !self.table.texts[t.modes[0] as usize]
-                    .condition
-                    .is_none_or(|c| self.holds(c, &asks))
+                || !conditions.all(|c| leaves && self.counts(c) || self.holds(c, &asks))
             {
                 continue;
             }
@@ -266,6 +267,11 @@ impl<'a> Game<'a> {
                 let s = &mut self.s;
                 let had = s.had_len as usize;
                 if s.had[..had].contains(&(src, number)) {
+                    // One for all of them, and it may ask how many.
+                    let same = |x: &&mut Item| (x.source, x.card, x.number) == (src, card, n);
+                    if let Some(x) = s.triggers.iter_mut().rev().find(same) {
+                        x.amount += item.amount;
+                    }
                     continue;
                 }
                 if had == s.had.len() {
@@ -312,9 +318,13 @@ impl<'a> Game<'a> {
             | Event::Taps(i)
             | Event::Untaps(i)
             | Event::Blocks(i)
-            | Event::Sacrificed(i) => (item.triggering, item.about) = of(i),
+            | Event::Sacrificed(i) => {
+                (item.triggering, item.about) = of(i);
+                item.amount = 1;
+            }
             Event::Dies(i) | Event::LeavesGraveyard(i) => {
                 (item.triggering, item.about) = of(i);
+                item.amount = 1;
                 item.looks_back = true;
             }
             Event::Casts(p, i) => {
@@ -563,6 +573,7 @@ impl<'a> Game<'a> {
                 self.off_the_stack(i);
             }
         }
+        let before = self.s.triggers.len();
         let (on_dying, sacrificed) = (
             self.s.listeners[3] > 0,
             sacrificed && self.s.listeners[18] > 0,
@@ -616,10 +627,28 @@ impl<'a> Game<'a> {
                 }
             }
         }
+        for k in (before..self.s.triggers.len()).rev() {
+            let item = self.s.triggers[k];
+            let t = &self.table.cards[item.card as usize].triggered[item.number as usize];
+            let text = self.table.texts[item.text as usize].condition;
+            let mut conditions = [t.condition, text].into_iter().flatten();
+            if !conditions.all(|c| !self.counts(c) || self.holds(c, &self.asks(&item))) {
+                self.s.triggers.remove(k);
+            }
+        }
         for p in 0..2 {
             if shuffles[p as usize] {
                 self.s.shuffle(p);
             }
+        }
+    }
+
+    /// Whether a condition is about how many there are of something.
+    fn counts(&self, c: Cond) -> bool {
+        match c {
+            Cond::AtLeast(Num::Count(_), _) => true,
+            Cond::Not(c) => self.counts(self.table.conds[c as usize]),
+            _ => false,
         }
     }
 
@@ -895,7 +924,8 @@ impl<'a> Game<'a> {
             you: p,
             ..self.says(not)
         };
-        let there = |i: &&u8| self.s.obj(**i).controller == p;
+        let on_hand = self.table.filters[f as usize].zone == In::Hand;
+        let there = |i: &&u8| !on_hand && self.s.obj(**i).controller == p;
         (self.s.hand[p as usize].iter())
             .chain(self.s.battlefield.iter().filter(there))
             .copied()

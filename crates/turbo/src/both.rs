@@ -675,7 +675,12 @@ impl<'a> Both<'a> {
                 None => q.clone().mode(Some(k)),
             };
             let theirs = queries::target_options(&self.s, p, &q)?;
-            if theirs.iter().all(|t| t.optional || !t.legal.is_empty()) {
+            let asked = || theirs.iter().filter(|t| !t.optional);
+            // Two of them may have to be different ones.
+            let any: BTreeSet<String> = asked()
+                .flat_map(|t| t.legal.iter().map(|x| format!("{x:?}")))
+                .collect();
+            if asked().all(|t| !t.legal.is_empty()) && any.len() >= asked().count() {
                 return Err(format!("mode {k} of {} isn't offered", card.name));
             }
         }
