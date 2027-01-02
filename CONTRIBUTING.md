@@ -15,7 +15,7 @@ Rust, at the version `RUSTUP_TOOLCHAIN` names in `.github/workflows/ci.yml`, and
 - `crates/testing`: the test harness (`src/lib.rs`, with a cheat sheet at the top) and the engine suite (`tests/engine/`), which plays fixture cards, not the store. `crates/words`: the checks that text the engine hands a client reads as words.
 - The root package: a facade over core and cards, the card suite (`tests/cards/`) and the tools (`examples/`).
 - `wasm/`: JavaScript bindings, a workspace of its own. JSON in and out, no game logic. Exported names and JSON shapes don't change: clients call them.
-- `crates/solver`: an exact solver for "win this turn" puzzles.
+- `crates/opponent`: how the opponent of a "win this turn" puzzle blocks, which the bindings offer as `opponent_blocks`.
 - `crates/turbo`: a second, much faster engine for playing many games, for the cards simple enough for it. Its [README](crates/turbo/README.md) has how it's kept the same as core.
 - `data/` is Scryfall's card data, `rules/` the numbers of the Comprehensive Rules and the ones left out on purpose, `schema/` generated.
 
@@ -60,13 +60,7 @@ Each one's header comment has its options.
 - `python3 scripts/fetch_cards.py --set <code>`, `--tokens <code>`, `--index`: card data from Scryfall.
 - `python3 scripts/scan_missing.py [set ...]`: what the missing cards say that no card in the store says yet.
 - `python3 scripts/coverage_gaps.py <export dir>`: which mechanics the missing cards need. `python3 scripts/card_lints.py <export dir>`: which definitions look wrong. The export is `cargo run --example export_cards -- <dir>`.
-- `cargo run --release -p mtg-engine-solver --features jemalloc --example random_games -- <seconds> <seed>`: random games with cards of every set, each state checked against rules that always hold (no card lost, no token in a graveyard, no creature left with lethal damage).
-- `cargo run --release -p mtg-engine-solver --features jemalloc --example fuzz -- <seconds> <seed> <out dir>`: random play from random positions, looking for panics, moves the queries list and `apply` refuses or the other way round, slow queries and saves that don't load; with `WORDS=1`, for text that's blank or put together wrong. What it finds it keeps in the folder, and `--example slow` times one of those.
-- `cargo run --release -p mtg-engine-solver --features jemalloc --example payments -- <seconds> <seed> <out dir>`: whether the payment found for one card leaves the mana for another.
 - `cargo run --release -p mtg-engine-turbo --example turbo_games -- compare <export dir> <set> <seconds> <seed>`: random games of a set's cards on turbo and on core at once, every choice and the whole state compared. `--example turbo_positions -- find <export dir> <seconds> <seed>` does it from small positions with cards of every set.
-- `cargo run --release -p mtg-engine-solver --features jemalloc --example random_positions -- <count> <first seed> <data/sets/xxx.json>... > <out>`: random two-player positions of a set's cards and moves from each, with every answer and the table after every move, for another rules engine to play the same. Where the two differ, the Comprehensive Rules say which is wrong.
-- `cargo run --release -p mtg-engine-solver --example scripts -- <tests.jsonl> [name...] > <out>`: scripted tests (setup, moves, answers in order, what must hold), such as another rules engine's own, played here. Its first lines say how one is written.
-- `cargo run --release -p mtg-engine-solver --features jemalloc --example boards -- <boards/rules.json> > <out>`: plays the 305 rules boards of the open [MAS benchmark](https://github.com/wylieconlon/mas-benchmark), whose own `score/boards.py rules <out>` says which end as the rules have it: answers written by others, compared with other engines'. All those for two players without Commander rules must be right.
 
 ## CI and releases
 A pull request, or a push to main that touches code, runs the light checks (`.github/workflows/ci.yml`): the engine's checks, the test files of the cards the change reaches, those cards played once, and `queries_agreement` over the cards whose own files changed (when more than 1,000 did, that's left to the release: run `smoke_all_cards` over them yourself, with `CARDS_SINCE`, which checks for leaks of hidden information). Docs and scripts alone run nothing. A release (`publish.yml`) is started by hand by the maintainer: it runs `queries_agreement` over every card, publishes the npm package and tags the commit.

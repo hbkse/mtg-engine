@@ -22,8 +22,8 @@ serde.workspace = true
 serde_json.workspace = true
 
 [dev-dependencies]
-# The puzzle solver's own rules (`solver.rs`).
-mtg-engine-solver = { path = "../solver" }
+# How a puzzle's opponent blocks (`opponent.rs`).
+mtg-engine-opponent = { path = "../opponent" }
 schemars.workspace = true
 # Keeps the generated schema's fields in declaration order (the schema test).
 serde_json = { version = "1", features = ["preserve_order"] }

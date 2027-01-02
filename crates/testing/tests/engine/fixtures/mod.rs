@@ -91,7 +91,6 @@ pub mod ids {
     pub const BEACON_OF_IMMORTALITY: OracleId = OracleId::from_static("bfcdf563-c6e5-4a54-bb63-4aba219b94e2");
     pub const BEAR_CUB: OracleId = OracleId::from_static("ed206651-3d9b-4546-8d45-0682817192fd");
     pub const BEAST_KIN_RANGER: OracleId = OracleId::from_static("db794af5-ba2e-4b10-b213-e481e8a50432");
-    pub const BECK_CALL: OracleId = OracleId::from_static("5b8472c8-a7e7-46f2-aecf-e954082a5ef5");
     pub const BELLTOWER_SPHINX: OracleId = OracleId::from_static("b9ed0081-7eda-4ff9-ac2d-bcdc29a22d9f");
     pub const BILBO_BAGGINS_BURGLAR_TAKE_A_GLANCE: OracleId = OracleId::from_static("fa85f9e6-69ff-4669-b70a-440aa7b16c97");
     pub const BILLOWING_SHRIEKMASS: OracleId = OracleId::from_static("ce45d6bd-74e3-401b-983d-028d3fb942da");
@@ -1072,7 +1071,6 @@ pub mod ids {
     pub const VULSHOK_SPLITTER: OracleId = OracleId::from_static("6253f9d4-83ff-4a0b-b465-e9f9a565f664");
     pub const WALL_OF_DENIAL: OracleId = OracleId::from_static("9cc092f9-e8f0-40ea-847d-813b70f889db");
     pub const WALL_OF_JUNK: OracleId = OracleId::from_static("22b0de2d-47a8-4269-ba21-4bc2b4b10b40");
-    pub const WARNING: OracleId = OracleId::from_static("c5ba0f0f-65c5-4ffa-987a-f320b401ec8f");
     pub const WARRANT_WARDEN: OracleId = OracleId::from_static("19053c47-97ce-4a25-a92c-1f4061e85bf3");
     pub const WARREN_WARLEADER: OracleId = OracleId::from_static("a7e7059e-83f8-4124-9cc0-64ba150b5d96");
     pub const WAR_HORN: OracleId = OracleId::from_static("99bc739e-c745-47d8-8401-2f34b6becd85");
@@ -1118,7 +1116,6 @@ pub mod token_ids {
     pub const BEAR_2_2_GREEN: OracleId = OracleId::from_static("a62a374d-ccdd-418d-9bcd-5ca8bf9b05e8");
     pub const BEAST_3_3_GREEN: OracleId = OracleId::from_static("6bb61f34-5d57-4eaa-a02c-f5d08c1ee920");
     pub const BEAST_4_4_GREEN: OracleId = OracleId::from_static("695b14a0-920a-47bd-bd4a-7989862cdd0a");
-    pub const BIRD_1_1_WHITE: OracleId = OracleId::from_static("b1a2b096-a440-4ef9-ab2a-059c79999297");
     pub const BLOOD: OracleId = OracleId::from_static("03f45075-9423-454f-a256-94dcafb2a779");
     pub const CAT_1_1_WHITE: OracleId = OracleId::from_static("5ae6251d-cef9-4fb7-bdcd-e870a062f042");
     pub const CAT_1_1_WHITE_LIFELINK: OracleId = OracleId::from_static("65742c00-2809-4085-a950-8f93845c03d2");
@@ -1604,7 +1601,6 @@ pub const CARDS: &[(&str, &str)] = &[
     ("5b3f041e-ad4a-47ea-bdc4-1be2353f2e18", include_str!("cards/invoke_calamity.json")),
     ("5b6bdf5a-2742-4851-92cd-a857a3852836", include_str!("cards/treasure_cruise.json")),
     ("5b7515f2-7a5a-4e2a-9784-6cbacd768172", include_str!("cards/lich.json")),
-    ("5b8472c8-a7e7-46f2-aecf-e954082a5ef5", include_str!("cards/beck_call.json")),
     ("5b919920-b1b6-499b-a7fe-c630778a7831", include_str!("cards/valley_rally.json")),
     ("5c68853e-4fb8-465e-b262-e6dbaf972533", include_str!("cards/self_reflection.json")),
     ("5c84d8da-2bfb-4618-89a0-7d9ed604e854", include_str!("cards/blessing.json")),
@@ -2040,7 +2036,6 @@ pub const CARDS: &[(&str, &str)] = &[
     ("c55909d3-1f67-4a4a-9d53-8513d6cf96d8", include_str!("cards/stromkirk_noble.json")),
     ("c5ab6dc9-34af-434f-ae8e-b2389ee6c5ae", include_str!("cards/artificial_evolution.json")),
     ("c5acf2a5-40f4-433d-a74d-1cb56c521464", include_str!("cards/arid_mesa.json")),
-    ("c5ba0f0f-65c5-4ffa-987a-f320b401ec8f", include_str!("cards/warning.json")),
     ("c5cbd852-c42f-4592-a0bb-a8bffa2dd2f4", include_str!("cards/hostile_negotiations.json")),
     ("c62b5c22-e058-436f-9575-a01cb2112829", include_str!("cards/redirect_lightning.json")),
     ("c6a3a882-a127-4590-93d7-679ef4313efe", include_str!("cards/elvish_visionary.json")),
@@ -2381,7 +2376,6 @@ pub const TOKENS: &[(&str, &str)] = &[
     ("a4fecf0a-a7b3-49e4-bbb2-9690dff5a8f4", include_str!("tokens/mechtitan.json")),
     ("a62a374d-ccdd-418d-9bcd-5ca8bf9b05e8", include_str!("tokens/bear_2_2_green.json")),
     ("a6a09b69-dd86-4fda-8971-b77a2a4abddb", include_str!("tokens/jace.json")),
-    ("b1a2b096-a440-4ef9-ab2a-059c79999297", include_str!("tokens/bird_1_1_white.json")),
     ("b2224843-8274-4872-a7ca-2adf69cc066b", include_str!("tokens/wolf_2_2_green.json")),
     ("b2580667-88dc-4916-a64c-3080956b24bc", include_str!("tokens/rat_1_1_black_this_token_cant_block.json")),
     ("b3dc62be-b52c-4259-a285-abdf611649a7", include_str!("tokens/demon_6_6_black_flying_trample_at_the.json")),
@@ -2503,8 +2497,6 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Beacon of Immortality", "bfcdf563-c6e5-4a54-bb63-4aba219b94e2"),
     ("Bear Cub", "ed206651-3d9b-4546-8d45-0682817192fd"),
     ("Beast-Kin Ranger", "db794af5-ba2e-4b10-b213-e481e8a50432"),
-    ("Beck", "5b8472c8-a7e7-46f2-aecf-e954082a5ef5"),
-    ("Beck // Call", "5b8472c8-a7e7-46f2-aecf-e954082a5ef5"),
     ("Believe", "e2b152ea-82d5-465e-8e13-3d62aacd6692"),
     ("Belltower Sphinx", "b9ed0081-7eda-4ff9-ac2d-bcdc29a22d9f"),
     ("Bilbo Baggins, Burglar", "fa85f9e6-69ff-4669-b70a-440aa7b16c97"),
@@ -2558,7 +2550,6 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Burning Wish", "13a884b5-8970-4d71-9082-a8b6c8db9a01"),
     ("Burnished Hart", "893fed41-c144-433f-af88-bc7d419b7fb3"),
     ("Burst Lightning", "ac2086fe-98ee-4280-9c7c-c5c2d6548a8b"),
-    ("Call", "5b8472c8-a7e7-46f2-aecf-e954082a5ef5"),
     ("Callidus Assassin", "4240dab9-ace7-490d-97c3-489a9fd52038"),
     ("Cancel", "7d00fb28-ea6c-49a9-b4af-ffb38860a9a7"),
     ("Captain's Hook", "25143290-2dd5-4def-a857-a1db6d3ed2eb"),
@@ -3610,7 +3601,6 @@ pub const NAMES: &[(&str, &str)] = &[
     ("Wall of Junk", "22b0de2d-47a8-4269-ba21-4bc2b4b10b40"),
     ("War Horn", "99bc739e-c745-47d8-8401-2f34b6becd85"),
     ("Warden", "19053c47-97ce-4a25-a92c-1f4061e85bf3"),
-    ("Warning", "c5ba0f0f-65c5-4ffa-987a-f320b401ec8f"),
     ("Warrant", "19053c47-97ce-4a25-a92c-1f4061e85bf3"),
     ("Warrant // Warden", "19053c47-97ce-4a25-a92c-1f4061e85bf3"),
     ("Warren Warleader", "a7e7059e-83f8-4124-9cc0-64ba150b5d96"),
@@ -4074,7 +4064,6 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("5b3f041e-ad4a-47ea-bdc4-1be2353f2e18", "You may cast up to two instant and/or sorcery spells with total mana value 6 or less from your graveyard and/or hand without paying their mana costs. If those spells would be put into your graveyard, exile them instead. Exile Invoke Calamity."),
     ("5b6bdf5a-2742-4851-92cd-a857a3852836", "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nDraw three cards."),
     ("5b7515f2-7a5a-4e2a-9784-6cbacd768172", "As this enchantment enters, you lose life equal to your life total.\nYou don't lose the game for having 0 or less life.\nIf you would gain life, draw that many cards instead.\nWhenever you're dealt damage, sacrifice that many nontoken permanents. If you can't, you lose the game.\nWhen this enchantment is put into a graveyard from the battlefield, you lose the game."),
-    ("5b8472c8-a7e7-46f2-aecf-e954082a5ef5", "Whenever a creature enters this turn, you may draw a card.\nFuse (You may cast one or both halves of this card from your hand.)\n//\nCreate four 1/1 white Bird creature tokens with flying.\nFuse (You may cast one or both halves of this card from your hand.)"),
     ("5b919920-b1b6-499b-a7fe-c630778a7831", "Gift a Food (You may promise an opponent a gift as you cast this spell. If you do, they create a Food token before its other effects. It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nCreatures you control get +2/+0 until end of turn. If the gift was promised, target creature you control gains first strike until end of turn."),
     ("5c446a7f-0301-4343-b0df-146cf2db605b", "Cave Entrance — Scry 1. (Leads to: Goblin Lair, Mine Tunnels)\nGoblin Lair — Create a 1/1 red Goblin creature token. (Leads to: Storeroom, Dark Pool)\nMine Tunnels — Create a Treasure token. (Leads to: Dark Pool, Fungi Cavern)\nStoreroom — Put a +1/+1 counter on target creature. (Leads to: Temple of Dumathoin)\nDark Pool — Each opponent loses 1 life and you gain 1 life. (Leads to: Temple of Dumathoin)\nFungi Cavern — Target creature gets -4/-0 until your next turn. (Leads to: Temple of Dumathoin)\nTemple of Dumathoin — Draw a card."),
     ("5c68853e-4fb8-465e-b262-e6dbaf972533", "Create a token that's a copy of target creature you control.\nFlashback {3}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"),
@@ -4457,7 +4446,6 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("b17eb586-0272-4d02-be75-de06ea044b6f", "Exile two target artifacts."),
     ("b187aeeb-5cf5-4b73-a3ef-f39188d2ba33", "Flying\nIf a source would deal damage to this creature, prevent that damage. The source's controller draws cards equal to the damage prevented this way."),
     ("b18e773c-611b-4c18-8b2d-8d3a7e5ddc93", "Whenever a spell or ability an opponent controls causes a land to be put into your graveyard from the battlefield, return that card to the battlefield."),
-    ("b1a2b096-a440-4ef9-ab2a-059c79999297", "Flying"),
     ("b1b6a840-2dc6-4af3-869a-b3bfe64ff7c0", "Bloodthirst 1 (If an opponent was dealt damage this turn, this creature enters with a +1/+1 counter on it.)"),
     ("b2187f45-80ae-4ac4-9f83-5eb7a00978e2", "As this artifact enters, look at an opponent's hand, then choose any card name.\nActivated abilities of sources with the chosen name can't be activated unless they're mana abilities."),
     ("b2224843-8274-4872-a7ca-2adf69cc066b", ""),
@@ -4557,7 +4545,6 @@ pub const ORACLE_TEXT: &[(&str, &str)] = &[
     ("c55909d3-1f67-4a4a-9d53-8513d6cf96d8", "This creature can't be blocked by Humans.\nWhenever this creature deals combat damage to a player, put a +1/+1 counter on it."),
     ("c5ab6dc9-34af-434f-ae8e-b2389ee6c5ae", "Change the text of target spell or permanent by replacing all instances of one creature type with another. The new creature type can't be Wall. (This effect lasts indefinitely.)"),
     ("c5acf2a5-40f4-433d-a74d-1cb56c521464", "{T}, Pay 1 life, Sacrifice this land: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle."),
-    ("c5ba0f0f-65c5-4ffa-987a-f320b401ec8f", "Prevent all combat damage that would be dealt by target attacking creature this turn."),
     ("c5cbd852-c42f-4592-a0bb-a8bffa2dd2f4", "Exile the top three cards of your library in a face-down pile, then exile the top three cards of your library in another face-down pile. Look at the cards in each pile, then turn a pile of your choice face up. An opponent chooses one of those piles. Put that pile into your hand and the other into your graveyard. You lose 3 life."),
     ("c62b5c22-e058-436f-9575-a01cb2112829", "As an additional cost to cast this spell, pay 5 life or pay {2}.\nChange the target of target spell or ability with a single target."),
     ("c6a3a882-a127-4590-93d7-679ef4313efe", "When this creature enters, draw a card."),
@@ -6323,7 +6310,6 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("5b7515f2-7a5a-4e2a-9784-6cbacd768172", "2ed", "114"),
     ("5b7515f2-7a5a-4e2a-9784-6cbacd768172", "lea", "113"),
     ("5b7515f2-7a5a-4e2a-9784-6cbacd768172", "leb", "114"),
-    ("5b8472c8-a7e7-46f2-aecf-e954082a5ef5", "dgm", "123"),
     ("5b919920-b1b6-499b-a7fe-c630778a7831", "blb", "159"),
     ("5c68853e-4fb8-465e-b262-e6dbaf972533", "fdn", "163"),
     ("5c68853e-4fb8-465e-b262-e6dbaf972533", "lci", "74"),
@@ -8554,7 +8540,6 @@ pub const PRINTINGS: &[(&str, &str, &str)] = &[
     ("c5ab6dc9-34af-434f-ae8e-b2389ee6c5ae", "ons", "67"),
     ("c5acf2a5-40f4-433d-a74d-1cb56c521464", "mh2", "244"),
     ("c5acf2a5-40f4-433d-a74d-1cb56c521464", "zen", "211"),
-    ("c5ba0f0f-65c5-4ffa-987a-f320b401ec8f", "ice", "55"),
     ("c5cbd852-c42f-4592-a0bb-a8bffa2dd2f4", "bro", "105"),
     ("c62b5c22-e058-436f-9575-a01cb2112829", "tla", "151"),
     ("c6a3a882-a127-4590-93d7-679ef4313efe", "ala", "130"),

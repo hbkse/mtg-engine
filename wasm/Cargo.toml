@@ -20,7 +20,7 @@ every-card = []
 # (build.rs) and installed in the registry at startup (`src/catalog.rs`).
 mtg_engine = { package = "mtg-engine-core", path = "../crates/core" }
 # How the opponent of a puzzle blocks (`opponent_blocks`).
-mtg-engine-solver = { path = "../crates/solver" }
+mtg-engine-opponent = { path = "../crates/opponent" }
 wasm-bindgen = "0.2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

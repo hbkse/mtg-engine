@@ -24,11 +24,11 @@ members = [
     "crates/cards/tokens",
     "crates/cards/sets/*",
     "crates/testing",
-    "crates/solver",
+    "crates/opponent",
     "crates/turbo",
     "crates/words",
 ]
-default-members = [".", "crates/core", "crates/cards", "crates/testing", "crates/solver", "crates/words"]
+default-members = [".", "crates/core", "crates/cards", "crates/testing", "crates/opponent", "crates/words"]
 # Built on its own, for wasm (see wasm/Cargo.toml).
 exclude = ["wasm"]
 
@@ -127,10 +127,9 @@ opt-level = 3
 [profile.dev.package.zmij]
 opt-level = 3
 [profile.release.package]
-# As one unit each: it takes longer to compile, and the solver, which spends
-# its time in these two, is a sixth faster.
+# As one unit each: it takes longer to compile, and a search through many
+# games, which spends its time in these two, is a sixth faster.
 mtg-engine-core = { codegen-units = 1 }
-mtg-engine-solver = { codegen-units = 1 }
 mtg-engine-turbo = { codegen-units = 1 }
 # Build scripts build without optimizations in release builds too, unless
 # told otherwise.

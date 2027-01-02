@@ -1,0 +1,17 @@
+[package]
+name = "mtg-engine-opponent"
+version = "0.1.0"
+edition = "2024"
+description = "How a puzzle's opponent, who only ever blocks, chooses their blocks"
+license = "MIT"
+publish = false
+
+[lib]
+name = "mtg_engine_opponent"
+path = "src/lib.rs"
+test = false
+doctest = false
+
+[dependencies]
+# On core alone, so it builds for wasm too.
+mtg-engine-core = { path = "../core" }

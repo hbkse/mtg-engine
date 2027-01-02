@@ -1,5 +1,5 @@
-//! How the opponent blocks: a fixed policy, the same for the solver and for
-//! a client that plays against it (`opponent_blocks` in `wasm/`), so the
+//! How the opponent blocks: a fixed policy, here for a client that plays
+//! against it (`opponent_blocks` in `wasm/`) and for a solver alike, so the
 //! solver faces exactly what the player faces.
 //!
 //! Every legal way to block is tried (each untapped creature blocks one
@@ -16,21 +16,36 @@
 //! and among equals the first in a fixed order (no blocks first, then the
 //! earliest blocker on the earliest attacker, by battlefield order). At
 //! most [`MAX_OPTIONS`] ways to block are compared.
-//!
-//! `solve --replay` checks it against a puzzle's stored solutions: each must
-//! still win.
 
 use mtg_engine_core::action::{BlockDeclaration, DamageAssignment, Payment};
 use mtg_engine_core::player::PlayerStatus;
 use mtg_engine_core::queries::BlockOption;
 use mtg_engine_core::state::Decision;
+use mtg_engine_core::state::GameStatus;
 use mtg_engine_core::target::Target;
 use mtg_engine_core::turn::Step;
-use mtg_engine_core::{GameAction, GameState, InvalidAction, ObjectId, queries};
+use mtg_engine_core::{
+    ApplyFlags, GameAction, GameState, InvalidAction, ObjectId, PlayerId, queries,
+};
 
-use crate::play::apply;
+/// Who attacks, and who blocks.
+const YOU: PlayerId = PlayerId(0);
+const OPP: PlayerId = PlayerId(1);
 
-use crate::play::{OPP, YOU, flags};
+/// `apply`, adding to the game's card table any definition it asks for
+/// (`apply_with_cards` from the registry), as the WebAssembly bindings do.
+fn apply(
+    s: &GameState,
+    action: GameAction,
+    flags: &ApplyFlags,
+) -> Result<GameState, InvalidAction> {
+    mtg_engine_core::apply_with_cards(s, action, flags, &mtg_engine_core::card_table::Registry)
+}
+
+/// The opponent never gets priority: the engine passes it for them.
+fn flags() -> ApplyFlags {
+    ApplyFlags::auto_pass(&[OPP])
+}
 
 /// At most this many ways to block are compared.
 pub const MAX_OPTIONS: usize = 4096;
@@ -208,7 +223,7 @@ const COMBAT: [Step; 3] = [
 fn finish_combat(state: GameState) -> GameState {
     let mut s = state;
     for _ in 0..40 {
-        if crate::play::is_over(&s) || !COMBAT.contains(&s.turn.step) {
+        if matches!(s.status, GameStatus::Finished { .. }) || !COMBAT.contains(&s.turn.step) {
             break;
         }
         let action = match &s.pending {

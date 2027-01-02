@@ -1,6 +1,5 @@
 //! What reads as words and what doesn't, of the text the engine hands a
-//! client: checks that the test suites and the solver's `fuzz` example
-//! share.
+//! client: checks that the test suites share.
 
 use mtg_engine_core as mtg_engine;
 use mtg_engine_core::{GameState, InvalidAction};
