@@ -90,6 +90,17 @@ impl<'a> Follow<'a> {
     /// The other player's next move, chosen by `by`.
     pub fn play(&mut self, by: &mut dyn Chooser) -> Result<(), String> {
         let made = self.both.made;
+        if self.unasked()
+            && let Some(acting) = queries::acting(self.state())
+        {
+            let player = acting.player;
+            let no = GameAction::ChooseOption { player, option: 0 };
+            if let Ok(next) = apply(self.state(), no, &ApplyFlags::default())
+                && self.both.skip(next)
+            {
+                return Ok(());
+            }
+        }
         // Some choices are asked here alone, with one answer.
         for _ in 0..200 {
             if !self.both.step(by)? || self.both.made > made {
@@ -113,6 +124,9 @@ impl<'a> Follow<'a> {
             self.ahead = None;
             return Ok(());
         }
+        if self.unasked() && self.both.skip(next.clone()) {
+            return Ok(());
+        }
         let part = self.is_part(&next);
         self.both.given.push_back(a);
         self.ahead = Some(next);
@@ -129,6 +143,17 @@ impl<'a> Follow<'a> {
             }
             Err(e) => Err(Not::Followed(e)),
         }
+    }
+
+    /// Whether the real game waits for an answer to what this engine doesn't
+    /// ask, which has gone on to where someone has priority. No answer that
+    /// does something can be followed then, but one that changes nothing can:
+    /// a game needn't end there.
+    fn unasked(&self) -> bool {
+        self.ahead.is_none()
+            && self.both.given.is_empty()
+            && self.both.g.s.pending == Pending::Priority
+            && matches!(self.state().pending, Some(Decision::EffectChoice { .. }))
     }
 
     /// Whether more is asked before this engine has all it asks for at once.

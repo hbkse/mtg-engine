@@ -1184,6 +1184,17 @@ impl<'a> Both<'a> {
         }
     }
 
+    /// Goes on from `next` on the main engine if it's the same game as here,
+    /// where nothing was asked.
+    pub(crate) fn skip(&mut self, next: GameState) -> bool {
+        let Ok(same) = compare(&self.g, &next) else {
+            return false;
+        };
+        self.s = next;
+        self.same = same;
+        true
+    }
+
     /// One choice on both; `false` when the game is over.
     pub fn step(&mut self, by: &mut dyn Chooser) -> Result<bool, String> {
         let mut same = self.same.clone();

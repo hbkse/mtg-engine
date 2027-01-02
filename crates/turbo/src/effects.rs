@@ -1497,6 +1497,9 @@ impl<'a> Game<'a> {
             | Op::CastFor(_)
             | Op::CastTarget(..) => {
                 // Until they say that's all.
+                if let Op::CastCopyOf = op {
+                    self.copy_without_card(item, you);
+                }
                 if self.s.stage == 0 {
                     let mut any = vec![];
                     self.s.pending = Pending::CastFree;
@@ -1504,6 +1507,9 @@ impl<'a> Game<'a> {
                     if !any.is_empty() {
                         return self.ask(you, Pending::CastFree);
                     }
+                }
+                if let Op::CastCopyOf = op {
+                    self.drop_copy();
                 }
                 if let Op::CastIt = op {
                     // What it became is what was cast, if it was.
@@ -1639,15 +1645,51 @@ impl<'a> Game<'a> {
         if self.s.target(i) != Tgt::Object(i, item.generation) {
             return;
         }
+        let spell = self.s.obj(i).card;
         self.send(&[i], Zone::Exile);
         let resolved = &mut self.s.paradigms[item.controller as usize];
         let first = *resolved >> k & 1 == 0;
         *resolved |= 1 << k;
         if first && let Some(effect) = self.s.new_object(card, item.controller) {
             self.s.put(self.table, effect, Zone::Command);
+            self.s.at(effect).chosen = spell;
             if self.s.obj(i).zone == Zone::Exile {
                 self.s.at(effect).held = self.s.target(i);
             }
+        }
+    }
+
+    /// The copy that an ability of paradigm makes where the card it's about
+    /// isn't in exile: that spell was a copy itself, or the card has left. It's
+    /// copied as it last existed (608.2h). `State::chosen` has the ability's
+    /// source once this was done.
+    fn copy_without_card(&mut self, item: &Item, you: u8) {
+        let there = |i: u8| self.s.obj(i).zone == Zone::Exile;
+        let done = self.s.chosen & bit(item.source) != 0;
+        if done || self.s.found(item.held).is_some_and(there) {
+            return;
+        }
+        self.s.chosen |= bit(item.source);
+        let spell = self.s.obj(item.source).chosen;
+        if let Some(copy) = self.s.new_object(spell, you) {
+            self.s.at(copy).zone = Zone::Exile;
+            let held = self.s.target(copy);
+            if let Some((item, _)) = &mut self.s.resolving {
+                item.held = held;
+            }
+        }
+    }
+
+    /// Rule 704.5e: such a copy that wasn't cast is gone.
+    fn drop_copy(&mut self) {
+        let Some((item, _)) = self.s.resolving else {
+            return;
+        };
+        if let Some(i) = self.s.found(item.held)
+            && self.s.obj(i).token
+            && self.s.obj(i).zone == Zone::Exile
+        {
+            self.s.at(i).zone = Zone::Nowhere;
         }
     }
 
@@ -2125,6 +2167,11 @@ impl<'a> Game<'a> {
     pub(crate) fn copy_to_cast(&mut self, i: u8, p: u8) -> u8 {
         self.s.chosen |= bit(i);
         self.s.answer += self.mana_value(i) as u16;
+        // It's one already (`copy_without_card`).
+        if self.s.obj(i).token {
+            self.s.exile.push(i);
+            return i;
+        }
         let Some(copy) = self.s.new_object(self.s.obj(i).card, p) else {
             return i;
         };
